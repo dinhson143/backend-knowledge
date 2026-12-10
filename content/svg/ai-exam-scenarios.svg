@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 560" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Năm bước đọc một câu tình huống: xác định tầng (Claude Code, Claude API hay Agent SDK), tìm nguyên nhân gốc, hỏi việc có phải luôn xảy ra không (có thì dùng cơ chế tất định như hook, deny rule, schema, quyền tool; không thì hướng dẫn model bằng prompt, CLAUDE.md, skill, mô tả tool), chọn thay đổi nhỏ nhất ở đúng tầng, rồi soát tác dụng phụ trước khi chốt đáp án</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .q { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .stp { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .det { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .gd { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .ans { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.6; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11px; fill: #64748b; text-anchor: middle; }
+      .lb { font-size: 11px; fill: #475569; }
+      .tr { font-size: 12px; fill: #1f2937; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="558" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="28">Đọc đề theo năm bước. Ô xanh lục là cơ chế harness ép mọi lần, ô vàng là lời hướng dẫn model tự cân nhắc.</text>
+
+  <!-- Hàng 1: đề → tầng → nguyên nhân → phải luôn đúng? -->
+  <rect class="q" x="20" y="50" width="120" height="70" rx="8"/>
+  <text class="hc" x="80" y="80">Câu tình huống</text>
+  <text class="sc" x="80" y="100">đề + 4 phương án</text>
+
+  <rect class="stp" x="190" y="50" width="150" height="70" rx="8"/>
+  <text class="hc" x="265" y="80">Xác định tầng</text>
+  <text class="sc" x="265" y="100">Claude Code · API · SDK</text>
+
+  <rect class="stp" x="390" y="50" width="150" height="70" rx="8"/>
+  <text class="hc" x="465" y="80">Nguyên nhân gốc</text>
+  <text class="sc" x="465" y="100">triệu chứng → chỗ hỏng thật</text>
+
+  <rect class="stp" x="590" y="50" width="150" height="70" rx="8"/>
+  <text class="hc" x="665" y="80">Phải luôn đúng?</text>
+  <text class="sc" x="665" y="100">mọi lần, không ngoại lệ</text>
+
+  <path class="ln" d="M140,85 L188,85" marker-end="url(#a)"/>
+  <circle class="n" cx="164" cy="71" r="9"/><text class="nt" x="164" y="75">1</text>
+  <path class="ln" d="M340,85 L388,85" marker-end="url(#a)"/>
+  <circle class="n" cx="364" cy="71" r="9"/><text class="nt" x="364" y="75">2</text>
+  <path class="ln" d="M540,85 L588,85" marker-end="url(#a)"/>
+  <circle class="n" cx="564" cy="71" r="9"/><text class="nt" x="564" y="75">3</text>
+
+  <!-- Hàng 2: hai nhánh -->
+  <rect class="gd" x="100" y="170" width="300" height="66" rx="8"/>
+  <text class="hc" x="250" y="196">Không → hướng dẫn model</text>
+  <text class="sc" x="250" y="216">prompt · CLAUDE.md · skill · mô tả tool</text>
+
+  <rect class="det" x="440" y="170" width="300" height="66" rx="8"/>
+  <text class="hc" x="590" y="196">Có → cơ chế tất định</text>
+  <text class="sc" x="590" y="216">hook · deny rule · schema · quyền tool</text>
+
+  <path class="ln" d="M690,120 L690,168" marker-end="url(#a)"/>
+  <text class="lb" x="698" y="150">có</text>
+  <path class="ln" d="M620,120 L620,144 L250,144 L250,168" marker-end="url(#a)"/>
+  <text class="lb" x="420" y="138">không</text>
+
+  <!-- Hàng 3: nhỏ nhất → tác dụng phụ → đáp án -->
+  <rect class="stp" x="190" y="290" width="180" height="70" rx="8"/>
+  <text class="hc" x="280" y="320">Thay đổi nhỏ nhất</text>
+  <text class="sc" x="280" y="340">đúng tầng, ít phần phải đổi</text>
+
+  <rect class="stp" x="420" y="290" width="180" height="70" rx="8"/>
+  <text class="hc" x="510" y="320">Soát tác dụng phụ</text>
+  <text class="sc" x="510" y="340">có ràng buộc nào khác bị vỡ?</text>
+
+  <rect class="ans" x="640" y="290" width="100" height="70" rx="8"/>
+  <text class="hc" x="690" y="330">Đáp án</text>
+
+  <path class="ln" d="M250,236 L250,288" marker-end="url(#a)"/>
+  <path class="ln" d="M590,236 L590,262 L310,262 L310,288" marker-end="url(#a)"/>
+  <circle class="n" cx="280" cy="275" r="9"/><text class="nt" x="280" y="279">4</text>
+  <path class="ln" d="M370,325 L418,325" marker-end="url(#a)"/>
+  <circle class="n" cx="394" cy="311" r="9"/><text class="nt" x="394" y="315">5</text>
+  <path class="ln dash" d="M600,325 L638,325" marker-end="url(#a)"/>
+
+  <!-- Bẫy hay gặp -->
+  <rect class="box" x="20" y="384" width="720" height="38" rx="8"/>
+  <text class="tr" x="34" y="408">Đáp án nhiễu hay gặp: nhấn mạnh lời dặn bằng chữ in hoa · đổi sang model lớn hơn · thêm agent hay viết lại kiến trúc</text>
+
+  <!-- Chú giải từng bước -->
+  <line x1="20" y1="440" x2="740" y2="440" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="458" r="8"/><text class="nt" x="28" y="462">1</text>
+  <text class="lg" x="42" y="462">Xác định tầng: Claude Code, Claude API hay Agent SDK; đề hỏi sửa, chọn hay chẩn đoán.</text>
+  <circle class="n" cx="28" cy="480" r="8"/><text class="nt" x="28" y="484">2</text>
+  <text class="lg" x="42" y="484">Từ triệu chứng tìm chỗ hỏng thật: thiếu context, mô tả mơ hồ, hay chọn sai cơ chế.</text>
+  <circle class="n" cx="28" cy="502" r="8"/><text class="nt" x="28" y="506">3</text>
+  <text class="lg" x="42" y="506">Việc phải xảy ra mọi lần thì dùng cơ chế tất định; việc có ngoại lệ thì hướng dẫn model.</text>
+  <circle class="n" cx="28" cy="524" r="8"/><text class="nt" x="28" y="528">4</text>
+  <text class="lg" x="42" y="528">Chọn thay đổi nhỏ nhất ở đúng tầng; loại đáp án đổi model hay đổi cả kiến trúc.</text>
+  <circle class="n" cx="28" cy="546" r="8"/><text class="nt" x="28" y="550">5</text>
+  <text class="lg" x="42" y="550">Soát tác dụng phụ: đáp án có làm hỏng một yêu cầu khác của đề không.</text>
+</svg>

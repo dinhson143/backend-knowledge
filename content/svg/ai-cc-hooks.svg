@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 584" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Một hook chạy qua sáu bước: một sự kiện trong vòng đời phiên xảy ra, ví dụ PreToolUse; Claude Code lọc hook theo matcher và điều kiện if; gửi input JSON cho handler; các handler khớp (command, http, mcp_tool, prompt, agent) chạy song song; mỗi handler trả exit code, JSON trên stdout hoặc lý do trên stderr; Claude Code gộp kết quả theo thứ tự deny, defer, ask, allow rồi chặn, hỏi người, sửa input hoặc thêm context</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .ok { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ask { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .blk { fill: #fdecec; stroke: #dc2626; stroke-width: 1.2; }
+      .hi { fill: #dbe7ff; stroke: #1d4ed8; stroke-width: 1.6; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11px; fill: #475569; text-anchor: middle; }
+      .lab { font-size: 11.5px; fill: #1f2937; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="582" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="28">Claude Code chạy hook, không phải Claude; model không bỏ qua được bước nào dưới đây.</text>
+
+  <!-- Vòng đời phiên -->
+  <rect class="grp" x="16" y="42" width="728" height="76" rx="12"/>
+  <text class="hl" x="28" y="60">Vòng đời một phiên (vài sự kiện tiêu biểu)</text>
+  <line class="ln" x1="28" y1="89" x2="732" y2="89"/>
+  <rect class="box" x="28" y="72" width="108" height="34" rx="7"/>
+  <text class="c" x="82" y="93">SessionStart</text>
+  <rect class="box" x="146" y="72" width="108" height="34" rx="7"/>
+  <text class="c" x="200" y="93">UserPromptSubmit</text>
+  <rect class="hi" x="264" y="72" width="108" height="34" rx="7"/>
+  <text class="c" x="318" y="93">PreToolUse</text>
+  <rect class="box" x="382" y="72" width="108" height="34" rx="7"/>
+  <text class="c" x="436" y="93">PostToolUse</text>
+  <rect class="box" x="500" y="72" width="108" height="34" rx="7"/>
+  <text class="c" x="554" y="93">Stop</text>
+  <rect class="box" x="618" y="72" width="108" height="34" rx="7"/>
+  <text class="c" x="672" y="93">SessionEnd</text>
+
+  <!-- 1 -->
+  <line class="ln" x1="318" y1="106" x2="318" y2="148" marker-end="url(#a)"/>
+  <circle class="n" cx="302" cy="128" r="9"/><text class="nt" x="302" y="132">1</text>
+  <text class="lab" x="328" y="132">Claude sắp gọi Bash</text>
+
+  <!-- 2 -->
+  <circle class="n" cx="172" cy="178" r="9"/><text class="nt" x="172" y="182">2</text>
+  <rect class="app" x="188" y="150" width="260" height="56" rx="8"/>
+  <text class="hc" x="318" y="172">Lọc: matcher rồi if</text>
+  <text class="sc" x="318" y="192">matcher "Bash" · if "Bash(rm *)"</text>
+
+  <!-- 3 -->
+  <line class="ln" x1="318" y1="206" x2="318" y2="248" marker-end="url(#a)"/>
+  <circle class="n" cx="302" cy="228" r="9"/><text class="nt" x="302" y="232">3</text>
+  <text class="lab" x="328" y="232">input JSON: tool_name, tool_input, cwd…</text>
+
+  <!-- 4 -->
+  <rect class="grp" x="60" y="250" width="516" height="98" rx="12"/>
+  <circle class="n" cx="44" cy="300" r="9"/><text class="nt" x="44" y="304">4</text>
+  <text class="hl" x="72" y="268">Các handler khớp chạy song song</text>
+  <rect class="box" x="72" y="280" width="92" height="56" rx="7"/>
+  <text class="c" x="118" y="302">command</text>
+  <text class="sc" x="118" y="320">script, stdin</text>
+  <rect class="box" x="172" y="280" width="92" height="56" rx="7"/>
+  <text class="c" x="218" y="302">http</text>
+  <text class="sc" x="218" y="320">POST tới URL</text>
+  <rect class="box" x="272" y="280" width="92" height="56" rx="7"/>
+  <text class="c" x="318" y="302">mcp_tool</text>
+  <text class="sc" x="318" y="320">tool của MCP</text>
+  <rect class="box" x="372" y="280" width="92" height="56" rx="7"/>
+  <text class="c" x="418" y="302">prompt</text>
+  <text class="sc" x="418" y="320">model, một lượt</text>
+  <rect class="box" x="472" y="280" width="92" height="56" rx="7"/>
+  <text class="c" x="518" y="302">agent</text>
+  <text class="sc" x="518" y="320">subagent, có tool</text>
+
+  <!-- 5 -->
+  <line class="ln" x1="318" y1="348" x2="318" y2="392" marker-end="url(#a)"/>
+  <circle class="n" cx="302" cy="370" r="9"/><text class="nt" x="302" y="374">5</text>
+  <text class="lab" x="328" y="374">exit code · JSON trên stdout · stderr</text>
+
+  <!-- 6 -->
+  <circle class="n" cx="132" cy="420" r="9"/><text class="nt" x="132" y="424">6</text>
+  <rect class="box" x="148" y="394" width="340" height="52" rx="8"/>
+  <text class="hc" x="318" y="415">Claude Code gộp kết quả</text>
+  <text class="sc" x="318" y="434">nhiều hook khác ý: deny &gt; defer &gt; ask &gt; allow</text>
+
+  <line class="ln" x1="318" y1="446" x2="101" y2="478" marker-end="url(#a)"/>
+  <line class="ln" x1="318" y1="446" x2="283" y2="478" marker-end="url(#a)"/>
+  <line class="ln" x1="318" y1="446" x2="465" y2="478" marker-end="url(#a)"/>
+  <line class="ln" x1="318" y1="446" x2="647" y2="478" marker-end="url(#a)"/>
+
+  <rect class="blk" x="16" y="480" width="170" height="50" rx="8"/>
+  <text class="c" x="101" y="501">Chặn hành động</text>
+  <text class="sc" x="101" y="519">exit 2 hoặc "deny"</text>
+  <rect class="ask" x="198" y="480" width="170" height="50" rx="8"/>
+  <text class="c" x="283" y="501">Hỏi người duyệt</text>
+  <text class="sc" x="283" y="519">"ask"</text>
+  <rect class="ok" x="380" y="480" width="170" height="50" rx="8"/>
+  <text class="c" x="465" y="501">Sửa input rồi chạy</text>
+  <text class="sc" x="465" y="519">updatedInput</text>
+  <rect class="app" x="562" y="480" width="170" height="50" rx="8"/>
+  <text class="c" x="647" y="501">Thêm context cho Claude</text>
+  <text class="sc" x="647" y="519">additionalContext</text>
+
+  <text class="lab" x="20" y="562">Hook trả "allow" vẫn phải qua luật deny, ask; hook trả "deny" chặn ở mọi permission mode.</text>
+
+  <!-- Chú giải -->
+  <rect class="grp" x="596" y="134" width="148" height="214" rx="10"/>
+  <text class="hl" x="608" y="154">Các bước</text>
+  <circle class="n" cx="614" cy="176" r="8"/><text class="nt" x="614" y="180">1</text>
+  <text class="lg" x="628" y="180">Sự kiện xảy ra</text>
+  <circle class="n" cx="614" cy="204" r="8"/><text class="nt" x="614" y="208">2</text>
+  <text class="lg" x="628" y="208">Lọc matcher, if</text>
+  <circle class="n" cx="614" cy="232" r="8"/><text class="nt" x="614" y="236">3</text>
+  <text class="lg" x="628" y="236">Gửi input JSON</text>
+  <circle class="n" cx="614" cy="260" r="8"/><text class="nt" x="614" y="264">4</text>
+  <text class="lg" x="628" y="264">Handler chạy</text>
+  <circle class="n" cx="614" cy="288" r="8"/><text class="nt" x="614" y="292">5</text>
+  <text class="lg" x="628" y="292">Trả kết quả</text>
+  <circle class="n" cx="614" cy="316" r="8"/><text class="nt" x="614" y="320">6</text>
+  <text class="lg" x="628" y="320">Gộp và áp dụng</text>
+</svg>

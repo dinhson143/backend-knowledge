@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 640" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Sáu lớp quyết định dữ liệu của một request tới Claude được giữ bao lâu: bên xử lý dữ liệu là Anthropic hay cloud provider; điều khoản consumer hay commercial; chế độ dữ liệu của organization là chuẩn, Legacy ZDR hay HIPAA readiness; workspace với inference_geo và lưu 30 ngày cho Covered Models; feature trong request không lưu hay có trạng thái; cuối cùng là ngoại lệ cho mọi chế độ khi bị gắn cờ vi phạm hoặc luật yêu cầu</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .ok { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .blk { fill: #fdecec; stroke: #dc2626; stroke-width: 1.2; }
+      .hc { font-size: 13.5px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11px; fill: #475569; text-anchor: middle; }
+      .lab { font-size: 11px; fill: #1f2937; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="638" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="28">Dữ liệu một request được giữ bao lâu do sáu lớp quyết định, đi từ ngoài vào trong.</text>
+
+  <!-- Request -->
+  <rect class="box" x="160" y="44" width="240" height="34" rx="8"/>
+  <text class="hc" x="280" y="66">Request từ app hoặc Claude Code</text>
+  <line class="ln" x1="280" y1="78" x2="280" y2="100" marker-end="url(#a)"/>
+
+  <!-- 1 Bên xử lý -->
+  <circle class="n" cx="26" cy="150" r="9"/><text class="nt" x="26" y="154">1</text>
+  <rect class="box" x="150" y="102" width="260" height="30" rx="8"/>
+  <text class="hc" x="280" y="122">Ai là bên xử lý dữ liệu?</text>
+  <line class="ln" x1="280" y1="132" x2="165" y2="158" marker-end="url(#a)"/>
+  <line class="ln" x1="280" y1="132" x2="435" y2="158" marker-end="url(#a)"/>
+  <rect class="box" x="40" y="160" width="250" height="48" rx="8"/>
+  <text class="hc" x="165" y="180">Anthropic</text>
+  <text class="sc" x="165" y="198">Claude API, Platform on AWS, Foundry</text>
+  <rect class="ext" x="310" y="160" width="250" height="48" rx="8"/>
+  <text class="hc" x="435" y="180">Cloud provider</text>
+  <text class="sc" x="435" y="198">Bedrock, Google Cloud (Google managed)</text>
+  <text class="lab" x="426" y="224">theo chính sách provider</text>
+
+  <!-- 2 Điều khoản -->
+  <circle class="n" cx="26" cy="264" r="9"/><text class="nt" x="26" y="268">2</text>
+  <line class="ln" x1="165" y1="208" x2="165" y2="234" marker-end="url(#a)"/>
+  <line class="ln" x1="200" y1="208" x2="400" y2="234" marker-end="url(#a)"/>
+  <rect class="box" x="40" y="236" width="250" height="56" rx="8"/>
+  <text class="hc" x="165" y="256">Tài khoản consumer</text>
+  <text class="sc" x="165" y="273">Free, Pro, Max, Ultra</text>
+  <text class="sc" x="165" y="287">train khi người dùng bật</text>
+  <rect class="app" x="310" y="236" width="250" height="56" rx="8"/>
+  <text class="hc" x="435" y="256">Điều khoản commercial</text>
+  <text class="sc" x="435" y="273">Team, Enterprise, API</text>
+  <text class="sc" x="435" y="287">không train nếu chưa đồng ý</text>
+
+  <!-- 3 Chế độ của organization -->
+  <circle class="n" cx="26" cy="348" r="9"/><text class="nt" x="26" y="352">3</text>
+  <line class="ln" x1="435" y1="292" x2="300" y2="318" marker-end="url(#a)"/>
+  <text class="lab" x="380" y="312">đặt ở cấp organization</text>
+  <rect class="box" x="40" y="320" width="166" height="56" rx="8"/>
+  <text class="hc" x="123" y="341">Chuẩn</text>
+  <text class="sc" x="123" y="360">lưu theo chính sách</text>
+  <rect class="ok" x="217" y="320" width="166" height="56" rx="8"/>
+  <text class="hc" x="300" y="341">Legacy ZDR</text>
+  <text class="sc" x="300" y="360">không lưu sau response</text>
+  <rect class="app" x="394" y="320" width="166" height="56" rx="8"/>
+  <text class="hc" x="477" y="341">HIPAA readiness</text>
+  <text class="sc" x="477" y="360">BAA, chặn feature bằng 400</text>
+
+  <!-- 4 Workspace -->
+  <circle class="n" cx="26" cy="432" r="9"/><text class="nt" x="26" y="436">4</text>
+  <line class="ln" x1="300" y1="376" x2="300" y2="402" marker-end="url(#a)"/>
+  <rect class="app" x="40" y="404" width="520" height="56" rx="8"/>
+  <text class="hc" x="300" y="424">Workspace của API key</text>
+  <text class="sc" x="300" y="443">inference_geo "global" hoặc "us", workspace geo, bật lưu 30 ngày cho Covered Models</text>
+
+  <!-- 5 Feature và model -->
+  <circle class="n" cx="26" cy="516" r="9"/><text class="nt" x="26" y="520">5</text>
+  <line class="ln" x1="300" y1="460" x2="165" y2="486" marker-end="url(#a)"/>
+  <line class="ln" x1="300" y1="460" x2="435" y2="486" marker-end="url(#a)"/>
+  <rect class="ok" x="40" y="488" width="250" height="56" rx="8"/>
+  <text class="hc" x="165" y="508">Feature không lưu</text>
+  <text class="sc" x="165" y="525">Messages, prompt caching, thinking</text>
+  <text class="sc" x="165" y="539">nằm trong ZDR</text>
+  <rect class="ext" x="310" y="488" width="250" height="56" rx="8"/>
+  <text class="hc" x="435" y="508">Feature có trạng thái</text>
+  <text class="sc" x="435" y="525">Files, Batch, code execution, Skills</text>
+  <text class="sc" x="435" y="539">lưu theo chính sách riêng</text>
+
+  <!-- 6 Ngoại lệ -->
+  <circle class="n" cx="26" cy="596" r="9"/><text class="nt" x="26" y="600">6</text>
+  <line class="ln" x1="165" y1="544" x2="165" y2="570" marker-end="url(#a)"/>
+  <line class="ln" x1="435" y1="544" x2="435" y2="570" marker-end="url(#a)"/>
+  <rect class="blk" x="40" y="572" width="520" height="48" rx="8"/>
+  <text class="hc" x="300" y="592">Ngoại lệ cho mọi chế độ</text>
+  <text class="sc" x="300" y="610">bị gắn cờ vi phạm Usage Policy: giữ tới 2 năm; luật yêu cầu: giữ theo luật</text>
+
+  <!-- Chú giải -->
+  <rect class="grp" x="580" y="102" width="164" height="238" rx="10"/>
+  <text class="hl" x="592" y="122">Các bước</text>
+  <circle class="n" cx="598" cy="146" r="8"/><text class="nt" x="598" y="150">1</text>
+  <text class="lg" x="612" y="150">Bên xử lý dữ liệu</text>
+  <circle class="n" cx="598" cy="178" r="8"/><text class="nt" x="598" y="182">2</text>
+  <text class="lg" x="612" y="182">Loại điều khoản</text>
+  <circle class="n" cx="598" cy="210" r="8"/><text class="nt" x="598" y="214">3</text>
+  <text class="lg" x="612" y="214">Chế độ organization</text>
+  <circle class="n" cx="598" cy="242" r="8"/><text class="nt" x="598" y="246">4</text>
+  <text class="lg" x="612" y="246">Workspace, nơi chạy</text>
+  <circle class="n" cx="598" cy="274" r="8"/><text class="nt" x="598" y="278">5</text>
+  <text class="lg" x="612" y="278">Feature, model</text>
+  <circle class="n" cx="598" cy="306" r="8"/><text class="nt" x="598" y="310">6</text>
+  <text class="lg" x="612" y="310">Ngoại lệ</text>
+
+  <rect class="grp" x="580" y="356" width="164" height="104" rx="10"/>
+  <text class="hl" x="592" y="376">Màu</text>
+  <rect class="ok" x="592" y="388" width="14" height="12" rx="3"/>
+  <text class="lg" x="612" y="398">không lưu at rest</text>
+  <rect class="ext" x="592" y="410" width="14" height="12" rx="3"/>
+  <text class="lg" x="612" y="420">lưu theo nơi khác</text>
+  <rect class="blk" x="592" y="432" width="14" height="12" rx="3"/>
+  <text class="lg" x="612" y="442">vẫn có thể giữ</text>
+</svg>

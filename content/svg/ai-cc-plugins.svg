@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 476" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Plugin đi từ marketplace tới phiên Claude Code: thêm marketplace thì clone catalog về máy; cài plugin thì ghi enabledPlugins vào settings theo scope; Claude Code copy plugin vào cache theo version; lúc khởi động phiên đọc settings và cache rồi nạp skill, subagent, hook, MCP và LSP server; auto-update kéo bản mới ở nền</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; font-weight: 600; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="474" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="26">Marketplace chỉ là catalog. Plugin chạy trên máy bạn, với quyền user của bạn.</text>
+
+  <!-- Marketplace -->
+  <rect class="grp" x="16" y="40" width="220" height="290" rx="12"/>
+  <text class="hl" x="28" y="60">Marketplace (repo git)</text>
+  <rect class="ext" x="28" y="72" width="196" height="84" rx="8"/>
+  <text class="hc" x="126" y="94">marketplace.json</text>
+  <text class="sc" x="126" y="114">name · owner</text>
+  <text class="sc" x="126" y="132">plugins[ ]: name + source</text>
+  <text class="sc" x="126" y="148">trong .claude-plugin/</text>
+  <rect class="ext" x="28" y="172" width="196" height="146" rx="8"/>
+  <text class="hc" x="126" y="194">Plugin my-plugin/</text>
+  <text class="sc" x="126" y="216">.claude-plugin/plugin.json</text>
+  <text class="sc" x="126" y="236">skills/&lt;tên&gt;/SKILL.md</text>
+  <text class="sc" x="126" y="256">agents/ · hooks/hooks.json</text>
+  <text class="sc" x="126" y="276">.mcp.json · .lsp.json</text>
+  <text class="sc" x="126" y="296">bin/ · output-styles/</text>
+
+  <!-- Máy của bạn -->
+  <rect class="grp" x="268" y="40" width="224" height="290" rx="12"/>
+  <text class="hl" x="280" y="60">Máy của bạn</text>
+  <rect class="box" x="280" y="72" width="200" height="64" rx="8"/>
+  <text class="hc" x="380" y="94">Settings</text>
+  <text class="sc" x="380" y="112">enabledPlugins theo scope</text>
+  <text class="sc" x="380" y="128">user · project · local · managed</text>
+  <rect class="box" x="280" y="160" width="200" height="68" rx="8"/>
+  <text class="hc" x="380" y="182">Bản sao catalog</text>
+  <text class="sc" x="380" y="200">~/.claude/plugins/</text>
+  <text class="sc" x="380" y="217">marketplaces/&lt;tên&gt;/</text>
+  <rect class="box" x="280" y="244" width="200" height="74" rx="8"/>
+  <text class="hc" x="380" y="266">Cache plugin</text>
+  <text class="sc" x="380" y="286">plugins/cache/&lt;marketplace&gt;/</text>
+  <text class="sc" x="380" y="304">&lt;plugin&gt;/&lt;version&gt;/</text>
+
+  <!-- Phiên Claude Code -->
+  <rect class="grp" x="524" y="40" width="220" height="290" rx="12"/>
+  <text class="hl" x="536" y="60">Phiên Claude Code</text>
+  <rect class="app" x="536" y="72" width="196" height="46" rx="8"/>
+  <text class="c" x="634" y="90">Skill</text>
+  <text class="sc" x="634" y="108">/my-plugin:review</text>
+  <rect class="app" x="536" y="126" width="196" height="46" rx="8"/>
+  <text class="c" x="634" y="144">Subagent</text>
+  <text class="sc" x="634" y="162">my-plugin:reviewer</text>
+  <rect class="srv" x="536" y="180" width="196" height="46" rx="8"/>
+  <text class="c" x="634" y="198">Hook</text>
+  <text class="sc" x="634" y="216">chạy ngoài sandbox</text>
+  <rect class="srv" x="536" y="234" width="196" height="46" rx="8"/>
+  <text class="c" x="634" y="252">MCP · LSP server</text>
+  <text class="sc" x="634" y="270">process chạy cùng phiên</text>
+  <rect class="srv" x="536" y="288" width="196" height="32" rx="8"/>
+  <text class="c" x="634" y="309">bin/ vào PATH của Bash</text>
+
+  <!-- ① marketplace add: catalog → bản sao trên máy -->
+  <path class="ln" d="M224,114 L252,114 L252,194 L278,194" marker-end="url(#a)"/>
+  <circle class="n" cx="252" cy="154" r="9"/><text class="nt" x="252" y="158">1</text>
+  <!-- ② install: đọc catalog, ghi enabledPlugins -->
+  <path class="ln" d="M380,160 L380,138" marker-end="url(#a)"/>
+  <circle class="n" cx="400" cy="148" r="9"/><text class="nt" x="400" y="152">2</text>
+  <!-- ③ copy plugin vào cache -->
+  <path class="ln" d="M224,281 L278,281" marker-end="url(#a)"/>
+  <circle class="n" cx="252" cy="268" r="9"/><text class="nt" x="252" y="272">3</text>
+  <!-- ④ khởi động phiên: nạp từ cache -->
+  <path class="ln" d="M480,262 L534,262" marker-end="url(#a)"/>
+  <circle class="n" cx="507" cy="249" r="9"/><text class="nt" x="507" y="253">4</text>
+  <!-- settings quyết định plugin nào bật (không đánh số) -->
+  <path class="ln dash" d="M480,104 L534,104" marker-end="url(#a)"/>
+  <!-- ⑤ auto-update ở nền -->
+  <path class="ln dash" d="M126,318 L126,352 L380,352 L380,320" marker-end="url(#a)"/>
+  <circle class="n" cx="252" cy="352" r="9"/><text class="nt" x="252" y="356">5</text>
+
+  <!-- Chú giải từng bước -->
+  <line x1="20" y1="376" x2="740" y2="376" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="396" r="8"/><text class="nt" x="28" y="400">1</text>
+  <text class="lg" x="42" y="400">marketplace add: clone catalog về máy.</text>
+  <circle class="n" cx="28" cy="418" r="8"/><text class="nt" x="28" y="422">2</text>
+  <text class="lg" x="42" y="422">install: chọn scope, ghi enabledPlugins vào settings.</text>
+  <circle class="n" cx="28" cy="440" r="8"/><text class="nt" x="28" y="444">3</text>
+  <text class="lg" x="42" y="444">Copy plugin vào cache theo version.</text>
+  <circle class="n" cx="388" cy="396" r="8"/><text class="nt" x="388" y="400">4</text>
+  <text class="lg" x="402" y="400">Khởi động: đọc settings và cache, nạp thành phần.</text>
+  <circle class="n" cx="388" cy="418" r="8"/><text class="nt" x="388" y="422">5</text>
+  <text class="lg" x="402" y="422">Auto-update kéo bản mới; /reload-plugins để áp dụng.</text>
+  <line class="ln dash" x1="380" y1="440" x2="398" y2="440"/>
+  <text class="lg" x="402" y="444">Nét đứt: settings bật plugin; cập nhật chạy nền.</text>
+</svg>

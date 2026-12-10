@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 596" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Multi-agent coordinator và subagent: coordinator lập kế hoạch và ghi ra kho chung, giao việc tường minh cho ba subagent, mỗi subagent làm trong context riêng và ghi kết quả kèm nguồn ra kho, subagent gặp lỗi báo lỗi có cấu trúc, coordinator đọc tóm tắt và tham chiếu từ kho, rồi gộp, kiểm và quyết giao vòng sau</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .sl { font-size: 11.5px; fill: #475569; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="594" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="26">Subagent không thấy lịch sử của coordinator: chỉ có lời giao việc. Kết quả dài nằm ở kho chung.</text>
+
+  <!-- Coordinator -->
+  <rect class="grp" x="16" y="40" width="532" height="96" rx="12"/>
+  <text class="hl" x="28" y="58">Coordinator (lead agent)</text>
+  <rect class="app" x="34" y="68" width="234" height="56" rx="8"/>
+  <text class="hc" x="151" y="90">Gộp và kiểm</text>
+  <text class="sc" x="151" y="110">đối chiếu claim–nguồn · chỗ hở</text>
+  <rect class="app" x="296" y="68" width="240" height="56" rx="8"/>
+  <text class="hc" x="416" y="90">Lập kế hoạch</text>
+  <text class="sc" x="416" y="110">số subagent theo độ khó</text>
+
+  <!-- Subagent -->
+  <rect class="grp" x="16" y="164" width="532" height="132" rx="12"/>
+  <text class="hl" x="128" y="184">Subagent song song</text>
+  <rect class="srv" x="34" y="196" width="154" height="88" rx="8"/>
+  <text class="hc" x="111" y="218">Subagent A</text>
+  <text class="sc" x="111" y="238">context riêng</text>
+  <text class="sc" x="111" y="254">tìm · đọc · đánh giá</text>
+  <text class="sc" x="111" y="270">status: done</text>
+  <rect class="srv" x="209" y="196" width="154" height="88" rx="8"/>
+  <text class="hc" x="286" y="218">Subagent B</text>
+  <text class="sc" x="286" y="238">context riêng</text>
+  <text class="sc" x="286" y="254">tìm · đọc · đánh giá</text>
+  <text class="sc" x="286" y="270">status: done</text>
+  <rect class="ext" x="384" y="196" width="152" height="88" rx="8"/>
+  <text class="hc" x="460" y="218">Subagent C</text>
+  <text class="sc" x="460" y="238">nguồn bị lỗi khi đọc</text>
+  <text class="sc" x="460" y="254">đã thử gì · phần chưa phủ</text>
+  <text class="sc" x="460" y="270">status: partial</text>
+
+  <!-- Lời giao việc -->
+  <rect class="box" x="576" y="40" width="168" height="256" rx="12"/>
+  <text class="hl" x="588" y="62">Lời giao việc (bước 2)</text>
+  <text class="sl" x="588" y="88">• mục tiêu của một hướng</text>
+  <text class="sl" x="588" y="110">• định dạng đầu ra</text>
+  <text class="sl" x="588" y="132">• tool và nguồn nên dùng</text>
+  <text class="sl" x="588" y="154">• ranh giới: phần nào</text>
+  <text class="sl" x="598" y="172">  agent khác lo</text>
+  <text class="sl" x="588" y="194">• giới hạn số lượt</text>
+  <text class="sl" x="588" y="216">• cách báo lỗi</text>
+  <text class="sl" x="588" y="250">Không có lịch sử hội</text>
+  <text class="sl" x="588" y="268">thoại của coordinator.</text>
+
+  <!-- Kho chung -->
+  <rect class="grp" x="16" y="322" width="728" height="84" rx="12"/>
+  <rect class="box" x="34" y="334" width="154" height="40" rx="7"/>
+  <text class="sc" x="111" y="358">a.md: claim + URL</text>
+  <rect class="box" x="209" y="334" width="154" height="40" rx="7"/>
+  <text class="sc" x="286" y="358">b.md: claim + URL</text>
+  <rect class="ext" x="384" y="334" width="152" height="40" rx="7"/>
+  <text class="sc" x="460" y="358">c.json: lỗi · gaps</text>
+  <rect class="box" x="576" y="334" width="156" height="40" rx="7"/>
+  <text class="sc" x="654" y="358">plan.md: kế hoạch</text>
+  <text class="hl" x="28" y="396">Kho chung: file · memory (gửi tham chiếu, không chép nguyên văn)</text>
+
+  <!-- ① Kế hoạch ghi ra kho -->
+  <path class="ln" d="M536,96 L560,96 L560,310 L654,310 L654,332" marker-end="url(#a)"/>
+  <circle class="n" cx="560" cy="230" r="9"/><text class="nt" x="560" y="234">1</text>
+  <!-- ② Giao việc cho A, B, C -->
+  <path class="ln" d="M416,124 L416,150"/>
+  <path class="ln" d="M111,150 L460,150"/>
+  <path class="ln" d="M111,150 L111,194" marker-end="url(#a)"/>
+  <path class="ln" d="M286,150 L286,194" marker-end="url(#a)"/>
+  <path class="ln" d="M460,150 L460,194" marker-end="url(#a)"/>
+  <circle class="n" cx="200" cy="150" r="9"/><text class="nt" x="200" y="154">2</text>
+  <!-- ③ A, B ghi kết quả kèm nguồn -->
+  <path class="ln" d="M111,284 L111,332" marker-end="url(#a)"/>
+  <path class="ln" d="M286,284 L286,332" marker-end="url(#a)"/>
+  <circle class="n" cx="126" cy="308" r="9"/><text class="nt" x="126" y="312">3</text>
+  <circle class="n" cx="301" cy="308" r="9"/><text class="nt" x="301" y="312">3</text>
+  <!-- ④ C báo lỗi có cấu trúc -->
+  <path class="ln dash" d="M460,284 L460,332" marker-end="url(#a)"/>
+  <circle class="n" cx="475" cy="308" r="9"/><text class="nt" x="475" y="312">4</text>
+  <!-- ⑤ Coordinator đọc tóm tắt + tham chiếu -->
+  <path class="ln" d="M34,354 L24,354 L24,96 L32,96" marker-end="url(#a)"/>
+  <circle class="n" cx="24" cy="150" r="9"/><text class="nt" x="24" y="154">5</text>
+  <!-- ⑥ Gộp, kiểm, giao vòng sau -->
+  <path class="ln dash" d="M268,96 L294,96" marker-end="url(#a)"/>
+  <circle class="n" cx="282" cy="80" r="9"/><text class="nt" x="282" y="84">6</text>
+
+  <!-- Chú giải từng bước -->
+  <line x1="20" y1="424" x2="740" y2="424" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="446" r="8"/><text class="nt" x="28" y="450">1</text>
+  <text class="lg" x="42" y="450">Lập kế hoạch, ghi plan ra kho chung.</text>
+  <circle class="n" cx="28" cy="474" r="8"/><text class="nt" x="28" y="478">2</text>
+  <text class="lg" x="42" y="478">Giao việc tường minh cho từng subagent.</text>
+  <circle class="n" cx="28" cy="502" r="8"/><text class="nt" x="28" y="506">3</text>
+  <text class="lg" x="42" y="506">Làm song song, ghi kết quả kèm nguồn ra file.</text>
+  <circle class="n" cx="388" cy="446" r="8"/><text class="nt" x="388" y="450">4</text>
+  <text class="lg" x="402" y="450">Gặp lỗi: báo lỗi gì, đã thử gì, phần chưa phủ.</text>
+  <circle class="n" cx="388" cy="474" r="8"/><text class="nt" x="388" y="478">5</text>
+  <text class="lg" x="402" y="478">Coordinator đọc tóm tắt và tham chiếu file.</text>
+  <circle class="n" cx="388" cy="502" r="8"/><text class="nt" x="388" y="506">6</text>
+  <text class="lg" x="402" y="506">Gộp, đối chiếu nguồn, quyết giao vòng sau.</text>
+  <text class="sc" x="380" y="540">Nét đứt: báo lỗi có cấu trúc · vòng lặp giao thêm việc cho phần chưa phủ.</text>
+  <text class="sc" x="380" y="562">Mỗi subagent tự gọi tool trong context riêng; chỉ báo cáo ngắn quay về coordinator.</text>
+</svg>

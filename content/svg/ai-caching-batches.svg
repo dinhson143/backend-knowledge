@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 600" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Prompt caching và Message Batches API: app đặt cache_control trên block ổn định cuối của prompt; API hash prefix tools, system, messages tới breakpoint, tra cache, miss thì ghi, hit thì đọc, usage tách ba loại token. Batch: tạo batch với custom_id, poll tới ended, tải kết quả JSONL ghép theo custom_id, gửi lại phần lỗi</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .bp { stroke: #b91c1c; stroke-width: 2; stroke-dasharray: 6 3; }
+      .bpt { font-size: 11.5px; font-weight: 650; fill: #b91c1c; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="598" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="26">Cache chỉ dùng lại phần đầu giống hệt của prompt. Batch đổi độ trễ lấy chi phí thấp hơn.</text>
+
+  <!-- Panel A: prompt caching -->
+  <rect class="grp" x="16" y="40" width="728" height="250" rx="12"/>
+  <text class="hl" x="28" y="60">Prompt caching: một request Messages API</text>
+
+  <rect class="box" x="28" y="72" width="300" height="204" rx="8"/>
+  <text class="hc" x="178" y="92">Request của app</text>
+  <rect class="srv" x="40" y="104" width="276" height="26" rx="5"/>
+  <text class="c" x="178" y="122">tools</text>
+  <rect class="srv" x="40" y="136" width="276" height="26" rx="5"/>
+  <text class="c" x="178" y="154">system</text>
+  <rect class="srv" x="40" y="168" width="276" height="26" rx="5"/>
+  <text class="c" x="178" y="186">messages các lượt trước</text>
+  <line class="bp" x1="40" y1="203" x2="316" y2="203"/>
+  <text class="bpt" x="70" y="220">breakpoint: cache_control</text>
+  <rect class="app" x="40" y="232" width="276" height="30" rx="5"/>
+  <text class="c" x="178" y="252">tin nhắn mới (sau breakpoint)</text>
+  <circle class="n" cx="54" cy="216" r="9"/><text class="nt" x="54" y="220">1</text>
+
+  <rect class="srv" x="378" y="72" width="152" height="204" rx="8"/>
+  <text class="hc" x="454" y="132">Claude API</text>
+  <text class="sc" x="454" y="152">hash prefix</text>
+  <text class="sc" x="454" y="168">tới breakpoint</text>
+  <text class="sc" x="454" y="184">khớp 100% mới hit</text>
+
+  <rect class="box" x="580" y="72" width="152" height="96" rx="8"/>
+  <text class="hc" x="656" y="96">Prompt cache</text>
+  <text class="sc" x="656" y="116">riêng theo org</text>
+  <text class="sc" x="656" y="132">hoặc workspace</text>
+  <text class="sc" x="656" y="152">TTL 5 phút hoặc 1 giờ</text>
+
+  <rect class="ext" x="580" y="196" width="152" height="80" rx="8"/>
+  <text class="hc" x="656" y="218">usage</text>
+  <text class="sc" x="656" y="238">cache_creation, cache_read</text>
+  <text class="sc" x="656" y="256">input_tokens</text>
+
+  <!-- 2: request → API -->
+  <path class="ln" d="M328,150 L376,150" marker-end="url(#a)"/>
+  <circle class="n" cx="352" cy="136" r="9"/><text class="nt" x="352" y="140">2</text>
+  <!-- 3: tra cache -->
+  <path class="ln" d="M530,90 L578,90" marker-end="url(#a)"/>
+  <circle class="n" cx="554" cy="80" r="9"/><text class="nt" x="554" y="84">3</text>
+  <!-- 4: miss thì ghi -->
+  <path class="ln dash" d="M530,120 L578,120" marker-end="url(#a)"/>
+  <circle class="n" cx="554" cy="108" r="9"/><text class="nt" x="554" y="112">4</text>
+  <!-- 5: hit thì đọc -->
+  <path class="ln" d="M578,150 L532,150" marker-end="url(#a)"/>
+  <circle class="n" cx="554" cy="162" r="9"/><text class="nt" x="554" y="166">5</text>
+  <!-- 6: API → usage -->
+  <path class="ln" d="M530,236 L578,236" marker-end="url(#a)"/>
+  <circle class="n" cx="554" cy="224" r="9"/><text class="nt" x="554" y="228">6</text>
+
+  <!-- Panel B: Message Batches -->
+  <rect class="grp" x="16" y="304" width="728" height="160" rx="12"/>
+  <text class="hl" x="28" y="324">Message Batches API: việc không cần trả lời ngay</text>
+
+  <rect class="app" x="28" y="336" width="150" height="84" rx="8"/>
+  <text class="hc" x="103" y="362">App</text>
+  <text class="sc" x="103" y="382">mỗi request một</text>
+  <text class="sc" x="103" y="398">custom_id</text>
+
+  <rect class="srv" x="238" y="336" width="160" height="84" rx="8"/>
+  <text class="hc" x="318" y="362">Message Batch</text>
+  <text class="sc" x="318" y="382">in_progress → ended</text>
+  <text class="sc" x="318" y="398">tối đa 24 giờ</text>
+
+  <rect class="box" x="458" y="336" width="130" height="84" rx="8"/>
+  <text class="hc" x="523" y="362">Kết quả JSONL</text>
+  <text class="sc" x="523" y="382">không theo thứ tự</text>
+  <text class="sc" x="523" y="398">gửi đi</text>
+
+  <rect class="ext" x="604" y="336" width="128" height="84" rx="8"/>
+  <text class="hc" x="668" y="362">Giới hạn</text>
+  <text class="sc" x="668" y="382">100.000 request</text>
+  <text class="sc" x="668" y="398">hoặc 256 MB</text>
+
+  <!-- 7: tạo batch -->
+  <path class="ln" d="M178,358 L236,358" marker-end="url(#a)"/>
+  <circle class="n" cx="207" cy="346" r="9"/><text class="nt" x="207" y="350">7</text>
+  <!-- 8: poll -->
+  <path class="ln dash" d="M178,400 L236,400" marker-end="url(#a)"/>
+  <circle class="n" cx="207" cy="388" r="9"/><text class="nt" x="207" y="392">8</text>
+  <!-- 9: kết quả -->
+  <path class="ln" d="M398,378 L456,378" marker-end="url(#a)"/>
+  <circle class="n" cx="427" cy="366" r="9"/><text class="nt" x="427" y="370">9</text>
+  <!-- 10: gửi lại phần lỗi -->
+  <path class="ln dash" d="M523,420 L523,444 L103,444 L103,422" marker-end="url(#a)"/>
+  <circle class="n" cx="313" cy="444" r="10"/><text class="nt" x="313" y="448">10</text>
+
+  <!-- Chú giải từng bước -->
+  <line x1="20" y1="478" x2="740" y2="478" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="496" r="8"/><text class="nt" x="28" y="500">1</text>
+  <text class="lg" x="42" y="500">Đặt cache_control trên block ổn định cuối cùng.</text>
+  <circle class="n" cx="28" cy="516" r="8"/><text class="nt" x="28" y="520">2</text>
+  <text class="lg" x="42" y="520">API hash prefix tools → system → messages.</text>
+  <circle class="n" cx="28" cy="536" r="8"/><text class="nt" x="28" y="540">3</text>
+  <text class="lg" x="42" y="540">Tra entry tại breakpoint, lùi tối đa 20 vị trí.</text>
+  <circle class="n" cx="28" cy="556" r="8"/><text class="nt" x="28" y="560">4</text>
+  <text class="lg" x="42" y="560">Miss: xử lý đủ rồi ghi entry tại breakpoint.</text>
+  <circle class="n" cx="28" cy="576" r="8"/><text class="nt" x="28" y="580">5</text>
+  <text class="lg" x="42" y="580">Hit: đọc entry, TTL tính lại từ request này.</text>
+  <circle class="n" cx="388" cy="496" r="8"/><text class="nt" x="388" y="500">6</text>
+  <text class="lg" x="402" y="500">usage tách token đọc cache, ghi cache, phần mới.</text>
+  <circle class="n" cx="388" cy="516" r="8"/><text class="nt" x="388" y="520">7</text>
+  <text class="lg" x="402" y="520">Tạo batch: mỗi request có custom_id riêng.</text>
+  <circle class="n" cx="388" cy="536" r="8"/><text class="nt" x="388" y="540">8</text>
+  <text class="lg" x="402" y="540">Poll tới khi processing_status là ended.</text>
+  <circle class="n" cx="388" cy="556" r="8"/><text class="nt" x="388" y="560">9</text>
+  <text class="lg" x="402" y="560">Đọc kết quả JSONL, ghép theo custom_id.</text>
+  <circle class="n" cx="388" cy="576" r="9"/><text class="nt" x="388" y="580">10</text>
+  <text class="lg" x="402" y="580">Gửi lại phần errored, expired trong batch mới.</text>
+</svg>

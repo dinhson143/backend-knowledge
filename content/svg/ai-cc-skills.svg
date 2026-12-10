@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 570" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Skill trong Claude Code nạp theo ba mức: lúc khởi động chỉ name và description vào listing; khi bạn gõ lệnh hoặc Claude thấy description khớp, Claude Code render thân SKILL.md (thay đối số, chạy lệnh shell) rồi đưa vào hội thoại; file kèm và script chỉ được đọc hoặc chạy khi cần; sau compaction phần đầu mỗi skill được gắn lại</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="568" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="26">Skill nằm trên đĩa; chỉ phần đang cần mới chiếm context.</text>
+
+  <!-- Thư mục skill trên đĩa -->
+  <rect class="grp" x="16" y="56" width="220" height="368" rx="12"/>
+  <text class="hl" x="28" y="76">Thư mục skill trên đĩa</text>
+  <rect class="app" x="28" y="90" width="196" height="64" rx="8"/>
+  <text class="hc" x="126" y="112">Frontmatter</text>
+  <text class="sc" x="126" y="130">name · description</text>
+  <text class="sc" x="126" y="146">when_to_use · allowed-tools</text>
+  <rect class="app" x="28" y="182" width="196" height="80" rx="8"/>
+  <text class="hc" x="126" y="204">Thân SKILL.md</text>
+  <text class="sc" x="126" y="224">các bước hướng dẫn</text>
+  <text class="sc" x="126" y="240">$ARGUMENTS · $0 · $1</text>
+  <text class="sc" x="126" y="256">lệnh shell chèn output</text>
+  <rect class="box" x="28" y="302" width="196" height="110" rx="8"/>
+  <text class="hc" x="126" y="324">File kèm</text>
+  <text class="sc" x="126" y="344">reference.md · examples.md</text>
+  <text class="sc" x="126" y="362">scripts/validate.py</text>
+  <text class="sc" x="126" y="382">chưa đọc thì không tốn</text>
+  <text class="sc" x="126" y="398">token nào</text>
+
+  <!-- Claude Code -->
+  <rect class="grp" x="256" y="56" width="228" height="368" rx="12"/>
+  <text class="hl" x="268" y="76">Claude Code</text>
+  <rect class="box" x="268" y="90" width="204" height="64" rx="8"/>
+  <text class="hc" x="370" y="112">Kích hoạt</text>
+  <text class="sc" x="370" y="130">bạn gõ /deploy staging</text>
+  <text class="sc" x="370" y="146">hoặc Claude gọi Skill tool</text>
+  <rect class="box" x="268" y="182" width="204" height="80" rx="8"/>
+  <text class="hc" x="370" y="204">Render</text>
+  <text class="sc" x="370" y="224">thay đối số vào chỗ giữ</text>
+  <text class="sc" x="370" y="240">chạy lệnh shell, kiểm quyền</text>
+  <text class="sc" x="370" y="256">lệnh lỗi thì huỷ cả lần gọi</text>
+  <rect class="ext" x="268" y="302" width="204" height="72" rx="8"/>
+  <text class="hc" x="370" y="324">Subagent (context: fork)</text>
+  <text class="sc" x="370" y="344">thân skill thành prompt</text>
+  <text class="sc" x="370" y="362">không thấy lịch sử hội thoại</text>
+
+  <!-- Context window -->
+  <rect class="grp" x="504" y="56" width="240" height="368" rx="12"/>
+  <text class="hl" x="516" y="76">Context window</text>
+  <rect class="srv" x="516" y="90" width="216" height="64" rx="8"/>
+  <text class="hc" x="624" y="112">Mức 1: listing</text>
+  <text class="sc" x="624" y="130">name + description mọi skill</text>
+  <text class="sc" x="624" y="146">luôn có từ lúc khởi động</text>
+  <rect class="srv" x="516" y="182" width="216" height="80" rx="8"/>
+  <text class="hc" x="624" y="204">Mức 2: thân SKILL.md</text>
+  <text class="sc" x="624" y="224">vào hội thoại khi được gọi</text>
+  <text class="sc" x="624" y="240">ở lại qua các lượt sau</text>
+  <text class="sc" x="624" y="256">không đọc lại file</text>
+  <rect class="srv" x="516" y="302" width="216" height="52" rx="8"/>
+  <text class="hc" x="624" y="324">Mức 3: file, script</text>
+  <text class="sc" x="624" y="342">chỉ phần đọc hoặc output</text>
+  <rect class="box" x="588" y="364" width="144" height="48" rx="8"/>
+  <text class="hc" x="660" y="384">Sau compaction</text>
+  <text class="sc" x="660" y="401">gắn lại phần đầu</text>
+
+  <!-- 1: frontmatter → listing (đi vòng phía trên) -->
+  <path class="ln" d="M200,90 L200,44 L700,44 L700,88" marker-end="url(#a)"/>
+  <circle class="n" cx="450" cy="44" r="9"/><text class="nt" x="450" y="48">1</text>
+  <!-- 2: description khớp → kích hoạt -->
+  <path class="ln" d="M516,122 L474,122" marker-end="url(#a)"/>
+  <circle class="n" cx="494" cy="108" r="9"/><text class="nt" x="494" y="112">2</text>
+  <!-- 3: kích hoạt → render -->
+  <path class="ln" d="M370,154 L370,180" marker-end="url(#a)"/>
+  <circle class="n" cx="386" cy="167" r="9"/><text class="nt" x="386" y="171">3</text>
+  <!-- render đọc thân SKILL.md từ đĩa -->
+  <path class="ln dash" d="M224,222 L266,222" marker-end="url(#a)"/>
+  <!-- 4: render → hội thoại -->
+  <path class="ln" d="M472,222 L514,222" marker-end="url(#a)"/>
+  <circle class="n" cx="493" cy="208" r="9"/><text class="nt" x="493" y="212">4</text>
+  <!-- rẽ nhánh: context: fork -->
+  <path class="ln dash" d="M370,262 L370,300" marker-end="url(#a)"/>
+  <!-- 5: file kèm → mức 3 (đi vòng phía dưới) -->
+  <path class="ln" d="M126,412 L126,442 L540,442 L540,356" marker-end="url(#a)"/>
+  <circle class="n" cx="330" cy="442" r="9"/><text class="nt" x="330" y="446">5</text>
+  <!-- 6: sau compaction -->
+  <path class="ln" d="M732,240 L748,240 L748,388 L734,388" marker-end="url(#a)"/>
+  <circle class="n" cx="748" cy="314" r="9"/><text class="nt" x="748" y="318">6</text>
+
+  <!-- Chú giải từng bước -->
+  <line x1="20" y1="464" x2="740" y2="464" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="482" r="8"/><text class="nt" x="28" y="486">1</text>
+  <text class="lg" x="42" y="486">Khởi động: name, description vào listing.</text>
+  <circle class="n" cx="28" cy="502" r="8"/><text class="nt" x="28" y="506">2</text>
+  <text class="lg" x="42" y="506">Bạn gõ /tên, hoặc Claude thấy description khớp.</text>
+  <circle class="n" cx="28" cy="522" r="8"/><text class="nt" x="28" y="526">3</text>
+  <text class="lg" x="42" y="526">Render: thay đối số, chạy lệnh shell đã kiểm quyền.</text>
+  <circle class="n" cx="28" cy="542" r="8"/><text class="nt" x="28" y="546">4</text>
+  <text class="lg" x="42" y="546">Thân SKILL.md vào hội thoại, ở lại qua các lượt.</text>
+  <circle class="n" cx="388" cy="482" r="8"/><text class="nt" x="388" y="486">5</text>
+  <text class="lg" x="402" y="486">Khi cần, Claude đọc file kèm hoặc chạy script.</text>
+  <circle class="n" cx="388" cy="502" r="8"/><text class="nt" x="388" y="506">6</text>
+  <text class="lg" x="402" y="506">Sau compaction: gắn lại phần đầu mỗi skill đã gọi.</text>
+  <path class="ln dash" d="M380,526 L398,526"/>
+  <text class="lg" x="402" y="530">Nét đứt: đọc từ đĩa, hoặc rẽ nhánh context: fork.</text>
+</svg>

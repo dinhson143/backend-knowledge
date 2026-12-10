@@ -60,7 +60,7 @@ window.ROADMAP = [
   { id: "s4", title: "Lưu trữ chuyên dụng", goal: "Học xong bạn chọn đúng kho cho file lớn, tìm kiếm full-text, tìm theo vị trí hoặc vector, đếm/lọc ở quy mô lớn, và so sánh nhanh các công nghệ.",
     parts: [
       { id: "s4.stores", title: "Kho chuyên dụng", topics: ["blob", "distributed-file-system", "erasure-coding-durability", "object-store-design", "pattern-blobs", "upload-resumable", "content-defined-chunking", "image-pipeline", "live-video-ingest", "video-adaptive-streaming", "search", "search-distributed-query", "search-relevance-eval", "typeahead-system", "pattern-proximity", "vector-search", "bigdata-ds", "near-duplicate-detection", "olap-columnar", "time-series-db", "graph-db", "user-facing-analytics"] },
-      { id: "s4.ml", title: "Đào sâu: ML & LLM", optional: true, topics: ["ml-basics-for-swe", "ml-serving", "ml-monitoring-drift", "llm-inference-serving", "recsys-retrieval-ranking", "llm-app-architecture", "llm-agent-tool-use", "llm-gateway", "llm-eval-observability", "mcp-server-design", "fraud-risk-scoring"] },
+      { id: "s4.ml", title: "Đào sâu: ML & LLM", optional: true, topics: ["ml-basics-for-swe", "ml-serving", "ml-monitoring-drift", "llm-inference-serving", "recsys-retrieval-ranking", "llm-app-architecture", "llm-gateway", "llm-eval-observability", "fraud-risk-scoring"] },
       { id: "s4.choose", title: "Chọn công nghệ", topics: ["tech-cheatsheet", "managed-vs-self-hosted", "compute-choice"] },
       { id: "s4.tech-deep", title: "Đào sâu: công nghệ", optional: true, topics: ["elasticsearch", "query-understanding", "ab-testing-platform"] },
       { id: "s4.bigdata", title: "Đào sâu: Big Data", optional: true, topics: ["batch-processing", "data-pipelines", "data-quality-contracts", "data-lineage-catalog", "data-lakehouse", "dimensional-modeling", "batch-join-strategies", "graph-processing-pregel", "batch-ingestion-patterns", "query-federation", "reverse-etl-data-sharing", "semantic-metrics-layer", "batch-serving-views", "identity-resolution", "data-mesh-principles", "data-product-design"] },
@@ -141,6 +141,17 @@ window.ROADMAP = [
       { id: "dsa.complexity", title: "Độ phức tạp", topics: ["bigo", "dsa-recursion", "math-probability", "dsa-number-theory", "dsa-amortized-analysis"] },
       { id: "dsa.ds", title: "Cấu trúc dữ liệu", topics: ["ds", "dsa-arrays-hashing", "dsa-linked-list", "dsa-stack-monotonic", "dsa-heap-topk", "dsa-trees", "dsa-tree-construction", "dsa-trie", "dsa-range-trees", "dsa-design-ds", "dsa-union-find", "dsa-ordered-set"] },
       { id: "dsa.algo", title: "Thuật toán", topics: ["algo", "dsa-two-pointers", "dsa-sliding-window", "dsa-prefix-sum", "dsa-strings", "dsa-string-matching", "dsa-sorting", "dsa-cyclic-sort", "dsa-binary-search-answer", "dsa-partition-binary-search", "dsa-intervals", "dsa-greedy", "dsa-backtracking", "dsa-meet-in-the-middle", "dsa-graphs", "dsa-state-space-bfs", "dsa-bipartite", "dsa-matrix", "dsa-shortest-path-mst", "dsa-scc-bridges", "dsa-euler-path", "dsa-bit-manipulation", "dsa-dp", "dsa-kadane-stock", "dsa-dp-advanced", "dsa-game-dp", "dsa-quickselect"] },
+    ] },
+  { id: "ai", title: "Claude & Agent", goal: "Học xong bạn dùng và cấu hình Claude Code thành thạo, dựng app và agent trên Claude API, và ôn thi Claude Certified Architect.", parallel: true,
+    parts: [
+      { id: "ai.cc-core", title: "Claude Code: nền tảng", topics: ["ai-cc-setup", "ai-cc-agent-loop", "ai-cc-context-cost", "ai-cc-sessions", "ai-cc-workflows"] },
+      { id: "ai.cc-config", title: "Cấu hình & an toàn", topics: ["ai-claude-md", "ai-cc-settings", "ai-cc-permissions", "ai-cc-sandbox-security"] },
+      { id: "ai.cc-extend", title: "Mở rộng Claude Code", topics: ["ai-cc-skills", "ai-cc-subagents", "ai-cc-parallel", "ai-cc-hooks", "ai-cc-mcp", "mcp-server-design", "ai-cc-plugins", "ai-cc-extend-choose"] },
+      { id: "ai.cc-auto", title: "Tự động hoá & tổ chức", topics: ["ai-cc-headless", "ai-cc-ci-review", "ai-cc-scheduled", "ai-cc-enterprise"] },
+      { id: "ai.api", title: "Claude API", topics: ["ai-claude-models", "ai-messages-api", "ai-prompt-engineering", "ai-structured-output", "llm-agent-tool-use", "ai-tool-use", "ai-thinking-effort", "ai-caching-batches", "ai-documents-citations", "ai-context-management"] },
+      { id: "ai.agents", title: "Agent", topics: ["ai-agent-patterns", "ai-multi-agent", "ai-agent-sdk", "ai-managed-agents", "ai-human-in-loop", "ai-evals", "ai-agent-security"] },
+      { id: "ai.anthropic", title: "Anthropic", topics: ["ai-anthropic-safety", "ai-usage-policy-cards"] },
+      { id: "ai.exam", title: "Ôn thi", topics: ["ai-exam-domain-map", "ai-exam-scenarios"] },
     ] },
 ];
 

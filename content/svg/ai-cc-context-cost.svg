@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 550" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Context window của một phiên Claude Code: lúc mở phiên nạp system prompt, tool, CLAUDE.md, auto memory và mô tả skill; mỗi lượt gửi lại toàn bộ context, phần đầu khớp được đọc từ prompt cache; file đọc, rule, output hook và lệnh nối vào hội thoại; chạm ngưỡng auto-compact thì hội thoại thành bản tóm tắt; project context và mô tả skill được nạp lại từ đĩa</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .se { font-size: 11.5px; fill: #64748b; text-anchor: end; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .lim { stroke: #d9a23a; stroke-width: 1.6; stroke-dasharray: 6 4; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="548" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="26">Mỗi lượt Claude Code gửi lại cả context; cache chỉ giúp phần đầu không đổi.</text>
+
+  <!-- Máy của bạn -->
+  <rect class="grp" x="16" y="40" width="204" height="330" rx="12"/>
+  <text class="hl" x="28" y="60">Máy của bạn</text>
+  <rect class="app" x="40" y="72" width="172" height="118" rx="8"/>
+  <text class="hc" x="126" y="94">Trên đĩa</text>
+  <text class="sc" x="126" y="114">CLAUDE.md, rules</text>
+  <text class="sc" x="126" y="132">auto memory</text>
+  <text class="sc" x="126" y="150">mô tả skill</text>
+  <text class="sc" x="126" y="168">tên MCP tool</text>
+  <rect class="app" x="40" y="214" width="172" height="130" rx="8"/>
+  <text class="hc" x="126" y="236">Việc trong phiên</text>
+  <text class="sc" x="126" y="256">đọc file</text>
+  <text class="sc" x="126" y="274">rule theo path</text>
+  <text class="sc" x="126" y="292">output của hook</text>
+  <text class="sc" x="126" y="310">kết quả lệnh</text>
+  <text class="sc" x="126" y="328">ảnh, PDF</text>
+
+  <!-- Context window -->
+  <rect class="grp" x="236" y="40" width="280" height="330" rx="12"/>
+  <text class="hl" x="248" y="60">Context window (một request)</text>
+  <rect class="srv" x="250" y="70" width="252" height="44" rx="7"/>
+  <text class="hc" x="376" y="90">System prompt + tool</text>
+  <text class="sc" x="376" y="106">hiếm khi đổi</text>
+  <rect class="srv" x="250" y="122" width="252" height="44" rx="7"/>
+  <text class="hc" x="376" y="142">Project context</text>
+  <text class="sc" x="376" y="158">CLAUDE.md, memory, mô tả skill</text>
+  <rect class="app" x="250" y="174" width="252" height="150" rx="7"/>
+  <text class="hc" x="376" y="198">Hội thoại</text>
+  <text class="sc" x="376" y="220">prompt và câu trả lời</text>
+  <text class="sc" x="376" y="238">tool result</text>
+  <text class="sc" x="376" y="256">mỗi lượt nối thêm vào cuối</text>
+  <line class="lim" x1="250" y1="340" x2="502" y2="340"/>
+  <text class="se" x="502" y="358">ngưỡng auto-compact</text>
+
+  <!-- Claude API -->
+  <rect class="grp" x="536" y="40" width="208" height="330" rx="12"/>
+  <text class="hl" x="548" y="60">Claude API</text>
+  <rect class="box" x="548" y="72" width="184" height="100" rx="8"/>
+  <text class="hc" x="640" y="94">Prompt cache</text>
+  <text class="sc" x="640" y="114">prefix khớp: đọc từ cache</text>
+  <text class="sc" x="640" y="132">phần mới: xử lý đầy đủ</text>
+  <text class="sc" x="640" y="150">hết TTL: xử lý lại hết</text>
+  <rect class="box" x="548" y="196" width="184" height="76" rx="8"/>
+  <text class="hc" x="640" y="218">Model</text>
+  <text class="sc" x="640" y="238">mỗi model, mỗi tốc độ</text>
+  <text class="sc" x="640" y="256">có cache riêng</text>
+  <rect class="ext" x="548" y="292" width="184" height="62" rx="8"/>
+  <text class="hc" x="640" y="316">Vỡ cache</text>
+  <text class="sc" x="640" y="336">đổi model, bật fast mode</text>
+
+  <!-- Sau compact -->
+  <rect class="srv" x="236" y="388" width="280" height="66" rx="10"/>
+  <text class="hc" x="376" y="410">Sau compact</text>
+  <text class="sc" x="376" y="430">project context nạp lại + bản tóm tắt</text>
+  <text class="sc" x="376" y="446">cùng tối đa năm file sửa gần nhất</text>
+
+  <!-- ① Đĩa → project context -->
+  <path class="ln" d="M212,130 L248,130" marker-end="url(#a)"/>
+  <circle class="n" cx="230" cy="118" r="9"/><text class="nt" x="230" y="122">1</text>
+  <!-- ② Context → API -->
+  <path class="ln" d="M502,110 L546,110" marker-end="url(#a)"/>
+  <circle class="n" cx="524" cy="96" r="9"/><text class="nt" x="524" y="100">2</text>
+  <!-- ③ Việc trong phiên → hội thoại -->
+  <path class="ln" d="M212,270 L248,270" marker-end="url(#a)"/>
+  <circle class="n" cx="230" cy="258" r="9"/><text class="nt" x="230" y="262">3</text>
+  <!-- ④ Hội thoại chạm ngưỡng → compact -->
+  <path class="ln" d="M300,324 L300,386" marker-end="url(#a)"/>
+  <circle class="n" cx="284" cy="362" r="9"/><text class="nt" x="284" y="366">4</text>
+  <!-- ⑤ Nạp lại từ đĩa -->
+  <path class="ln dash" d="M40,176 L28,176 L28,421 L234,421" marker-end="url(#a)"/>
+  <circle class="n" cx="130" cy="421" r="9"/><text class="nt" x="130" y="425">5</text>
+
+  <!-- Chú giải từng bước -->
+  <line x1="20" y1="470" x2="740" y2="470" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="490" r="8"/><text class="nt" x="28" y="494">1</text>
+  <text class="lg" x="42" y="494">Mở phiên: nạp CLAUDE.md, memory, mô tả skill, tool.</text>
+  <circle class="n" cx="28" cy="512" r="8"/><text class="nt" x="28" y="516">2</text>
+  <text class="lg" x="42" y="516">Mỗi lượt gửi lại cả context; prefix khớp đọc từ cache.</text>
+  <circle class="n" cx="28" cy="534" r="8"/><text class="nt" x="28" y="538">3</text>
+  <text class="lg" x="42" y="538">File, rule, output hook, lệnh nối vào hội thoại.</text>
+  <circle class="n" cx="398" cy="490" r="8"/><text class="nt" x="398" y="494">4</text>
+  <text class="lg" x="412" y="494">Chạm ngưỡng auto-compact: hội thoại thành bản tóm tắt.</text>
+  <circle class="n" cx="398" cy="512" r="8"/><text class="nt" x="398" y="516">5</text>
+  <text class="lg" x="412" y="516">Project context, mô tả skill nạp lại từ đĩa.</text>
+  <line class="lim" x1="390" y1="534" x2="414" y2="534"/>
+  <text class="lg" x="420" y="538">Ngưỡng auto-compact (đặt bằng /autocompact).</text>
+</svg>

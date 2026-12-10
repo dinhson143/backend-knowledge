@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 510" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Vòng viết và chỉnh prompt cho Claude: đặt tiêu chí và bộ test, biến tiêu chí thành chỉ dẫn, chạy prompt có cấu trúc (system role, tài liệu đầu, ví dụ, chỉ dẫn, câu hỏi cuối) trên từng test, Claude trích dẫn trước khi trả lời, một phiên mới review theo tiêu chí, rồi sửa prompt và chạy lại</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="508" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="26">Prompt tốt đến từ vòng lặp: đo theo tiêu chí, review bằng phiên độc lập, sửa rồi chạy lại.</text>
+
+  <!-- Bạn chuẩn bị -->
+  <rect class="grp" x="16" y="40" width="180" height="360" rx="12"/>
+  <text class="hl" x="28" y="60">Bạn chuẩn bị</text>
+  <rect class="ext" x="28" y="76" width="156" height="92" rx="8"/>
+  <text class="hc" x="106" y="100">Tiêu chí thành công</text>
+  <text class="sc" x="106" y="122">đo được, viết ra trước</text>
+  <text class="sc" x="106" y="140">VD: trích đúng điều khoản</text>
+  <rect class="ext" x="28" y="236" width="156" height="92" rx="8"/>
+  <text class="hc" x="106" y="260">Bộ test</text>
+  <text class="sc" x="106" y="282">input thật và ca khó</text>
+  <text class="sc" x="106" y="300">kèm đáp án mong đợi</text>
+
+  <!-- Prompt -->
+  <rect class="grp" x="216" y="40" width="300" height="360" rx="12"/>
+  <text class="hl" x="228" y="60">Prompt gửi đi (một request)</text>
+  <rect class="app" x="228" y="72" width="276" height="52" rx="8"/>
+  <text class="hc" x="366" y="94">system: role</text>
+  <text class="sc" x="366" y="112">một câu đặt vai, kèm bối cảnh</text>
+  <text class="hl" x="228" y="141">user message</text>
+  <rect class="box" x="228" y="148" width="276" height="48" rx="8"/>
+  <text class="hc" x="366" y="168">&lt;documents&gt;</text>
+  <text class="sc" x="366" y="186">tài liệu dài, đặt trên cùng</text>
+  <rect class="box" x="228" y="204" width="276" height="48" rx="8"/>
+  <text class="hc" x="366" y="224">&lt;examples&gt;</text>
+  <text class="sc" x="366" y="242">3–5 ví dụ đa dạng, mỗi cái một &lt;example&gt;</text>
+  <rect class="box" x="228" y="260" width="276" height="48" rx="8"/>
+  <text class="hc" x="366" y="280">&lt;instructions&gt;</text>
+  <text class="sc" x="366" y="298">việc cần làm, lý do, định dạng</text>
+  <rect class="box" x="228" y="316" width="276" height="48" rx="8"/>
+  <text class="hc" x="366" y="336">Input của test + câu hỏi</text>
+  <text class="sc" x="366" y="354">đặt cuối prompt</text>
+
+  <!-- Claude và review -->
+  <rect class="grp" x="536" y="40" width="208" height="360" rx="12"/>
+  <text class="hl" x="548" y="60">Claude và review</text>
+  <rect class="srv" x="548" y="72" width="184" height="60" rx="8"/>
+  <text class="hc" x="640" y="96">Claude</text>
+  <text class="sc" x="640" y="116">đọc cả request mỗi lần</text>
+  <rect class="srv" x="548" y="168" width="184" height="84" rx="8"/>
+  <text class="hc" x="640" y="192">Output</text>
+  <text class="sc" x="640" y="214">&lt;quotes&gt; trích nguyên văn</text>
+  <text class="sc" x="640" y="234">&lt;answer&gt; câu trả lời</text>
+  <rect class="srv" x="548" y="290" width="184" height="84" rx="8"/>
+  <text class="hc" x="640" y="314">Reviewer: phiên mới</text>
+  <text class="sc" x="640" y="336">chưa thấy quá trình viết</text>
+  <text class="sc" x="640" y="356">chấm theo tiêu chí</text>
+
+  <!-- ① Tiêu chí → Bộ test -->
+  <path class="ln" d="M106,168 L106,234" marker-end="url(#a)"/>
+  <circle class="n" cx="122" cy="201" r="9"/><text class="nt" x="122" y="205">1</text>
+  <!-- ② Tiêu chí → chỉ dẫn -->
+  <path class="ln" d="M184,110 L206,110 L206,284 L226,284" marker-end="url(#a)"/>
+  <circle class="n" cx="206" cy="200" r="9"/><text class="nt" x="206" y="204">2</text>
+  <!-- ③ Bộ test → câu hỏi; prompt → Claude -->
+  <path class="ln" d="M184,300 L206,300 L206,340 L226,340" marker-end="url(#a)"/>
+  <circle class="n" cx="206" cy="322" r="9"/><text class="nt" x="206" y="326">3</text>
+  <path class="ln" d="M504,98 L546,98" marker-end="url(#a)"/>
+  <circle class="n" cx="526" cy="84" r="9"/><text class="nt" x="526" y="88">3</text>
+  <!-- ④ Claude → Output -->
+  <path class="ln" d="M640,132 L640,166" marker-end="url(#a)"/>
+  <circle class="n" cx="656" cy="149" r="9"/><text class="nt" x="656" y="153">4</text>
+  <!-- ⑤ Output → Reviewer -->
+  <path class="ln" d="M640,252 L640,288" marker-end="url(#a)"/>
+  <circle class="n" cx="656" cy="270" r="9"/><text class="nt" x="656" y="274">5</text>
+  <!-- ⑥ Reviewer → sửa chỉ dẫn -->
+  <path class="ln" d="M548,298 L506,298" marker-end="url(#a)"/>
+  <circle class="n" cx="526" cy="284" r="9"/><text class="nt" x="526" y="288">6</text>
+
+  <!-- Chú giải từng bước -->
+  <line x1="20" y1="418" x2="740" y2="418" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="440" r="8"/><text class="nt" x="28" y="444">1</text>
+  <text class="lg" x="42" y="444">Viết tiêu chí đo được, rồi bộ test theo tiêu chí.</text>
+  <circle class="n" cx="28" cy="464" r="8"/><text class="nt" x="28" y="468">2</text>
+  <text class="lg" x="42" y="468">Biến tiêu chí thành chỉ dẫn rõ, kèm lý do.</text>
+  <circle class="n" cx="28" cy="488" r="8"/><text class="nt" x="28" y="492">3</text>
+  <text class="lg" x="42" y="492">Điền input của từng test, gửi request tới Claude.</text>
+  <circle class="n" cx="388" cy="440" r="8"/><text class="nt" x="388" y="444">4</text>
+  <text class="lg" x="402" y="444">Claude trích dẫn trước, trả lời sau.</text>
+  <circle class="n" cx="388" cy="464" r="8"/><text class="nt" x="388" y="468">5</text>
+  <text class="lg" x="402" y="468">Một phiên mới review output theo tiêu chí.</text>
+  <circle class="n" cx="388" cy="488" r="8"/><text class="nt" x="388" y="492">6</text>
+  <text class="lg" x="402" y="492">Sửa một chỗ trong prompt, chạy lại cả bộ test.</text>
+</svg>

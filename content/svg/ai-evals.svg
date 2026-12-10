@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 540" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Một lần chạy eval cho agent: task có tiêu chí đạt, mỗi trial bắt đầu từ môi trường sạch, agent để lại transcript và outcome, grader bằng code chấm outcome và model chấm transcript theo rubric, chạy k trial để tính pass@k và pass^k, đọc transcript rồi sửa task, grader hoặc agent</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="538" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="30">Chấm trạng thái thật sau mỗi trial, lặp nhiều trial, rồi đọc transcript trước khi tin điểm.</text>
+
+  <!-- Cột 1: Task -->
+  <rect class="app" x="16" y="60" width="120" height="220" rx="8"/>
+  <text class="hc" x="76" y="140">Task</text>
+  <text class="sc" x="76" y="162">input và tool</text>
+  <text class="sc" x="76" y="180">tiêu chí đạt</text>
+  <text class="sc" x="76" y="198">lời giải mẫu</text>
+  <text class="sc" x="76" y="216">ca nên và</text>
+  <text class="sc" x="76" y="232">không nên làm</text>
+
+  <!-- Cột 2: Môi trường sạch -->
+  <rect class="box" x="156" y="60" width="120" height="220" rx="8"/>
+  <text class="hc" x="216" y="132">Môi trường</text>
+  <text class="hc" x="216" y="150">sạch</text>
+  <text class="sc" x="216" y="174">dựng mới</text>
+  <text class="sc" x="216" y="192">mỗi trial</text>
+  <text class="sc" x="216" y="210">không file, cache</text>
+  <text class="sc" x="216" y="228">hay git history cũ</text>
+
+  <!-- Cột 3: Trial -->
+  <rect class="srv" x="296" y="60" width="130" height="220" rx="8"/>
+  <text class="hc" x="361" y="140">Trial</text>
+  <text class="sc" x="361" y="162">agent harness</text>
+  <text class="sc" x="361" y="180">và model</text>
+  <text class="sc" x="361" y="198">gọi tool, đổi file</text>
+  <text class="sc" x="361" y="216">hay dữ liệu</text>
+
+  <!-- Cột 4: Transcript, Outcome -->
+  <rect class="box" x="446" y="60" width="130" height="100" rx="8"/>
+  <text class="hc" x="511" y="94">Transcript</text>
+  <text class="sc" x="511" y="116">tin nhắn, tool call</text>
+  <text class="sc" x="511" y="134">kết quả trung gian</text>
+  <rect class="box" x="446" y="180" width="130" height="100" rx="8"/>
+  <text class="hc" x="511" y="214">Outcome</text>
+  <text class="sc" x="511" y="236">trạng thái cuối</text>
+  <text class="sc" x="511" y="254">DB, file, test</text>
+
+  <!-- Cột 5: Grader -->
+  <rect class="ext" x="596" y="60" width="148" height="64" rx="8"/>
+  <text class="hc" x="670" y="86">Model grader</text>
+  <text class="sc" x="670" y="106">rubric, mỗi tiêu chí</text>
+  <rect class="ext" x="596" y="140" width="148" height="64" rx="8"/>
+  <text class="hc" x="670" y="166">Code grader</text>
+  <text class="sc" x="670" y="186">test, so khớp, state</text>
+  <rect class="box" x="596" y="220" width="148" height="60" rx="8"/>
+  <text class="hc" x="670" y="244">Người</text>
+  <text class="sc" x="670" y="264">hiệu chỉnh judge</text>
+  <path class="ln dash" d="M744,250 L752,250 L752,92 L746,92" marker-end="url(#a)"/>
+
+  <!-- Hàng 2 -->
+  <rect class="box" x="296" y="320" width="280" height="80" rx="8"/>
+  <text class="hc" x="436" y="352">Đọc transcript</text>
+  <text class="sc" x="436" y="374">lỗi ở agent, grader hay task?</text>
+  <rect class="srv" x="596" y="320" width="148" height="80" rx="8"/>
+  <text class="hc" x="670" y="352">Tổng hợp k trial</text>
+  <text class="sc" x="670" y="374">pass@k và pass^k</text>
+
+  <!-- 1 Task → môi trường -->
+  <path class="ln" d="M136,170 L154,170" marker-end="url(#a)"/>
+  <circle class="n" cx="146" cy="154" r="9"/><text class="nt" x="146" y="158">1</text>
+  <!-- 2 môi trường → trial -->
+  <path class="ln" d="M276,170 L294,170" marker-end="url(#a)"/>
+  <circle class="n" cx="286" cy="154" r="9"/><text class="nt" x="286" y="158">2</text>
+  <!-- 3 trial → transcript, outcome -->
+  <path class="ln" d="M426,110 L444,110" marker-end="url(#a)"/>
+  <path class="ln" d="M426,230 L444,230" marker-end="url(#a)"/>
+  <circle class="n" cx="436" cy="170" r="9"/><text class="nt" x="436" y="174">3</text>
+  <!-- 4 transcript → model grader, outcome → code grader -->
+  <path class="ln" d="M576,92 L594,92" marker-end="url(#a)"/>
+  <path class="ln" d="M576,192 L594,192" marker-end="url(#a)"/>
+  <circle class="n" cx="586" cy="142" r="9"/><text class="nt" x="586" y="146">4</text>
+  <!-- 5 grader → tổng hợp -->
+  <path class="ln" d="M700,280 L700,318" marker-end="url(#a)"/>
+  <circle class="n" cx="716" cy="299" r="9"/><text class="nt" x="716" y="303">5</text>
+  <!-- 6 tổng hợp → đọc transcript -->
+  <path class="ln" d="M596,370 L578,370" marker-end="url(#a)"/>
+  <circle class="n" cx="586" cy="346" r="9"/><text class="nt" x="586" y="350">6</text>
+  <!-- 7 sửa rồi chạy lại -->
+  <path class="ln" d="M296,360 L76,360 L76,282" marker-end="url(#a)"/>
+  <circle class="n" cx="186" cy="360" r="9"/><text class="nt" x="186" y="364">7</text>
+
+  <!-- Chú giải từng bước -->
+  <line x1="20" y1="426" x2="740" y2="426" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="446" r="8"/><text class="nt" x="28" y="450">1</text>
+  <text class="lg" x="42" y="450">Task có input, tiêu chí đạt và lời giải mẫu.</text>
+  <circle class="n" cx="28" cy="468" r="8"/><text class="nt" x="28" y="472">2</text>
+  <text class="lg" x="42" y="472">Mỗi trial bắt đầu từ một môi trường sạch.</text>
+  <circle class="n" cx="28" cy="490" r="8"/><text class="nt" x="28" y="494">3</text>
+  <text class="lg" x="42" y="494">Agent chạy, để lại transcript và outcome.</text>
+  <circle class="n" cx="28" cy="512" r="8"/><text class="nt" x="28" y="516">4</text>
+  <text class="lg" x="42" y="516">Code chấm outcome; model chấm theo rubric.</text>
+  <circle class="n" cx="388" cy="446" r="8"/><text class="nt" x="388" y="450">5</text>
+  <text class="lg" x="402" y="450">Chạy k trial mỗi task, tính pass@k và pass^k.</text>
+  <circle class="n" cx="388" cy="468" r="8"/><text class="nt" x="388" y="472">6</text>
+  <text class="lg" x="402" y="472">Đọc transcript: lỗi ở agent, grader hay task?</text>
+  <circle class="n" cx="388" cy="490" r="8"/><text class="nt" x="388" y="494">7</text>
+  <text class="lg" x="402" y="494">Sửa đúng chỗ hỏng rồi chạy lại cả bộ.</text>
+  <text class="lg" x="388" y="516">Nét đứt: người chấm mẫu để hiệu chỉnh model grader.</text>
+</svg>

@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 580" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Cài và đăng nhập Claude Code: trình cài native đặt binary vào ~/.local/bin; chạy claude mở trình duyệt để đăng nhập; credential được lưu ở Keychain hoặc .credentials.json; mỗi request dùng credential ưu tiên cao nhất để gọi Anthropic API hoặc cloud provider; bản native tự cập nhật nền. Phiên chạy trên máy bạn, qua Remote Control, hoặc trên cloud</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="578" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="26">Cài một lần, đăng nhập một lần; mỗi request tự chọn credential có ưu tiên cao nhất.</text>
+
+  <!-- Máy của bạn -->
+  <rect class="grp" x="16" y="40" width="440" height="300" rx="12"/>
+  <text class="hl" x="28" y="60">Máy của bạn</text>
+
+  <rect class="app" x="32" y="76" width="160" height="60" rx="8"/>
+  <text class="hc" x="112" y="100">Trình cài native</text>
+  <text class="sc" x="112" y="120">install.sh · install.ps1</text>
+
+  <rect class="app" x="272" y="76" width="168" height="60" rx="8"/>
+  <text class="hc" x="356" y="100">claude (binary)</text>
+  <text class="sc" x="356" y="120">~/.local/bin/claude</text>
+
+  <rect class="box" x="32" y="172" width="160" height="60" rx="8"/>
+  <text class="hc" x="112" y="196">Trình duyệt</text>
+  <text class="sc" x="112" y="216">đăng nhập claude.ai, Console</text>
+
+  <rect class="box" x="220" y="258" width="220" height="68" rx="8"/>
+  <text class="hc" x="330" y="280">Kho credential</text>
+  <text class="sc" x="330" y="298">macOS: Keychain</text>
+  <text class="sc" x="330" y="315">Linux, Windows: .credentials.json</text>
+
+  <!-- Anthropic và nhà cung cấp -->
+  <rect class="grp" x="472" y="40" width="272" height="300" rx="12"/>
+  <text class="hl" x="484" y="60">Anthropic · nhà cung cấp</text>
+
+  <rect class="srv" x="488" y="76" width="240" height="60" rx="8"/>
+  <text class="hc" x="608" y="100">Bản phát hành</text>
+  <text class="sc" x="608" y="120">kênh latest (mặc định) · stable</text>
+
+  <rect class="srv" x="488" y="172" width="240" height="60" rx="8"/>
+  <text class="hc" x="608" y="196">Anthropic API</text>
+  <text class="sc" x="608" y="216">gói Claude · Console · API key</text>
+
+  <rect class="ext" x="488" y="262" width="240" height="60" rx="8"/>
+  <text class="hc" x="608" y="286">Cloud provider</text>
+  <text class="sc" x="608" y="306">Bedrock · Agent Platform · Foundry</text>
+
+  <!-- 1: trình cài → binary -->
+  <path class="ln" d="M192,106 L270,106" marker-end="url(#a)"/>
+  <circle class="n" cx="231" cy="92" r="9"/><text class="nt" x="231" y="96">1</text>
+  <!-- 2: claude mở trình duyệt để đăng nhập -->
+  <path class="ln" d="M320,136 L320,202 L194,202" marker-end="url(#a)"/>
+  <circle class="n" cx="256" cy="188" r="9"/><text class="nt" x="256" y="192">2</text>
+  <!-- 3: đăng nhập xong → lưu credential -->
+  <path class="ln" d="M112,232 L112,292 L218,292" marker-end="url(#a)"/>
+  <circle class="n" cx="165" cy="278" r="9"/><text class="nt" x="165" y="282">3</text>
+  <!-- 4: chọn credential → gọi API hoặc provider -->
+  <path class="ln" d="M440,288 L460,288 L460,202 L486,202" marker-end="url(#a)"/>
+  <path class="ln" d="M460,288 L486,288" marker-end="url(#a)"/>
+  <circle class="n" cx="460" cy="246" r="9"/><text class="nt" x="460" y="250">4</text>
+  <!-- 5: tự cập nhật nền -->
+  <path class="ln" d="M488,106 L442,106" marker-end="url(#a)"/>
+  <circle class="n" cx="464" cy="92" r="9"/><text class="nt" x="464" y="96">5</text>
+
+  <!-- Nơi phiên chạy -->
+  <text class="hl" x="20" y="368">Nơi phiên chạy (cùng một engine)</text>
+  <rect class="app" x="16" y="378" width="236" height="74" rx="8"/>
+  <text class="hc" x="134" y="400">Trên máy bạn</text>
+  <text class="sc" x="134" y="420">CLI · VS Code · JetBrains · Desktop</text>
+  <text class="sc" x="134" y="438">chung settings, CLAUDE.md, MCP</text>
+
+  <rect class="app" x="262" y="378" width="236" height="74" rx="8"/>
+  <text class="hc" x="380" y="400">Remote Control</text>
+  <text class="sc" x="380" y="420">lái phiên local từ điện thoại, web</text>
+  <text class="sc" x="380" y="438">máy phải bật · chỉ HTTPS đi ra</text>
+
+  <rect class="srv" x="508" y="378" width="236" height="74" rx="8"/>
+  <text class="hc" x="626" y="400">Phiên cloud</text>
+  <text class="sc" x="626" y="420">claude.ai/code · app · claude --cloud</text>
+  <text class="sc" x="626" y="438">VM clone repo · chạy khi bạn tắt máy</text>
+
+  <!-- Chú giải từng bước -->
+  <line x1="20" y1="470" x2="740" y2="470" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="490" r="8"/><text class="nt" x="28" y="494">1</text>
+  <text class="lg" x="42" y="494">Trình cài native đặt binary vào ~/.local/bin.</text>
+  <circle class="n" cx="28" cy="512" r="8"/><text class="nt" x="28" y="516">2</text>
+  <text class="lg" x="42" y="516">Chạy claude trong dự án; lần đầu mở trình duyệt để đăng nhập.</text>
+  <circle class="n" cx="28" cy="534" r="8"/><text class="nt" x="28" y="538">3</text>
+  <text class="lg" x="42" y="538">Credential được lưu ở Keychain hoặc .credentials.json.</text>
+  <circle class="n" cx="398" cy="490" r="8"/><text class="nt" x="398" y="494">4</text>
+  <text class="lg" x="412" y="494">Mỗi request dùng nguồn ưu tiên cao nhất; xem bằng /status.</text>
+  <circle class="n" cx="398" cy="512" r="8"/><text class="nt" x="398" y="516">5</text>
+  <text class="lg" x="412" y="516">Bản native tự tải bản mới, dùng nó ở lần mở sau.</text>
+  <text class="lg" x="398" y="538">Xanh dương: máy bạn · xanh lá: Anthropic · vàng: bên ngoài.</text>
+  <text class="lg" x="42" y="560">Nguồn: code.claude.com/docs/en/setup · /authentication · /platforms</text>
+</svg>

@@ -1,0 +1,143 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 600" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Vòng lặp agent của Claude Code: khi mở session harness nạp CLAUDE.md, memory và tên tool vào context; prompt của bạn mở một turn; harness gửi context cho model; model trả về tool call, harness kiểm quyền; tool chạy trên máy của bạn; kết quả quay lại context và vòng lặp lại; khi model chỉ trả lời bằng text thì turn kết thúc</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .mdl { fill: #f3eefe; stroke: #8b5cf6; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .sl { font-size: 11px; fill: #64748b; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .sep { stroke: #cbd5e1; stroke-width: 1; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="598" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="24">Claude là model chỉ suy luận. Claude Code là harness: nạp context, kiểm quyền, chạy tool, lặp.</text>
+
+  <!-- Bạn -->
+  <rect class="app" x="16" y="64" width="150" height="196" rx="8"/>
+  <text class="hc" x="91" y="88">Bạn</text>
+  <text class="sc" x="91" y="108">terminal hoặc IDE</text>
+  <text class="sc" x="91" y="136">gõ prompt</text>
+  <text class="sc" x="91" y="154">duyệt khi được hỏi</text>
+  <line class="sep" x1="28" y1="170" x2="154" y2="170"/>
+  <text class="sc" x="91" y="190">Esc: dừng ngay</text>
+  <text class="sc" x="91" y="208">gõ thêm: chỉnh hướng</text>
+  <text class="sc" x="91" y="226">giữa chừng</text>
+
+  <!-- Trên đĩa -->
+  <rect class="box" x="16" y="296" width="150" height="128" rx="8"/>
+  <text class="hc" x="91" y="318">Trên đĩa</text>
+  <text class="sc" x="91" y="340">CLAUDE.md, rules</text>
+  <text class="sc" x="91" y="358">auto memory</text>
+  <text class="sc" x="91" y="376">skills/ (mô tả)</text>
+  <text class="sc" x="91" y="394">.mcp.json (tên tool)</text>
+
+  <!-- Harness -->
+  <rect class="grp" x="192" y="56" width="336" height="380" rx="12"/>
+  <text class="hl" x="204" y="76">Claude Code (harness)</text>
+
+  <rect class="srv" x="204" y="88" width="140" height="336" rx="8"/>
+  <text class="hc" x="274" y="110">Context window</text>
+  <text class="sc" x="274" y="136">system prompt</text>
+  <text class="sc" x="274" y="154">CLAUDE.md</text>
+  <text class="sc" x="274" y="172">auto memory</text>
+  <text class="sc" x="274" y="190">tên tool MCP</text>
+  <text class="sc" x="274" y="208">mô tả skill</text>
+  <text class="sc" x="274" y="226">môi trường, git</text>
+  <line class="sep" x1="216" y1="244" x2="332" y2="244"/>
+  <text class="sc" x="274" y="266">+ prompt của bạn</text>
+  <text class="sc" x="274" y="284">+ tool call</text>
+  <text class="sc" x="274" y="302">+ kết quả tool</text>
+  <text class="sc" x="274" y="320">+ file đã đọc</text>
+  <line class="sep" x1="216" y1="360" x2="332" y2="360"/>
+  <text class="sc" x="274" y="384">gần đầy thì</text>
+  <text class="sc" x="274" y="402">tự compact</text>
+
+  <rect class="srv" x="364" y="160" width="152" height="76" rx="8"/>
+  <text class="hc" x="440" y="182">Kiểm quyền</text>
+  <text class="sc" x="440" y="202">rule deny, ask, allow</text>
+  <text class="sc" x="440" y="220">permission mode</text>
+
+  <rect class="srv" x="364" y="268" width="152" height="156" rx="8"/>
+  <text class="hc" x="440" y="290">Bộ tool</text>
+  <text class="sc" x="440" y="312">Read, Grep, Glob</text>
+  <text class="sc" x="440" y="330">Edit, Write</text>
+  <text class="sc" x="440" y="348">Bash, PowerShell</text>
+  <text class="sc" x="440" y="366">WebFetch, WebSearch</text>
+  <text class="sc" x="440" y="384">Agent, Skill</text>
+  <text class="sc" x="440" y="402">+ tool từ MCP</text>
+
+  <!-- Model -->
+  <rect class="mdl" x="552" y="64" width="192" height="96" rx="8"/>
+  <text class="hc" x="648" y="88">Claude (model)</text>
+  <text class="sc" x="648" y="108">đọc context, chọn bước kế</text>
+  <text class="sc" x="648" y="126">trả về text hoặc tool call</text>
+  <text class="sc" x="648" y="144">không tự chạy gì</text>
+
+  <!-- Máy của bạn -->
+  <rect class="ext" x="552" y="268" width="192" height="156" rx="8"/>
+  <text class="hc" x="648" y="290">Máy của bạn</text>
+  <text class="sc" x="648" y="312">file trong project</text>
+  <text class="sc" x="648" y="330">shell: build, test, git</text>
+  <text class="sc" x="648" y="348">mạng: web, API</text>
+  <line class="sep" x1="564" y1="366" x2="732" y2="366"/>
+  <text class="sc" x="648" y="388">trả về nội dung file,</text>
+  <text class="sc" x="648" y="406">output lệnh hoặc lỗi</text>
+
+  <!-- 1 Đĩa → Context -->
+  <path class="ln" d="M166,356 L202,356" marker-end="url(#a)"/>
+  <circle class="n" cx="184" cy="342" r="9"/><text class="nt" x="184" y="346">1</text>
+  <!-- 2 Bạn → Context -->
+  <path class="ln" d="M166,120 L202,120" marker-end="url(#a)"/>
+  <circle class="n" cx="184" cy="106" r="9"/><text class="nt" x="184" y="110">2</text>
+  <!-- 3 Context → Model -->
+  <path class="ln" d="M344,104 L550,104" marker-end="url(#a)"/>
+  <circle class="n" cx="460" cy="90" r="9"/><text class="nt" x="460" y="94">3</text>
+  <!-- 4 Model → Kiểm quyền -->
+  <path class="ln" d="M620,160 L620,198 L518,198" marker-end="url(#a)"/>
+  <circle class="n" cx="572" cy="184" r="9"/><text class="nt" x="572" y="188">4</text>
+  <!-- được phép: Kiểm quyền → Bộ tool -->
+  <path class="ln" d="M440,236 L440,266" marker-end="url(#a)"/>
+  <text class="sl" x="448" y="256">được phép</text>
+  <!-- 5 Bộ tool → Máy -->
+  <path class="ln" d="M516,330 L550,330" marker-end="url(#a)"/>
+  <circle class="n" cx="534" cy="316" r="9"/><text class="nt" x="534" y="320">5</text>
+  <!-- 6 Máy → Context -->
+  <path class="ln" d="M648,424 L648,454 L274,454 L274,426" marker-end="url(#a)"/>
+  <circle class="n" cx="460" cy="454" r="9"/><text class="nt" x="460" y="458">6</text>
+  <text class="sl" x="476" y="472">lặp lại 3 → 6</text>
+  <!-- 7 Model → Bạn -->
+  <path class="ln" d="M700,64 L700,42 L91,42 L91,62" marker-end="url(#a)"/>
+  <circle class="n" cx="400" cy="42" r="9"/><text class="nt" x="400" y="46">7</text>
+
+  <!-- Chú giải từng bước -->
+  <line x1="20" y1="490" x2="740" y2="490" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="510" r="8"/><text class="nt" x="28" y="514">1</text>
+  <text class="lg" x="42" y="514">Mở session: nạp CLAUDE.md, memory, tên tool.</text>
+  <circle class="n" cx="28" cy="532" r="8"/><text class="nt" x="28" y="536">2</text>
+  <text class="lg" x="42" y="536">Bạn gửi prompt: một turn bắt đầu.</text>
+  <circle class="n" cx="28" cy="554" r="8"/><text class="nt" x="28" y="558">3</text>
+  <text class="lg" x="42" y="558">Harness gửi toàn bộ context cho model.</text>
+  <circle class="n" cx="28" cy="576" r="8"/><text class="nt" x="28" y="580">4</text>
+  <text class="lg" x="42" y="580">Model trả về tool call; harness kiểm quyền.</text>
+  <circle class="n" cx="388" cy="510" r="8"/><text class="nt" x="388" y="514">5</text>
+  <text class="lg" x="402" y="514">Được phép thì tool chạy trên máy của bạn.</text>
+  <circle class="n" cx="388" cy="532" r="8"/><text class="nt" x="388" y="536">6</text>
+  <text class="lg" x="402" y="536">Kết quả vào context; model chọn bước tiếp.</text>
+  <circle class="n" cx="388" cy="554" r="8"/><text class="nt" x="388" y="558">7</text>
+  <text class="lg" x="402" y="558">Model chỉ trả lời bằng text: turn kết thúc.</text>
+  <text class="lg" x="388" y="580">Bạn có thể ngắt ở bất kỳ bước nào.</text>
+</svg>

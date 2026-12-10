@@ -1,7 +1,7 @@
 BK.topic({
   id: "llm-agent-tool-use",
-  track: "sd",
-  section: "sd-deep",
+  track: "ai",
+  section: "ai-claude-api",
   title: "LLM Agent: tool use và vòng lặp",
   goal: "Thiết kế vòng lặp agent gọi tool: quyền tối thiểu, timeout, idempotency, người duyệt",
   needs: ["llm-app-architecture", "idempotency"],
@@ -29,7 +29,7 @@ BK.topic({
       points: [
         {
           t: "**Khai báo tool** — app gửi messages kèm danh sách tool, mỗi tool có `name`, `description` và `input_schema`.",
-          why: "Model chỉ thấy schema và mô tả, không thấy code của tool (https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works). Mô tả rõ giúp model chọn đúng; tool thừa là thêm đường cho model làm sai hoặc bị lợi dụng.",
+          why: "Model chỉ thấy schema và mô tả, không thấy code của tool (https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works). Mô tả rõ giúp model chọn đúng; tool thừa là thêm đường cho model làm sai hoặc bị lợi dụng. Cách viết mô tả, schema và số tool vừa đủ nằm ở bài Tool use & thiết kế tool; bài này chỉ giữ phần vòng lặp và kiểm soát.",
         },
         {
           t: "**Model trả `tool_use`** — response có `stop_reason: \"tool_use\"` và một hoặc nhiều khối gồm `id`, `name`, `input`.",
@@ -37,15 +37,15 @@ BK.topic({
         },
         {
           t: "**Kiểm tra trước khi chạy** — validate input, kiểm quyền của user hiện tại, đếm bước; việc rủi ro thì dừng chờ người duyệt.",
-          why: "`input` do model sinh ra nên phải kiểm như input từ client lạ. Quyền kiểm theo user đang dùng agent, không theo tài khoản dịch vụ của agent. OWASP khuyên đặt người duyệt (human-in-the-loop) cho hành động tác động lớn (https://genai.owasp.org/llmrisk/llm062025-excessive-agency/).",
+          why: "`input` do model sinh ra nên phải kiểm như input từ client lạ. Quyền kiểm theo user đang dùng agent, không theo tài khoản dịch vụ của agent. OWASP khuyên đặt người duyệt (human-in-the-loop) cho hành động tác động lớn (https://genai.owasp.org/llmrisk/llm062025-excessive-agency/). Spec MCP cũng nói nên luôn có người có thể từ chối một lần gọi tool (https://modelcontextprotocol.io/specification/2026-07-28/server/tools). Cách dựng bước dừng chờ người và chuyển cho người xử lý xem bài Escalation & người duyệt.",
         },
         {
           t: "**Chạy tool có giới hạn** — mỗi lần gọi có timeout; tool ghi kèm **idempotency key** để chạy lại không gây tác động hai lần.",
-          why: "Spec MCP khuyên client đặt timeout cho tool call và ghi log để audit (https://modelcontextprotocol.io/specification/2025-06-18/server/tools). Timeout không cho biết tool đã chạy hay chưa, nên tool ghi phải chịu được chạy lại; cách làm key xem bài Idempotency.",
+          why: "Spec MCP khuyên client đặt timeout cho tool call và ghi log để audit (https://modelcontextprotocol.io/specification/2026-07-28/server/tools). Timeout không cho biết tool đã chạy hay chưa, nên tool ghi phải chịu được chạy lại; cách làm key xem bài Idempotency.",
         },
         {
           t: "**Gửi `tool_result`** — mỗi kết quả mang `tool_use_id` của khối nó trả lời; tool lỗi thì đặt `is_error: true`.",
-          why: "Các khối `tool_result` phải nằm ngay sau lượt có `tool_use` và đứng đầu message. Thông báo lỗi nên nói rõ chuyện gì xảy ra và nên thử gì tiếp, vì model sẽ đọc nó để quyết định gọi lại (https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls).",
+          why: "Các khối `tool_result` phải nằm ngay sau lượt có `tool_use` và đứng đầu message. Model đọc nội dung lỗi để quyết định gọi lại hay đổi hướng (https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls); cách viết lỗi có cấu trúc (loại lỗi, có thử lại được không) xem bài Tool use & thiết kế tool.",
         },
         {
           t: "**Lặp hoặc dừng** — `stop_reason` khác `tool_use` thì thoát; app cũng tự dừng khi chạm số bước hoặc ngân sách token.",
@@ -90,7 +90,7 @@ BK.topic({
             why: "Đọc không đổi trạng thái nên chạy lại vô hại, nhưng vẫn lộ dữ liệu nếu không lọc theo user.",
           },
           {
-            cells: ["Ghi cộng thêm", "Tạo ticket, thêm ghi chú.", "Idempotency key; rate limit."],
+            cells: ["Ghi thêm mới", "Tạo ticket, thêm ghi chú.", "Idempotency key; rate limit."],
             why: "Model gọi lại sau timeout là tạo bản ghi trùng nếu tool không chống trùng.",
           },
           {
@@ -98,15 +98,15 @@ BK.topic({
             why: "Không hoàn tác được nên một lần sai đã đủ hỏng. OWASP gợi ý cho user xem lại và tự bấm gửi từng email do agent soạn (https://genai.owasp.org/llmrisk/llm062025-excessive-agency/).",
           },
           {
-            cells: ["Mở ra ngoài", "Fetch URL bất kỳ, chạy shell.", "Tránh nếu có tool hẹp hơn; chạy trong sandbox."],
-            why: "OWASP khuyên dùng tool hẹp thay cho tool mở như chạy shell hay tải URL (https://genai.owasp.org/llmrisk/llm062025-excessive-agency/). Kết quả của chúng là nội dung lạ, có thể chứa lệnh tiêm vào.",
+            cells: ["Tool mở, chạm ra ngoài", "Fetch URL bất kỳ, chạy shell.", "Tránh nếu có tool hẹp hơn; chạy trong sandbox."],
+            why: "OWASP khuyên dùng tool hẹp thay cho tool mở như chạy shell hay tải URL (https://genai.owasp.org/llmrisk/llm062025-excessive-agency/). Kết quả của chúng là nội dung lạ, có thể chứa lệnh do kẻ tấn công cài vào.",
           },
         ],
       },
       points: [
         {
           t: "MCP có nhãn `readOnlyHint`, `destructiveHint`, `idempotentHint`, nhưng chỉ là gợi ý từ phía server tool.",
-          why: "Mặc định `destructiveHint` là true và `idempotentHint` là false; client phải coi các nhãn này là không đáng tin trừ khi server đáng tin (https://modelcontextprotocol.io/specification/2025-06-18/schema). MCP (Model Context Protocol) là giao thức chuẩn để app kết nối tool cho model.",
+          why: "Mặc định `destructiveHint` là true và `idempotentHint` là false. Client phải coi các nhãn này là không đáng tin trừ khi server đáng tin, và không được dựa vào nhãn từ server lạ để quyết định gọi tool (https://modelcontextprotocol.io/specification/2026-07-28/schema). MCP (Model Context Protocol) là giao thức chuẩn để app kết nối tool cho model.",
         },
       ],
     },
@@ -123,7 +123,7 @@ BK.topic({
         },
         {
           t: "**Kết quả tool không đáng tin** — trang web, email, file trả về có thể chứa lệnh nhằm đổi hành vi agent.",
-          why: "Đây là indirect prompt injection, đã nói ở bài LLM Apps: RAG & Serving. Với agent, lệnh tiêm vào có thể kích hoạt tool ghi, nên tài liệu khuyên để nội dung lạ trong `tool_result` chứ không đưa vào system prompt (https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls).",
+          why: "Đây là indirect prompt injection (kẻ tấn công cài lệnh vào nội dung mà agent sẽ đọc), đã nói ở bài LLM Apps: RAG & Serving. Với agent, lệnh cài cắm đó có thể kích hoạt tool ghi, nên tài liệu khuyên để nội dung lạ trong `tool_result` chứ không đưa vào system prompt (https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls). Các lớp phòng thủ chi tiết (cô lập, giới hạn mạng ra, chống jailbreak) xem bài Bảo mật agent: prompt injection.",
         },
         {
           t: "**Key theo ý định nghiệp vụ** — tạo idempotency key từ task và đối tượng, ví dụ `refund:{order_id}`, không từ `tool_use.id`.",
@@ -131,7 +131,7 @@ BK.topic({
         },
         {
           t: "**Rate limit và log** — giới hạn số lần gọi tool ghi mỗi phút, lưu input, output, người duyệt.",
-          why: "OWASP xếp rate limit và giám sát vào nhóm giảm thiệt hại chứ không ngăn được lỗi (https://genai.owasp.org/llmrisk/llm062025-excessive-agency/): chúng giới hạn số hành động sai trước khi có người phát hiện. Log còn để audit khi cần giải thích agent đã làm gì, và rate limit còn chặn rủi ro unbounded consumption (tiêu thụ không giới hạn). Theo OWASP, đó là khi kẻ tấn công cố tình bắt ứng dụng LLM chạy thật nhiều lượt suy luận để vắt kiệt tài nguyên. Một biến thể là denial of wallet: dịch vụ AI tính tiền theo lượt dùng, nên kẻ tấn công đẩy hoá đơn lên cao. OWASP khuyên giới hạn kích thước input, đặt quota theo user, đặt timeout và throttle (giới hạn tốc độ) các tác vụ tốn tài nguyên (https://genai.owasp.org/llmrisk/llm102025-unbounded-consumption/); quota theo tenant xem bài LLM Gateway: routing, fallback, quota.",
+          why: "OWASP xếp rate limit và giám sát vào nhóm giảm thiệt hại chứ không ngăn được lỗi (https://genai.owasp.org/llmrisk/llm062025-excessive-agency/): chúng giới hạn số hành động sai trước khi có người phát hiện. Log còn để audit khi cần giải thích agent đã làm gì. Rate limit cũng chặn unbounded consumption (tiêu thụ không giới hạn), tức kẻ tấn công cố tình bắt app gọi model thật nhiều lượt để vắt kiệt tài nguyên hoặc đẩy hoá đơn lên cao. OWASP khuyên đặt quota theo user và timeout cho tác vụ tốn tài nguyên (https://genai.owasp.org/llmrisk/llm102025-unbounded-consumption/). Quota theo tenant xem bài LLM Gateway: routing, fallback, quota.",
         },
         {
           t: "**Không tin output của model** — coi nó như input của user: dùng parameterized query, không `eval`, encode theo nơi hiển thị.",
@@ -148,7 +148,7 @@ BK.topic({
       points: [
         {
           t: "Task có các bước cố định thì viết **workflow** bằng code, chỉ gọi model ở từng bước.",
-          why: "Anthropic phân biệt workflow (code định sẵn đường đi) với agent (model tự chọn bước tiếp theo) và khuyên bắt đầu bằng giải pháp đơn giản nhất (https://www.anthropic.com/engineering/building-effective-agents). Agent đổi latency và chi phí lấy khả năng xử lý task mở, và lỗi có thể cộng dồn qua các vòng.",
+          why: "Anthropic phân biệt workflow (code định sẵn đường đi) với agent (model tự chọn bước tiếp theo) và khuyên bắt đầu bằng giải pháp đơn giản nhất (https://www.anthropic.com/engineering/building-effective-agents). Agent đổi latency và chi phí lấy khả năng xử lý task mở, và lỗi có thể cộng dồn qua các vòng. Các pattern ở giữa hai đầu này và cách chọn xem bài Workflow hay agent: các pattern.",
         },
         {
           t: "Câu hỏi trả lời được từ văn bản, không có tác động phụ, thì không cần tool.",
@@ -161,7 +161,7 @@ BK.topic({
     "Bài \"agent hỗ trợ khách hàng\": vẽ vòng lặp, tách tool đọc và ghi, nêu người duyệt, giới hạn bước, key cho hoàn tiền.",
     {
       t: "Khi được hỏi \"chặn prompt injection thế nào\", trả lời bằng quyền hẹp và kiểm quyền ở API, không chỉ bằng prompt.",
-      why: "OWASP nói không có cách ngăn nào chắc chắn, nên mục tiêu là giới hạn thiệt hại khi model đã bị thao túng (https://genai.owasp.org/llmrisk/llm01-prompt-injection/).",
+      why: "OWASP nói không có cách ngăn nào chắc chắn, nên mục tiêu là giới hạn thiệt hại khi model đã bị thao túng (https://genai.owasp.org/llmrisk/llm01-prompt-injection/). Phần phòng thủ cho agent tự viết xem bài Bảo mật agent: prompt injection.",
     },
   ],
   cards: [

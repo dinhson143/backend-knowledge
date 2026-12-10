@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 556" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Quản lý context cho agent tự viết: app gửi cả context mỗi lượt; Claude xin dữ liệu bằng tool khi cần; fact được ghi ra memory; context editing xoá tool result cũ ở server; compaction thay các lượt cũ bằng một block tóm tắt; phiên mới đọc progress file và memory trước</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="554" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="26">Lấy vừa đủ, xoá cái cũ, tóm tắt khi đầy, ghi điều phải nhớ ra ngoài context.</text>
+
+  <!-- Messages API -->
+  <rect class="grp" x="16" y="40" width="220" height="340" rx="12"/>
+  <text class="hl" x="28" y="60">Messages API (server)</text>
+  <rect class="srv" x="28" y="80" width="196" height="64" rx="8"/>
+  <text class="hc" x="126" y="102">Context editing</text>
+  <text class="sc" x="126" y="120">xoá tool result cũ</text>
+  <text class="sc" x="126" y="136">xoá thinking cũ</text>
+  <rect class="srv" x="28" y="160" width="196" height="80" rx="8"/>
+  <text class="hc" x="126" y="182">Claude</text>
+  <text class="sc" x="126" y="202">chỉ thấy context đã sửa</text>
+  <text class="sc" x="126" y="220">trả text hoặc tool_use</text>
+  <rect class="srv" x="28" y="256" width="196" height="108" rx="8"/>
+  <text class="hc" x="126" y="278">Compaction</text>
+  <text class="sc" x="126" y="298">theo yêu cầu: summarize</text>
+  <text class="sc" x="126" y="316">hoặc theo ngưỡng token</text>
+  <text class="sc" x="126" y="334">trả một compaction block</text>
+  <text class="sc" x="126" y="352">kèm signature</text>
+
+  <!-- App của bạn -->
+  <rect class="grp" x="268" y="40" width="224" height="340" rx="12"/>
+  <text class="hl" x="280" y="60">App của bạn (agent loop)</text>
+  <rect class="app" x="280" y="80" width="200" height="64" rx="8"/>
+  <text class="hc" x="380" y="102">System prompt</text>
+  <text class="sc" x="380" y="120">chỉ dẫn · fact của vụ việc</text>
+  <text class="sc" x="380" y="136">gửi lại nguyên văn</text>
+  <rect class="app" x="280" y="160" width="200" height="80" rx="8"/>
+  <text class="hc" x="380" y="182">Lịch sử messages</text>
+  <text class="sc" x="380" y="202">bản đầy đủ do app giữ</text>
+  <text class="sc" x="380" y="220">block tóm tắt đứng đầu</text>
+  <rect class="app" x="280" y="256" width="200" height="108" rx="8"/>
+  <text class="hc" x="380" y="278">Tool handler</text>
+  <text class="sc" x="380" y="298">chạy tool_use của Claude</text>
+  <text class="sc" x="380" y="316">memory · đọc file · DB</text>
+  <text class="sc" x="380" y="334">chặn path ngoài</text>
+  <text class="sc" x="380" y="352">/memories</text>
+
+  <!-- Lưu trữ của bạn -->
+  <rect class="grp" x="524" y="40" width="220" height="340" rx="12"/>
+  <text class="hl" x="536" y="60">Lưu trữ của bạn</text>
+  <rect class="ext" x="536" y="80" width="196" height="64" rx="8"/>
+  <text class="hc" x="634" y="102">Progress file · git</text>
+  <text class="sc" x="634" y="120">đã xong gì, việc kế tiếp</text>
+  <text class="sc" x="634" y="136">commit mỗi phiên</text>
+  <rect class="ext" x="536" y="160" width="196" height="80" rx="8"/>
+  <text class="hc" x="634" y="182">Memory store</text>
+  <text class="sc" x="634" y="202">/memories → thư mục, DB</text>
+  <text class="sc" x="634" y="220">sống qua nhiều phiên</text>
+  <rect class="ext" x="536" y="256" width="196" height="108" rx="8"/>
+  <text class="hc" x="634" y="278">Nguồn dữ liệu</text>
+  <text class="sc" x="634" y="298">file · DB · API</text>
+  <text class="sc" x="634" y="316">tra theo đường dẫn,</text>
+  <text class="sc" x="634" y="334">id hoặc query</text>
+
+  <!-- 1 App gửi request -->
+  <path class="ln" d="M280,112 L226,112" marker-end="url(#a)"/>
+  <circle class="n" cx="252" cy="98" r="9"/><text class="nt" x="252" y="102">1</text>
+  <!-- Claude trả tool_use về app -->
+  <path class="ln dash" d="M224,190 L278,190" marker-end="url(#a)"/>
+  <!-- 2 Tool handler đọc nguồn dữ liệu -->
+  <path class="ln" d="M480,330 L534,330" marker-end="url(#a)"/>
+  <circle class="n" cx="508" cy="316" r="9"/><text class="nt" x="508" y="320">2</text>
+  <!-- 3 Ghi fact vào memory -->
+  <path class="ln" d="M480,272 L506,272 L506,206 L534,206" marker-end="url(#a)"/>
+  <circle class="n" cx="519" cy="244" r="9"/><text class="nt" x="519" y="248">3</text>
+  <!-- 4 Context editing → Claude -->
+  <path class="ln" d="M126,144 L126,158" marker-end="url(#a)"/>
+  <circle class="n" cx="144" cy="151" r="9"/><text class="nt" x="144" y="155">4</text>
+  <!-- 5 Compaction block → lịch sử -->
+  <path class="ln" d="M224,300 L252,300 L252,222 L278,222" marker-end="url(#a)"/>
+  <circle class="n" cx="252" cy="262" r="9"/><text class="nt" x="252" y="266">5</text>
+  <!-- 6 Phiên mới đọc progress và memory -->
+  <path class="ln" d="M534,112 L482,112" marker-end="url(#a)"/>
+  <circle class="n" cx="508" cy="98" r="9"/><text class="nt" x="508" y="102">6</text>
+
+  <!-- Chú giải từng bước -->
+  <line x1="20" y1="398" x2="740" y2="398" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="420" r="8"/><text class="nt" x="28" y="424">1</text>
+  <text class="lg" x="42" y="424">App gửi system prompt, tool và cả lịch sử ở mỗi lượt; API không nhớ gì giữa các request.</text>
+  <circle class="n" cx="28" cy="442" r="8"/><text class="nt" x="28" y="446">2</text>
+  <text class="lg" x="42" y="446">Claude xin dữ liệu bằng tool_use (nét đứt); app đọc file, DB theo id rồi trả kết quả gọn.</text>
+  <circle class="n" cx="28" cy="464" r="8"/><text class="nt" x="28" y="468">3</text>
+  <text class="lg" x="42" y="468">Điều phải nhớ được Claude ghi qua memory tool; app lưu vào /memories trong kho của mình.</text>
+  <circle class="n" cx="28" cy="486" r="8"/><text class="nt" x="28" y="490">4</text>
+  <text class="lg" x="42" y="490">Context editing xoá tool result cũ trước khi tới Claude; app vẫn giữ bản đầy đủ.</text>
+  <circle class="n" cx="28" cy="508" r="8"/><text class="nt" x="28" y="512">5</text>
+  <text class="lg" x="42" y="512">Gần ngưỡng: compaction trả một block tóm tắt, thay các lượt cũ trong lịch sử.</text>
+  <circle class="n" cx="28" cy="530" r="8"/><text class="nt" x="28" y="534">6</text>
+  <text class="lg" x="42" y="534">Phiên mới đọc progress file và memory trước khi làm tiếp, không phải dò lại từ đầu.</text>
+</svg>
