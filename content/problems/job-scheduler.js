@@ -39,7 +39,7 @@ BK.problem({
     "POST /executions/{id}/retry → 202 (chạy lại thủ công)",
   ],
   hldWhy: [
-    "**Jobs DB** lưu định nghĩa job và từng lần chạy, phân vùng theo thời gian và chia shard theo `job_id`.",
+    "**Jobs DB** lưu định nghĩa job và từng lần chạy, partition theo thời gian và chia shard theo `job_id`.",
     "**Scheduler** quét lần chạy tới hạn trong vài phút tới bằng `SKIP LOCKED`, chuyển QUEUED rồi đẩy vào queue có hẹn giờ.",
     "**Queue** tách theo priority và giữ message tới đúng giờ, để worker chỉ cần lấy việc đã tới hạn.",
     "**Worker** claim lần chạy bằng một lần ghi có điều kiện, giữ lease bằng heartbeat, gọi dịch vụ đích với idempotency key.",
@@ -183,11 +183,11 @@ BK.problem({
       q: "Hàng triệu job, làm sao chạy đúng giờ kể cả lúc đầu giờ?",
       bad: "Cron trên mỗi máy, hoặc quét toàn bảng mỗi giây.",
       good: "Index `(status, scheduled_at)`, nhiều scheduler quét bằng `SKIP LOCKED`.",
-      great: "Quét trước vài phút vào queue có hẹn giờ, chia shard, phân vùng theo thời gian, jitter cho lịch tròn giờ.",
+      great: "Quét trước vài phút vào queue có hẹn giờ, chia shard, partition theo thời gian, jitter cho lịch tròn giờ.",
       why: {
         bad: "Cron trên mỗi máy chạy trùng và mất khi máy chết. Quét toàn bảng 1,5 TB mỗi giây làm DB bận chỉ để tìm vài nghìn dòng tới hạn.",
         good: "Index cho truy vấn tới hạn rẻ; `SKIP LOCKED` bỏ qua dòng scheduler khác đang khoá nên nhiều consumer dùng bảng như queue được (https://www.postgresql.org/docs/current/sql-select.html). Nhưng quét từng giây thì độ chính xác phụ thuộc chu kỳ quét và đỉnh đầu giờ dồn vào một primary.",
-        great: "Scheduler đẩy trước việc của 5 phút tới với message timer, SQS giữ ẩn tối đa 15 phút rồi mới giao, và chỉ standard queue có timer từng message, FIFO thì không (https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-message-timers.html). Shard theo `job_id` chia ~48.000 ghi/s lúc đỉnh cho nhiều primary; phân vùng theo ngày để xoá lịch sử bằng drop partition. Jitter (độ lệch ngẫu nhiên) tuỳ chọn rải các lịch `0 * * * *` ra vài giây để đỉnh đầu giờ thấp hơn.",
+        great: "Scheduler đẩy trước việc của 5 phút tới với message timer, SQS giữ ẩn tối đa 15 phút rồi mới giao, và chỉ standard queue có timer từng message, FIFO thì không (https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-message-timers.html). Shard theo `job_id` chia ~48.000 ghi/s lúc đỉnh cho nhiều primary; partition bảng theo ngày để xoá lịch sử bằng drop partition. Jitter (độ lệch ngẫu nhiên) tuỳ chọn rải các lịch `0 * * * *` ra vài giây để đỉnh đầu giờ thấp hơn.",
       },
     },
     {
@@ -257,7 +257,7 @@ BK.problem({
           t: "Queue tách theo priority, worker lấy theo trọng số để việc thường không chết đói.",
           why: "Một queue chung thì việc cao bị kẹt sau đống việc thấp. Ưu tiên tuyệt đối thì việc thấp không bao giờ tới lượt khi tải cao.",
         },
-        "Bảng lần chạy phân vùng theo ngày; index `(status, scheduled_at)` chỉ phủ phần đang hoạt động.",
+        "Bảng lần chạy partition theo ngày; index `(status, scheduled_at)` chỉ phủ phần đang hoạt động.",
       ],
     },
     {

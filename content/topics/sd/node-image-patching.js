@@ -62,8 +62,8 @@ BK.topic({
             why: "Đây là cách của instance refresh, EKS managed node group và GKE surge upgrade. Mỗi node mới khởi động từ cùng một image đã test, nên fleet không lệch nhau (https://martinfowler.com/bliki/ImmutableServer.html).",
           },
           {
-            cells: ["OS image A/B, cập nhật nguyên khối", "Ghi image mới vào phân vùng còn lại rồi reboot sang", "Muốn cập nhật trên node đang có mà vẫn nguyên khối", "Vẫn reboot từng node, cần operator điều phối"],
-            why: "Bottlerocket không có package manager: tải nguyên image vào bộ phân vùng không dùng, đổi bảng phân vùng rồi reboot. Boot lỗi thì tự quay về bộ cũ; root filesystem bất biến, kiểm bằng dm-verity (https://github.com/bottlerocket-os/bottlerocket).",
+            cells: ["OS image A/B, cập nhật nguyên khối", "Ghi image mới vào partition còn lại rồi reboot sang", "Muốn cập nhật trên node đang có mà vẫn nguyên khối", "Vẫn reboot từng node, cần operator điều phối"],
+            why: "Bottlerocket không có package manager: tải nguyên image vào bộ partition không dùng, đổi partition table rồi reboot. Boot lỗi thì tự quay về bộ cũ; root filesystem bất biến, kiểm bằng dm-verity (https://github.com/bottlerocket-os/bottlerocket).",
           },
         ],
       },

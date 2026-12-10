@@ -48,7 +48,7 @@ BK.topic({
       flow: true,
       points: [
         {
-          t: "**Hash tên object** — client băm object ID ra một số nguyên.",
+          t: "**Hash tên object** — client hash object ID ra một số nguyên.",
           why: "Ceph docs viết thẳng: vị trí object phải được tính, vì tính nhanh hơn hỏi qua nhiều lượt mạng (https://docs.ceph.com/en/latest/architecture/dynamic-cluster-management/).",
         },
         {
@@ -113,7 +113,7 @@ BK.topic({
   cards: [
     [
       "Vì sao client Ceph không cần hỏi máy trung tâm object nằm ở đâu?",
-      "Client băm tên object, lấy dư theo số PG ra PG ID, rồi chạy CRUSH trên cluster map để tính OSD.",
+      "Client hash tên object, lấy dư theo số PG ra PG ID, rồi chạy CRUSH trên cluster map để tính OSD.",
     ],
     [
       "Strong read-after-write của object store đến từ đâu?",

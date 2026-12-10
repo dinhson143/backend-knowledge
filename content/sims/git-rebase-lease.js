@@ -39,7 +39,7 @@ BK.sim({
           msgs: [["da", "feat", "push --force-with-lease"], ["feat", "da", "cập nhật E → E'", "ok"]],
           set: { feat: "C, D', E'" },
           good: ["feat"],
-          detail: "Tiến trình chạy `git fetch` ngầm sẽ cập nhật remote-tracking và làm lease mất tác dụng; thêm `--force-if-includes` để Git từ chối khi chưa tích hợp phần remote mới (https://git-scm.com/docs/git-push).",
+          detail: "Một process chạy `git fetch` ngầm sẽ cập nhật remote-tracking và làm lease mất tác dụng; thêm `--force-if-includes` để Git từ chối khi chưa tích hợp phần remote mới (https://git-scm.com/docs/git-push).",
           lesson: "Rebase cho lịch sử thẳng, còn `--force-with-lease` biến việc ghi đè thành có điều kiện: remote phải còn đúng như lần cuối bạn thấy.",
         },
       ],

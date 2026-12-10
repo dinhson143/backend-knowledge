@@ -1,8 +1,8 @@
 BK.sim({
   id: "quic-migration",
-  title: "QUIC migration sau load balancer: route theo connection ID hay băm 4-tuple",
+  title: "QUIC migration sau load balancer: route theo connection ID hay hash 4-tuple",
   topics: ["net-quic-transport"],
-  scenario: "Điện thoại đang tải dữ liệu qua Wi-Fi thì chuyển sang 4G; so LB route theo connection ID với LB băm 4-tuple.",
+  scenario: "Điện thoại đang tải dữ liệu qua Wi-Fi thì chuyển sang 4G; so LB route theo connection ID với LB hash 4-tuple.",
   context: "QUIC nhận diện kết nối bằng connection ID nên gói vẫn tới đúng endpoint khi địa chỉ đổi (https://www.rfc-editor.org/rfc/rfc9000.html#section-5.1). Server thấy địa chỉ peer đổi thì phải kiểm đường mới bằng `PATH_CHALLENGE` trước khi tin (https://www.rfc-editor.org/rfc/rfc9000.html#section-9). LB muốn giữ migration phải chuyển gói theo connection ID (https://www.rfc-editor.org/rfc/rfc9000.html#section-5.2.3).",
   nodes: [
     { id: "ph", x: 110, y: 150, label: "Điện thoại", s: "Wi-Fi · DCID C1" },
@@ -45,26 +45,26 @@ BK.sim({
       ],
     },
     {
-      name: "LB băm 4-tuple",
+      name: "LB hash 4-tuple",
       steps: [
         {
-          note: "Qua Wi-Fi, LB băm 4-tuple của gói và chuyển tới Server A.",
+          note: "Qua Wi-Fi, LB hash 4-tuple của gói và chuyển tới Server A.",
           msgs: [["ph", "lb", "stream data, DCID C1"], ["lb", "sa", "hash(4-tuple Wi-Fi)"]],
-          set: { lb: "băm 4-tuple" },
+          set: { lb: "hash 4-tuple" },
         },
         {
           note: "Điện thoại sang 4G nên 4-tuple đổi, hash mới đưa gói tới **Server B** không có state của kết nối.",
           msgs: [["ph", "lb", "frame thường, DCID C2"], ["lb", "sb", "hash(4-tuple 4G)", "err"]],
           set: { ph: "4G · DCID C2", sb: "không biết C2" },
           bad: ["sb"],
-          detail: "RFC 9000 chỉ ra LB băm theo địa chỉ làm hỏng migration, vì gói từ địa chỉ mới tới server khác (https://www.rfc-editor.org/rfc/rfc9000.html#section-5.2.3).",
+          detail: "RFC 9000 chỉ ra LB hash theo địa chỉ làm hỏng migration, vì gói từ địa chỉ mới tới server khác (https://www.rfc-editor.org/rfc/rfc9000.html#section-5.2.3).",
         },
         {
           note: "Server A không nhận được gì từ đường mới, điện thoại chờ tới timeout rồi phải handshake lại.",
           set: { sa: "không nhận gói nào", ph: "timeout, bắt tay lại" },
           bad: ["ph", "sa"],
           detail: "Hai cách giữ liên tục: chuyển gói theo connection ID bằng cơ chế ngoài, hoặc dùng `preferred_address` trỏ tới địa chỉ riêng của server (https://www.rfc-editor.org/rfc/rfc9000.html#section-5.2.3). Không làm được thì server SHOULD gửi `disable_active_migration` để client không migrate (https://www.rfc-editor.org/rfc/rfc9000.html#section-9).",
-          lesson: "Connection ID chỉ cứu được migration khi LB cũng route theo nó; LB băm 4-tuple đưa QUIC về chỗ yếu của TCP.",
+          lesson: "Connection ID chỉ cứu được migration khi LB cũng route theo nó; LB hash 4-tuple đưa QUIC về chỗ yếu của TCP.",
         },
       ],
     },

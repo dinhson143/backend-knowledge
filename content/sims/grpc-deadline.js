@@ -46,7 +46,7 @@ BK.sim({
           note: "Code của C định kỳ kiểm call đã bị huỷ chưa, thấy huỷ nên bỏ việc chờ DB và nhả tài nguyên.",
           set: { c: "dừng, nhả tài nguyên" },
           good: ["c"],
-          detail: "Tài liệu gRPC giao cho ứng dụng server việc dừng mọi hoạt động nó đã tách ra để phục vụ RPC, và khuyên tiến trình chạy lâu kiểm định kỳ xem RPC đã bị huỷ chưa (https://grpc.io/docs/guides/deadlines/).",
+          detail: "Tài liệu gRPC giao cho ứng dụng server việc dừng mọi hoạt động nó đã tách ra để phục vụ RPC, và khuyên các tác vụ chạy lâu kiểm định kỳ xem RPC đã bị huỷ chưa (https://grpc.io/docs/guides/deadlines/).",
           lesson: "Deadline lan truyền cho mọi tầng biết lúc nào kết quả hết giá trị, nhưng chỉ code chịu kiểm cancellation mới thật sự dừng việc.",
         },
       ],

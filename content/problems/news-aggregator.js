@@ -333,7 +333,7 @@ BK.problem({
         },
         {
           t: "Bài quá 30 ngày chuyển khỏi DB nóng, story cũ chỉ giữ metadata.",
-          why: "Feed chỉ đọc vài ngày gần nhất nên dữ liệu cũ phục vụ tìm kiếm và lưu trữ, chuyển được sang kho rẻ hơn theo phân vùng thời gian.",
+          why: "Feed chỉ đọc vài ngày gần nhất nên dữ liệu cũ phục vụ tìm kiếm và lưu trữ, chuyển được sang kho rẻ hơn theo partition thời gian.",
         },
       ],
     },

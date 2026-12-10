@@ -125,7 +125,7 @@ BK.topic({
   points: [
     {
       t: "**Ba bài toán tương đương**: total order broadcast, compare-and-set tuyến tính và consensus; giải được một bài là dựng được hai bài kia.",
-      why: "Chandra và Toueg chứng minh consensus và atomic broadcast (tên khác của total order broadcast) chuyển được cho nhau trong hệ bất đồng bộ có node crash (https://doi.org/10.1145/226643.226647). Herlihy chứng minh thanh ghi compare-and-swap giải được consensus cho số tiến trình bất kỳ (https://cs.brown.edu/~mph/Herlihy91/p124-herlihy.pdf). Chiều ngược lại: bộ đếm increment-and-get tuyến tính gắn số liên tục cho từng message, bên nhận giao theo số và biết phải chờ số còn thiếu. Lamport timestamp không làm được vậy vì dãy số có lỗ hổng. Nên muốn bộ đếm đó chịu lỗi thì rốt cuộc phải dùng một thuật toán consensus.",
+      why: "Chandra và Toueg chứng minh consensus và atomic broadcast (tên khác của total order broadcast) chuyển được cho nhau trong hệ bất đồng bộ có node crash (https://doi.org/10.1145/226643.226647). Herlihy chứng minh thanh ghi compare-and-swap giải được consensus cho số process bất kỳ (https://cs.brown.edu/~mph/Herlihy91/p124-herlihy.pdf). Chiều ngược lại: bộ đếm increment-and-get tuyến tính gắn số liên tục cho từng message, bên nhận giao theo số và biết phải chờ số còn thiếu. Lamport timestamp không làm được vậy vì dãy số có lỗ hổng. Nên muốn bộ đếm đó chịu lỗi thì rốt cuộc phải dùng một thuật toán consensus.",
     },
     {
       t: "**SMR trong hệ quen thuộc**: ZooKeeper chạy Zab, etcd chạy Raft, Kafka KRaft giữ metadata cụm trong log `__cluster_metadata`.",

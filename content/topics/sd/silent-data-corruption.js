@@ -42,7 +42,7 @@ BK.topic({
       },
       {
         cells: ["Đối chiếu dữ liệu dẫn xuất với nguồn", "Replica, bản migrate hay bảng tổng hợp lệch khỏi nguồn vì bug pipeline.", "Lỗi đã nằm sẵn trong nguồn."],
-        why: "Dữ liệu dẫn xuất là dữ liệu tính ra từ nguồn, như replica, search index, bảng tổng hợp. `pt-table-checksum` băm từng khúc bảng trên source, câu lệnh được replicate để replica băm lại, rồi so hai kết quả; sửa thì dùng `pt-table-sync` (https://docs.percona.com/percona-toolkit/pt-table-checksum.html). AWS DMS validation so từng dòng nguồn với đích và ghi dòng lệch vào bảng `awsdms_validation_failures_v1` (https://docs.aws.amazon.com/dms/latest/userguide/CHAP_Validating.html). Nếu nguồn là log sự kiện bất biến, có thể chạy lại bước dẫn xuất rồi so với kết quả đang dùng. Kiểm cả pipeline từ đầu tới cuối thì mọi đĩa, mạng và dịch vụ ở giữa đều được kiểm theo.",
+        why: "Dữ liệu dẫn xuất là dữ liệu tính ra từ nguồn, như replica, search index, bảng tổng hợp. `pt-table-checksum` tính hash từng khúc bảng trên source, câu lệnh được replicate để replica tính hash lại, rồi so hai kết quả; sửa thì dùng `pt-table-sync` (https://docs.percona.com/percona-toolkit/pt-table-checksum.html). AWS DMS validation so từng dòng nguồn với đích và ghi dòng lệch vào bảng `awsdms_validation_failures_v1` (https://docs.aws.amazon.com/dms/latest/userguide/CHAP_Validating.html). Nếu nguồn là log sự kiện bất biến, có thể chạy lại bước dẫn xuất rồi so với kết quả đang dùng. Kiểm cả pipeline từ đầu tới cuối thì mọi đĩa, mạng và dịch vụ ở giữa đều được kiểm theo.",
       },
     ],
   },

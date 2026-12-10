@@ -1,9 +1,9 @@
 BK.sim({
   id: "data-pipelines",
-  title: "Chạy lại DAG: INSERT nhân đôi và ghi đè phân vùng",
+  title: "Chạy lại DAG: INSERT nhân đôi và ghi đè partition",
   topics: ["data-pipelines"],
   scenario: "Task daily nạp đơn hàng ngày 06/12 vào kho bị lỗi giữa chừng rồi được retry; xem bảng còn đúng 1.000 dòng hay không.",
-  context: "Số liệu trong sim là ví dụ minh hoạ: nguồn có đúng **1.000 đơn** ngày 06/12. Airflow có thể retry task lỗi, nên mỗi lần chạy lại phải cho cùng kết quả (https://airflow.apache.org/docs/apache-airflow/stable/best-practices.html). Theo dõi dòng trạng thái dưới **Bảng kho**: số dòng trong phân vùng `dt=06/12`.",
+  context: "Số liệu trong sim là ví dụ minh hoạ: nguồn có đúng **1.000 đơn** ngày 06/12. Airflow có thể retry task lỗi, nên mỗi lần chạy lại phải cho cùng kết quả (https://airflow.apache.org/docs/apache-airflow/stable/best-practices.html). Theo dõi dòng trạng thái dưới **Bảng kho**: số dòng trong partition `dt=06/12`.",
   h: 300,
   nodes: [
     { id: "sch", x: 90, y: 150, label: "Scheduler" },
@@ -42,7 +42,7 @@ BK.sim({
           detail: "Khoảng đọc giờ là 06:00 ngày 06/12 tới 06:00 ngày 07/12: trong ví dụ này thiếu 200 đơn đầu ngày 06/12 và lẫn 150 đơn của ngày 07/12 (1.000 − 200 + 150 = 950). Cùng một run mà dữ liệu đầu vào đã khác lần trước.",
         },
         {
-          note: "Task lại `INSERT` thêm 950 dòng vào phân vùng 06/12.",
+          note: "Task lại `INSERT` thêm 950 dòng vào partition 06/12.",
           msgs: [["task", "tbl", "INSERT 950 dòng", "err"]],
           set: { task: "SUCCESS", tbl: "dt=06/12: 1.550 dòng" },
           bad: ["tbl"],
@@ -58,7 +58,7 @@ BK.sim({
       ],
     },
     {
-      name: "Khoảng của run + ghi đè phân vùng",
+      name: "Khoảng của run + ghi đè partition",
       steps: [
         {
           note: "Scheduler tạo run cho khoảng **[06/12, 07/12)** sau khi khoảng đó đóng.",
@@ -71,14 +71,14 @@ BK.sim({
           msgs: [["task", "src", "ts trong [06/12, 07/12)"], ["src", "task", "1.000 đơn", "ok"]],
           set: { task: "đọc 1.000 dòng" },
           good: ["task"],
-          detail: "Airflow khuyên đọc và ghi trong một phân vùng cụ thể, lấy `data_interval_start` làm khoá phân vùng (https://airflow.apache.org/docs/apache-airflow/stable/best-practices.html). Đầu vào giờ chỉ phụ thuộc run, không phụ thuộc đồng hồ.",
+          detail: "Airflow khuyên đọc và ghi trong một partition cụ thể, lấy `data_interval_start` làm key của partition (https://airflow.apache.org/docs/apache-airflow/stable/best-practices.html). Đầu vào giờ chỉ phụ thuộc run, không phụ thuộc đồng hồ.",
         },
         {
-          note: "Task `INSERT OVERWRITE` phân vùng `dt=06/12` thì worker chết trước khi commit.",
+          note: "Task `INSERT OVERWRITE` partition `dt=06/12` thì worker chết trước khi commit.",
           msgs: [["task", "tbl", "OVERWRITE dt=06/12", "warn"]],
           set: { task: "FAILED", tbl: "snapshot cũ · 0 dòng" },
           bad: ["task"],
-          detail: "Bảng Iceberg chỉ đổi khi commit thay con trỏ tới file metadata bằng một thao tác nguyên tử; reader luôn đọc một snapshot nhất quán (https://iceberg.apache.org/docs/latest/reliability/). Commit chưa xảy ra nên người đọc vẫn thấy snapshot cũ, không thấy nửa phân vùng.",
+          detail: "Bảng Iceberg chỉ đổi khi commit thay con trỏ tới file metadata bằng một thao tác nguyên tử; reader luôn đọc một snapshot nhất quán (https://iceberg.apache.org/docs/latest/reliability/). Commit chưa xảy ra nên người đọc vẫn thấy snapshot cũ, không thấy nửa partition.",
         },
         {
           note: "Retry lúc 06:00 đọc lại đúng khoảng [06/12, 07/12) và nhận cùng 1.000 đơn.",
@@ -88,19 +88,19 @@ BK.sim({
           detail: "Giờ chạy khác nhưng khoảng dữ liệu của run giữ nguyên, nên đầu vào giống hệt lần 1. Đây là điều kiện để retry cho cùng kết quả.",
         },
         {
-          note: "Overwrite commit nguyên tử: phân vùng 06/12 được **thay hẳn** bằng 1.000 dòng.",
+          note: "Overwrite commit nguyên tử: partition 06/12 được **thay hẳn** bằng 1.000 dòng.",
           msgs: [["task", "tbl", "OVERWRITE dt=06/12", "ok"]],
           set: { task: "SUCCESS", tbl: "dt=06/12: 1.000 dòng" },
           good: ["tbl"],
-          detail: "Với dynamic overwrite, phân vùng nào có dòng trong kết quả `SELECT` thì bị thay thế, và overwrite trên bảng Iceberg là thao tác nguyên tử (https://iceberg.apache.org/docs/latest/spark-writes/). Mỗi lần ghi tạo một snapshot mới, các phân vùng khác giữ nguyên.",
+          detail: "Với dynamic overwrite, partition nào có dòng trong kết quả `SELECT` thì bị thay thế, và overwrite trên bảng Iceberg là thao tác nguyên tử (https://iceberg.apache.org/docs/latest/spark-writes/). Mỗi lần ghi tạo một snapshot mới, các partition khác giữ nguyên.",
         },
         {
-          note: "Backfill 04/12 tới 06/12: mỗi run ghi đè phân vùng của mình, 06/12 vẫn **1.000 dòng**.",
-          msgs: [["sch", "task", "backfill"], ["task", "tbl", "OVERWRITE 3 phân vùng", "ok"]],
+          note: "Backfill 04/12 tới 06/12: mỗi run ghi đè partition của mình, 06/12 vẫn **1.000 dòng**.",
+          msgs: [["sch", "task", "backfill"], ["task", "tbl", "OVERWRITE 3 partition", "ok"]],
           set: { sch: "backfill 04–06/12", tbl: "dt=06/12: 1.000 dòng" },
           good: ["tbl"],
-          detail: "Backfill chạy lại Dag cho mọi khoảng trong dải ngày đã chọn (https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/dag-run.html). Vì mỗi run đọc đúng khoảng của nó và thay đúng phân vùng của nó, chạy lại bao nhiêu lần số dòng cũng không đổi.",
-          lesson: "Đọc theo khoảng của run và ghi đè đúng phân vùng bằng commit nguyên tử thì retry hay backfill đều cho cùng kết quả, không có dòng trùng.",
+          detail: "Backfill chạy lại Dag cho mọi khoảng trong dải ngày đã chọn (https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/dag-run.html). Vì mỗi run đọc đúng khoảng của nó và thay đúng partition của nó, chạy lại bao nhiêu lần số dòng cũng không đổi.",
+          lesson: "Đọc theo khoảng của run và ghi đè đúng partition bằng commit nguyên tử thì retry hay backfill đều cho cùng kết quả, không có dòng trùng.",
         },
       ],
     },

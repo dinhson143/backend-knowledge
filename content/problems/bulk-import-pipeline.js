@@ -167,7 +167,7 @@ BK.problem({
       great: "Trạng thái theo lô trong DB, visibility timeout giao lại lô chưa xong.",
       why: {
         bad: "Crash ở dòng 490.000 thì phải ghi lại gần như cả file 500.000 dòng, tốn gấp đôi thời gian và tải DB. Nếu ghi không idempotent, lần chạy lại còn sinh dòng trùng.",
-        good: "Checkpoint nằm ngoài tiến trình nên crash chỉ làm lại đoạn sau checkpoint cuối, nhưng đoạn đó vẫn cần ghi idempotent. Điểm yếu là một worker tuần tự: 500 lô × 2 s mất khoảng 17 phút, so với 100 s khi 10 worker chạy song song.",
+        good: "Checkpoint nằm ngoài process nên crash chỉ làm lại đoạn sau checkpoint cuối, nhưng đoạn đó vẫn cần ghi idempotent. Điểm yếu là một worker tuần tự: 500 lô × 2 s mất khoảng 17 phút, so với 100 s khi 10 worker chạy song song.",
         great: "Splitter ghi bảng Batch rồi mỗi lô là một message; message chưa xoá sẽ hiện lại khi hết visibility timeout (https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html). Timeout phải dài hơn lô chậm nhất, nếu không lô bị giao cho worker thứ hai khi worker đầu vẫn đang chạy. Lô có thể lâu bất thường thì worker gia hạn định kỳ bằng `ChangeMessageVisibility` (heartbeat).",
       },
     },

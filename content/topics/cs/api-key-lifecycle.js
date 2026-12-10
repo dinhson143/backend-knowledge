@@ -52,7 +52,7 @@ BK.topic({
         },
         {
           t: "**Lưu hash, không lưu bản rõ** — DB chỉ giữ SHA-256 của key và vài ký tự đầu để hiển thị.",
-          why: "NIST SP 800-63B-4 §3.1.2.2 yêu cầu look-up secret lưu dạng hash bằng hàm băm được duyệt; chỉ secret ngắn hơn 112 bit mới phải salt và dùng password hashing (https://pages.nist.gov/800-63-4/sp800-63b.html). Key ngẫu nhiên 32 byte vượt xa mức đó, nên áp lý luận này cho API key là suy luận của bài, không phải câu chữ của NIST.",
+          why: "NIST SP 800-63B-4 §3.1.2.2 yêu cầu look-up secret lưu dạng hash bằng hàm hash được duyệt; chỉ secret ngắn hơn 112 bit mới phải salt và dùng password hashing (https://pages.nist.gov/800-63-4/sp800-63b.html). Key ngẫu nhiên 32 byte vượt xa mức đó, nên áp lý luận này cho API key là suy luận của bài, không phải câu chữ của NIST.",
         },
         {
           t: "**Xác thực mỗi request** — kiểm prefix và checksum, hash key rồi tra theo hash.",
@@ -161,7 +161,7 @@ BK.topic({
     },
   ],
   cards: [
-    ["Vì sao API key hash bằng SHA-256 mà mật khẩu phải dùng Argon2id?", "Key ngẫu nhiên đủ dài nên không dò được; mật khẩu do người chọn, entropy thấp, cần hàm băm chậm."],
+    ["Vì sao API key hash bằng SHA-256 mà mật khẩu phải dùng Argon2id?", "Key ngẫu nhiên đủ dài nên không dò được; mật khẩu do người chọn, entropy thấp, cần hàm hash chậm."],
     ["Prefix và checksum giúp gì?", "Prefix cho scanner nhận ra loại key; checksum loại chuỗi giả ngay mà không cần tra DB."],
     ["Xoay key không làm rớt request thế nào?", "Cấp key mới chạy song song, chuyển client, chờ key cũ hết lưu lượng, deactivate rồi mới xoá."],
   ],

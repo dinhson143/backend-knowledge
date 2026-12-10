@@ -11,13 +11,13 @@ BK.topic({
   },
   story: {
     problem: "Job tổng hợp doanh thu hôm qua chạy lỗi, bạn chạy lại và bảng có hai dòng cho mỗi đơn.",
-    idea: "Mỗi lần chạy ghi đè đúng phân vùng của khoảng thời gian của nó, thay vì chèn thêm.",
-    tradeoff: "Phải thiết kế phân vùng và khoá ghi đè từ đầu; lưu trữ dạng cột cần công cụ đọc hiểu định dạng.",
+    idea: "Mỗi lần chạy ghi đè đúng partition của khoảng thời gian của nó, thay vì chèn thêm.",
+    tradeoff: "Phải thiết kế partition và key ghi đè từ đầu; lưu trữ dạng cột cần công cụ đọc hiểu định dạng.",
   },
   diagrams: [
     {
       src: "content/svg/data-pipelines-idempotent-run.svg",
-      caption: "Một lần chạy daily trong Airflow: run phụ trách một khoảng dữ liệu đã đóng, task chỉ đọc trong khoảng đó và ghi đè đúng phân vùng, nên chạy lại hay backfill không nhân đôi dòng.",
+      caption: "Một lần chạy daily trong Airflow: run phụ trách một khoảng dữ liệu đã đóng, task chỉ đọc trong khoảng đó và ghi đè đúng partition, nên chạy lại hay backfill không nhân đôi dòng.",
       source: "https://airflow.apache.org/docs/apache-airflow/stable/best-practices.html",
     },
   ],
@@ -62,8 +62,8 @@ BK.topic({
           why: "Lọc theo khoảng của run thì chạy lại bao nhiêu lần cũng đọc cùng tập dữ liệu. Dùng `datetime.now()` thì mỗi lần chạy lại ra kết quả khác; Airflow khuyên không bao giờ đọc \"dữ liệu mới nhất\" trong task (https://airflow.apache.org/docs/apache-airflow/stable/best-practices.html).",
         },
         {
-          t: "**Load ghi đè đúng phân vùng** của khoảng, như một giao dịch.",
-          why: "Airflow khuyên coi task như giao dịch database: UPSERT hoặc ghi đè phân vùng thay vì INSERT thêm, lấy `data_interval_start` làm khoá (https://airflow.apache.org/docs/apache-airflow/stable/best-practices.html). Iceberg commit theo snapshot nên reader không thấy phân vùng ghi dở (https://iceberg.apache.org/).",
+          t: "**Load ghi đè đúng partition** của khoảng, như một giao dịch.",
+          why: "Airflow khuyên coi task như giao dịch database: UPSERT hoặc ghi đè partition thay vì INSERT thêm, lấy `data_interval_start` làm khoá (https://airflow.apache.org/docs/apache-airflow/stable/best-practices.html). Iceberg commit theo snapshot nên reader không thấy partition ghi dở (https://iceberg.apache.org/).",
         },
         {
           t: "**Retry hay backfill** chạy lại cùng khoảng và cho cùng kết quả.",
@@ -107,7 +107,7 @@ BK.topic({
     "Xong phần chạy lại, nói tiếp cách chặn dữ liệu hỏng giữa các bước: check schema, freshness, volume. Xem Data Quality & Data Contract.",
   ],
   cards: [
-    ["Chạy lại pipeline hôm qua mà không nhân đôi dữ liệu?", "Task idempotent: ghi đè đúng phân vùng của khoảng (hoặc UPSERT), khoá theo `data_interval_start`."],
+    ["Chạy lại pipeline hôm qua mà không nhân đôi dữ liệu?", "Task idempotent: ghi đè đúng partition của khoảng (hoặc UPSERT), khoá theo `data_interval_start`."],
     ["Vì sao Parquet đọc nhanh hơn định dạng theo dòng?", "Mỗi cột là một column chunk có nén riêng; metadata chỉ vị trí nên chỉ đọc các cột cần."],
     ["Vì sao không truyền dataframe lớn qua XCom?", "XCom lưu ở metadata database và chỉ dành cho thông điệp nhỏ. Ghi dữ liệu ra kho ngoài, chỉ truyền đường dẫn."],
   ],

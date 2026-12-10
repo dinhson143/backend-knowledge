@@ -26,7 +26,7 @@ BK.topic({
     rows: [
       {
         cells: ["Đơn vị song song", "Partition của topic.", "Shard của stream.", "Partition; partitioned topic là N topic nội bộ."],
-        why: "Pulsar cài partitioned topic thành N topic nội bộ, N là số partition, và nhiều broker cùng phục vụ (https://pulsar.apache.org/docs/next/concepts-messaging/). Kinesis băm partition key bằng MD5 thành số 128 bit rồi gán vào shard theo dải hash key (https://docs.aws.amazon.com/streams/latest/dev/key-concepts.html).",
+        why: "Pulsar cài partitioned topic thành N topic nội bộ, N là số partition, và nhiều broker cùng phục vụ (https://pulsar.apache.org/docs/next/concepts-messaging/). Kinesis hash partition key bằng MD5 thành số 128 bit rồi gán vào shard theo dải hash key (https://docs.aws.amazon.com/streams/latest/dev/key-concepts.html).",
       },
       {
         cells: ["Nơi lưu", "Log segment trên đĩa broker, replicate sang follower.", "AWS quản lý, bạn không thấy server.", "Bookie của BookKeeper; broker không giữ dữ liệu."],

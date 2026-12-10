@@ -85,7 +85,7 @@ BK.sim({
           msgs: [["evil", "as", "POST /token · X · V?"], ["as", "evil", "400 invalid_grant", "ok"]],
           set: { evil: "code X vô dụng" },
           good: ["as"],
-          detail: "Server băm SHA-256 verifier nhận được, mã hoá base64url rồi so với C đã lưu; không khớp thì trả lỗi `invalid_grant` (RFC 7636 §4.6, https://www.rfc-editor.org/rfc/rfc7636#section-4.6). V có tối thiểu 43 ký tự ngẫu nhiên nên đoán trúng là không thực tế.",
+          detail: "Server hash verifier nhận được bằng SHA-256, mã hoá base64url rồi so với C đã lưu; không khớp thì trả lỗi `invalid_grant` (RFC 7636 §4.6, https://www.rfc-editor.org/rfc/rfc7636#section-4.6). V có tối thiểu 43 ký tự ngẫu nhiên nên đoán trúng là không thực tế.",
         },
         {
           note: "App thật gửi code X kèm **verifier V**; SHA-256(V) khớp C nên server cấp token.",

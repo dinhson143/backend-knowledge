@@ -25,7 +25,7 @@ BK.problem({
     },
     {
       t: "Không lộ PII trong telemetry",
-      why: "Log và trace thường được nhiều người đọc và giữ lâu. Định danh cá nhân phải bị loại hoặc băm có khóa trước khi rời app.",
+      why: "Log và trace thường được nhiều người đọc và giữ lâu. Định danh cá nhân phải bị loại hoặc hash có khóa (keyed hash) trước khi rời app.",
     },
   ],
   capacity: "Giả định 60 service, mỗi service 8 pod, 100 request/s/pod ở peak, mỗi request 1 dòng log ~500 B. Log: 60×8×100×500 B ≈ 24 MB/s ≈ 2 TB/ngày nếu giữ hết. Trace giữ ~5% sau tail sampling (cộng mọi lỗi và request chậm). Metric: 60 service × 40 route × 12 bucket × 8 pod ≈ 230k series, còn nếu thêm label tenant 500 giá trị thì ≈ 115 triệu series. Đây là cách tính minh hoạ, không phải số đo thật.",
@@ -210,7 +210,7 @@ BK.problem({
       points: [
         {
           t: "Hợp đồng log: tập field cố định, omit field không biết, cấm PII và secret.",
-          why: "Cùng một schema cho mọi ngôn ngữ nên query chéo service không phải dịch field. Định danh thiết bị hay người dùng cần băm có khóa trước khi vào log để vẫn tương quan được mà không lộ giá trị thật.",
+          why: "Cùng một schema cho mọi ngôn ngữ nên query chéo service không phải dịch field. Định danh thiết bị hay người dùng cần hash có khóa trước khi vào log để vẫn tương quan được mà không lộ giá trị thật.",
         },
         {
           t: "Alert theo SLO bằng burn rate nhiều cửa sổ, kèm đường dẫn tới runbook.",

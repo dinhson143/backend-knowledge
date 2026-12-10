@@ -147,7 +147,7 @@ BK.topic({
         },
         {
           t: "**Component stateful cần routing** — tail sampling, span metrics phải nhận đủ dữ liệu của một khoá.",
-          why: "Thêm replica tuỳ tiện cho kết quả sai; đặt tầng load-balancing exporter phía trước, băm theo trace id hoặc tên service (https://opentelemetry.io/docs/collector/scaling/, https://opentelemetry.io/docs/collector/deploy/gateway/).",
+          why: "Thêm replica tuỳ tiện cho kết quả sai; đặt tầng load-balancing exporter phía trước, hash theo trace id hoặc tên service (https://opentelemetry.io/docs/collector/scaling/, https://opentelemetry.io/docs/collector/deploy/gateway/).",
         },
         {
           t: "**Scraper thì chia target**, tự chia hoặc dùng Target Allocator của OpenTelemetry Operator.",
@@ -175,7 +175,7 @@ BK.topic({
     ],
     [
       "Vì sao tail sampling không scale bằng cách thêm replica sau load balancer thường?",
-      "Mỗi replica chỉ thấy một phần span của trace nên quyết định sai; cần tầng load-balancing exporter băm theo trace id.",
+      "Mỗi replica chỉ thấy một phần span của trace nên quyết định sai; cần tầng load-balancing exporter hash theo trace id.",
     ],
   ],
 });

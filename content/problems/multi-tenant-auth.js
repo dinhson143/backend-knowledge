@@ -200,7 +200,7 @@ BK.problem({
       great: "Workflow bền vững: bước idempotent, lưu tiến độ, bù trừ, ghi registry cuối.",
       why: {
         bad: "Crash giữa chừng để lại pool và client mồ côi mà registry không biết. Gọi lại thì tạo bản trùng hoặc lỗi tên đã tồn tại.",
-        good: "Retry vô hại với bước idempotent, nhưng không phục hồi khi tiến trình chết, và không dọn khi một bước thất bại hẳn.",
+        good: "Retry vô hại với bước idempotent, nhưng không phục hồi khi process chết, và không dọn khi một bước thất bại hẳn.",
         great: "Bước thất bại hẳn thì saga chạy các bước bù để hoàn tác những bước đã xong (https://learn.microsoft.com/en-us/azure/architecture/patterns/saga). Tên tài nguyên suy từ tenant id nên chạy lại tìm thấy bản cũ, và ghi registry cuối để tenant không bao giờ nửa vời. Xem Durable Execution.",
       },
     },

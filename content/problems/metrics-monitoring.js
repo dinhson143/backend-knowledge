@@ -45,7 +45,7 @@ BK.problem({
     "Ruler → Alertmanager: POST /api/v2/alerts [{ labels, annotations, startsAt, endsAt }]",
   ],
   hldWhy: [
-    "**Distributor** kiểm label và trần tốc độ ghi theo tenant rồi băm label để chọn ingester, nên một host xấu không làm chết cả cụm.",
+    "**Distributor** kiểm label và trần tốc độ ghi theo tenant rồi hash label để chọn ingester, nên một host xấu không làm chết cả cụm.",
     "**Ingester** giữ khối đang ghi trong RAM kèm WAL, mỗi 2 giờ cắt thành block nén đẩy lên object storage.",
     "**Compactor** gộp block nhỏ và tạo bản hạ độ phân giải, để query dài không phải đọc mẫu thô.",
     "**Query frontend** chia query dài theo ngày, chạy song song và cache kết quả cho dashboard refresh lặp lại.",
@@ -59,7 +59,7 @@ BK.problem({
     context: "Đường ghi, đường đọc dashboard và đường alert dùng chung dữ liệu nhưng tách tải. Để ý ô Ruler đổi từ pending sang firing chỉ sau khi điều kiện đúng đủ thời gian `for`.",
     nodes: [
       { id: "agent", x: 80, y: 70, label: "Agent / host", s: "scrape · WAL" },
-      { id: "dist", x: 270, y: 70, label: "Distributor", s: "kiểm · 429 · băm" },
+      { id: "dist", x: 270, y: 70, label: "Distributor", s: "kiểm · 429 · hash" },
       { id: "ing", x: 470, y: 70, label: "Ingester ×N", s: "RAM + WAL" },
       { id: "obj", x: 670, y: 70, label: "Object storage", s: "block 2 giờ" },
       { id: "dash", x: 80, y: 200, label: "Dashboard" },
@@ -91,7 +91,7 @@ BK.problem({
             detail: "Mẫu của cùng series phải gửi theo thứ tự thời gian; series khác nhau gửi song song được (https://prometheus.io/docs/specs/prw/remote_write_spec/). Agent đọc lại từ WAL nên mạng đứt ngắn, trong thời gian WAL còn giữ, không làm mất mẫu.",
           },
           {
-            note: "Distributor kiểm label và **tốc độ ghi của tenant**, rồi băm label để chọn 3 ingester.",
+            note: "Distributor kiểm label và **tốc độ ghi của tenant**, rồi hash label để chọn 3 ingester.",
             msgs: [
               ["dist", "ing", "series → 3 replica"],
               ["ing", "dist", "2/3 ack", "ok"],
@@ -242,7 +242,7 @@ BK.problem({
       angle: "Một node không đủ RAM cho 50 triệu series, nên phải shard series và tách tải đọc khỏi tải ghi.",
       points: [
         {
-          t: "Agent remote write tới distributor; distributor băm label để chia series cho ingester.",
+          t: "Agent remote write tới distributor; distributor hash label để chia series cho ingester.",
           why: "Mọi mẫu của một series về cùng nhóm ingester nên nén liền nhau. Xem Consistent Hashing.",
         },
         {

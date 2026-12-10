@@ -116,7 +116,7 @@ BK.topic({
         },
         {
           t: "**Đổi Secret không tự tạo rollout**: Deployment chỉ rollout khi pod template đổi.",
-          why: "Helm làm được bằng annotation chứa `sha256sum` của template config: config đổi thì annotation đổi, pod template đổi theo (https://helm.sh/docs/howto/charts_tips_and_tricks/). Annotation chỉ băm nội dung Helm render, nên giá trị ESO cập nhật sau đó không làm nó đổi.",
+          why: "Helm làm được bằng annotation chứa `sha256sum` của template config: config đổi thì annotation đổi, pod template đổi theo (https://helm.sh/docs/howto/charts_tips_and_tricks/). Annotation chỉ hash nội dung Helm render, nên giá trị ESO cập nhật sau đó không làm nó đổi.",
         },
         {
           t: "**Secret `immutable: true`** chặn sửa nhầm và giảm tải API server; đổi giá trị thì tạo Secret tên mới.",

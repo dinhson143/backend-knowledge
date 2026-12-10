@@ -138,7 +138,7 @@ BK.topic({
     },
     {
       t: "**Key không chứa PII** — key Kafka và aggregate id nằm dạng rõ để partition và tra cứu.",
-      why: "PII là dữ liệu định danh cá nhân như email, số điện thoại. Partitioner băm key và compaction gom bản ghi theo key, nên key phải ổn định và thường nằm dạng rõ. Email trong key vì thế không shred được; dùng id nội bộ không mang nghĩa.",
+      why: "PII là dữ liệu định danh cá nhân như email, số điện thoại. Partitioner hash key và compaction gom bản ghi theo key, nên key phải ổn định và thường nằm dạng rõ. Email trong key vì thế không shred được; dùng id nội bộ không mang nghĩa.",
     },
     {
       t: "**Kafka không xoá từng record** — `deleteRecords` chỉ xoá mọi record trước một offset của partition.",

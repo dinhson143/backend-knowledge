@@ -71,7 +71,7 @@ BK.topic({
   tips: [
     {
       t: "Scope của chuyện phải khớp cấp bạn ứng tuyển. Xem Tín hiệu senior.",
-      why: "Theo Tech Interview Handbook, chuyện mơ hồ ở senior cần đồng thuận của stakeholder trong team hoặc tổ chức, thường từ ba người; ở staff thường từ hai team.",
+      why: "Theo Tech Interview Handbook, chuyện mơ hồ ở senior cần sự thống nhất của stakeholder trong team hoặc tổ chức, thường từ ba người; ở staff thường từ hai team.",
     },
     {
       t: "Kết chuyện bằng điều người khác dùng lại được: tài liệu, quy trình, kế hoạch mẫu.",

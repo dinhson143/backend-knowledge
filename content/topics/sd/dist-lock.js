@@ -40,10 +40,10 @@ BK.topic({
     },
     {
       t: "+ **Nguồn token phải tăng nghiêm ngặt** — ZooKeeper dùng `zxid` hoặc version của znode; etcd dùng revision của key.",
-      why: "Token phải do chính dịch vụ cấp lock sinh ra, nên cần một hệ đồng thuận. Value ngẫu nhiên của Redlock không tăng dần. Bộ đếm trên một node Redis mất khi node đó hỏng, còn bộ đếm trên nhiều node có thể lệch nhau (https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html).",
+      why: "Token phải do chính dịch vụ cấp lock sinh ra, nên cần một hệ consensus. Value ngẫu nhiên của Redlock không tăng dần. Bộ đếm trên một node Redis mất khi node đó hỏng, còn bộ đếm trên nhiều node có thể lệch nhau (https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html).",
     },
     {
-      t: "+ **Lock hiệu quả hay đúng đắn** — tránh làm trùng việc thì một node Redis là đủ; bảo vệ dữ liệu thì cần fencing hoặc đồng thuận.",
+      t: "+ **Lock hiệu quả hay đúng đắn** — tránh làm trùng việc thì một node Redis là đủ; bảo vệ dữ liệu thì cần fencing hoặc consensus.",
       why: "Ví dụ lock hiệu quả: 2 worker cùng xử lý một `job_id`; lock đúng đắn: giữ ghế khi checkout. Lock hiệu quả thỉnh thoảng hỏng chỉ tốn thêm chút việc, như gửi trùng một email. Lock đúng đắn hỏng thì dữ liệu hỏng (https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html).",
     },
     {
@@ -62,7 +62,7 @@ BK.topic({
     ],
     [
       "Lấy fencing token từ đâu?",
-      "Từ dịch vụ lock có đồng thuận: `zxid` hoặc version znode của ZooKeeper, revision của etcd. Redlock không sinh được token tăng dần.",
+      "Từ dịch vụ lock có consensus: `zxid` hoặc version znode của ZooKeeper, revision của etcd. Redlock không sinh được token tăng dần.",
     ],
   ],
 });

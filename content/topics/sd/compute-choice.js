@@ -66,7 +66,7 @@ BK.topic({
         },
         {
           t: "**Còn lại chọn container** — service chạy liên tục, cần image tự build.",
-          why: "Container giữ được tiến trình lâu và kết nối pool, không phải vá OS khi chạy trên Fargate. Xem Container là gì?.",
+          why: "Container giữ được process chạy lâu và kết nối pool, không phải vá OS khi chạy trên Fargate. Xem Container là gì?.",
         },
       ],
     },

@@ -10,7 +10,7 @@ BK.topic({
     why: "Tách bước thì bước chậm thêm instance mà không kéo cả luồng. Đổi lại phải tự lo kết quả trung gian, retry trùng và thứ tự.",
   },
   story: {
-    problem: "Ảnh tải lên phải kiểm duyệt, resize, đóng watermark, publish; gộp một tiến trình thì bước resize nặng kéo chậm mọi bước.",
+    problem: "Ảnh tải lên phải kiểm duyệt, resize, đóng watermark, publish; gộp chung một process thì bước resize nặng kéo chậm mọi bước.",
     idea: "Mỗi bước là một filter đọc queue vào, ghi queue ra; message chỉ mang tham chiếu tới ảnh trong blob store.",
     tradeoff: "Thêm queue, thêm deploy, và mỗi bước phải chịu được message trùng hoặc đến sai thứ tự.",
   },

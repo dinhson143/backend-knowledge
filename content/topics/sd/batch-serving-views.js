@@ -83,7 +83,7 @@ BK.topic({
       points: [
         {
           t: "**Gom dữ liệu một query** — partition theo URL, sắp theo giờ, để một query chỉ chạm một máy và quét liền mạch.",
-          why: "Nếu key là cặp `[URL, giờ]` băm ra nhiều server, query một khoảng giờ phải hỏi nhiều máy và latency bằng máy chậm nhất (xem Tail Latency & Hedged Request). Trên ổ cứng quay, mỗi key lẻ còn tốn một lần seek, nên số query mỗi giây bị chặn bởi tổng số seek của cụm. Đặt liền nhau thì một lần seek rồi đọc tuần tự.",
+          why: "Nếu key là cặp `[URL, giờ]` được hash rải ra nhiều server, query một khoảng giờ phải hỏi nhiều máy và latency bằng máy chậm nhất (xem Tail Latency & Hedged Request). Trên ổ cứng quay, mỗi key lẻ còn tốn một lần seek, nên số query mỗi giây bị chặn bởi tổng số seek của cụm. Đặt liền nhau thì một lần seek rồi đọc tuần tự.",
         },
         {
           t: "**Denormalize thoải mái trong view** — dữ liệu gốc giữ chuẩn hoá; view được join và tổng hợp sẵn cho đúng query.",

@@ -6,7 +6,7 @@ BK.topic({
   goal: "Tìm số thiếu hoặc trùng trong mảng giá trị 1..n với O(1) bộ nhớ phụ",
   needs: ["dsa-arrays-hashing", "dsa-two-pointers"],
   tldr: {
-    t: "Giá trị nằm trong 1..n thì **index chính là bảng băm**: đổi chỗ để `nums[v-1] = v` (cyclic sort) hoặc đổi dấu `nums[v-1]` để đánh dấu đã gặp.",
+    t: "Giá trị nằm trong 1..n thì **index chính là hash table**: đổi chỗ để `nums[v-1] = v` (cyclic sort) hoặc đổi dấu `nums[v-1]` để đánh dấu đã gặp.",
     why: "Set đã gặp tốn O(n) bộ nhớ, còn đề 41 đòi O(n) thời gian và O(1) bộ nhớ phụ (https://leetcode.com/problems/first-missing-positive/). Mỗi lần swap đặt một giá trị vào đúng chỗ cố định của nó, nên tổng số swap không quá n; đây là suy luận, code bên dưới kiểm bằng brute force.",
   },
   story: {

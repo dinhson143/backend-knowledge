@@ -195,7 +195,7 @@ BK.topic({
         },
         {
           t: "**Cách chặn** — tước quyền ghi của leader cũ, hoặc chỉ cho leader được đa số node công nhận ghi.",
-          why: "Tước quyền có thể là rút IP hoặc fencing token: số do dịch vụ đồng thuận tăng mỗi lần cấp quyền. Storage nhớ số lớn nhất đã thấy và từ chối ghi mang số nhỏ hơn (https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html). Cách đa số đúng vì hai phía của một network partition không thể cùng có đa số. Xem Distributed Lock.",
+          why: "Tước quyền có thể là rút IP hoặc fencing token: số do dịch vụ consensus tăng mỗi lần cấp quyền. Storage nhớ số lớn nhất đã thấy và từ chối ghi mang số nhỏ hơn (https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html). Cách đa số đúng vì hai phía của một network partition không thể cùng có đa số. Xem Distributed Lock.",
         },
       ],
     },
@@ -206,7 +206,7 @@ BK.topic({
       points: [
         {
           t: "**Primary gia hạn leader key** — mỗi vòng lặp, primary cập nhật leader key trong DCS để giữ quyền ghi.",
-          why: "DCS (distributed configuration store) là kho cấu hình dùng đồng thuận như etcd, Consul, ZooKeeper hoặc Kubernetes, chạy 3 hoặc 5 node để tự chịu lỗi. Mặc định vòng lặp chạy mỗi 10 giây (`loop_wait`) và key sống 30 giây (`ttl`) (https://patroni.readthedocs.io/en/latest/dynamic_configuration.html).",
+          why: "DCS (distributed configuration store) là kho cấu hình dùng consensus như etcd, Consul, ZooKeeper hoặc Kubernetes, chạy 3 hoặc 5 node để tự chịu lỗi. Mặc định vòng lặp chạy mỗi 10 giây (`loop_wait`) và key sống 30 giây (`ttl`) (https://patroni.readthedocs.io/en/latest/dynamic_configuration.html).",
         },
         {
           t: "**Gia hạn lỗi thì tự demote** — primary mất kết nối DCS tự chuyển Postgres về read-only trước khi key hết hạn.",
@@ -214,7 +214,7 @@ BK.topic({
         },
         {
           t: "**Key hết hạn sau `ttl`** — các replica khoẻ tranh nhau giành leader key trong DCS.",
-          why: "DCS chỉ cho một node tạo key thành công, nên đồng thuận của DCS thay cho việc các node Postgres tự bầu nhau. Replica trễ quá `maximum_lag_on_failover` byte bị loại để failover không làm mất quá nhiều commit (https://github.com/patroni/patroni/blob/master/docs/README.rst).",
+          why: "DCS chỉ cho một node tạo key thành công, nên consensus của DCS thay cho việc các node Postgres tự bầu nhau. Replica trễ quá `maximum_lag_on_failover` byte bị loại để failover không làm mất quá nhiều commit (https://github.com/patroni/patroni/blob/master/docs/README.rst).",
         },
         {
           t: "**Node giành được key promote** — replica đó thành primary, các replica còn lại chuyển sang replicate từ nó.",

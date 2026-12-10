@@ -309,7 +309,7 @@ BK.problem({
         },
         {
           t: "Tách bảng lệnh hiện tại khỏi lịch sử và có chính sách giữ lịch sử.",
-          why: "Bảng hiện tại nhỏ nên đường nóng luôn nhanh; lịch sử lớn dần nên cần phân vùng hoặc chuyển sang kho rẻ hơn.",
+          why: "Bảng hiện tại nhỏ nên đường nóng luôn nhanh; lịch sử lớn dần nên cần partition bảng hoặc chuyển sang kho rẻ hơn.",
         },
       ],
     },

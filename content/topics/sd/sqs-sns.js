@@ -62,7 +62,7 @@ BK.topic({
         rows: [
           {
             cells: ["Giao message", "At-least-once; có thể trùng.", "Không tạo bản trùng trong cửa sổ dedup 5 phút."],
-            why: "FIFO dedup theo `MessageDeduplicationId`, hoặc bật content-based deduplication để SQS băm SHA-256 phần body (không tính attribute) (https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/FIFO-queues-exactly-once-processing.html). Producer retry cùng ID trong 5 phút thì không sinh bản trùng.",
+            why: "FIFO dedup theo `MessageDeduplicationId`, hoặc bật content-based deduplication để SQS tính hash SHA-256 của phần body (không tính attribute) (https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/FIFO-queues-exactly-once-processing.html). Producer retry cùng ID trong 5 phút thì không sinh bản trùng.",
           },
           {
             cells: ["Thứ tự", "Best-effort; có thể lệch.", "Đúng thứ tự trong từng `MessageGroupId`."],

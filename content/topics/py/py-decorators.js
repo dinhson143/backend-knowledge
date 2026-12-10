@@ -114,7 +114,7 @@ BK.topic({
           },
           {
             cells: ["Tham số phải hashable", "`f([1])` với `@cache` → `TypeError: unhashable type: 'list'`", "Cache là dict, key từ tham số"],
-            why: "Key của cache được băm từ tham số nên list, dict, set không dùng được. Truyền tuple thay list, frozenset thay set; nếu không thì `TypeError` ngay lần gọi đầu (https://docs.python.org/3/library/functools.html).",
+            why: "Key của cache được hash từ tham số nên list, dict, set không dùng được. Truyền tuple thay list, frozenset thay set; nếu không thì `TypeError` ngay lần gọi đầu (https://docs.python.org/3/library/functools.html).",
           },
           {
             cells: ["**`lru_cache` trên method giữ instance sống**", "`s.get(1)`, `del s`, `gc.collect()`: `s` sống tới `Svc.get.cache_clear()`", "`self` nằm trong key"],

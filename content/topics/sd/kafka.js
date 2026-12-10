@@ -58,7 +58,7 @@ BK.topic({
               "Bên ghi message, mỗi message gồm key và value.",
               "Cùng key thì cùng partition, theo công thức `hash(key) % N`.",
             ],
-            why: "Partitioner mặc định băm key bằng murmur2 rồi chia lấy dư cho N. Hệ quả khi đổi N: xem mục câu hỏi sâu \"Đổi số partition\".",
+            why: "Partitioner mặc định hash key bằng murmur2 rồi chia lấy dư cho N. Hệ quả khi đổi N: xem mục câu hỏi sâu \"Đổi số partition\".",
           },
           {
             cells: [

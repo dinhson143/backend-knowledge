@@ -225,7 +225,7 @@ BK.problem({
           t: "Giới hạn tốc độ click theo IP và theo ad ở Click Processor trước khi ghi Kafka.",
           why: "Click rác bị chặn trước Kafka thì không chiếm partition, không vào Flink và không phải đối soát lại. Rate limit chỉ chặn được kiểu bơm thô; bot rải nhiều IP vẫn cần luồng gắn cờ phía sau.",
         },
-        "IP và user agent là dữ liệu cá nhân: băm hoặc cắt bớt, và áp thời hạn lưu cho raw.",
+        "IP và user agent là dữ liệu cá nhân: hash hoặc cắt bớt, và áp thời hạn lưu cho raw.",
         "Cảnh báo khi độ trễ OLAP so với Kafka vượt ngưỡng hoặc số đối soát lệch quá tỉ lệ cho phép.",
       ],
     },
