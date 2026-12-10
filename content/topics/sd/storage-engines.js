@@ -62,6 +62,25 @@ BK.topic({
       t: "**Bitcask** (Riak) — log append-only kèm **hash index trong RAM** (keydir) trỏ mỗi key tới bản ghi mới nhất.",
       why: "Keydir là hash table lưu file, offset và kích thước của lần ghi gần nhất cho mỗi key, nên đọc một key tốn tối đa một lần seek đĩa (https://riak.com/assets/bitcask-intro.pdf). Ghi chỉ append vào một file đang mở; file đủ lớn thì đóng lại và không bao giờ sửa nữa; xoá là ghi tombstone. Merge gộp các file đã đóng, chỉ giữ bản mới nhất của mỗi key, và sinh hint file để lúc khởi động dựng lại keydir nhanh. Giới hạn: mọi key phải vừa RAM, và hash table không giữ thứ tự key nên query theo khoảng phải tra từng key. Vì vậy Bitcask hợp với tải ít key nhưng mỗi key bị cập nhật liên tục, như bộ đếm lượt xem.",
     },
+    {
+      t: "**Torn page** — crash giữa lúc ghi đè làm page nửa cũ nửa mới, và WAL ghi theo dòng không sửa được page đó.",
+      why: "PostgreSQL bật `full_page_writes` mặc định. Lần đầu một page bị sửa sau checkpoint (mốc mà mọi page sửa trước đó đã nằm trên đĩa), cả page được chép vào WAL, nên WAL phình to sau mỗi checkpoint (https://www.postgresql.org/docs/current/runtime-config-wal.html). InnoDB dùng doublewrite buffer: page được ghi vào một vùng riêng trước rồi mới ghi về đúng chỗ trong file dữ liệu. Nếu crash giữa chừng, lúc phục hồi InnoDB lấy bản còn nguyên từ vùng này (https://dev.mysql.com/doc/refman/8.4/en/innodb-doublewrite-buffer.html). LMDB chọn cách khác là copy-on-write: không bao giờ ghi đè page đang dùng mà ghi nội dung mới ra page khác, nên sau crash không cần bước phục hồi nào (https://raw.githubusercontent.com/LMDB/lmdb/mdb.master/libraries/liblmdb/lmdb.h).",
+    },
+  ],
+  sections: [
+    {
+      title: "Khi vận hành",
+      points: [
+        {
+          t: "**Compaction không theo kịp** — khi flush và compaction chạy chậm hơn tốc độ ghi, RocksDB làm chậm rồi chặn hẳn lệnh ghi (write stall).",
+          why: "Hai ngưỡng chính là số SST file ở L0 (`level0_slowdown_writes_trigger`, `level0_stop_writes_trigger`) và số byte đang chờ compaction (https://github.com/facebook/rocksdb/wiki/Write-Stalls). Nếu không chặn, space amplification (dung lượng đĩa bị chiếm so với dữ liệu thật) cứ tăng cho tới khi hết đĩa. Compaction còn tranh băng thông đĩa với lệnh đọc. RocksDB có rate limiter để giới hạn tốc độ ghi của flush và compaction, vì ghi flash vượt một ngưỡng làm latency đọc tăng vọt (https://github.com/facebook/rocksdb/wiki/Rate-Limiter). Vì thế p99 của DB dạng LSM hay vọt lên đúng lúc compaction chạy; xem thêm topic Tail Latency & Hedged Request.",
+        },
+        {
+          t: "**DB in-memory** — nhanh chủ yếu nhờ bỏ buffer pool, latch, khoá và page dành cho đĩa, không chỉ nhờ khỏi đọc đĩa.",
+          why: "Bài báo OLTP Through the Looking Glass chạy một DB truyền thống (Shore) với toàn bộ dữ liệu đã nằm sẵn trong RAM. Buffer manager quản lý vùng RAM giữ bản sao các page của đĩa; latch là khoá ngắn bảo vệ cấu trúc dữ liệu trong bộ nhớ. Phần lớn thời gian vẫn tốn cho buffer manager, log, latch, khoá và B-Tree; lần lượt bỏ các phần này thì DB nhanh lên khoảng 20 lần (https://www.cs.umd.edu/~abadi/papers/oltpperf-sigmod08.pdf). Nghĩa là DB thiết kế cho đĩa, dù có đủ RAM, vẫn chậm hơn DB thiết kế cho RAM. Độ bền vẫn cần đĩa: Redis chụp snapshot RDB hoặc ghi log AOF, rồi nạp lại lúc khởi động (https://redis.io/docs/latest/operate/oss_and_stack/management/persistence/); chi tiết xem topic Redis chuyên sâu.",
+        },
+      ],
+    },
   ],
   tips: [
     "Chọn engine theo tỷ lệ đọc/ghi và kiểu query, rồi nói amplification nào bạn chấp nhận trả.",

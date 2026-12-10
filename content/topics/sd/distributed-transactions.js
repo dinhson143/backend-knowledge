@@ -45,6 +45,10 @@ BK.topic({
           why: "Commit một mình có thể sai nếu bên khác vote NO; abort có thể sai nếu coordinator đã quyết commit.",
         },
         {
+          t: "**Vì sao không dùng 3PC** — three-phase commit (3PC) thêm một pha để participant không bị kẹt, nhưng chỉ đúng khi biết chính xác node nào đã chết.",
+          why: "Pha thêm nằm giữa vote và commit: mọi participant vào trạng thái \"prepare to commit\" trước khi ai commit. Bài gốc của Skeen (1981) đặt hai giả định: mạng không bao giờ hỏng, và node chết luôn bị phát hiện (https://web.eecs.umich.edu/~manosk/assets/papers/Ske81.pdf). Cụ thể, mạng nhận ra node chết (ví dụ bằng timeout) rồi báo tin cậy cho node còn sống. Trên mạng thật, độ trễ không có giới hạn trên, nên timeout không phân biệt được node đã chết với node chỉ đang chậm (xem topic Partial Failure & Failure Models). Vì vậy hệ thật không dùng 3PC mà nhân bản coordinator bằng consensus (Paxos, Raft), như Spanner ở mục bên dưới.",
+        },
+        {
           t: "**Chậm** — nhiều vòng message và nhiều lần ghi đĩa bắt buộc; lock giữ suốt hai pha chặn transaction khác.",
           why: "Latency của transaction bằng participant chậm nhất cộng hai round trip.",
         },
@@ -144,7 +148,7 @@ BK.topic({
   cards: [
     [
       "2PC bị kẹt khi nào?",
-      "Coordinator chết sau khi participant vote YES; participant không tự quyết được và giữ lock tới khi coordinator quay lại.",
+      "Coordinator chết sau khi participant vote YES: participant giữ lock chờ. 3PC cần biết chính xác node nào chết nên không dùng; hệ thật nhân bản coordinator bằng consensus.",
     ],
     [
       "Vì sao ít dùng XA giữa các service?",

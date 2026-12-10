@@ -123,6 +123,10 @@ BK.topic({
           why: "Hai node cùng tin mình đúng là hỏng ngay: hai leader, hai người giữ lock, hai user cùng tên.",
         },
         {
+          t: "**Có kênh thứ hai** — lưu ảnh vào file store rồi báo worker resize qua queue; worker có thể đọc trước khi replica có ảnh.",
+          why: "Web server chỉ gửi message sau khi ghi ảnh xong, nên worker tin chắc sẽ thấy ảnh. Nhưng nếu worker đọc trúng một replica còn chạy sau leader, nó nhận bản cũ hoặc không thấy ảnh nào. Kleppmann gọi đường báo tin kiểu này là backchannel. Database không biết client còn nói với nhau qua kênh nào, nên muốn linearizable thì nó phải trông như chỉ có một bản dữ liệu (https://martin.kleppmann.com/2015/05/11/please-stop-calling-databases-cp-or-ap.html). Cách tránh: worker đọc từ leader; hoặc message mang theo version của ảnh, và replica chưa có version đó thì chờ đồng bộ xong mới trả lời.",
+        },
+        {
           t: "**Dùng consensus** (Raft, Paxos) để có linearizable mà vẫn chịu được node chết; một leader đơn lẻ chỉ đúng khi nó còn sống.",
           why: "Quorum đa số bảo đảm hai bên của partition không cùng ra quyết định; phía thiểu số phải ngừng.",
         },

@@ -56,6 +56,14 @@ BK.topic({
             cells: ["Stream processing", "Flink, Kafka Streams, Spark Structured Streaming xử lý window và aggregation."],
             why: "\"Bao nhiêu click trong 5 phút qua\" cần window và state giữa các event. Engine lo window, state, checkpoint.",
           },
+          {
+            cells: ["Micro-batch so với từng record", "Spark gom record thành batch nhỏ; Flink, Kafka Streams xử lý từng record khi đến."],
+            why: "Spark Structured Streaming mặc định chạy micro-batch: mỗi lần lấy các record mới về rồi chạy chúng như một job batch nhỏ. Cách này cho latency thấp nhất khoảng 100 ms và đạt exactly-once nhờ checkpoint cùng write-ahead log (https://spark.apache.org/docs/latest/streaming/index.html). Flink và Kafka Streams xử lý từng record ngay khi đến nên latency chỉ cỡ mili giây. Flink đạt exactly-once nhờ định kỳ chụp snapshot của state (https://nightlies.apache.org/flink/flink-docs-stable/docs/concepts/stateful-stream-processing/), còn Kafka Streams mặc định `processing.guarantee` là `at_least_once`; muốn exactly-once phải đặt thành `exactly_once_v2` (https://kafka.apache.org/44/streams/core-concepts/). Chi tiết xem Apache Flink Deep Dive và Kafka Streams & State Store.",
+          },
+          {
+            cells: ["Chế độ low-latency của Spark", "Continuous Processing và Real-time Mode đưa latency xuống dưới mức 100 ms của micro-batch."],
+            why: "Continuous Processing (vẫn là tính năng thử nghiệm) đạt latency khoảng 1 ms, nhưng chỉ bảo đảm at-least-once. Nó chỉ hỗ trợ các phép kiểu map như chọn cột, lọc dòng, không có aggregation hay join. Real-time Mode (từ Spark 4.1) giữ exactly-once như micro-batch và cho latency cỡ mili giây. Mỗi partition đầu vào có một task chạy lâu dài, xử lý record ngay khi đến. Vì vậy thời lượng truyền vào trigger chủ yếu là chu kỳ checkpoint, không phải latency mục tiêu (https://spark.apache.org/docs/latest/streaming/real-time-mode.html).",
+          },
         ],
       },
     },
@@ -75,6 +83,10 @@ BK.topic({
     [
       "Dùng Kafka làm event store cho event sourcing được không?",
       "Không nên. Kafka thiếu đọc stream theo entity và optimistic concurrency; dùng nó để phân phối event tới projection.",
+    ],
+    [
+      "Micro-batch (Spark) khác xử lý từng record (Flink, Kafka Streams) thế nào?",
+      "Micro-batch gom record thành batch nhỏ nên latency khó xuống dưới khoảng 100 ms. Xử lý từng record cho latency cỡ mili giây. Cả hai đều có thể đạt exactly-once.",
     ],
   ],
 });

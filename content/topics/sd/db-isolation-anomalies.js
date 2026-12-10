@@ -45,7 +45,7 @@ BK.topic({
   points: [
     {
       t: "**Bốn hiện tượng PostgreSQL liệt kê**: dirty read, non-repeatable read, phantom, serialization anomaly (kết quả không khớp thứ tự lần lượt nào).",
-      why: "Chuẩn SQL chỉ định nghĩa ba hiện tượng đầu, không đủ mô tả level thực tế (https://arxiv.org/abs/cs/0701157). Vì thế lost update và write skew không có tên trong bảng chuẩn.",
+      why: "Chuẩn SQL chỉ định nghĩa ba hiện tượng đầu, không đủ mô tả level thực tế (https://arxiv.org/abs/cs/0701157). Vì thế lost update và write skew không có tên trong bảng chuẩn. Bài báo này còn thêm **dirty write** (ghi đè dữ liệu chưa commit); mọi level thực tế đều chặn hiện tượng này.",
     },
     {
       t: "**Lost update** — hai transaction đọc cùng giá trị, tính trong code, rồi ghi đè **cùng một dòng**.",
@@ -61,7 +61,7 @@ BK.topic({
     },
     {
       t: "**Chữa write skew**: **Serializable** + retry; khoá các dòng tạo điều kiện (`FOR UPDATE`); hoặc biến điều kiện thành constraint.",
-      why: "Điều kiện “chưa có dòng nào” (đặt phòng trùng giờ) không có dòng để khoá, khi đó cần constraint hoặc Serializable.",
+      why: "Điều kiện “chưa có dòng nào” (đặt phòng trùng giờ) không có dòng để khoá, khi đó cần constraint hoặc Serializable. Cách cuối cùng là **materializing conflicts** (biến xung đột thành một dòng có thật): tạo sẵn một dòng cho mỗi phòng × khung giờ (slot). Trước khi đặt, transaction `FOR UPDATE` dòng đó, nên hai transaction phải tranh nhau cùng một dòng (https://dsf.berkeley.edu/cs286/papers/ssi-tods2005.pdf). Cách này để cuối vì nó đưa chuyện khoá vào mô hình dữ liệu, và bảng slot phải được tạo trước rồi giữ khớp với lịch đặt phòng thật.",
     },
     {
       t: "**Retry nguyên transaction** khi lỗi serialization, không chỉ câu lệnh lỗi.",
@@ -76,11 +76,15 @@ BK.topic({
   table2: {
     head: ["Anomaly", "Ví dụ", "Chặn được bằng"],
     rows: [
+      {
+        cells: ["Dirty write", "Hai người mua cùng xe: tin rao ghi tên A, hoá đơn ghi tên B", "Mọi level: dòng đang ghi bị khoá tới khi commit"],
+        why: "Dirty write là khi transaction sau ghi đè dòng mà transaction trước đã ghi nhưng chưa commit. Nếu DB cho phép, hai transaction ghi xen kẽ vào hai bảng có thể để bảng tin rao giữ bản của A, còn bảng hoá đơn giữ bản của B. Khi một bên rollback, DB cũng không biết phải khôi phục về giá trị nào (https://arxiv.org/abs/cs/0701157). Ở Read Committed, PostgreSQL bắt `UPDATE` thứ hai chờ bên kia commit hoặc rollback (https://www.postgresql.org/docs/current/transaction-iso.html).",
+      },
       ["Dirty read", "Đọc số dư rồi bị rollback", "Read Committed trở lên (mặc định đã chặn)"],
       ["Non-repeatable read", "Đọc một dòng hai lần ra hai số", "Repeatable Read (snapshot)"],
       ["Phantom", "Đếm đơn lần hai thấy thêm đơn", "PostgreSQL Repeatable Read; InnoDB next-key lock"],
       { cells: ["Lost update", "Hai lần rút tiền cùng số dư", "Ghi tương đối, `FOR UPDATE`, version"], why: "Ghi tương đối và version chạy trên mọi DB, mọi level, nên là lựa chọn đầu tiên. PostgreSQL Repeatable Read + retry cũng chặn được." },
-      { cells: ["Write skew", "Hai bác sĩ cùng nghỉ; đặt trùng phòng", "Serializable + retry, khoá điều kiện, constraint"], why: "Chỉ chặn được khi DB biết phụ thuộc đọc–ghi, hoặc app khoá chính tập dòng đã đọc." },
+      { cells: ["Write skew", "Hai bác sĩ cùng nghỉ; đặt trùng phòng", "Serializable + retry, khoá điều kiện, constraint, tạo sẵn dòng slot"], why: "Chỉ chặn được khi DB biết phụ thuộc đọc–ghi, hoặc app khoá chính tập dòng đã đọc. Tạo sẵn dòng slot (materializing conflicts) là cách cuối cùng, dùng khi không có dòng nào để khoá." },
     ],
   },
   tips: [

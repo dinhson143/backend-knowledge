@@ -87,6 +87,10 @@ BK.topic({
             cells: ["Stream-table join", "Mỗi event tra giá trị hiện tại của bảng theo key.", "Cập nhật bảng không tự sinh output."],
             why: "Trong Kafka Streams chỉ record phía stream kích hoạt join; record của KTable chỉ cập nhật state phía phải. KStream-KStream join thì luôn có window để state không lớn mãi (https://kafka.apache.org/42/streams/developer-guide/dsl-api/).",
           },
+          {
+            cells: ["Table-table join", "Join hai bảng theo cùng key; bảng nào cập nhật cũng tính lại kết quả.", "Không có window; kết quả là một bảng luôn phản ánh trạng thái hiện tại."],
+            why: "Kafka Streams materialize cả hai KTable vào state store cục bộ và join lại mỗi khi một bên có record mới. Output là một KTable chứa kết quả hiện tại của join (https://kafka.apache.org/42/streams/developer-guide/dsl-api/). Nhờ vậy join này duy trì được một materialized view, tức bảng kết quả được tính sẵn và tự cập nhật. Ví dụ: cache timeline được ghép từ bảng follow và bảng tweet, ai follow thêm hay đăng tweet mới thì timeline đổi theo.",
+          },
         ],
       },
     },
@@ -103,6 +107,10 @@ BK.topic({
     {
       t: "**Hopping nhân state** — kích thước chia bước bằng số window một phần tử thuộc về.",
       why: "Window 10 phút bước 1 phút làm mỗi phần tử vào 10 window, nên state và số lần ghi lớn gấp khoảng 10 lần tumbling cùng kích thước. Đây là suy ra từ định nghĩa window, không phải số đo.",
+    },
+    {
+      t: "**Join phụ thuộc thời gian** — bảng đổi theo thời gian thì chạy lại join có thể ra kết quả khác lần đầu.",
+      why: "KTable không versioned chỉ giữ giá trị mới nhất của mỗi key, nên event được ghép với giá trị có trong bảng lúc xử lý. Khi replay, event cũ bị ghép với giá trị bảng đã đổi và cho kết quả khác. Versioned KTable giữ nhiều phiên bản theo timestamp, nên event được ghép với record có timestamp lớn nhất không vượt quá timestamp của event (https://kafka.apache.org/42/streams/developer-guide/dsl-api/). Flink SQL làm tương tự bằng temporal join `FOR SYSTEM_TIME AS OF` trên versioned table (https://nightlies.apache.org/flink/flink-docs-release-2.3/docs/sql/reference/queries/joins/). Cách khác là gắn ID phiên bản của dòng trong bảng vào event lúc ghi, giống cách SCD (slowly changing dimension) giữ từng phiên bản của một dimension; xem topic Star schema & Dimensional Modeling.",
     },
     {
       t: "**Đặt lateness theo dữ liệu thật** — đo độ trễ giữa event time và lúc tới, rồi chọn mức chịu được.",

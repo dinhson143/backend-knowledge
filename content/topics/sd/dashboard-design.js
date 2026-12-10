@@ -89,6 +89,10 @@ BK.topic({
           t: "**Biểu đồ đọc được ngay**: một màu nghĩa là tốt, một màu nghĩa là xấu, tắt stacking, ghi mô tả panel.",
           why: "Stacking dễ gây hiểu sai và che dữ liệu; Grafana khuyên tắt trong đa số trường hợp. Không đặt refresh 30 giây cho dữ liệu đổi mỗi giờ, vì làm tải backend vô ích (https://grafana.com/docs/grafana/latest/visualizations/dashboards/build-dashboards/best-practices/).",
         },
+        {
+          t: "**Zoom ra xa thì đỉnh latency ngắn bị san phẳng** nếu mỗi điểm là trung bình. Hãy vẽ max hoặc percentile của từng khoảng.",
+          why: "Mỗi điểm trên biểu đồ đại diện cho một khoảng thời gian gọi là interval. Grafana tính interval theo độ rộng biểu đồ: zoom ra thì interval lớn lên, mỗi điểm phải gộp nhiều mẫu hơn bằng trung bình, max hoặc hàm khác (https://grafana.com/docs/grafana/latest/panels-visualizations/query-transform-data/). Nếu lấy trung bình, một đỉnh kéo dài 30 giây bị pha loãng với hơn 9 phút bình thường còn lại của khoảng 10 phút, nên trên biểu đồ gần như phẳng. Dùng `max_over_time(...[$__interval])` để giữ giá trị lớn nhất của mỗi khoảng (https://prometheus.io/docs/prometheus/latest/querying/functions/).",
+        },
       ],
     },
     {

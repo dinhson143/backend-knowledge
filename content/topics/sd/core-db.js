@@ -51,7 +51,7 @@ BK.topic({
           },
           {
             cells: ["Consistency", "Sau transaction, dữ liệu vẫn thoả mọi constraint (PK, FK, unique)."],
-            why: "Constraint áp cho mọi client, kể cả script chạy tay.",
+            why: "Constraint áp cho mọi client, kể cả script chạy tay. Quy tắc nghiệp vụ không khai báo được thành constraint thì code của transaction phải tự giữ. Chữ C này khác C trong CAP. C của CAP là linearizability: hệ thống trông như chỉ có một bản sao và mọi lần đọc đều thấy giá trị ghi mới nhất, không liên quan gì tới constraint (https://martin.kleppmann.com/2015/05/11/please-stop-calling-databases-cp-or-ap.html). Chi tiết ở topic CAP & Consistency Models và Linearizability & Consistency Models.",
           },
           {
             cells: ["Isolation", "Transaction đồng thời không thấy dữ liệu tạm của nhau."],
@@ -63,6 +63,23 @@ BK.topic({
           },
         ],
       },
+    },
+    {
+      title: "Một object hay nhiều object",
+      points: [
+        {
+          t: "**Một object** — Hầu hết DB ghi nguyên tử (atomic) trên một object, ví dụ tăng bộ đếm hoặc compare-and-set (CAS).",
+          why: "Nguyên tử nghĩa là không ai thấy object ở trạng thái sửa dở. MongoDB ghi nguyên tử ở mức một document, kể cả khi sửa nhiều field (https://www.mongodb.com/docs/manual/core/write-operations-atomicity/). CAS chỉ ghi khi giá trị hiện tại còn đúng như lúc đọc, nên hai client không ghi đè lên nhau. DynamoDB có atomic counter qua `UpdateItem` và conditional write chỉ thành công khi điều kiện đúng (https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/WorkingWithItems.html). Các thao tác này chưa phải transaction, vì chúng không gom được nhiều object thành một đơn vị chạy trọn hoặc không chạy gì.",
+        },
+        {
+          t: "**Nhiều object** — Một thay đổi chạm nhiều chỗ thì cần transaction, ví dụ chuyển tiền giữa hai tài khoản.",
+          why: "Các trường hợp khác là bản sao của dữ liệu do denormalize và dòng tham chiếu qua khoá ngoại. Lệnh `updateMany` của MongoDB nguyên tử với từng document nhưng không nguyên tử với cả lệnh, nên thao tác khác có thể chen vào giữa (https://www.mongodb.com/docs/manual/core/write-operations-atomicity/). Không có transaction, lỗi xảy ra giữa chừng sẽ để lại chỗ đã đổi và chỗ còn giá trị cũ.",
+        },
+        {
+          t: "**Retry khi bị abort** — Transaction bị abort thì chỉ retry khi lỗi là tạm thời, như deadlock.",
+          why: "Cách retry an toàn có ở topic Transaction & Isolation Level và Idempotency.",
+        },
+      ],
     },
     {
       title: "Isolation levels",
@@ -108,7 +125,7 @@ BK.topic({
   cards: [
     [
       "Giải thích ACID trong 4 câu.",
-      "A: tất cả hoặc không gì. C: không vi phạm constraint. I: không thấy dữ liệu tạm của nhau. D: commit rồi thì bền.",
+      "A: tất cả hoặc không gì. C: không vi phạm constraint (khác C của CAP). I: không thấy dữ liệu tạm của nhau. D: commit rồi thì bền.",
     ],
     [
       "4 isolation level từ thấp đến cao? Mặc định PostgreSQL và MySQL?",

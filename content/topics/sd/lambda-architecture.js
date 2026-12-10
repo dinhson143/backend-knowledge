@@ -114,8 +114,8 @@ BK.topic({
       why: "Speed layer là phần phức tạp nhất vì phải ghi ngẫu nhiên và tính tăng dần. Marz gọi đây là cô lập độ phức tạp: mọi kết quả của realtime layer rồi sẽ bị batch thay thế (https://nathanmarz.com/blog/how-to-beat-the-cap-theorem.html). Hỏng nặng thì xoá cả realtime view, vài giờ sau batch phủ lại.",
     },
     {
-      t: "**Dữ liệu gốc phải bất biến** — chỉ append, không update hay delete ở master dataset.",
-      why: "Ghi nhầm dữ liệu xấu không đè mất dữ liệu tốt, nên sửa được bằng cách xoá phần xấu rồi tính lại (https://nathanmarz.com/blog/how-to-beat-the-cap-theorem.html). Nếu master dataset cho sửa tại chỗ thì một bug ghi sai sẽ làm hỏng vĩnh viễn cả nguồn để tính lại.",
+      t: "**Dữ liệu gốc: bất biến, thô** — chỉ append, không update hay delete, và giữ nguyên dạng như lúc nhận.",
+      why: "Ghi nhầm dữ liệu xấu không đè mất dữ liệu tốt, nên sửa được bằng cách xoá phần xấu rồi tính lại (https://nathanmarz.com/blog/how-to-beat-the-cap-theorem.html). Mỗi bản ghi là một sự thật gắn timestamp: nó đúng tại thời điểm đó và đúng mãi về sau, nên không có lý do để sửa tại chỗ. Batch layer lưu mọi dữ liệu đến ở dạng thô để tính lại batch view và dựng view mới khi hệ thống thay đổi (https://learn.microsoft.com/en-us/azure/architecture/databases/guide/big-data-architectures). Ví dụ người dùng gõ địa điểm là \"SF\" thì lưu nguyên chuỗi đó, chỉ đổi thành \"San Francisco\" trong batch view. Sau này thuật toán chuẩn hoá tốt hơn thì chỉ cần chạy lại batch, còn nếu chuẩn hoá ngay lúc ghi thì bản gốc đã mất.",
     },
     {
       t: "**Hai bản logic dễ lệch** — cùng công thức nhưng code batch và code stream cho số khác nhau.",
@@ -124,6 +124,10 @@ BK.topic({
     {
       t: "**Batch chậm, speed layer phình** — realtime view phải chứa khoảng một tới hai chu kỳ batch.",
       why: "Ngay trước khi một lần batch xong, speed layer đang giữ cả phần lần batch này đang tính lẫn phần đến trong lúc nó chạy. Ví dụ tự tính: batch mất 12 giờ thì lúc sắp xong, speed layer giữ khoảng 24 giờ dữ liệu. Đó là 12 giờ batch đang tính cộng 12 giờ đến trong lúc chạy. Sửa bug cũng phải chờ cỡ chừng ấy mới thấy số đúng.",
+    },
+    {
+      t: "**Chu kỳ batch: T = O/(1−P)** — O là overhead cố định mỗi lần chạy, P là số giờ cần để xử lý một giờ dữ liệu.",
+      why: "Trong T giờ batch chạy, có thêm T giờ dữ liệu mới dồn tới cho lần sau, nên chu kỳ ổn định khi T = O + P·T, tức T = O/(1−P) (https://www.slideshare.net/nathanmarz/mathematics-of-batch-processing). T tăng tuyến tính theo O nhưng phi tuyến theo P: ví dụ tự tính, máy hỏng nhiều hơn hay cluster bị dùng chung đẩy P từ 0.9 lên 0.95 thì T gấp đôi. Khi P ≥ 1, mỗi giờ dữ liệu cần ít nhất một giờ xử lý nên batch không bao giờ bắt kịp và speed layer phình mãi. Gấp đôi số máy chỉ làm P giảm một nửa mà O giữ nguyên: theo Marz, T giảm khoảng 80% khi P = 0.9 nhưng chỉ khoảng 10% khi P = 0.2. Vì vậy cần đo O và P: P cao thì thêm máy hoặc tối ưu code, P thấp thì nên giảm thời gian khởi động job.",
     },
     {
       t: "**Không cần Lambda khi** — stream tự tính đúng được, hoặc người dùng chấp nhận số trễ vài giờ.",
