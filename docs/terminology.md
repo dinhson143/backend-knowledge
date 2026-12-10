@@ -303,6 +303,8 @@ Cột "Không dùng trong nhãn" là cụm `check.mjs` chặn trong `title` (so 
 
 Những từ dưới đây có hai nghĩa trở lên. Dùng chúng cho khái niệm kỹ thuật làm người đọc phải đoán, nên trong **mọi** văn bản (không chỉ nhãn) viết key term:
 
+`scripts/check.mjs` báo lỗi các từ có nghĩa được giữ là "(không dùng)" và "đa luồng", "đơn luồng" ở mọi chỗ trong `content/` (trừ trong `code` và URL, D3160). Các từ còn lại phụ thuộc ngữ cảnh nên chưa tự kiểm.
+
 | Từ | Nghĩa được giữ | Nghĩa phải viết bằng key term |
 |---|---|---|
 | luồng | dòng chảy, luồng xử lý ("luồng chính của bài") | thread ("đa luồng" → "multi-thread", "đơn luồng" → "single-thread") |
