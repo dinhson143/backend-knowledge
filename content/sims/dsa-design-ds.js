@@ -95,7 +95,7 @@ BK.sim({
           msgs: [["client", "map", "get(1)"], ["map", "client", "-1 (miss)", "err"]],
           set: { client: "get(1) = -1", map: "{2, 3, 4} · miss" },
           bad: ["client", "map"],
-          detail: "Bản đúng trả hit ở đây. Với dữ liệu thật, key nóng bị đọc liên tục lại là key bị bỏ sớm nhất, nên tỉ lệ hit giảm và tải dồn xuống DB phía sau cache.",
+          detail: "Bản đúng trả hit ở đây. Với dữ liệu thật, key nóng bị đọc liên tục vẫn bị bỏ khi tới lượt theo thứ tự thêm, như mọi key khác, nên tỉ lệ hit giảm và tải dồn xuống DB phía sau cache.",
           lesson: "Trong LRU, `get` cũng **ghi** thứ tự: quên chuyển node về trước `tail` thì cache thành FIFO và bỏ đúng key đang nóng.",
         },
       ],

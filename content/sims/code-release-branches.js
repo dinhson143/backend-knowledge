@@ -88,7 +88,7 @@ BK.sim({
           note: "**CI của release-1.0** chạy lại và qua; gắn tag **v1.0.1** rồi deploy.",
           set: { r10: "CI xanh · tag v1.0.1" },
           good: ["r10"],
-          detail: "Bản sửa đã qua CI trên main vẫn phải chạy CI của chính release branch, vì code nền khác nhau: conflict vừa rồi là bằng chứng. Cherry-pick là chọn lọc, nên QA có thể test lại nhánh này (https://trunkbaseddevelopment.com/branch-for-release/).",
+          detail: "Bản sửa đã qua CI trên main vẫn phải chạy CI của chính release branch, vì code nền khác nhau: conflict vừa rồi là bằng chứng. Vì release branch chỉ nhận những commit được chọn và bỏ qua các commit xen giữa, đội QA có thể chọn test lại nhánh này trước khi phát hành (https://trunkbaseddevelopment.com/branch-for-release/).",
         },
         {
           note: "Dev kiểm bằng `git cherry -v <release> main`: release-1.1 báo `-`, release-1.0 báo `+` vì diff đã sửa tay.",

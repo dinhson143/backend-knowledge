@@ -26,7 +26,7 @@ BK.sim({
           note: "`evt_123` được xếp vào queue của endpoint A và queue của endpoint B.",
           msgs: [{ par: [["app", "qa", "evt_123"], ["app", "qb", "evt_123"]] }],
           set: { qa: "evt_123", qb: "evt_123" },
-          detail: "Mỗi endpoint một queue là bulkhead áp cho hàng đợi gửi: endpoint chậm chỉ làm đầy queue của chính nó.",
+          detail: "Mỗi endpoint một queue là **bulkhead** (vách ngăn cách ly sự cố) áp cho phía gửi: endpoint chậm chỉ làm đầy queue của chính nó.",
         },
         {
           note: "Worker ký rồi POST: A trả `2xx`, còn B không trả lời tới hết timeout.",
@@ -34,7 +34,7 @@ BK.sim({
           set: { qa: "trống", epa: "đã nhận evt_123", epb: "chết 2 giờ", worker: "log: B timeout" },
           good: ["epa"],
           bad: ["epb"],
-          detail: "Spec gợi ý timeout khoảng 15–30 giây. Worker lưu từng lần thử (mã trạng thái, thời gian) để khách tự gỡ lỗi.",
+          detail: "Spec Standard Webhooks gợi ý timeout khoảng 15–30 giây. Worker lưu từng lần thử (mã trạng thái, thời gian) để khách tự gỡ lỗi.",
         },
         {
           note: "Queue B giữ `evt_123` chờ lịch retry có backoff, trong lúc queue A vẫn giao event mới bình thường.",
@@ -77,11 +77,11 @@ BK.sim({
           detail: "Timeout khoảng 15–30 giây cho mỗi lần thử, và mọi event của B phía sau cũng chờ y như vậy.",
         },
         {
-          note: "Event của A khoẻ mạnh nằm chờ sau event của B, nên A cũng nhận trễ.",
-          msgs: [["app", "q", "evt_125 → B", "warn"], ["q", "worker", "evt_125 → B"], ["worker", "epb", "POST evt_125", "err"]],
-          set: { q: "evt_124 (A) vẫn chờ", epa: "chưa nhận gì" },
+          note: "Worker retry `evt_123` tới B ngay trong queue chung, nên event của A dù khoẻ mạnh vẫn nằm chờ và nhận trễ.",
+          msgs: [["app", "q", "evt_125 → B", "warn"], ["q", "worker", "retry evt_123 → B"], ["worker", "epb", "POST evt_123", "err"]],
+          set: { q: "evt_124 (A), evt_125 (B) chờ", epa: "chưa nhận gì" },
           bad: ["q", "epa"],
-          detail: "Mỗi lần thử với B chặn đầu hàng, nên một endpoint chậm làm kẹt cả hàng đợi gửi của mọi khách.",
+          detail: "Đây là **head-of-line blocking**: mỗi lần thử với B chặn đầu queue, nên một endpoint chậm làm kẹt việc gửi cho mọi khách.",
           lesson: "Một queue chung biến sự cố của một khách thành độ trễ của mọi khách; tách queue và worker theo endpoint là bulkhead cho bên gửi webhook.",
         },
       ],

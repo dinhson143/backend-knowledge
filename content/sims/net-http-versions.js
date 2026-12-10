@@ -48,7 +48,7 @@ BK.sim({
           msgs: [["net", "rx", "A2", "ok"], { par: [["rx", "A", "A2", "ok"], ["rx", "B", "B2 B3", "ok"], ["rx", "C", "C2", "ok"]] }],
           set: { rx: "đã giao tới gói 7", A: "có A1 A2", B: "có B1–B3", C: "có C1 C2", srv: "" },
           good: ["rx"],
-          detail: "Cả ba stream cùng chờ thêm khoảng một RTT để gói 4 được gửi lại, dù chỉ stream A thiếu dữ liệu. RFC 9114 mô tả đúng hiện tượng này: một gói mất hoặc tới sai thứ tự làm mọi giao dịch đang chạy trên kết nối HTTP/2 bị dừng (https://www.rfc-editor.org/rfc/rfc9114#section-1.1).",
+          detail: "Cả ba stream cùng chờ thêm khoảng một RTT để gói 4 được gửi lại, dù chỉ stream A thiếu dữ liệu. RFC 9114 mô tả đúng hiện tượng này: một gói mất hoặc tới sai thứ tự làm mọi request đang chạy trên kết nối HTTP/2 bị dừng (https://www.rfc-editor.org/rfc/rfc9114#section-1.1).",
           lesson: "Với HTTP/2 trên TCP, một gói mất chặn mọi stream trên kết nối, vì TCP chỉ giao byte đúng thứ tự cho cả kết nối.",
         },
       ],

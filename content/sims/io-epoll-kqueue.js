@@ -21,7 +21,7 @@ BK.sim({
           detail: "`epoll_ctl` thêm fd vào **interest list** trong kernel một lần; các vòng sau chỉ gọi `epoll_wait`. Cờ `EPOLLET` bật edge-triggered, bỏ cờ này thì epoll chạy level-triggered (https://man7.org/linux/man-pages/man2/epoll_ctl.2.html).",
         },
         {
-          note: "Bên ghi đẩy **2 kB** vào pipe: buffer từ rỗng thành có dữ liệu, đó là một **cạnh**.",
+          note: "Bên ghi đẩy **2 kB** vào pipe: buffer từ rỗng thành có dữ liệu, tức trạng thái fd vừa đổi; lần đổi này gọi là một **cạnh** (edge).",
           msgs: [["w", "pipe", "write 2 kB"], ["pipe", "ep", "rfd đọc được", "ok"]],
           set: { w: "đã gửi 2 kB", pipe: "buffer 2 kB", ep: "sẵn sàng: rfd" },
           detail: "Kernel đưa `rfd` vào ready list vì trạng thái vừa đổi từ \"không đọc được\" sang \"đọc được\". Edge-triggered chỉ phản ứng với những lần đổi như vậy.",

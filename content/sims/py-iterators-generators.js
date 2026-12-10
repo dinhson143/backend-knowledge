@@ -26,7 +26,7 @@ BK.sim({
         },
         {
           note: "Vòng `for` gọi `next()` trên `batched`; lời gọi **kéo ngược** qua từng tầng tới file.",
-          msgs: [["loop", "batched", "next()"], ["batched", "filter", "next()"], ["filter", "parse", "next()"], ["parse", "read", "next()"], ["read", "file", "1 dòng"]],
+          msgs: [["loop", "batched", "next()"], ["batched", "filter", "next()"], ["filter", "parse", "next()"], ["parse", "read", "next()"], ["read", "file", "đọc 1 dòng"]],
           set: { read: "đọc dòng 1", batched: "lô 0/100" },
           detail: "Không tầng nào tự chạy trước: tầng sau hỏi thì tầng trước mới làm. `batched` lấy input một cách lazy, chỉ vừa đủ để lấp đầy một lô (https://docs.python.org/3/library/itertools.html). `for line in f` đọc file từng dòng vì file object hỗ trợ iterator protocol (https://docs.python.org/3/library/io.html).",
         },
@@ -81,7 +81,7 @@ BK.sim({
       steps: [
         {
           note: "`lines = f.readlines()` phải đọc **tới hết file** rồi mới trả list.",
-          msgs: [["read", "file", "EOF"]],
+          msgs: [["read", "file", "đọc tới EOF"]],
           set: { read: "gom mọi dòng", parse: "chờ list xong", filter: "chờ list xong", batched: "chờ list xong", ram: "list dòng đang lớn" },
           detail: "`readlines()` đọc và trả về một list gồm các dòng của stream (https://docs.python.org/3/library/io.html). Câu lệnh sau chỉ chạy khi list đó hoàn tất, nên các tầng phía sau đứng chờ.",
         },
@@ -107,7 +107,7 @@ BK.sim({
         {
           note: "Sửa nửa vời: đổi thành `[parse(l) for l in f]` thì list `rows` vẫn ôm cả file.",
           uncut: [["read", "file"]],
-          msgs: [["parse", "read", "duyệt hết"], ["read", "file", "EOF"]],
+          msgs: [["parse", "read", "duyệt hết"], ["read", "file", "đọc tới EOF"]],
           set: { read: "nay là for l in f", parse: "list rows đầy đủ", ram: "lại chạm 16 GB", loop: "OOM lần nữa" },
           bad: ["parse", "ram"],
           detail: "Nguồn đã lazy nhưng list comprehension duyệt hết input rồi mới trả list, nên tầng giữa kéo cả file vào RAM. Đổi ngoặc vuông thành ngoặc tròn để thành generator expression thì tầng này mới lazy.",

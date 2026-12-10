@@ -14,7 +14,7 @@ BK.sim({
   h: 300,
   variants: [
     {
-      name: "Một transaction bình thường (transaction v1)",
+      name: "Một transaction bình thường (giao thức cổ điển, transaction.version=1)",
       steps: [
         {
           note: "v1 `beginTransaction()`, đọc đơn #42 rồi `send()` hoá đơn vào `invoices`.",
@@ -25,7 +25,7 @@ BK.sim({
         {
           note: "v1 `sendOffsetsToTransaction`: offset `orders` = 43 đi vào **cùng** transaction.",
           msgs: [["v1", "coord", "offset orders=43 (trong txn)"]],
-          detail: "Không gọi `commitSync()` của consumer riêng, vì như vậy offset tách khỏi output và crash ở giữa sẽ gây xử lý trùng hoặc mất.",
+          detail: "Producer gửi `AddOffsetsToTxn` tới transaction coordinator, rồi gửi `TxnOffsetCommit` tới group coordinator của consumer group; offset này chỉ có hiệu lực khi transaction commit (https://cwiki.apache.org/confluence/display/KAFKA/KIP-98+-+Exactly+Once+Delivery+and+Transactional+Messaging). Không gọi `commitSync()` của consumer riêng, vì như vậy offset tách khỏi output và crash ở giữa sẽ gây xử lý trùng hoặc mất.",
         },
         {
           note: "v1 `commitTransaction()`: coordinator ghi PREPARE_COMMIT, ghi marker vào partition, rồi ghi COMMITTED.",
@@ -38,7 +38,7 @@ BK.sim({
       ],
     },
     {
-      name: "Zombie bị fence (transaction v1)",
+      name: "Zombie bị fence (giao thức cổ điển, transaction.version=1)",
       steps: [
         {
           note: "v1 mở transaction, gửi `invoice#50` rồi bị **GC pause** dài; group coi v1 đã chết.",

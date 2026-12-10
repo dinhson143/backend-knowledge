@@ -43,7 +43,7 @@ BK.sim({
           note: "Lệnh ghi `config` tới bộ nhớ chung, nhưng **quá muộn**.",
           msgs: [["a", "mem", "config=cfg", "warn"]],
           set: { mem: "config=cfg · ready=true", a: "xong, tưởng đã publish" },
-          detail: "Lỗi chỉ hiện ra thỉnh thoảng, tuỳ thời điểm, compiler và loại CPU. Vì vậy test trên máy dev thường vẫn qua còn production nhiều core thì lỗi.",
+          detail: "Lỗi chỉ hiện ra thỉnh thoảng, tuỳ thời điểm, JIT compiler và kiến trúc CPU (ARM cho phép đảo thứ tự hai lần ghi, x86 thì không). Vì vậy test chạy qua nhiều lần vẫn không chứng minh được code đúng, và lỗi có thể chỉ lộ ra trên server khác kiến trúc.",
         },
         {
           note: "Ca tệ hơn: B lặp `while (!ready)` và có thể **không bao giờ** thoát.",

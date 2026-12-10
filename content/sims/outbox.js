@@ -67,8 +67,8 @@ BK.sim({
         {
           note: "Relay crash trước khi lưu vị trí đọc, khởi động lại thì **gửi lại** e1.",
           msgs: [["cdc", "kafka", "OrderCreated e1 (lại)", "warn"]],
-          set: { cdc: "slot lùi về LSN cũ" },
-          detail: "Vị trí replication slot chỉ lưu bền ở checkpoint, và tài liệu PostgreSQL nói client phải tự xử lý trùng. Outbox đảm bảo **không mất**, không đảm bảo **không trùng**.",
+          set: { cdc: "đọc lại từ offset cũ" },
+          detail: "Kafka Connect chỉ lưu offset đã đọc theo chu kỳ, nên relay crash giữa hai lần lưu thì đọc lại từ offset cũ và gửi lại e1. PostgreSQL cũng nói vị trí replication slot chỉ lưu bền ở checkpoint, server crash thì có thể gửi lại thay đổi gần đây, và client phải tự xử lý trùng (https://www.postgresql.org/docs/current/logicaldecoding-explanation.html). Outbox đảm bảo **không mất**, không đảm bảo **không trùng**.",
         },
         {
           note: "Inventory dedupe theo `id` của event: nhận e1 hai lần, xử lý một lần.",

@@ -40,7 +40,7 @@ BK.sim({
           note: "Giờ thứ 3.6: đã khoảng 27 đợt lỗi, budget tháng đã tiêu **5%**, mà **chưa có page nào**.",
           set: { svc: "lỗi TB 1% · đã tiêu 5%", am: "vẫn không có alert", oncall: "chưa biết gì" },
           bad: ["oncall"],
-          detail: "Lỗi trung bình 1% là burn rate 10. Trong 3.6 giờ, service tiêu 1% × 3.6 giờ trên tổng budget 0.1% × 720 giờ, tức 5%. Workbook kể ví dụ còn tệ hơn: lỗi 100% cứ 10 phút một lần vẫn không bao giờ kêu với rule kiểu này (https://sre.google/workbook/alerting-on-slos/).",
+          detail: "Lỗi trung bình 1% là burn rate 10. Trong 3.6 giờ, service tiêu 1% × 3.6 giờ trên tổng budget 0.1% × 720 giờ, tức 5%. Workbook kể ví dụ còn tệ hơn: các đợt lỗi 100% dài 5 phút, cứ 10 phút lặp lại một lần, không bao giờ làm rule kiểu này kêu dù đã tiêu 35% error budget (https://sre.google/workbook/alerting-on-slos/).",
         },
         {
           note: "Ngày thứ 3: **hết sạch budget 30 ngày**; on-call biết chuyện qua ticket khiếu nại của user.",

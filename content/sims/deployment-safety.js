@@ -39,7 +39,7 @@ BK.sim({
         },
         {
           note: "Tỉ lệ 500 tăng vọt, đội trực chạy `kubectl rollout undo` để về v1.",
-          msgs: [["lb", "new", "rollout undo", "warn"]],
+          msgs: [["new", "lb", "v2 bị thay bằng v1", "warn"]],
           set: { new: "đang bị thay bằng v1", lb: "đang rollback" },
           detail: "Đây là phản xạ đúng với một bản code lỗi. Nhưng rollback chỉ đưa Pod template về revision trước, schema trong database vẫn giữ nguyên.",
         },

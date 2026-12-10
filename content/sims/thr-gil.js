@@ -51,7 +51,7 @@ BK.sim({
           set: { T1: "xong", T2: "xong", GIL: "luôn chỉ 1 chủ" },
           bad: ["GIL"],
           detail: "Đây là số đo khi tự chạy khối code của bài trên một máy Windows 16 core với CPython 3.14.6, chỉ để minh hoạ và sẽ khác theo máy: 4 thread mất 0,69 s, chạy lần lượt mất 0,71 s, còn 4 process mất 0,41 s. Docs khuyên dùng `multiprocessing` hoặc `ProcessPoolExecutor` để tận dụng nhiều core (https://docs.python.org/3/library/threading.html).",
-          lesson: "Với code Python thuần CPU-bound, thread chỉ thay phiên nhau giữ GIL nên không nhanh hơn; cần process, thư viện C nhả GIL hoặc bản free-threaded.",
+          lesson: "Với code Python thuần CPU-bound, thread chỉ thay phiên nhau giữ GIL nên không nhanh hơn; cần process, thư viện C nhả GIL, hoặc bản CPython free-threaded (build không có GIL).",
         },
       ],
     },

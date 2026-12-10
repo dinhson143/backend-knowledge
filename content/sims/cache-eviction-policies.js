@@ -20,7 +20,7 @@ BK.sim({
           msgs: [["app", "cache", "GET h3"], ["cache", "app", "HIT", "ok"]],
           set: { app: "đọc h1…h7 liên tục" },
           good: ["meter"],
-          detail: "LRU (Least Recently Used) bỏ key lâu chưa dùng nhất. Tập key nóng vừa cache nên chúng luôn ở đầu danh sách. Redis khuyên `allkeys-lru` khi một phần nhỏ key được đọc nhiều hơn hẳn phần còn lại (https://redis.io/docs/latest/develop/reference/eviction/).",
+          detail: "LRU (Least Recently Used) bỏ key lâu chưa dùng nhất. Tập key nóng vừa đủ chỗ trong cache và được đọc liên tục, nên chúng luôn nằm ở đầu danh sách. Redis khuyên `allkeys-lru` khi một phần nhỏ key được đọc nhiều hơn hẳn phần còn lại (https://redis.io/docs/latest/develop/reference/eviction/).",
         },
         {
           note: "Job scan bắt đầu: `GET s1` **MISS**, App đọc Database rồi ghi s1 vào cache.",

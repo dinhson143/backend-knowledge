@@ -3,7 +3,7 @@ BK.sim({
   title: "Ghi object kiểu S3 trên Ceph RGW: prepare, HEAD, complete",
   topics: ["object-store-design"],
   scenario: "Client PUT `photo.jpg` qua gateway RGW A, trong lúc một client khác GET và LIST qua RGW B; xem mỗi lúc ai thấy object.",
-  context: "RGW (RADOS Gateway) ghi một object S3 thành nhiều RADOS object trên OSD (node giữ byte), object đầu là **HEAD**; tên key còn nằm ở **bucket index**, một RADOS object khác. Vì index và HEAD tách rời nên RGW cập nhật chúng bằng giao dịch hai pha: prepare, ghi HEAD, complete (https://docs.ceph.com/en/latest/dev/radosgw/bucket_index/). GET đọc HEAD, LIST đọc index.",
+  context: "RGW (RADOS Gateway) ghi một object S3 thành nhiều RADOS object trên OSD (node giữ byte), object đầu là **HEAD**; tên key còn nằm ở **bucket index**, một RADOS object khác. Vì index và HEAD tách rời nên RGW phối hợp hai lần ghi bằng một **transaction ba bước** trên bucket index: prepare, ghi HEAD, rồi complete (hoặc huỷ nếu ghi HEAD lỗi) (https://docs.ceph.com/en/latest/dev/radosgw/bucket_index/). GET đọc HEAD, LIST đọc index.",
   h: 310,
   nodes: [
     { id: "w", x: 100, y: 60, label: "Client ghi" },
@@ -20,8 +20,8 @@ BK.sim({
         {
           note: "RGW A nhận PUT và **prepare** trên bucket index: entry `photo.jpg` ở trạng thái **pending**.",
           msgs: [["w", "gA", "PUT photo.jpg"], ["gA", "idx", "prepare photo.jpg"], ["idx", "gA", "OK", "ok"]],
-          set: { w: "đang PUT", gA: "giao dịch mở", idx: "photo.jpg: pending" },
-          detail: "Mọi lần ghi hay xoá object đều phải sửa index, mà index và HEAD là hai RADOS object khác nhau, nên RGW mở giao dịch trên index trước. Entry còn giao dịch chưa xong thì RGW coi là pending (https://docs.ceph.com/en/latest/dev/radosgw/bucket_index/).",
+          set: { w: "đang PUT", gA: "transaction mở", idx: "photo.jpg: pending" },
+          detail: "Mọi lần ghi hay xoá object đều phải sửa index, mà index và HEAD là hai RADOS object khác nhau, nên RGW mở transaction trên index trước. Entry còn transaction chưa xong thì RGW coi là pending (https://docs.ceph.com/en/latest/dev/radosgw/bucket_index/).",
         },
         {
           note: "RGW A ghi các phần **dữ liệu** lên OSD, HEAD chưa ghi; GET lúc này chưa thấy object.",
@@ -39,9 +39,9 @@ BK.sim({
         {
           note: "RGW A **complete** entry trên index rồi mới trả **200** cho client ghi.",
           msgs: [["gA", "idx", "complete photo.jpg"], ["idx", "gA", "OK", "ok"], ["gA", "w", "200 OK", "ok"]],
-          set: { idx: "photo.jpg: completed", gA: "giao dịch xong", w: "PUT: 200" },
+          set: { idx: "photo.jpg: completed", gA: "transaction xong", w: "PUT: 200" },
           good: ["idx"],
-          detail: "Nếu bước ghi HEAD lỗi, RGW huỷ giao dịch thay vì complete, nên index không giữ key của object không tồn tại (https://docs.ceph.com/en/latest/dev/radosgw/bucket_index/). Trả 200 sau complete nghĩa là cả GET lẫn LIST đều đã thấy bản mới.",
+          detail: "Nếu bước ghi HEAD lỗi, RGW huỷ transaction thay vì complete, nên index không giữ key của object không tồn tại (https://docs.ceph.com/en/latest/dev/radosgw/bucket_index/). Trả 200 sau complete nghĩa là cả GET lẫn LIST đều đã thấy bản mới.",
         },
         {
           note: "Client đọc **GET** lại: RGW B đọc HEAD và trả object.",
@@ -65,8 +65,8 @@ BK.sim({
         {
           note: "RGW A nhận PUT và **prepare**: entry `photo.jpg` ở trạng thái **pending**.",
           msgs: [["w", "gA", "PUT photo.jpg"], ["gA", "idx", "prepare photo.jpg"], ["idx", "gA", "OK", "ok"]],
-          set: { w: "đang PUT", gA: "giao dịch mở", idx: "photo.jpg: pending" },
-          detail: "Giống đường ghi bình thường: index được báo trước rằng có một giao dịch đang mở trên key này (https://docs.ceph.com/en/latest/dev/radosgw/bucket_index/).",
+          set: { w: "đang PUT", gA: "transaction mở", idx: "photo.jpg: pending" },
+          detail: "Giống đường ghi bình thường: index được báo trước rằng có một transaction đang mở trên key này (https://docs.ceph.com/en/latest/dev/radosgw/bucket_index/).",
         },
         {
           note: "RGW A ghi dữ liệu rồi **HEAD**: object đã commit trên OSD.",
@@ -79,7 +79,7 @@ BK.sim({
           cut: [["w", "gA"], ["gA", "idx"]],
           set: { gA: "chết", w: "timeout · không rõ", idx: "photo.jpg: pending (kẹt)" },
           bad: ["gA", "idx"],
-          detail: "Gateway chết giữa giao dịch thì entry kẹt ở pending, vì không còn ai gửi complete (https://docs.ceph.com/en/latest/dev/radosgw/bucket_index/). Client chỉ thấy timeout, không biết PUT đã thành công hay chưa.",
+          detail: "Gateway chết giữa transaction thì entry kẹt ở pending, vì không còn ai gửi complete (https://docs.ceph.com/en/latest/dev/radosgw/bucket_index/). Client chỉ thấy timeout, không biết PUT đã thành công hay chưa.",
         },
         {
           note: "Client đọc **GET** qua RGW B: HEAD có nên **thấy object**, dù client ghi chưa nhận 200.",

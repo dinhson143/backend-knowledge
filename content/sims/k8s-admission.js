@@ -3,7 +3,7 @@ BK.sim({
   title: "Admission control: kubectl apply đi qua mutating, CEL policy, validating webhook rồi mới vào etcd",
   topics: ["k8s-admission-policy"],
   scenario: "Team áp Deployment `web` với 8 replica vào namespace `environment: test`; xem từng chặng admission làm gì, và chuyện gì xảy ra khi webhook của policy engine chết.",
-  context: "API server xử lý theo thứ tự: authn, authz, **mutating** admission, kiểm schema, **ValidatingAdmissionPolicy** (CEL, chạy ngay trong API server), **validating webhook**, rồi lưu etcd. Bất kỳ chặng nào từ chối là hỏng cả request (https://kubernetes.io/docs/reference/access-authn-authz/extensible-admission-controllers/). Luật ví dụ lấy từ tài liệu Kubernetes: namespace test tối đa 5 replica.",
+  context: "API server xử lý theo thứ tự: authn (xác thực người gọi), authz (kiểm quyền, thường bằng RBAC), **mutating** admission, kiểm schema, **ValidatingAdmissionPolicy** (CEL, chạy ngay trong API server), **validating webhook**, rồi lưu etcd. Bất kỳ chặng nào từ chối là hỏng cả request (https://kubernetes.io/docs/reference/access-authn-authz/extensible-admission-controllers/). Luật ví dụ lấy từ tài liệu Kubernetes: namespace test tối đa 5 replica.",
   nodes: [
     { id: "kubectl", x: 65, y: 150, label: "kubectl", w: 100 },
     { id: "apis", x: 430, y: 150, label: "API server", w: 150, s: "authn · authz · CEL" },
@@ -25,7 +25,7 @@ BK.sim({
         {
           note: "**Mutating webhook** gắn label `owner` mặc định vào object.",
           msgs: [["apis", "mut", "AdmissionReview"], ["mut", "apis", "patch: + label owner", "ok"]],
-          detail: "Webhook có `reinvocationPolicy: IfNeeded` có thể bị gọi lại khi webhook sau sửa object, nên phải idempotent.",
+          detail: "Webhook có `reinvocationPolicy: IfNeeded` có thể bị gọi lại khi một plugin mutating chạy sau sửa object, nên webhook phải idempotent: gọi lại nhiều lần vẫn cho cùng kết quả.",
         },
         {
           note: "**ValidatingAdmissionPolicy** chạy CEL `replicas <= 5` cho namespace test: 8 > 5, **từ chối**.",
@@ -56,7 +56,7 @@ BK.sim({
           note: "API server gọi validating webhook và chờ tới `timeoutSeconds` (mặc định 10 giây).",
           msgs: [["apis", "val", "AdmissionReview", "err"]],
           set: { apis: "chờ webhook… 10s" },
-          detail: "`timeoutSeconds` nằm trong 1–30 giây. Mỗi request ghi khớp luật của webhook đều phải chờ hết khoảng này.",
+          detail: "`timeoutSeconds` nằm trong 1–30 giây. Trong lúc webhook không phản hồi, mỗi request ghi khớp luật của webhook đều phải chờ hết khoảng này rồi mới bị xử lý theo `failurePolicy`.",
         },
         {
           note: "`failurePolicy` mặc định **`Fail`**: request hợp lệ vẫn bị **từ chối**.",

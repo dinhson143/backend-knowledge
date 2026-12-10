@@ -16,7 +16,7 @@ BK.sim({
       ],
       steps: [
         {
-          note: "Dev commit file test mới vào c16, rồi chạy `git bisect run pytest tests/test_bug.py`.",
+          note: "File test mới chỉ được commit ở c16; Dev chạy `git bisect run pytest tests/test_bug.py`.",
           msgs: [["dev", "git", "start c16 c1 · run"], ["git", "tree", "checkout c8"]],
           set: { dev: "chờ kết quả", git: "nghi: c2..c16 (15)", tree: "HEAD = c8" },
           detail: "`git bisect start c16 c1` đánh dấu c16 là bad, c1 là good; có đủ một bad và một good thì Git checkout một commit ở giữa khoảng. File `tests/test_bug.py` chỉ có từ c16, các commit cũ hơn chưa có nó.",
@@ -78,12 +78,14 @@ BK.sim({
           note: "Git checkout c12, test thất bại với **exit 1**: c12 là **bad**.",
           msgs: [["git", "tree", "checkout c12"], ["git", "test", "run test.sh"], ["test", "git", "exit 1 · bad", "err"]],
           set: { tree: "HEAD = c12", test: "c12 bad", git: "nghi: c10..c12 (3)" },
+          bad: ["test"],
           detail: "pytest thoát 1 khi có test chạy và thất bại (https://docs.pytest.org/en/stable/reference/exit-codes.html). Commit hỏng đầu tiên nằm trong c10..c12.",
         },
         {
           note: "c11 cũng **bad**, khoảng nghi còn c10..c11.",
           msgs: [["git", "tree", "checkout c11"], ["git", "test", "run test.sh"], ["test", "git", "exit 1 · bad", "err"]],
           set: { tree: "HEAD = c11", test: "c11 bad", git: "nghi: c10..c11 (2)" },
+          bad: ["test"],
           detail: "Mỗi lần thử loại khoảng một nửa số commit còn nghi. Lần skip ở c8 tốn thêm một lần chạy, nhưng không làm sai kết quả.",
         },
         {

@@ -20,7 +20,7 @@ BK.sim({
       name: "Xấu: COPY . . trước npm ci",
       steps: [
         {
-          note: "Sửa một dòng trong `src/app.js` rồi chạy `docker build`; BuildKit gửi build context và xét lệnh đầu.",
+          note: "Sửa một dòng trong `src/app.js` rồi chạy `docker build`; Docker CLI gửi build context (các file trong thư mục build) cho BuildKit, BuildKit xét lệnh đầu.",
           msgs: [["dev", "bk", "docker build ."], ["bk", "l1", "FROM: base có sẵn", "ok"]],
           set: { l1: "hit · 0 s" },
           good: ["l1"],
@@ -87,7 +87,7 @@ BK.sim({
           note: "`COPY . .` và build **miss** vì code đổi thật, `CMD` miss theo.",
           msgs: [{ par: [["bk", "l4", "code đổi", "warn"], ["bk", "l5", "chạy lại", "warn"]] }],
           set: { l4: "miss · 20 s", l5: "miss · 0 s" },
-          bad: ["l4"],
+          bad: ["l4", "l5"],
           lesson: "Ít đổi lên trước, hay đổi xuống sau: chỉ build lại phần thật sự đổi, 20 giây thay vì 110 giây.",
           detail: "Thêm `.dockerignore` loại `node_modules`, `.git`, `dist`. Không thì mỗi commit đổi `.git` cũng làm `COPY . .` miss và build context nặng hơn nhiều.",
         },
@@ -125,8 +125,8 @@ BK.sim({
           msgs: [{ par: [["bk", "l4", "chạy lại", "warn"], ["bk", "l5", "chạy lại", "warn"]] }],
           set: { l4: "miss · 20 s", l5: "miss · 0 s" },
           bad: ["l4", "l5"],
-          lesson: "Thứ tự layer giảm **số lần** chạy lại, cache mount giảm **thời gian** mỗi lần; trên CI thì chia sẻ cache qua registry.",
-          detail: "Runner CI thường bắt đầu với cache rỗng, nên cần `--cache-to type=registry,ref=…` và `--cache-from type=registry,ref=…` để mang cache theo (https://docs.docker.com/build/cache/optimize/).",
+          lesson: "Thứ tự layer giảm **số lần** chạy lại, cache mount giảm **thời gian** mỗi lần chạy lại.",
+          detail: "Mỗi builder giữ cache riêng, nên runner CI mới bắt đầu với cache rỗng. `--cache-to type=registry,ref=…` và `--cache-from type=registry,ref=…` mang **layer cache** theo qua registry (https://docs.docker.com/build/cache/optimize/); thư mục cache mount nằm trong storage của builder, nên trên runner mới `npm ci` vẫn tải đủ.",
         },
       ],
     },

@@ -17,7 +17,7 @@ BK.sim({
         {
           note: "Hai request tới cùng lúc.",
           msgs: [{ par: [["alice", "api", "book A1"], ["bob", "api", "book A1"]] }],
-          detail: "Hai transaction chạy song song, không có thứ tự nào được đảm bảo.",
+          detail: "Hai transaction chạy đồng thời, không có thứ tự nào được đảm bảo.",
         },
         {
           note: "Cả hai đọc thấy ghế trống `v=1` mà không bị khoá.",

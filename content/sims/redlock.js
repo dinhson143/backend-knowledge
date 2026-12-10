@@ -17,7 +17,7 @@ BK.sim({
       steps: [
         {
           note: "A lấy lock với TTL 10s.",
-          msgs: [["A", "redis", "SET lock NX PX 10000"], ["redis", "A", "OK", "ok"]],
+          msgs: [["A", "redis", "SET lock A NX PX 10000"], ["redis", "A", "OK", "ok"]],
           set: { A: "giữ lock", redis: "owner=A · TTL 10s" },
           detail: "`SET lock A NX PX 10000` chỉ set khi key chưa có và tự hết hạn sau 10.000ms. Đây là lock trên **một** Redis instance; Redlock thật lấy đa số trong 5 node độc lập và vẫn mắc đúng lỗi ở các bước sau.",
         },
@@ -29,9 +29,9 @@ BK.sim({
         },
         {
           note: "Lock hết TTL nên B lấy được lock và ghi.",
-          msgs: [["B", "redis", "SET lock NX"], ["redis", "B", "OK", "ok"], ["B", "db", "write x=2", "ok"]],
+          msgs: [["B", "redis", "SET lock B NX PX 10000"], ["redis", "B", "OK", "ok"], ["B", "db", "write x=2", "ok"]],
           set: { redis: "owner=B", B: "giữ lock", db: "x=2" },
-          detail: "Ở giây thứ 10 key hết TTL, `SET lock NX` của B thành công hợp lệ và B ghi `x=2`. Tới đây hệ vẫn đúng.",
+          detail: "Ở giây thứ 10 key hết TTL, `SET lock B NX PX 10000` của B thành công hợp lệ và B ghi `x=2`. Tới đây hệ vẫn đúng.",
         },
         {
           note: "A tỉnh dậy, **không biết** đã mất lock và vẫn ghi.",

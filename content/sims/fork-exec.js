@@ -19,7 +19,7 @@ BK.sim({
           note: "bash gọi `fork()`.",
           msgs: [["bash", "K", "fork()"], ["K", "C", "tạo PID 101", "ok"], ["K", "bash", "trả 101", "ok"]],
           set: { C: "bash (bản sao), PID 101", T: "100: bash · 101: bash" },
-          detail: "Process 101 là bản sao của bash: cùng code, dữ liệu, bảng fd; bộ nhớ dùng chung chỉ đọc, bên nào ghi kernel mới chép trang đó (copy-on-write). Cha nhận 101, con nhận 0, và chỉ nhờ giá trị này mỗi bên biết mình là ai.",
+          detail: "Process 101 là bản sao của bash: cùng code, dữ liệu, bảng fd. Hai bên dùng chung các trang nhớ ở chế độ chỉ đọc; bên nào ghi vào trang nào thì kernel mới chép riêng trang đó (copy-on-write). Cha nhận 101, con nhận 0, và chỉ nhờ giá trị này mỗi bên biết mình là ai.",
         },
         {
           note: "Con mở file và trỏ stdout (fd 1) vào đó.",
@@ -37,7 +37,7 @@ BK.sim({
           note: "`ls` ghi kết quả ra fd 1 (tức file) trong khi cha chặn ở `waitpid()`.",
           msgs: [{ par: [["C", "F", "write(1, …)"], ["bash", "K", "waitpid(101)", "warn"]] }],
           set: { bash: "chờ con ⏳", F: "có dữ liệu" },
-          detail: "`ls` tưởng ghi ra màn hình, thực ra ghi vào file. Bash nằm trạng thái S trong `waitpid`, không tốn CPU.",
+          detail: "`ls` tưởng ghi ra màn hình, thực ra ghi vào file. Bash nằm ở trạng thái S (sleeping: ngủ chờ sự kiện) trong `waitpid`, nên không tốn CPU.",
         },
         {
           note: "`ls` gọi `exit(0)`, kernel trả bộ nhớ, đóng fd và báo `SIGCHLD` cho cha.",
@@ -76,7 +76,7 @@ BK.sim({
           msgs: [["bash", "K", "fork()"], ["K", "bash", "EAGAIN", "err"]],
           set: { T: "100 · 101..N: Z (hết PID)", bash: "fork lỗi ✗" },
           bad: ["T", "bash"],
-          detail: "Mỗi zombie giữ một PID; chạm `pid_max` hoặc `RLIMIT_NPROC` thì `fork()` trả `EAGAIN` dù CPU, RAM còn rảnh. Khó đoán vì `top` không thấy gì bất thường.",
+          detail: "Mỗi zombie giữ một PID; chạm `pid_max` hoặc `RLIMIT_NPROC` thì `fork()` trả `EAGAIN` dù CPU, RAM còn rảnh. Khó đoán vì CPU và RAM trông bình thường; chỉ số zombie ở dòng `Tasks` của `top` hoặc cột `STAT = Z` của `ps` mới lộ ra.",
         },
         {
           note: "Sửa: handler `SIGCHLD` lặp `waitpid(-1, WNOHANG)`, hoặc khi server chết thì init nhận nuôi và dọn.",

@@ -2,7 +2,7 @@ BK.sim({
   id: "redis-xautoclaim",
   title: "Redis Streams: c2 XAUTOCLAIM việc của c1 đã chết, message độc sang dead letter",
   topics: ["redis-streams-consumer-groups"],
-  scenario: "Group `billing` đọc stream `orders`; c1 chết khi còn message trong PEL, và message `1703-0` lần nào giao cũng làm consumer lỗi.",
+  scenario: "Group `billing` đọc stream `orders`; c1 chết khi còn message trong PEL, và message `1703-0` lần nào giao cũng làm consumer lỗi (message độc, poison message).",
   context: "Message đã giao mà chưa `XACK` nằm trong **PEL** kèm chủ, idle time và số lần giao; Redis không tự giao lại, nên consumer còn sống phải `XAUTOCLAIM` message idle quá `min-idle-time` (https://redis.io/docs/latest/commands/xautoclaim/). Dead letter do ứng dụng tự làm: số lần giao vượt ngưỡng tự chọn thì `XADD` sang stream khác (https://redis.io/docs/latest/develop/data-types/streams/).",
   nodes: [
     { id: "c1", x: 110, y: 70, label: "Consumer c1", s: "đang chạy" },
@@ -25,7 +25,7 @@ BK.sim({
           note: "c1 crash trước khi `XACK`, nên `1702-0` nằm lại trong PEL và idle time cứ tăng.",
           set: { c1: "đã chết", pel: "1702-0 · c1 · idle 95 s" },
           bad: ["c1", "pel"],
-          detail: "Nếu c1 khởi động lại với cùng tên, nó đọc ID `0` để lấy message mình còn nợ; ở đây c1 chết hẳn nên không ai đọc lại.",
+          detail: "Nếu c1 khởi động lại với cùng tên, nó gọi `XREADGROUP` với ID `0` để lấy lại các message của chính nó còn trong PEL; ở đây c1 chết hẳn nên không ai đọc lại.",
         },
         {
           note: "c2 chạy `XAUTOCLAIM` với `min-idle-time` 60000 ms; `1702-0` idle 95 giây nên chuyển sang c2.",
@@ -39,7 +39,7 @@ BK.sim({
           set: { pel: "trống", c2: "đã xử lý 1702-0" },
           good: ["c2", "pel"],
           detail: "c1 có thể đã làm dở một phần việc trước khi chết, nên c2 xử lý lại là at-least-once; xử lý phải idempotent.",
-          lesson: "Redis chỉ nhớ message nào chưa ack; vòng `XAUTOCLAIM` định kỳ là thứ biến consumer chết thành việc được làm tiếp.",
+          lesson: "Redis chỉ ghi nhớ message nào chưa ack chứ không tự giao lại, nên cần chạy `XAUTOCLAIM` định kỳ để consumer còn sống nhận tiếp việc của consumer đã chết.",
         },
       ],
     },

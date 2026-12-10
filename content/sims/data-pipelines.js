@@ -3,7 +3,7 @@ BK.sim({
   title: "Chạy lại DAG: INSERT nhân đôi và ghi đè partition",
   topics: ["data-pipelines"],
   scenario: "Task daily nạp đơn hàng ngày 06/12 vào kho bị lỗi giữa chừng rồi được retry; xem bảng còn đúng 1.000 dòng hay không.",
-  context: "Số liệu trong sim là ví dụ minh hoạ: nguồn có đúng **1.000 đơn** ngày 06/12. Airflow có thể retry task lỗi, nên mỗi lần chạy lại phải cho cùng kết quả (https://airflow.apache.org/docs/apache-airflow/stable/best-practices.html). Theo dõi dòng trạng thái dưới **Bảng kho**: số dòng trong partition `dt=06/12`.",
+  context: "Số liệu trong sim là ví dụ minh hoạ: nguồn có đúng **1.000 đơn** ngày 06/12, nạp vào **Bảng kho** là một bảng Apache Iceberg chia partition theo ngày. Airflow có thể retry task lỗi, nên mỗi lần chạy lại phải cho cùng kết quả (https://airflow.apache.org/docs/apache-airflow/stable/best-practices.html). Theo dõi dòng trạng thái dưới **Bảng kho**: số dòng trong partition `dt=06/12`.",
   h: 300,
   nodes: [
     { id: "sch", x: 90, y: 150, label: "Scheduler" },
@@ -32,7 +32,7 @@ BK.sim({
           msgs: [["task", "tbl", "INSERT 600 dòng", "warn"]],
           set: { task: "FAILED", tbl: "dt=06/12: 600 dòng" },
           bad: ["task", "tbl"],
-          detail: "Mỗi lệnh INSERT đã ghi xong là ở lại trong bảng, nên dashboard đang thấy nửa ngày doanh thu. Airflow khuyên task không bao giờ để lại kết quả dở dang, giống một giao dịch database (https://airflow.apache.org/docs/apache-airflow/stable/best-practices.html).",
+          detail: "Mỗi lệnh INSERT đã ghi xong là ở lại trong bảng, nên dashboard đang thấy nửa ngày doanh thu. Airflow khuyên task không bao giờ để lại kết quả dở dang, giống một transaction trong database (https://airflow.apache.org/docs/apache-airflow/stable/best-practices.html).",
         },
         {
           note: "Retry chạy lúc 06:00 ngày 07/12, `now()` giờ trỏ sang một khoảng khác.",

@@ -54,7 +54,7 @@ BK.sim({
       steps: [
         {
           note: "Workflow chạy lần đầu lúc 17:59 với code `if now() < 18:00 then charge else schedule_tomorrow`.",
-          msgs: [["engine", "w1", "start order#42"], ["w1", "svc", "charge (vì 17:59 < 18:00)"], ["svc", "w1", "ok", "ok"], ["w1", "engine", "ActivityScheduled charge ✓", "ok"]],
+          msgs: [["engine", "w1", "start order#42"], ["w1", "svc", "charge (vì 17:59 < 18:00)"], ["svc", "w1", "ok", "ok"], ["w1", "engine", "ActivityCompleted charge", "ok"]],
           set: { engine: "history: charge ✓", w1: "đọc giờ máy: 17:59" },
           detail: "Code đọc giờ hệ thống thay vì qua API của SDK, rẽ nhánh `charge` và history ghi lệnh `charge`. Giá trị 17:59 **không** vào history.",
         },

@@ -3,7 +3,7 @@ BK.sim({
   title: "Locker: mã quá hạn, nhân viên dọn, và lỗi quên xoá token",
   topics: ["lld-amazon-locker"],
   scenario: "Gói trong M2 nằm quá 7 ngày, khách nhập mã thì bị từ chối, nhân viên gọi `open_expired()`; so bản xoá token với bản quên xoá.",
-  context: "Mã hết hạn sau 7 ngày, `redeem` ném lỗi trước khi giải phóng ngăn, hàng nằm lại tới khi nhân viên dọn (https://www.hellointerview.com/learn/low-level-design/problem-breakdowns/amazon-locker). Số liệu lấy từ code mẫu của bài chạy bằng `python -I` với đồng hồ tiêm vào; bản lỗi chỉ bỏ dòng `del self._tokens[t.code]`.",
+  context: "Mã hết hạn sau 7 ngày, `redeem` ném lỗi trước khi giải phóng ngăn, hàng nằm lại tới khi nhân viên dọn (https://www.hellointerview.com/learn/low-level-design/problem-breakdowns/amazon-locker). Số liệu lấy từ code mẫu của topic này (viết lại từ bài Hello Interview, thêm lock cho `Locker` và xoá token khi dọn), chạy bằng `python -I` với đồng hồ tiêm vào; bản lỗi chỉ bỏ dòng `del self._tokens[t.code]`.",
   nodes: [
     { id: "carrier", x: 100, y: 60, label: "Carrier" },
     { id: "cust", x: 100, y: 170, label: "Khách" },

@@ -3,7 +3,7 @@ BK.sim({
   title: "Inbox: consumer crash sau commit, broker giao lại, inbox chặn bản trùng",
   topics: ["inbox-pattern"],
   scenario: "Consumer cộng 50k vào ví khi nhận `PaymentReceived#m-9`, commit xong thì crash trước khi ack; broker giao lại message, xem ví có bị cộng hai lần không.",
-  context: "Inbox là bảng `(consumer, message_id)` trên **cùng database** với dữ liệu nghiệp vụ, chèn trong **cùng transaction** với thay đổi; trùng khoá nghĩa là đã xử lý, nên rollback và ack (https://microservices.io/patterns/communication-style/idempotent-consumer.html). Thứ tự: commit rồi mới ack.",
+  context: "Inbox là bảng `(consumer, message_id)` trên **cùng database** với dữ liệu nghiệp vụ, chèn trong **cùng transaction** với thay đổi; trùng khoá chính nghĩa là đã xử lý, nên rollback và ack (https://microservices.io/patterns/communication-style/idempotent-consumer.html). Thứ tự: commit rồi mới ack.",
   nodes: [
     { id: "broker", x: 90, y: 150, label: "Broker", s: "m-9 chưa ack" },
     { id: "cons", x: 330, y: 150, label: "Consumer", s: "wallet-svc" },
@@ -35,7 +35,7 @@ BK.sim({
           detail: "Broker không nhận ack nên coi như chưa xử lý: giao at-least-once nghĩa là consumer chắc chắn gặp bản trùng.",
         },
         {
-          note: "Chèn `(wallet-svc, m-9)` lần hai **trùng khoá**: rollback, ack, bỏ qua.",
+          note: "Chèn `(wallet-svc, m-9)` lần hai **trùng khoá chính**: rollback, ack, bỏ qua.",
           msgs: [["cons", "inbox", "INSERT (wallet-svc, m-9)"], ["inbox", "cons", "duplicate key", "err"], ["cons", "broker", "ack m-9", "ok"]],
           set: { broker: "m-9 đã ack", acc: "u1: 150k (đúng)" },
           good: ["acc"],

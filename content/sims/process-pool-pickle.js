@@ -28,7 +28,7 @@ BK.sim({
         {
           note: "Worker `spawn` là interpreter mới, import lại module chính rồi tìm `checksum` theo tên và chạy.",
           set: { worker: "chạy checksum, GIL riêng" },
-          detail: "Thiếu guard `if __name__ == \"__main__\"` thì module chạy với `spawn` ném `RuntimeError` (https://docs.python.org/3/library/multiprocessing.html).",
+          detail: "Thiếu guard `if __name__ == \"__main__\"`, worker import lại module chính sẽ chạy lại cả đoạn tạo pool và ném `RuntimeError` (https://docs.python.org/3/library/multiprocessing.html).",
         },
         {
           note: "Kết quả `(\"img_0.jpg\", 383725)` được pickle gửi về, `result()` trả giá trị đó.",
@@ -49,7 +49,7 @@ BK.sim({
         },
         {
           note: "Lambda không có tên tìm lại được nên pickle thất bại, lỗi được gắn vào `Future`.",
-          msgs: [["pool", "worker", "pickle lambda", "err"], ["pool", "fut", "PicklingError", "err"]],
+          msgs: [["pool", "worker", "pickle lambda (thất bại)", "err"], ["pool", "fut", "PicklingError", "err"]],
           bad: ["pool"],
           detail: "Python 3.14 báo `Can't pickle <function <lambda>>: it's not found as __main__.<lambda>`. Hàm định nghĩa trong REPL cũng lỗi tương tự.",
         },

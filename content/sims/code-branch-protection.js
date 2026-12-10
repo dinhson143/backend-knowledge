@@ -38,7 +38,7 @@ BK.sim({
           note: "pr-2 và pr-3 xanh trước, pr-1 **vẫn đang chạy**: queue chưa merge gì.",
           msgs: [{ par: [["ci", "q", "pr-2 xanh", "ok"], ["ci", "q", "pr-3 xanh", "ok"]] }],
           set: { ci: "pr-1 đang chạy", q: "chờ pr-1" },
-          detail: "Kết quả CI về không theo thứ tự, nhưng queue merge theo thứ tự vào hàng và chỉ merge khi required check của các nhóm phía trước cũng đã xanh. Ví dụ của GitHub: `main/pr-2` chỉ được merge khi cả `main/pr-1` và `main/pr-2` cùng qua CI.",
+          detail: "Kết quả CI về không theo thứ tự, nhưng queue merge theo thứ tự vào hàng. Khi bật `Only merge non-failing pull requests`, PR chỉ được merge khi required check của chính nó và của các nhóm phía trước đều xanh; tắt tuỳ chọn này thì PR đỏ vẫn được gộp vào nhóm, miễn là PR cuối nhóm xanh. Ví dụ của GitHub: `main/pr-2` chỉ được merge khi cả `main/pr-1` và `main/pr-2` cùng qua CI.",
         },
         {
           note: "pr-1 xanh: queue đưa `main/pr-3` vào main, **cả ba PR** vào cùng lúc theo thứ tự #1, #2, #3.",
@@ -77,7 +77,7 @@ BK.sim({
           msgs: [["q", "main", "merge main/pr-1", "ok"], ["q", "p2", "loại khỏi queue", "err"]],
           set: { main: "M + #1", p1: "đã merge", p2: "bị loại · xem timeline", q: "bỏ pr-3 cũ" },
           bad: ["p2"],
-          detail: "Ví dụ của GitHub chỉ có PR đầu hàng đỏ; bước này suy ra từ cùng quy tắc khi PR đỏ nằm giữa hàng: #1 đã xanh nên vẫn vào main, còn `main/pr-3` cũ vô nghĩa vì nó test cả code của #2. PR bị loại khi required check đỏ, xung đột với base hoặc CI quá `Status check timeout`; timeline của PR ghi lý do (https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/managing-a-merge-queue).",
+          detail: "Ví dụ của GitHub chỉ có PR đầu hàng đỏ; bước này suy ra từ cùng quy tắc khi PR đỏ nằm giữa hàng: #1 đã xanh nên vẫn vào main, còn `main/pr-3` cũ vô nghĩa vì nó test cả code của #2. PR bị loại khi CI báo test đỏ, khi chờ kết quả CI quá `Status check timeout`, khi người dùng gỡ nó khỏi queue, hoặc khi vướng branch protection mà queue không tự xử lý được; timeline của PR ghi lý do (https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/managing-a-merge-queue).",
         },
         {
           note: "Queue **dựng lại** `main/pr-3` = M + #1 + #3 và gửi `merge_group` mới.",

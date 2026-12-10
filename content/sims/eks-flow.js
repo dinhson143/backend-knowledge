@@ -3,7 +3,7 @@ BK.sim({
   title: "EKS: deploy, scale 2 lớp và Pod Identity",
   topics: ["eks", "k8s-ingress-gateway"],
   scenario: "Deployment `web` chạy trên 2 node EC2; ingress là ALB qua AWS Load Balancer Controller.",
-  context: "Mọi thay đổi trên EKS là ghi object vào API server, rồi các controller làm cụm khớp với object đó. Theo dõi chữ dưới API server và dưới từng node: khác ECS, scale có **hai lớp** là số pod và số node.",
+  context: "Mọi thay đổi trên EKS là ghi object vào API server, rồi các controller làm cụm khớp với object đó. Theo dõi chữ dưới API server và dưới từng node: khác ECS trên Fargate, scale có **hai lớp** là số pod và số node.",
   h: 360,
   nodes: [
     { id: "dev", x: 90, y: 60, label: "ArgoCD / kubectl", w: 150 },
@@ -101,9 +101,9 @@ BK.sim({
         },
         {
           note: "SDK trong pod xin credential tạm qua Pod Identity Agent trên node.",
-          msgs: [["n1", "api", "AssumeRoleForPodIdentity"], ["api", "n1", "credential tạm · 1h", "ok"]],
+          msgs: [["n1", "api", "AssumeRoleForPodIdentity"], ["api", "n1", "credential tạm", "ok"]],
           good: ["n1"],
-          detail: "SDK gọi **Pod Identity Agent** (DaemonSet, `169.254.170.23`), agent gọi `AssumeRoleForPodIdentity` của **EKS Auth** (AWS API, không phải Kubernetes API server như animation gợi ý). Credential tạm được cache và refresh; lộ thì thiệt hại giới hạn trong thời gian sống ngắn.",
+          detail: "SDK gọi **Pod Identity Agent** (DaemonSet, `169.254.170.23`), agent gọi `AssumeRoleForPodIdentity` của **EKS Auth** (AWS API, không phải Kubernetes API server như animation gợi ý) (https://docs.aws.amazon.com/eks/latest/userguide/pod-id-how-it-works.html). Credential tạm được cache và refresh; lộ thì thiệt hại giới hạn trong thời gian sống ngắn.",
         },
         {
           note: "Pod khác trên cùng node không dùng được role này vì quyền gắn theo ServiceAccount.",

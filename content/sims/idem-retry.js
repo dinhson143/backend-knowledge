@@ -71,8 +71,8 @@ BK.sim({
         },
         {
           note: "Bản retry đến lúc lần đầu chưa xong nên nhận `409`.",
-          msgs: [["client", "api", "POST 100k · key=k1 (retry sớm)", "warn"], ["api", "db", "INSERT key k1"], ["db", "api", "trùng khoá: processing", "warn"], ["api", "client", "409 Conflict", "warn"]],
-          detail: "Request thứ hai thấy `k1` đang `processing` và nhận `409` theo bản nháp IETF, nên hai request không cùng trừ tiền. Cách khác: ghi key cùng transaction nghiệp vụ, PostgreSQL bắt request sau chờ request đầu commit rồi trả response đã lưu.",
+          msgs: [["client", "api", "POST 100k · key=k1 (retry sớm)", "warn"], ["api", "db", "INSERT key k1"], ["db", "api", "trùng key: processing", "warn"], ["api", "client", "409 Conflict", "warn"]],
+          detail: "Request thứ hai thấy `k1` đang `processing` và nhận `409` theo bản nháp IETF (https://datatracker.ietf.org/doc/draft-ietf-httpapi-idempotency-key-header/), nên hai request không cùng trừ tiền. Cách khác: ghi key cùng transaction nghiệp vụ, PostgreSQL bắt request sau chờ request đầu commit rồi trả response đã lưu.",
         },
         {
           note: "Lần đầu trừ tiền, lưu response và COMMIT cùng một transaction; response vẫn mất.",
@@ -85,7 +85,7 @@ BK.sim({
           msgs: [["client", "api", "POST 100k · key=k1"], ["api", "db", "SELECT k1"], ["db", "api", "201, hash khớp", "ok"], ["api", "client", "201 (đã lưu)", "ok"]],
           good: ["db"],
           lesson: "At-least-once cộng server nhớ key và response trong cùng transaction cho ra effectively-once.",
-          detail: "Hash khớp nên API trả nguyên response đã lưu, DB vẫn chỉ **1 charge**. Key dọn sau thời hạn công bố (Stripe API v1: từ 24 giờ), phải dài hơn cửa sổ retry của client.",
+          detail: "Hash khớp nên API trả nguyên response đã lưu, DB vẫn chỉ **1 charge**. Server chỉ dọn key sau một thời hạn đã công bố (Stripe API v1 giữ ít nhất 24 giờ: https://docs.stripe.com/api/idempotent_requests), và thời hạn này phải dài hơn khoảng thời gian client còn retry.",
         },
       ],
     },

@@ -3,7 +3,7 @@ BK.sim({
   title: "Bảng lease: worker chết, worker khác nhận shard",
   topics: ["lease-work-distribution"],
   scenario: "Các worker chia shard của một stream qua bảng lease kiểu KCL trong DynamoDB; chủ của shard-1 chết hoặc treo, xem ai nhận shard và vì sao không có hai chủ.",
-  context: "Mỗi shard là một dòng trong bảng lease: `leaseOwner` (ai giữ), `leaseCounter` (tăng mỗi lần renew hoặc đổi chủ), `checkpoint` (sequence number cuối đã xử lý). Mọi lần ghi đều **có điều kiện**: chỉ thành công khi counter trong bảng vẫn là số worker đã thấy (https://docs.aws.amazon.com/streams/latest/dev/kcl-dynamoDB.html).",
+  context: "Mỗi shard là một dòng trong bảng lease: `leaseOwner` (ai giữ), `leaseCounter` (tăng mỗi lần renew hoặc đổi chủ), `checkpoint` (sequence number cuối đã xử lý). Mọi lần ghi đều **có điều kiện**: chỉ thành công khi counter trong bảng vẫn là số worker đã thấy (https://docs.aws.amazon.com/streams/latest/dev/kcl-dynamoDB.html). Sim theo cách KCL 2.x, worker tự take lease hết hạn; từ KCL 3.x một worker leader gán lại lease theo tải CPU, nhưng việc đổi chủ vẫn dựa trên lease hết hạn và ghi có điều kiện.",
   h: 320,
   variants: [
     {
@@ -95,7 +95,7 @@ BK.sim({
           note: "Lần ghi của W3 thấy counter đã là 42: điều kiện sai, trả `ConditionalCheckFailedException`.",
           msgs: [["table", "W3", "ConditionalCheckFailed", "err"]],
           set: { W3: "bỏ shard-1 · tìm lease khác" },
-          detail: "Ghi có điều kiện thất bại trả `ConditionalCheckFailedException` và không đổi item (https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/WorkingWithItems.html#WorkingWithItems.ConditionalUpdate). W3 không thử lại với counter 41 mà bỏ qua lease này; lần đọc sau nó thấy counter 42 và bấm lại đồng hồ.",
+          detail: "Ghi có điều kiện thất bại trả `ConditionalCheckFailedException` và không đổi item (https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/WorkingWithItems.html#WorkingWithItems.ConditionalUpdate). W3 không thử lại với counter 41 mà bỏ qua lease này; lần đọc sau nó thấy counter 42 và đếm lại thời gian từ đầu.",
         },
         {
           note: "W1 tỉnh dậy, checkpoint với điều kiện counter = 41 nên **thất bại**; W1 dừng shard-1.",

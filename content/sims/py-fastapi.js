@@ -43,11 +43,11 @@ BK.sim({
           detail: "Mỗi request lại chặn loop thêm 0,5 s, nên thời gian cộng dồn: 0,5 + 0,5 + 0,5 + 0,5 = 2,0 s. Con số này suy ra từ việc loop chạy nối tiếp, và khớp với một lần tự đo thử (không phải số từ docs) trên Starlette 1.3.1: bốn request vào endpoint `async def` có `time.sleep(0.5)` xong sau khoảng 2,0 s; khai báo `def` thì bốn request chạy trên bốn thread của pool nên xong trong khoảng 0,5 s. Tải càng cao thì p99 càng tăng theo số request đang xếp hàng.",
         },
         {
-          note: "`GET /health` cũng phải chờ loop, nên health check **timeout** và orchestrator coi worker là hỏng.",
+          note: "`GET /health` cũng phải chờ loop, nên health check **timeout**; timeout vài lần liền thì orchestrator coi worker là hỏng.",
           msgs: [["health", "loop", "GET /health", "warn"], ["loop", "health", "timeout", "err"]],
           set: { health: "timeout", loop: "vẫn bị chặn" },
           bad: ["health", "loop"],
-          detail: "Endpoint `/health` dù chỉ trả `{\"ok\": true}` vẫn cần loop để chạy. Một endpoint chặn loop làm hỏng mọi endpoint khác của cùng worker. Lưu ý thêm: hàm tiện ích `def` bạn tự gọi trong `async def` cũng chạy thẳng trên loop, FastAPI không đưa nó vào threadpool (https://fastapi.tiangolo.com/async/); bọc nó bằng `asyncio.to_thread`.",
+          detail: "Endpoint `/health` dù chỉ trả `{\"ok\": true}` vẫn cần loop để chạy, nên một endpoint chặn loop làm hỏng mọi endpoint khác của cùng worker. Kubernetes mặc định chỉ chờ probe 1 giây (`timeoutSeconds`) và coi container là hỏng sau 3 lần thất bại liên tiếp (`failureThreshold`) (https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/). Lưu ý thêm: hàm tiện ích `def` bạn tự gọi trong `async def` cũng chạy thẳng trên loop, FastAPI không đưa nó vào threadpool (https://fastapi.tiangolo.com/async/); bọc nó bằng `asyncio.to_thread`.",
           lesson: "Trong `async def` chỉ gọi thư viện async có `await`; dùng driver đồng bộ thì khai báo endpoint là `def` để FastAPI chạy nó trong threadpool.",
         },
       ],

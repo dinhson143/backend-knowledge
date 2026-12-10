@@ -49,7 +49,7 @@ BK.sim({
           set: { parent: "communicate() · đọc pipe" },
         },
         {
-          note: "Con ghi, pipe gần đầy; `communicate()` **đọc ra** trong lúc chờ nên buffer trống lại.",
+          note: "Con ghi vào pipe; `communicate()` **đọc ra** ngay trong lúc chờ con thoát, nên buffer trống lại trước khi con bị chặn.",
           msgs: [["child", "pipe", "write 65.536 B"], ["pipe", "parent", "read 65.536 B", "ok"]],
           set: { pipe: "0 / 65.536 B" },
           detail: "`communicate()` đọc mọi pipe tới EOF trong lúc chờ con thoát, nên không pipe nào đầy.",

@@ -38,7 +38,7 @@ BK.sim({
           note: "**ICE** thử cặp srflx ↔ srflx bằng STUN request/response trực tiếp giữa hai máy và thành công.",
           msgs: [["an", "bin", "STUN check"], ["bin", "an", "STUN response", "ok"]],
           set: { an: "cặp chọn: srflx↔srflx", bin: "cặp chọn: srflx↔srflx" },
-          detail: "Mỗi lần kiểm tra là một giao dịch STUN từ candidate local tới candidate remote.",
+          detail: "Mỗi lần kiểm tra là một cặp STUN request/response gửi từ candidate local tới candidate remote; cặp nào nhận được response thì dùng được.",
         },
         {
           note: "Media chảy **thẳng** giữa An và Bình, mã hoá SRTP; Signaling và STUN không còn trên đường media.",
@@ -59,17 +59,17 @@ BK.sim({
           detail: "Phần signaling không biết gì về NAT; vấn đề chỉ lộ ra ở bước kiểm tra kết nối.",
         },
         {
-          note: "Hai bên gom candidate từ STUN **và** xin địa chỉ relay trên **TURN**, gửi tất cả qua Signaling.",
+          note: "An gom candidate từ STUN, Bình xin thêm địa chỉ relay trên **TURN**; cả hai gửi candidate qua Signaling.",
           msgs: [{ par: [["an", "stun", "srflx?"], ["bin", "turn", "Allocate relay"]] }, { par: [["stun", "an", "srflx", "ok"], ["turn", "bin", "relay 192.0.2.9:6000", "ok"]] }, { par: [["an", "sig", "candidate"], ["bin", "sig", "candidate + relay"]] }],
           set: { bin: "candidate: host, srflx, relay" },
-          detail: "Relayed candidate là địa chỉ trên TURN server; mọi gói sẽ đi vòng qua đó (https://www.rfc-editor.org/rfc/rfc8445).",
+          detail: "Relayed candidate là địa chỉ trên TURN server; mọi gói sẽ đi vòng qua đó (https://www.rfc-editor.org/rfc/rfc8445). Thực tế cả hai bên thường cùng xin relay; hình chỉ vẽ relay của Bình cho gọn.",
         },
         {
           note: "ICE thử cặp srflx ↔ srflx nhưng **thất bại**: NAT của Bình chặn.",
           msgs: [["an", "bin", "STUN check", "err"]],
           cut: [["an", "bin"]],
           bad: ["bin"],
-          detail: "Symmetric NAT chỉ nhận gói từ peer mà máy đã từng liên lạc, nên địa chỉ học được từ STUN vô dụng với peer khác (https://developer.mozilla.org/en-US/docs/Web/API/WebRTC_API/Protocols).",
+          detail: "Symmetric NAT cấp port public khác nhau cho mỗi địa chỉ đích, và chỉ nhận gói từ peer mà máy đã gửi tới trước. Port mà STUN thấy chỉ dùng cho đường tới STUN server, nên An gửi tới địa chỉ srflx đó thì bị NAT của Bình bỏ (https://developer.mozilla.org/en-US/docs/Web/API/WebRTC_API/Protocols).",
         },
         {
           note: "ICE xuống cặp ưu tiên thấp nhất: qua **relay** của TURN, và cặp này thành công.",
@@ -81,7 +81,7 @@ BK.sim({
           note: "Media SRTP đi **vòng qua TURN**; cuộc gọi chạy nhưng TURN gánh toàn bộ băng thông.",
           msgs: [["an", "turn", "SRTP video", "ok"], ["turn", "bin", "SRTP video", "ok"]],
           good: ["turn"],
-          detail: "RFC 8656 khuyên chỉ dùng TURN khi không có đường trực tiếp vì TURN tốn đường Internet băng thông cao (https://www.rfc-editor.org/rfc/rfc8656).",
+          detail: "RFC 8656 khuyên chỉ dùng TURN khi không tìm được đường trực tiếp, vì TURN server phải có kết nối Internet băng thông cao nên tốn cho bên vận hành (https://www.rfc-editor.org/rfc/rfc8656).",
           lesson: "Luôn triển khai TURN: một phần user chỉ nối được qua relay, và ICE tự rơi xuống relay khi mọi cặp trực tiếp thất bại.",
         },
       ],

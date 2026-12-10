@@ -2,8 +2,8 @@ BK.sim({
   id: "async-microtask-queue",
   title: "Call stack, microtask, task: đoán thứ tự log",
   topics: ["async-microtask-queue", "async-event-loop"],
-  scenario: "Chạy từng dòng một đoạn Node.js và theo dõi hàng đợi nào đang giữ callback nào, rồi xem một microtask tự gọi lại chính nó làm đói timer và I/O ra sao.",
-  context: "Call stack là nơi JS đang chạy; chỉ khi nó rỗng thì event loop mới lấy callback từ hàng đợi. Luật cần nhớ: hết code đồng bộ, rồi cạn next tick queue, rồi cạn microtask queue, rồi mới tới một task (https://developer.mozilla.org/en-US/docs/Web/API/HTML_DOM_API/Microtask_guide).",
+  scenario: "Chạy từng dòng một đoạn Node.js và theo dõi queue nào đang giữ callback nào, rồi xem một microtask tự gọi lại chính nó làm đói timer và I/O ra sao.",
+  context: "Call stack là nơi JS đang chạy; chỉ khi nó rỗng thì event loop mới lấy callback từ một queue. Luật cần nhớ: hết code đồng bộ, rồi cạn next tick queue, rồi cạn microtask queue, rồi mới tới một task (https://developer.mozilla.org/en-US/docs/Web/API/HTML_DOM_API/Microtask_guide).",
   h: 310,
   variants: [
     {
@@ -20,13 +20,13 @@ BK.sim({
           note: "Script chạy đồng bộ: `setTimeout` vào **task queue**, `then 1` và `queueMicrotask` vào **microtask queue**.",
           msgs: [["stack", "task", "setTimeout(0)"], ["stack", "micro", "then 1 · queueMicrotask"]],
           set: { stack: "đang chạy script", task: "timeout", micro: "then 1 · queueMicrotask" },
-          detail: "Chưa callback nào chạy cả: đăng ký chỉ là xếp hàng. Timer 0 ms đã hết hạn nhưng vẫn phải chờ một task mới, còn `then 1` vào queue ngay vì `Promise.resolve()` đã resolve sẵn. `then 2` chưa vào queue, vì nó gắn vào Promise mà `then 1` sẽ trả về.",
+          detail: "Chưa callback nào chạy cả: đăng ký chỉ là xếp hàng. Timer hết hạn gần như ngay (Node.js đổi delay 0 thành 1 ms, https://nodejs.org/api/timers.html), nhưng callback của nó vẫn phải chờ một task mới, còn `then 1` vào queue ngay vì `Promise.resolve()` đã resolve sẵn. `then 2` chưa vào queue, vì nó gắn vào Promise mà `then 1` sẽ trả về.",
         },
         {
-          note: "Hàm `async` log ngay tới `await`, phần sau `await` thành microtask; `nextTick` vào hàng riêng và script log `sync cuối`.",
+          note: "Hàm `async` log ngay tới `await`, phần sau `await` thành microtask; `nextTick` vào queue riêng, rồi script log `sync cuối`.",
           msgs: [["stack", "log", "async trước await", "ok"], ["stack", "micro", "async sau await"], ["stack", "tick", "nextTick"], ["stack", "log", "sync cuối", "ok"]],
           set: { log: "1 async trước · 2 sync cuối", micro: "then 1 · qM · sau await", tick: "nextTick" },
-          detail: "Hàm `async` không nhường gì cho tới `await` đầu tiên, nên dòng trước `await` log ngay. `process.nextTick` có hàng riêng của Node.js, tách khỏi microtask queue (https://nodejs.org/api/process.html).",
+          detail: "Hàm `async` không nhường gì cho tới `await` đầu tiên, nên dòng trước `await` log ngay. `process.nextTick` có queue riêng của Node.js (next tick queue), tách khỏi microtask queue (https://nodejs.org/api/process.html).",
         },
         {
           note: "Script xong, call stack **rỗng**: Node.js cạn **next tick queue** trước, log `nextTick`.",
@@ -53,8 +53,8 @@ BK.sim({
           msgs: [["task", "stack", "timeout"], ["stack", "log", "timeout", "ok"]],
           set: { stack: "chạy timeout", task: "rỗng", log: "… 7 then 2 · 8 timeout" },
           good: ["task"],
-          detail: "Thứ tự cuối: async trước await, sync cuối, nextTick, then 1, queueMicrotask, async sau await, then 2, timeout. Đổi file sang ES module thì `nextTick` xuống sau các microtask, vì ESM vốn chạy bên trong microtask queue (https://nodejs.org/api/process.html).",
-          lesson: "Đọc theo ba tầng: code đồng bộ, rồi cạn next tick và microtask (kể cả microtask mới sinh), rồi mới một task, nên `setTimeout(fn, 0)` luôn đi sau mọi Promise đã resolve.",
+          detail: "Thứ tự cuối: async trước await, sync cuối, nextTick, then 1, queueMicrotask, async sau await, then 2, timeout. Đổi file sang ES module thì `nextTick` xuống sau các microtask, vì code của ES module được chạy như một phần của microtask queue, nên lúc script xong Node.js đang cạn microtask queue dở dang (https://nodejs.org/api/process.html).",
+          lesson: "Đọc theo ba tầng: code đồng bộ, rồi cạn next tick và microtask (kể cả microtask mới sinh), rồi mới một task, nên `setTimeout(fn, 0)` luôn chạy sau mọi callback Promise đã xếp hàng.",
         },
       ],
     },

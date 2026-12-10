@@ -109,7 +109,7 @@ BK.sim({
           detail: "Gặp lỗi non-fatal, gRPC gửi bản hedge kế tiếp ngay mà không chờ `hedgingDelay`. Một request của ứng dụng thành hai lần gửi đúng lúc cả hai replica đang quá tải.",
         },
         {
-          note: "Thêm vài request lỗi như vậy, token tụt xuống **5 = `maxTokens / 2`**.",
+          note: "Thêm vài request lỗi như vậy, token tụt xuống **5 = `maxTokens / 2`**, chạm ngưỡng chặn hedge.",
           set: { T: "token 5 · ngưỡng 5", C: "tải gửi đi gấp đôi" },
           bad: ["T"],
           detail: "Nếu không có throttle, mỗi request vẫn nhân đôi tải lên backend đang quá tải, khiến nó càng khó hồi: hedge biến thành retry storm. Ngưỡng của gRPC là `maxTokens / 2` (https://grpc.io/docs/guides/request-hedging/).",

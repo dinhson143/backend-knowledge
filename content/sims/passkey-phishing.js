@@ -3,7 +3,7 @@ BK.sim({
   title: "Trang giả lừa đăng nhập: OTP bị chuyển tiếp, passkey thì không",
   topics: ["sec-mfa-passkeys"],
   scenario: "User mở `shop-login.example`, một bản sao của `shop.example` do kẻ tấn công dựng; so đăng nhập bằng mật khẩu kèm OTP với đăng nhập bằng passkey.",
-  context: "OTP là chuỗi số tính từ seed và đồng hồ, gõ vào trang nào cũng dùng được trong cửa sổ hợp lệ (https://www.rfc-editor.org/rfc/rfc6238). Với passkey, trình duyệt chỉ cho `rpId` trùng hoặc là hậu tố domain của trang đang mở, và authenticator chỉ ký bằng credential có đúng `rpId` đó (https://developer.mozilla.org/en-US/docs/Web/API/PublicKeyCredentialRequestOptions). Chữ ký còn phủ `clientDataJSON` chứa origin, server kiểm origin trước khi cấp phiên (https://www.w3.org/TR/webauthn-3/).",
+  context: "TOTP là chuỗi số tính từ secret chung và đồng hồ, gõ vào trang nào cũng dùng được trong cửa sổ hợp lệ (https://www.rfc-editor.org/rfc/rfc6238). Với passkey, trình duyệt chỉ cho `rpId` trùng hoặc là hậu tố domain của trang đang mở, và authenticator chỉ ký bằng credential có đúng `rpId` đó (https://developer.mozilla.org/en-US/docs/Web/API/PublicKeyCredentialRequestOptions). Chữ ký còn phủ `clientDataJSON` chứa origin, server kiểm origin trước khi cấp phiên (https://www.w3.org/TR/webauthn-3/).",
   nodes: [
     { id: "user", x: 110, y: 60, label: "User", s: "tưởng là shop.example" },
     { id: "auth", x: 110, y: 260, label: "Authenticator", w: 150, s: "passkey shop.example" },

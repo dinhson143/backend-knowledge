@@ -63,7 +63,7 @@ BK.sim({
         { id: "backup", x: 100, y: 270, label: "Backup", s: "bản đêm qua" },
         { id: "vendor", x: 390, y: 50, label: "Vendor CRM", s: "user 42 còn" },
         { id: "bus", x: 390, y: 160, label: "Event bus" },
-        { id: "ids", x: 390, y: 270, label: "DS id đã xoá", s: "trống" },
+        { id: "ids", x: 390, y: 270, label: "Danh sách id xoá", s: "trống" },
         { id: "cache", x: 680, y: 50, label: "Cache", s: "user 42 còn" },
         { id: "index", x: 680, y: 160, label: "Search index", s: "user 42 còn" },
         { id: "wh", x: 680, y: 270, label: "Warehouse", s: "user 42 còn" },

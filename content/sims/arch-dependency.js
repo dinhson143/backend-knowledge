@@ -11,7 +11,7 @@ BK.sim({
       h: 320,
       idea: "Mỗi tầng chỉ gọi tầng ngay dưới. Mũi tên phụ thuộc đi **xuống tới DB**, nên business biết DB.",
       pro: "Dễ hiểu nhất: framework sinh sẵn controller/service/repository, người mới vào làm được ngay.",
-      con: "Business dính ORM/DB; thêm tính năng chạm mọi tầng; test business phải có DB.",
+      con: "Business phụ thuộc ORM và DB; thêm tính năng phải chạm mọi tầng; test business phải có DB.",
       blocks: [
         { id: "pres", x: 180, y: 16, w: 440, h: 56, label: "Presentation", sub: "Controller, View" },
         { id: "biz", x: 180, y: 92, w: 440, h: 56, label: "Business", sub: "OrderService" },
@@ -33,7 +33,7 @@ BK.sim({
       id: "hex",
       label: "Hexagonal",
       h: 330,
-      idea: "Mọi mũi tên chỉ **vào core**: core ở giữa định nghĩa **port** (interface), adapter bên ngoài cài đặt port.",
+      idea: "Mọi mũi tên chỉ **vào core**: core ở giữa định nghĩa **port** (interface); adapter bên trái gọi port vào, adapter bên phải cài đặt port ra.",
       pro: "Đổi DB, payment, kênh vào mà core không đổi; test core bằng adapter in-memory.",
       con: "Nhiều interface và mapping DTO; code dài hơn; nặng nề với CRUD.",
       blocks: [
@@ -245,11 +245,11 @@ BK.sim({
           score: "good",
           text: "Thêm một **driving adapter** gọi đúng port `PlaceOrder` đã có. Không đụng core, không trùng logic.",
         },
-        onion: { touch: ["infra"], score: "good", text: "Thêm ở vòng ngoài (API), gọi Application Services sẵn có." },
+        onion: { touch: ["infra"], score: "good", text: "Thêm endpoint gRPC ở vòng ngoài, gọi Application Services sẵn có." },
         clean: {
           touch: ["fw", "ia"],
           score: "good",
-          text: "Thêm controller ở Interface Adapters + server gRPC ở Frameworks, gọi lại Use Case.",
+          text: "Thêm controller ở Interface Adapters và server gRPC ở Frameworks, cả hai gọi lại Use Case sẵn có.",
         },
         vslice: {
           touch: ["s1", "s2", "s3"],
@@ -299,7 +299,7 @@ BK.sim({
         hex: {
           touch: ["core", "portIn", "rest", "pg"],
           score: "mid",
-          text: "Thêm use case + port + mở rộng adapter. Nhiều file và mapping, nhưng mỗi phần có chỗ rõ ràng.",
+          text: "Thêm use case và port, rồi mở rộng adapter. Nhiều file và mapping, nhưng mỗi phần có chỗ rõ ràng.",
         },
         onion: {
           touch: ["ds", "as", "infra"],

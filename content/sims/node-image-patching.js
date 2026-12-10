@@ -3,7 +3,7 @@ BK.sim({
   title: "Instance refresh: checkpoint 20% và auto rollback",
   topics: ["node-image-patching"],
   scenario: "Đội vá OS cho fleet 10 node bằng AMI mới, nhưng image này làm app trả lỗi 5xx khi gặp traffic thật; xem fleet có tự quay về image cũ không.",
-  context: "Instance refresh thay node theo đợt: `MinHealthyPercentage` 90% nghĩa là mỗi lần thay 10% capacity, `CheckpointPercentages` [20, 100] dừng sau 20% để kiểm (https://docs.aws.amazon.com/autoscaling/ec2/userguide/instance-refresh-overview.html). Alarm CloudWatch đếm 5xx ở load balancer; theo dõi số node chạy AMI cũ và mới dưới mỗi hộp.",
+  context: "Instance refresh thay node theo đợt: `MinHealthyPercentage` 90% nghĩa là mỗi lần thay 10% capacity, `CheckpointPercentages` [20, 100] cùng `CheckpointDelay` 600 giây dừng 10 phút sau mốc 20% để kiểm (https://docs.aws.amazon.com/autoscaling/ec2/userguide/instance-refresh-overview.html). Alarm CloudWatch đếm 5xx ở load balancer; theo dõi số node chạy AMI cũ và mới dưới mỗi hộp.",
   h: 310,
   variants: [
     {
@@ -21,7 +21,7 @@ BK.sim({
           note: "Pipeline bake **AMI v2** đã vá, tạo launch template version 2; ASG trỏ `$Latest` nên tự chuyển sang v2.",
           msgs: [["pipe", "lt", "AMI v2 → version 2"], ["lt", "asg", "start refresh + alarm", "warn"]],
           set: { pipe: "AMI v2 · test đạt", lt: "$Latest = v2", asg: "InProgress · 0%" },
-          detail: "Test trong pipeline chỉ chạy trên instance thử, chưa gặp traffic thật nên lỗi lọt qua. Vì ASG dùng `$Latest`, AWS không hỗ trợ `AutoRollback` cho lần refresh này: rollback chỉ quay về được một version đánh số cụ thể (https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_RefreshPreferences.html).",
+          detail: "Test trong pipeline chỉ chạy trên instance thử, chưa gặp traffic thật nên lỗi lọt qua. Vì ASG dùng `$Latest`, AWS không hỗ trợ `AutoRollback` cho lần refresh này: rollback chỉ quay về được một version đánh số cụ thể (https://docs.aws.amazon.com/autoscaling/ec2/userguide/instance-refresh-rollback.html).",
         },
         {
           note: "Đợt đầu: thay **1 node** (10%), chờ node mới khoẻ và hết warmup.",
@@ -40,7 +40,7 @@ BK.sim({
           msgs: [["new", "alarm", "5xx tăng", "err"]],
           set: { alarm: "ALARM", new: "2 node · lỗi 5xx" },
           bad: ["new", "alarm"],
-          detail: "Tình huống giả định cho ví dụ này: health check chỉ hỏi một đường dẫn đơn giản nên vẫn đạt, còn request thật thì lỗi. Vì vậy lỗi chỉ lộ ra ở số liệu như `HTTPCode_ELB_5XX_Count`, một metric mà AWS nêu làm ví dụ cho alarm của instance refresh (https://docs.aws.amazon.com/autoscaling/ec2/userguide/instance-refresh-rollback.html).",
+          detail: "Tình huống giả định cho ví dụ này: health check chỉ hỏi một đường dẫn đơn giản nên vẫn đạt, còn request thật thì lỗi. Vì vậy lỗi chỉ lộ ra ở metric của load balancer. AWS lấy `HTTPCode_ELB_5XX_Count` làm ví dụ cho alarm của instance refresh (https://docs.aws.amazon.com/autoscaling/ec2/userguide/instance-refresh-rollback.html), nhưng metric đó chỉ đếm 5xx do chính load balancer sinh ra; 5xx do app trả về nằm ở `HTTPCode_Target_5XX_Count` (https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-cloudwatch-metrics.html), nên alarm ở đây theo dõi metric này.",
         },
         {
           note: "Refresh chuyển **Failed** và dừng, nhưng 2 node lỗi vẫn ở lại phục vụ.",

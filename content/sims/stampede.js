@@ -17,7 +17,7 @@ BK.sim({
         {
           note: "Bình thường: mọi request đọc từ cache.",
           msgs: [["clients", "app", "GET /feed"], ["app", "cache", "GET feed:hot"], ["cache", "app", "HIT", "ok"]],
-          detail: "Cache trả 50k req/s trong vài trăm micro-giây nên DB chỉ ở CPU 20%. DB **không được tính cỡ** cho tải đọc thật mà dựa hoàn toàn vào cache.",
+          detail: "Cache phục vụ 50k req/s, mỗi lần đọc chỉ mất vài trăm micro-giây, nên DB chỉ ở CPU 20%. DB **không được tính cỡ** cho tải đọc thật mà dựa hoàn toàn vào cache.",
         },
         {
           note: "TTL hết hạn đúng giờ cao điểm.",
@@ -47,7 +47,7 @@ BK.sim({
           ],
           set: { db: "CPU 100% 🔥" },
           bad: ["db"],
-          lesson: "Một hot key hết hạn có thể đánh sập DB.",
+          lesson: "Một hot key hết hạn giữa giờ cao điểm làm mọi request cùng rebuild từ DB, và DB chỉ được tính cỡ cho phần tải lọt qua cache sẽ quá tải.",
           detail: "1,000 query nặng giống hệt nhau làm DB lên **CPU 100%**, pool cạn, latency từ ms lên giây, và request mới tiếp tục miss dồn thêm query. DB sập kéo theo **mọi tính năng** dùng chung DB, trong khi chỉ cần một query.",
         },
       ],
@@ -83,7 +83,7 @@ BK.sim({
           note: "Leader ghi lại cache với TTL có **jitter** rồi trả kết quả cho cả 1,000 request.",
           msgs: [["app", "cache", "SET EX 60±10s", "ok"], ["app", "clients", "200 ×1000", "ok"]],
           set: { cache: "feed:hot ✓", app: "đã trả 1000" },
-          lesson: "Cách chống stampede chuẩn là request coalescing cộng TTL jitter.",
+          lesson: "Gom các miss cùng key thành một query (single flight, còn gọi là request coalescing) và cộng jitter vào TTL thì hot key hết hạn chỉ tạo một query xuống DB.",
           detail: "Jitter (ngẫu nhiên 50–70s) giữ các key nạp cùng lúc không cùng hết hạn lần sau. Với một hot key, tốt hơn nữa là **refresh sớm** hoặc **stale-while-revalidate** để không ai phải chờ.",
         },
       ],

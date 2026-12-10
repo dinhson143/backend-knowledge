@@ -99,7 +99,7 @@ BK.sim({
           msgs: [["A", "ctxA", "reset(token)"]],
           set: { ctxA: "rid chưa set", A: "trả response" },
           good: ["A"],
-          detail: "`reset` trả biến về giá trị trước lần `set` tạo ra token; nếu trước đó chưa set thì `get()` lại ném `LookupError`. Token chỉ dùng được một lần, và từ Python 3.14 có thể viết `with request_id.set(rid):` (https://docs.python.org/3/library/contextvars.html).",
+          detail: "`reset` trả biến về giá trị trước lần `set` tạo ra token; nếu trước đó chưa set và `ContextVar` không có default thì `get()` lại ném `LookupError`. Token chỉ dùng được một lần, và từ Python 3.14 có thể viết `with request_id.set(rid):` (https://docs.python.org/3/library/contextvars.html).",
           lesson: "Mỗi Task chạy trong bản copy context chụp lúc tạo: `await` không copy, Task con không làm đổi giá trị của cha, nên hai request chung thread vẫn không lẫn request id.",
         },
       ],

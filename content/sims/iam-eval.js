@@ -77,7 +77,7 @@ BK.sim({
           msgs: [["iam", "bnd", "có Allow?"], ["bnd", "iam", "không có Allow", "err"], ["iam", "s3", "Deny", "err"], ["s3", "app", "AccessDenied", "err"]],
           set: { iam: "Deny ở lớp boundary" },
           bad: ["bnd", "app"],
-          detail: "Quyền thực tế là giao của identity policy và boundary. Ngoại lệ: bucket policy cấp thẳng cho role session cùng account thì không bị implicit deny của boundary chặn.",
+          detail: "Quyền thực tế là giao của identity policy và boundary. Ngoại lệ: trong cùng account, bucket policy cấp thẳng cho ARN của role session (không phải ARN của role) thì không bị implicit deny của boundary chặn (https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_boundaries.html).",
           lesson: "Debug `AccessDenied` theo đúng thứ tự IAM đánh giá, vì identity policy cho phép vẫn có thể bị boundary, SCP hay session policy chặn.",
         },
       ],

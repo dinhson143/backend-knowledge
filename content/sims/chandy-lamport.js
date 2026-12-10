@@ -35,7 +35,7 @@ BK.sim({
         {
           note: "P1 nhận `+20` **sau khi chụp và trước marker** trên kênh P2 → P1, nên ghi nó vào state của kênh.",
           set: { p1: "số dư thật 120 · kênh P2→P1: [+20]", coll: "P1 = 100 · P2 = 30 · kênh = 20" },
-          detail: "Đây là tiền P2 đã gửi trước khi P2 chụp nhưng P1 chưa nhận trong bản chụp của P1. Không ghi nó thì bản chụp mất 20.",
+          detail: "Đây là tiền P2 gửi đi trước khi P2 chụp, nhưng chưa tới P1 lúc P1 chụp. Không ghi nó thì bản chụp mất 20.",
         },
         {
           note: "P1 nhận marker trên kênh P2 → P1: mọi kênh vào đều có marker, bản chụp xong với tổng 100 + 30 + 20 = **150**.",
@@ -64,7 +64,7 @@ BK.sim({
           note: "Gom lại: 100 + 30 = **130**, mất 20 dù hệ thật chưa từng mất đồng nào.",
           set: { coll: "100 + 30 = 130 ✗" },
           bad: ["coll"],
-          detail: "Đồng hồ lệch còn tệ hơn: nếu P1 chụp **sau** khi nhận +20 mà P2 chụp **trước** khi gửi, bản chụp thấy 120 + 50 = 170. Paper nêu ví dụ tương tự với token ring: bản chụp thấy hai token hoặc không token nào.",
+          detail: "Đồng hồ lệch còn tệ hơn: nếu P1 chụp **sau** khi nhận +20 mà P2 chụp **trước** khi gửi, bản chụp thấy 120 + 50 = 170. Paper nêu ví dụ tương tự với hệ hai process chuyền nhau một token: bản chụp thấy hai token hoặc không token nào.",
           lesson: "Chụp từng process theo đồng hồ riêng bỏ sót hoặc đếm trùng message đang bay; cần marker (hoặc dừng cả hệ) để có bản chụp nhất quán.",
         },
       ],

@@ -11,7 +11,7 @@ BK.sim({
       h: 320,
       idea: "Một ứng dụng, một lần deploy, một DB; module gọi nhau tự do bằng hàm.",
       pro: "Đơn giản nhất: debug, transaction, deploy đều dễ.",
-      con: "Lớn lên thì rối; scale cả khối; một lỗi kéo sập tất cả.",
+      con: "Code lớn dần thì module dính chặt vào nhau; phải scale cả khối; một lỗi có thể kéo sập tất cả.",
       blocks: [
         { id: "app", x: 80, y: 16, w: 640, h: 190, label: "1 ứng dụng · 1 lần deploy", top: true },
         { id: "order", x: 105, y: 84, w: 135, h: 64, label: "Order" },
@@ -65,7 +65,7 @@ BK.sim({
       h: 330,
       idea: "Mỗi service một nghiệp vụ, deploy riêng, **sở hữu DB riêng**, gọi nhau qua mạng.",
       pro: "Scale riêng phần nóng; team deploy độc lập; lỗi được cô lập.",
-      con: "Phức tạp phân tán: network, latency, saga, observability, platform.",
+      con: "Gánh độ phức tạp của hệ phân tán: gọi qua mạng, latency, saga, observability, đội platform.",
       blocks: [
         { id: "gw", x: 20, y: 140, w: 130, h: 50, label: "API Gateway" },
         { id: "order", x: 220, y: 14, w: 160, h: 56, label: "Order service" },
@@ -94,8 +94,8 @@ BK.sim({
       label: "Event-driven",
       h: 330,
       idea: "Service phát event lên broker; service khác tự nghe và phản ứng, không gọi trực tiếp.",
-      pro: "Lỏng lẻo; thêm consumer không sửa producer; hấp thụ đột biến.",
-      con: "Luồng khó theo dõi; eventual consistency; phải xử lý trùng và thứ tự.",
+      pro: "Ghép lỏng (loose coupling): thêm consumer không phải sửa producer; broker hấp thụ đợt tải đột biến.",
+      con: "Khó lần theo một request đi qua những đâu; dữ liệu chỉ eventual consistency; consumer phải xử lý event trùng và sai thứ tự.",
       blocks: [
         { id: "order", x: 40, y: 14, w: 160, h: 56, label: "Order" },
         { id: "pay", x: 40, y: 94, w: 160, h: 56, label: "Payment" },

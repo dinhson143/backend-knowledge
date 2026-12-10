@@ -2,7 +2,7 @@ BK.sim({
   id: "command-ack",
   title: "Vòng đời lệnh tới thiết bị: push, pull và ack",
   topics: ["command-delivery-ack"],
-  scenario: "Admin gửi một lệnh tới thiết bị; xem lệnh đi qua tạo, wake push, pull, thực thi và ack, rồi khi response rớt hoặc push mất.",
+  scenario: "Admin gửi một lệnh tới thiết bị; xem lệnh đi qua các bước tạo, push đánh thức, pull, thực thi và ack, rồi xem chuyện gì xảy ra khi response rớt hoặc push bị mất.",
   context: "Push chỉ **đánh thức**, pull từ DB mới là nguồn sự thật, và server chỉ chốt lệnh khi nhận ack `(id, version)`. Theo dõi dòng chữ dưới Database (trạng thái lệnh) và Thiết bị (đã thực thi chưa).",
   nodes: [
     { id: "admin", x: 80, y: 60, label: "Admin" },
@@ -23,9 +23,9 @@ BK.sim({
           detail: "Ghi lệnh và bản ghi cần gửi push cùng transaction thì không có lệnh nào tạo ra mà thiếu tín hiệu đánh thức.",
         },
         {
-          note: "Cache được cập nhật, rồi push đánh thức thiết bị.",
+          note: "Từ bản ghi outbox, server cập nhật cache lệnh của thiết bị rồi gửi push đánh thức.",
           msgs: [["db", "push", "wake (không chứa lệnh)"], ["push", "dev", "wake", "ok"]],
-          detail: "Cache cập nhật trước push để thiết bị tỉnh dậy thấy dữ liệu mới. Push chỉ mang tín hiệu nhỏ, không mang nội dung lệnh.",
+          detail: "Cache (không vẽ trong hình) được cập nhật trước push, để lần pull ngay sau khi thiết bị tỉnh dậy thấy lệnh mới chứ không đọc phải kết quả cũ báo EMPTY (không có lệnh). Push chỉ mang tín hiệu nhỏ, không mang nội dung lệnh.",
         },
         {
           note: "Thiết bị gọi API có xác thực để **pull** lệnh; trạng thái thành DELIVERED.",
@@ -83,7 +83,7 @@ BK.sim({
           msgs: [["api", "dev", "lệnh c1 v1 (mất)", "err"]],
           set: { dev: "không nhận được gì" },
           bad: ["dev"],
-          detail: "Lệnh vẫn nằm ở DELIVERED, chưa ACKED. Job quét lệnh chưa ack quá ngưỡng cũng sẽ dựng lại cache cho nó.",
+          detail: "Lệnh vẫn nằm ở DELIVERED, chưa ACKED. Một job định kỳ quét các lệnh chưa ack quá ngưỡng và dựng lại cache từ DB, nên lần pull sau chắc chắn thấy lệnh này.",
         },
         {
           note: "Lần pull sau, server **giao lại** lệnh vì chưa có ack khớp.",
@@ -116,7 +116,7 @@ BK.sim({
           cut: [["push", "dev"]],
           set: { dev: "không biết có lệnh" },
           bad: ["dev"],
-          detail: "FCM chỉ xác nhận đã nhận để chuyển đi, không xác nhận thiết bị đã nhận. APNs không đảm bảo giao tin nền.",
+          detail: "FCM chỉ xác nhận đã nhận tin để chuyển đi, không xác nhận thiết bị đã nhận (https://firebase.google.com/docs/cloud-messaging/customize-messages/setting-message-lifespan). Apple coi background notification là ưu tiên thấp và không đảm bảo giao (https://developer.apple.com/documentation/usernotifications/pushing-background-updates-to-your-app).",
         },
         {
           note: "Tới chu kỳ **heartbeat**, thiết bị tự pull và nhận lệnh.",
@@ -130,7 +130,7 @@ BK.sim({
           set: { db: "c1 v1: ACKED ✓", dev: "đã thực thi c1" },
           good: ["db", "dev"],
           lesson: "Push chỉ là gợi ý đánh thức; pull định kỳ từ DB mới là nguồn sự thật nên mất push chỉ làm lệnh đến chậm hơn.",
-          detail: "Heartbeat rỗng chiếm phần lớn traffic nên cache phân biệt EMPTY với MISS để đa số lần kéo không chạm DB.",
+          detail: "Heartbeat rỗng (không có lệnh nào) chiếm phần lớn traffic, nên cache phân biệt EMPTY (biết chắc không có lệnh) với MISS (chưa biết) để đa số lần pull trả lời ngay mà không chạm DB.",
         },
       ],
     },

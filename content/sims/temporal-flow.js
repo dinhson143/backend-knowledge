@@ -34,7 +34,7 @@ BK.sim({
           note: "Worker đang **long-poll** `order-tq` qua Frontend và nhận Workflow Task.",
           msgs: [["worker", "fe", "PollWorkflowTaskQueue"], ["fe", "match", "poll order-tq"], ["match", "fe", "Workflow Task", "ok"], ["fe", "worker", "task + history", "ok"]],
           set: { hist: "history: … · WFTaskStarted", match: "order-tq: trống", worker: "chạy workflow code" },
-          detail: "Worker chỉ poll khi còn chỗ trống, nên tải tự cân theo số worker (https://docs.temporal.io/task-queue). Server không cần biết địa chỉ worker: thêm worker chỉ là thêm process cùng poll một Task Queue.",
+          detail: "Worker chỉ poll khi còn slot rảnh để chạy thêm task, nên tải tự cân theo số worker (https://docs.temporal.io/task-queue). Server không cần biết địa chỉ worker: thêm worker chỉ là thêm process cùng poll một Task Queue.",
         },
         {
           note: "Code workflow gặp `executeActivity(charge)`: Worker **không** gọi PSP mà gửi Command `ScheduleActivityTask`.",
@@ -52,7 +52,7 @@ BK.sim({
           note: "Worker báo kết quả; History ghi **ActivityTaskStarted**, **ActivityTaskCompleted** rồi tạo Workflow Task mới.",
           msgs: [["worker", "fe", "RespondActivityTaskCompleted pay_9"], ["fe", "hist", "kết quả charge"], ["hist", "db", "ActivityTaskStarted, ActivityTaskCompleted"], ["hist", "match", "Workflow Task"]],
           set: { hist: "history: … · ActivityTaskCompleted(pay_9)", match: "order-tq: 1 Workflow Task" },
-          detail: "`ActivityTaskStarted` chỉ được ghi khi activity đóng, không phải lúc worker bắt đầu chạy (https://docs.temporal.io/references/events). Kết quả `pay_9` giờ nằm trong history: worker nào chết sau điểm này cũng không làm mất nó.",
+          detail: "`ActivityTaskStarted` chỉ được ghi vào history khi activity đóng; thời điểm của nó là lúc task được giao cho worker, không phải lúc worker bắt đầu chạy (https://docs.temporal.io/references/events). Kết quả `pay_9` giờ nằm trong history: worker nào chết sau điểm này cũng không làm mất nó.",
         },
         {
           note: "Worker **replay** code (`charge` lấy `pay_9` từ history, không gọi PSP) rồi gửi `CompleteWorkflowExecution`.",
@@ -92,7 +92,7 @@ BK.sim({
           msgs: [["hist", "match", "Activity Task · attempt 3 (sau 2s)", "warn"], ["match", "worker", "attempt 3", "ok"], ["worker", "ext", "charge · key=order#42-charge"], ["ext", "worker", "ok pay_9", "ok"], ["worker", "fe", "RespondActivityTaskCompleted", "ok"], ["fe", "hist", "pay_9", "ok"], ["hist", "db", "ActivityTaskStarted, ActivityTaskCompleted", "ok"]],
           set: { hist: "history: … · ActivityTaskCompleted(pay_9)", worker: "attempt 3 ✓" },
           good: ["ext", "hist"],
-          detail: "Code workflow không thấy hai lần lỗi; nó chỉ nhận kết quả cuối. Lỗi đánh dấu **non-retryable** (ví dụ thẻ bị từ chối) thì không retry nữa và workflow nhận lỗi ngay.",
+          detail: "Code workflow không thấy hai lần lỗi; nó chỉ nhận kết quả cuối. `ActivityTaskStarted` lúc này ghi lại lần thử cuối (attempt 3), lỗi của lần trước nằm trong trường `last_failure` (https://docs.temporal.io/references/events). Lỗi đánh dấu **non-retryable** (ví dụ thẻ bị từ chối) thì không retry nữa và workflow nhận lỗi ngay.",
           lesson: "Retry activity đi theo Retry Policy chứ không nằm trong code workflow; idempotency key ở PSP giữ an toàn khi một lần \"timeout\" thật ra đã trừ tiền.",
         },
       ],

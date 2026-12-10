@@ -21,7 +21,7 @@ BK.sim({
           note: "Producer gửi `order#42` với **acks=1**: chỉ cần leader ghi xong.",
           msgs: [["producer", "b1", "order#42 · acks=1"]],
           set: { b1: "P0 leader · offset 42" },
-          detail: "Offset 42 lúc này **chỉ có trên Broker 1**; producer luôn ghi vào leader. Broker 2 và 3 vẫn ở 41 vì follower kéo theo từng vòng fetch (vài ms tới vài trăm ms).",
+          detail: "Offset 42 lúc này **chỉ có trên Broker 1**; producer luôn ghi vào leader. Từ Kafka 3.0 mặc định là `acks=all`, nên `acks=1` là lựa chọn phải đặt tay (https://kafka.apache.org/42/configuration/producer-configs/). Broker 2 và 3 vẫn ở 41 vì follower kéo theo từng vòng fetch (vài ms tới vài trăm ms).",
         },
         {
           note: "Leader ack ngay, chưa chờ follower.",
@@ -55,7 +55,7 @@ BK.sim({
           note: "Producer gửi với **acks=all**; topic có replication.factor=3, min.insync.replicas=2.",
           msgs: [["producer", "b1", "order#42 · acks=all"]],
           set: { b1: "P0 leader · offset 42" },
-          detail: "Leader ghi offset 42 rồi **giữ request lại**, chưa trả lời. Lần ghi chỉ thành công khi **ít nhất 2 replica in-sync** (tính cả leader) đã có message.",
+          detail: "Leader ghi offset 42 rồi **giữ request lại**, chưa trả lời. Với `acks=all`, leader chờ **mọi replica trong ISR** (in-sync replicas, các bản đang theo kịp leader) có message; `min.insync.replicas=2` là số replica in-sync tối thiểu, tính cả leader, để được nhận ghi.",
         },
         {
           note: "Follower kéo dữ liệu từ leader.",
@@ -64,7 +64,7 @@ BK.sim({
           detail: "Follower fetch tiếp từ 43 thì leader biết chúng có 42 và nâng **high watermark** lên 43, message coi như đã commit. Consumer không bao giờ đọc được message chưa commit.",
         },
         {
-          note: "Leader chỉ ack khi đủ ISR.",
+          note: "Leader chỉ ack khi mọi replica trong ISR đã có offset 42.",
           msgs: [["b1", "producer", "ack offset 42", "ok"]],
           detail: "Lời hứa với producer giờ dựa trên **3 bản sao trên 3 máy**. Cái giá là thêm một vòng replication (vài ms cùng region); throughput vẫn cao nhờ batch và nhiều request song song.",
         },
