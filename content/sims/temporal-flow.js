@@ -6,14 +6,14 @@ BK.sim({
   context: "Temporal Server gồm **Frontend** (gateway stateless), **History** (giữ mutable state, timer, ghi event history theo shard), **Matching** (giữ Task Queue) và Worker Service nội bộ (https://docs.temporal.io/temporal-service/temporal-server). Worker là process **của bạn**: nó **long-poll** Task Queue để kéo task, server không đẩy (https://docs.temporal.io/task-queue). Dòng dưới History là các event đã ghi.",
   nodes: [
     { id: "client", x: 90, y: 60, label: "Client", s: "SDK starter" },
-    { id: "fe", x: 300, y: 160, label: "Frontend", s: "gateway" },
+    { id: "fe", x: 300, y: 200, label: "Frontend", s: "gateway" },
     { id: "hist", x: 520, y: 60, label: "History", w: 160, s: "history: —" },
-    { id: "db", x: 712, y: 160, label: "Persistence DB", w: 150 },
-    { id: "match", x: 520, y: 270, label: "Matching", w: 160, s: "order-tq: trống" },
-    { id: "worker", x: 90, y: 270, label: "Worker (của bạn)", w: 150 },
-    { id: "ext", x: 300, y: 300, label: "PSP", s: "dịch vụ ngoài" },
+    { id: "db", x: 712, y: 200, label: "Persistence DB", w: 150 },
+    { id: "match", x: 520, y: 300, label: "Matching", w: 160, s: "order-tq: trống" },
+    { id: "worker", x: 90, y: 300, label: "Worker (của bạn)", w: 150 },
+    { id: "ext", x: 300, y: 340, label: "PSP", s: "dịch vụ ngoài" },
   ],
-  h: 350,
+  h: 390,
   variants: [
     {
       name: "Đường đi bình thường",

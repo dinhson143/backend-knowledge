@@ -1,14 +1,15 @@
 BK.sim({
   id: "deadlock",
   title: "Deadlock và lock ordering",
+  h: 330,
   topics: ["concurrency", "conc-livelock-starvation"],
   scenario: "T1 chuyển tiền A → B, T2 chuyển B sang A cùng lúc, mỗi transaction cần khoá cả hai tài khoản.",
   context: "Chuyển tiền khoá **cả hai tài khoản**, và deadlock xảy ra khi đủ 4 điều kiện Coffman: mutual exclusion, hold & wait, no preemption, circular wait. Chữ dưới T1, T2 (\"giữ X · chờ Y\") là hold & wait; chữ dưới Lock A, Lock B cho biết ai đang giữ.",
   nodes: [
-    { id: "T1", x: 120, y: 65, label: "Thread T1" },
-    { id: "T2", x: 120, y: 225, label: "Thread T2" },
-    { id: "A", x: 540, y: 65, label: "Lock A", s: "free" },
-    { id: "B", x: 540, y: 225, label: "Lock B", s: "free" },
+    { id: "T1", x: 130, y: 165, label: "Thread T1" },
+    { id: "T2", x: 670, y: 165, label: "Thread T2" },
+    { id: "A", x: 400, y: 55, label: "Lock A", s: "free" },
+    { id: "B", x: 400, y: 265, label: "Lock B", s: "free" },
   ],
   variants: [
     {

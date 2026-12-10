@@ -5,9 +5,9 @@ BK.sim({
   scenario: "Client upload video 100 MB theo giao thức tus thì rớt mạng giữa chừng; xem client biết gửi tiếp từ đâu mà không gửi lại từ đầu.",
   context: "tus chạy trên HTTP: `POST` tạo upload, `PATCH` gửi byte từ offset, `HEAD` hỏi offset thật mà server đã lưu (https://tus.io/protocols/resumable-upload). Tiến độ do **server** giữ vì client không biết byte nào đã thật sự được ghi.",
   nodes: [
-    { id: "client", x: 120, y: 150, label: "Client", s: "video 100 MB" },
-    { id: "tus", x: 420, y: 150, label: "tus server", s: "offset: —" },
-    { id: "store", x: 680, y: 150, label: "Storage", s: "0 MB" },
+    { id: "client", x: 80, y: 150, label: "Client", s: "video 100 MB" },
+    { id: "tus", x: 440, y: 150, label: "tus server", s: "offset: —" },
+    { id: "store", x: 700, y: 150, label: "Storage", s: "0 MB" },
   ],
   h: 280,
   variants: [

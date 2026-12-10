@@ -1,14 +1,15 @@
 BK.sim({
   id: "redlock",
   title: "Distributed lock: GC pause và fencing token",
+  h: 310,
   topics: ["dist-lock", "consensus", "lease-work-distribution"],
   scenario: "Hai server dùng Redis lock để ghi cùng storage, và server A bị GC pause dài hơn TTL của lock.",
   context: "A và B dùng Redis lock có **TTL** để mỗi lúc chỉ một bên ghi Storage, rồi so với **fencing token** (số tăng dần cấp kèm lock). Theo dõi dưới Storage: giá trị `x` và `max token` nó đã thấy.",
   nodes: [
-    { id: "A", x: 100, y: 65, label: "Server A" },
-    { id: "B", x: 100, y: 225, label: "Server B" },
-    { id: "redis", x: 370, y: 180, label: "Redis Lock" },
-    { id: "db", x: 680, y: 145, label: "Storage", s: "x=0 · max token=0" },
+    { id: "A", x: 110, y: 60, label: "Server A" },
+    { id: "B", x: 110, y: 250, label: "Server B" },
+    { id: "redis", x: 420, y: 60, label: "Redis Lock" },
+    { id: "db", x: 680, y: 250, label: "Storage", s: "x=0 · max token=0" },
   ],
   variants: [
     {

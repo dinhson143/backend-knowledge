@@ -8,11 +8,11 @@ BK.sim({
   nodes: [
     { id: "client", x: 690, y: 60, label: "Client", s: "cap = 3" },
     { id: "map", x: 110, y: 60, label: "HashMap", w: 170, s: "rỗng · 0/3" },
-    { id: "head", x: 300, y: 240, label: "head", w: 90, s: "sentinel" },
-    { id: "s1", x: 415, y: 240, label: "Cũ nhất", w: 100, s: "trống" },
-    { id: "s2", x: 530, y: 240, label: "Giữa", w: 100, s: "trống" },
-    { id: "s3", x: 645, y: 240, label: "Mới nhất", w: 100, s: "trống" },
-    { id: "tail", x: 750, y: 240, label: "tail", w: 90, s: "sentinel" },
+    { id: "head", x: 55, y: 240, label: "head", w: 90, s: "sentinel" },
+    { id: "s1", x: 270, y: 240, label: "Cũ nhất", w: 100, s: "trống" },
+    { id: "s2", x: 420, y: 240, label: "Giữa", w: 100, s: "trống" },
+    { id: "s3", x: 570, y: 240, label: "Mới nhất", w: 100, s: "trống" },
+    { id: "tail", x: 735, y: 240, label: "tail", w: 90, s: "sentinel" },
   ],
   variants: [
     {

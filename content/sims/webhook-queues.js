@@ -8,9 +8,9 @@ BK.sim({
     { id: "app", x: 100, y: 150, label: "Order service", s: "outbox" },
     { id: "qa", x: 300, y: 70, label: "Queue endpoint A", w: 150, s: "trống" },
     { id: "qb", x: 300, y: 230, label: "Queue endpoint B", w: 150, s: "trống" },
-    { id: "worker", x: 500, y: 150, label: "Worker gửi", s: "ký HMAC mỗi lần" },
-    { id: "epa", x: 700, y: 70, label: "Endpoint A" },
-    { id: "epb", x: 700, y: 230, label: "Endpoint B" },
+    { id: "worker", x: 470, y: 150, label: "Worker gửi", s: "ký HMAC mỗi lần" },
+    { id: "epa", x: 710, y: 70, label: "Endpoint A" },
+    { id: "epb", x: 710, y: 230, label: "Endpoint B" },
   ],
   h: 300,
   variants: [
@@ -59,9 +59,9 @@ BK.sim({
       nodes: [
         { id: "app", x: 100, y: 150, label: "Order service", s: "outbox" },
         { id: "q", x: 300, y: 150, label: "Queue chung", s: "trống" },
-        { id: "worker", x: 500, y: 150, label: "Worker gửi", s: "ký HMAC mỗi lần" },
-        { id: "epa", x: 700, y: 70, label: "Endpoint A" },
-        { id: "epb", x: 700, y: 230, label: "Endpoint B" },
+        { id: "worker", x: 470, y: 150, label: "Worker gửi", s: "ký HMAC mỗi lần" },
+        { id: "epa", x: 710, y: 70, label: "Endpoint A" },
+        { id: "epb", x: 710, y: 230, label: "Endpoint B" },
       ],
       steps: [
         {

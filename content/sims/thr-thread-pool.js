@@ -4,17 +4,17 @@ BK.sim({
   topics: ["thr-thread-pool"],
   scenario: "Ví dụ giả định: service nhận 200 request/s, mỗi request gửi một task vào `ThreadPoolExecutor` (core 2, max 4) để gọi một API bỗng chậm lên 5 giây mỗi lời gọi.",
   context: "Pool xử lý task mới theo thứ tự: dưới `corePoolSize` thì tạo thread, đủ core thì **vào queue**, queue đầy mới tạo thêm tới `maximumPoolSize`, vẫn đầy thì gọi rejection handler (https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ThreadPoolExecutor.html). Theo dõi dưới mỗi node: số task trong queue, số thread và bộ nhớ.",
-  h: 300,
+  h: 340,
   variants: [
     {
       name: "LinkedBlockingQueue vô hạn",
       nodes: [
-        { id: "prod", x: 100, y: 70, label: "Producer", s: "200 request/s" },
-        { id: "heap", x: 100, y: 240, label: "JVM heap", s: "200 MB dùng" },
-        { id: "queue", x: 330, y: 150, label: "Queue vô hạn", w: 150, s: "0 task" },
+        { id: "prod", x: 100, y: 60, label: "Producer", s: "200 request/s" },
+        { id: "heap", x: 100, y: 280, label: "JVM heap", s: "200 MB dùng" },
+        { id: "queue", x: 330, y: 180, label: "Queue vô hạn", w: 150, s: "0 task" },
         { id: "core", x: 570, y: 60, label: "Thread core", w: 150, s: "0/2" },
-        { id: "extra", x: 570, y: 240, label: "Thread thêm", w: 150, s: "0/2" },
-        { id: "api", x: 735, y: 150, label: "Slow API", w: 110, s: "5 s/lời gọi" },
+        { id: "extra", x: 570, y: 280, label: "Thread thêm", w: 150, s: "0/2" },
+        { id: "api", x: 735, y: 190, label: "Slow API", w: 110, s: "5 s/lời gọi" },
       ],
       steps: [
         {
@@ -56,12 +56,12 @@ BK.sim({
     {
       name: "Queue 4 + CallerRunsPolicy",
       nodes: [
-        { id: "prod", x: 100, y: 70, label: "Producer", s: "200 request/s" },
-        { id: "rej", x: 100, y: 240, label: "CallerRunsPolicy", w: 150, s: "chưa dùng" },
-        { id: "queue", x: 330, y: 150, label: "Queue (4)", w: 150, s: "0/4" },
+        { id: "prod", x: 100, y: 60, label: "Producer", s: "200 request/s" },
+        { id: "rej", x: 100, y: 280, label: "CallerRunsPolicy", w: 150, s: "chưa dùng" },
+        { id: "queue", x: 330, y: 180, label: "Queue (4)", w: 150, s: "0/4" },
         { id: "core", x: 570, y: 60, label: "Thread core", w: 150, s: "0/2" },
-        { id: "extra", x: 570, y: 240, label: "Thread thêm", w: 150, s: "0/2" },
-        { id: "api", x: 735, y: 150, label: "Slow API", w: 110, s: "5 s/lời gọi" },
+        { id: "extra", x: 570, y: 280, label: "Thread thêm", w: 150, s: "0/2" },
+        { id: "api", x: 735, y: 190, label: "Slow API", w: 110, s: "5 s/lời gọi" },
       ],
       steps: [
         {

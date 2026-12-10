@@ -10,8 +10,8 @@ BK.sim({
       name: "Listener đồng bộ (mặc định)",
       nodes: [
         { id: "order", x: 90, y: 60, label: "Module Order", w: 150 },
-        { id: "bus", x: 390, y: 60, label: "Spring events", w: 150 },
-        { id: "billing", x: 690, y: 150, label: "Billing listener", w: 150 },
+        { id: "bus", x: 460, y: 60, label: "Spring events", w: 150 },
+        { id: "billing", x: 700, y: 160, label: "Billing listener", w: 150 },
         { id: "db", x: 90, y: 270, label: "Database", w: 150, s: "#42 = PENDING" },
       ],
       steps: [
@@ -59,10 +59,10 @@ BK.sim({
       name: "@ApplicationModuleListener + Registry",
       nodes: [
         { id: "order", x: 90, y: 60, label: "Module Order", w: 150 },
-        { id: "bus", x: 390, y: 60, label: "Spring events", w: 150 },
-        { id: "billing", x: 690, y: 150, label: "Billing listener", w: 150 },
+        { id: "bus", x: 460, y: 60, label: "Spring events", w: 150 },
+        { id: "billing", x: 700, y: 160, label: "Billing listener", w: 150 },
         { id: "db", x: 90, y: 270, label: "Database", w: 150, s: "#42 = PENDING" },
-        { id: "reg", x: 390, y: 270, label: "Publication Registry", w: 170, s: "rỗng" },
+        { id: "reg", x: 460, y: 270, label: "Publication Registry", w: 170, s: "rỗng" },
       ],
       steps: [
         {

@@ -5,10 +5,10 @@ BK.sim({
   scenario: "Consumer cộng 50k vào ví khi nhận `PaymentReceived#m-9`, commit xong thì crash trước khi ack; broker giao lại message, xem ví có bị cộng hai lần không.",
   context: "Inbox là bảng `(consumer, message_id)` trên **cùng database** với dữ liệu nghiệp vụ, chèn trong **cùng transaction** với thay đổi; trùng khoá nghĩa là đã xử lý, nên rollback và ack (https://microservices.io/patterns/communication-style/idempotent-consumer.html). Thứ tự: commit rồi mới ack.",
   nodes: [
-    { id: "broker", x: 110, y: 150, label: "Broker", s: "m-9 chưa ack" },
-    { id: "cons", x: 380, y: 150, label: "Consumer", s: "wallet-svc" },
-    { id: "inbox", x: 660, y: 70, label: "Bảng inbox", s: "trống" },
-    { id: "acc", x: 660, y: 230, label: "Bảng wallets", s: "u1: 100k" },
+    { id: "broker", x: 90, y: 150, label: "Broker", s: "m-9 chưa ack" },
+    { id: "cons", x: 330, y: 150, label: "Consumer", s: "wallet-svc" },
+    { id: "inbox", x: 690, y: 70, label: "Bảng inbox", s: "trống" },
+    { id: "acc", x: 690, y: 230, label: "Bảng wallets", s: "u1: 100k" },
   ],
   h: 300,
   variants: [

@@ -4,13 +4,13 @@ BK.sim({
   topics: ["auth"],
   scenario: "Một app di động đăng nhập bằng authorization code, và một app độc hại trên cùng máy lấy được bản sao của `code`.",
   context: "App di động là **public client**: mã của nó nằm trên máy người dùng nên không giữ được client secret (RFC 6749 §2.1, https://www.rfc-editor.org/rfc/rfc6749). `code` quay về app qua trình duyệt và hệ điều hành, nên có thể lộ cho app khác đăng ký cùng URI scheme (https://www.rfc-editor.org/rfc/rfc7636). Theo dõi dưới authorization server và hai app: ai đang cầm `code`, verifier và token.",
-  h: 300,
+  h: 340,
   nodes: [
-    { id: "as", x: 110, y: 150, label: "Authorization server", w: 170 },
+    { id: "as", x: 110, y: 140, label: "Authorization server", w: 170 },
     { id: "browser", x: 400, y: 60, label: "Trình duyệt" },
     { id: "api", x: 690, y: 60, label: "API" },
-    { id: "app", x: 400, y: 240, label: "App thật" },
-    { id: "evil", x: 690, y: 240, label: "App độc hại", w: 150, s: "cùng scheme myapp://" },
+    { id: "app", x: 400, y: 275, label: "App thật" },
+    { id: "evil", x: 690, y: 275, label: "App độc hại", w: 150, s: "cùng scheme myapp://" },
   ],
   variants: [
     {

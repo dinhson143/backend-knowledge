@@ -6,11 +6,11 @@ BK.sim({
   context: "**Handshake** (TLS, xác thực, nạp danh sách room) tốn hơn hẳn việc giữ một kết nối đã mở, nên tổng số client không đổi nhưng cách chúng nối lại quyết định G2 sống hay chết. Mỗi tin có **seq** tăng dần trong kho bền để client biết mình thiếu từ đâu.",
   h: 310,
   nodes: [
-    { id: "C", x: 90, y: 150, label: "10.000 client", s: "nối với G1" },
-    { id: "LB", x: 290, y: 150, label: "Load balancer" },
-    { id: "G1", x: 510, y: 55, label: "Gateway cũ G1", w: 150, s: "10.000 kết nối" },
-    { id: "G2", x: 510, y: 245, label: "Gateway mới G2", w: 150, s: "vừa khởi động · 0" },
-    { id: "DB", x: 700, y: 150, label: "Kho bền (seq)", w: 140, s: "seq mới nhất 5000" },
+    { id: "C", x: 70, y: 150, label: "10.000 client", w: 120, s: "nối với G1" },
+    { id: "LB", x: 320, y: 150, label: "Load balancer", w: 124 },
+    { id: "G1", x: 530, y: 55, label: "Gateway cũ G1", w: 150, s: "10.000 kết nối" },
+    { id: "G2", x: 530, y: 245, label: "Gateway mới G2", w: 150, s: "vừa khởi động · 0" },
+    { id: "DB", x: 718, y: 150, label: "Kho bền (seq)", w: 140, s: "seq mới nhất 5000" },
   ],
   variants: [
     {

@@ -13,8 +13,8 @@ BK.sim({
         { id: "timer", x: 390, y: 55, label: "SystemTimer", s: "now=0" },
         { id: "dq", x: 680, y: 55, label: "DelayQueue (ô)", w: 150, s: "rỗng" },
         { id: "ex", x: 100, y: 240, label: "Executor", s: "rảnh" },
-        { id: "t1", x: 340, y: 240, label: "Tầng 1 · tick 1 ms", w: 156, s: "phủ 0–20 ms" },
-        { id: "t2", x: 600, y: 240, label: "Tầng 2 · tick 20 ms", w: 156, s: "phủ 0–400 ms" },
+        { id: "t1", x: 310, y: 240, label: "Tầng 1 · tick 1 ms", w: 156, s: "phủ 0–20 ms" },
+        { id: "t2", x: 640, y: 240, label: "Tầng 2 · tick 20 ms", w: 156, s: "phủ 0–400 ms" },
       ],
       steps: [
         {
@@ -65,8 +65,8 @@ BK.sim({
         { id: "timer", x: 390, y: 55, label: "SystemTimer", s: "now=0" },
         { id: "dq", x: 680, y: 55, label: "DelayQueue (ô)", w: 150, s: "rỗng" },
         { id: "ex", x: 100, y: 240, label: "Executor", s: "rảnh" },
-        { id: "t1", x: 340, y: 240, label: "Tầng 1–3", w: 156, s: "phủ tới 8 s" },
-        { id: "t2", x: 600, y: 240, label: "Tầng 4 · tick 8 s", w: 156, s: "phủ 0–160 s" },
+        { id: "t1", x: 310, y: 240, label: "Tầng 1–3", w: 156, s: "phủ tới 8 s" },
+        { id: "t2", x: 640, y: 240, label: "Tầng 4 · tick 8 s", w: 156, s: "phủ 0–160 s" },
       ],
       steps: [
         {

@@ -7,10 +7,10 @@ BK.sim({
   nodes: [
     { id: "w1", x: 110, y: 70, label: "Writer 1", s: "append d3" },
     { id: "w2", x: 110, y: 250, label: "Writer 2", s: "append d5" },
-    { id: "store", x: 400, y: 160, label: "Object store", w: 150, s: "d1, d2 · v2.metadata" },
+    { id: "store", x: 400, y: 320, label: "Object store", w: 150, s: "d1, d2 · v2.metadata" },
     { id: "cat", x: 690, y: 160, label: "Catalog", s: "db.events → v2" },
   ],
-  h: 320,
+  h: 390,
   variants: [
     {
       name: "Hai writer, một bên thua",

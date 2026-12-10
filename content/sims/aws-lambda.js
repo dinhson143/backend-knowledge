@@ -4,13 +4,13 @@ BK.sim({
   topics: ["aws-lambda", "sqs-sns"],
   scenario: "Lambda nhận một batch 5 đơn hàng m1…m5 từ SQS, trong đó m3 có `qty=0` nên lần nào xử lý cũng lỗi: xem message nào quay lại queue và đơn nào bị ghi trùng.",
   context: "**Event source mapping** (ESM) là bộ poll do Lambda chạy: nó đọc batch từ queue, gọi function đồng bộ và xoá message khi batch thành công (https://docs.aws.amazon.com/lambda/latest/dg/with-sqs.html). Trong lúc xử lý, message vẫn nằm trong queue nhưng bị ẩn trong **visibility timeout**; queue có redrive policy `maxReceiveCount=5` trỏ sang DLQ (https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-configure.html). Handler ghi đơn bằng lệnh ghi thường, chưa idempotent.",
-  h: 300,
+  h: 320,
   nodes: [
-    { id: "sqs", x: 90, y: 150, label: "SQS queue", s: "m1–m5 sẵn sàng" },
-    { id: "poller", x: 285, y: 60, label: "ESM poller", s: "batch size 5" },
-    { id: "fn", x: 580, y: 60, label: "Lambda handler" },
-    { id: "db", x: 730, y: 160, w: 130, label: "Bảng orders", s: "trống" },
-    { id: "dlq", x: 300, y: 240, label: "DLQ", s: "trống" },
+    { id: "sqs", x: 90, y: 170, label: "SQS queue", s: "m1–m5 sẵn sàng" },
+    { id: "poller", x: 300, y: 60, label: "ESM poller", s: "batch size 5" },
+    { id: "fn", x: 640, y: 60, label: "Lambda handler" },
+    { id: "db", x: 700, y: 220, w: 130, label: "Bảng orders", s: "trống" },
+    { id: "dlq", x: 320, y: 260, label: "DLQ", s: "trống" },
   ],
   variants: [
     {

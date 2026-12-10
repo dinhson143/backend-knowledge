@@ -4,15 +4,15 @@ BK.sim({
   topics: ["dockerfile"],
   scenario: "Sửa **một dòng** trong `src/app.js` của service Node.js rồi build lại: so hai Dockerfile chỉ khác thứ tự lệnh, thêm ca đổi dependency.",
   context: "BuildKit dùng lại layer (**hit**, xanh) khi trùng layer cha và trùng input, và một layer **miss** thì mọi layer sau đều miss (https://docs.docker.com/build/cache/). Theo dõi chữ dưới từng lệnh: hit/miss và thời gian ước lượng.",
-  h: 380,
+  h: 460,
   nodes: [
-    { id: "dev", x: 100, y: 70, label: "Bạn sửa code", w: 150, s: "src/app.js" },
-    { id: "bk", x: 100, y: 230, label: "BuildKit", w: 150, s: "so input từng lệnh" },
-    { id: "l1", x: 470, y: 40, label: "FROM node:22-slim", w: 260 },
-    { id: "l2", x: 470, y: 115, label: "COPY . .", w: 260 },
-    { id: "l3", x: 470, y: 190, label: "RUN npm ci", w: 260 },
-    { id: "l4", x: 470, y: 265, label: "RUN npm run build", w: 260 },
-    { id: "l5", x: 470, y: 340, label: "CMD node dist/server.js", w: 260 },
+    { id: "dev", x: 100, y: 90, label: "Bạn sửa code", w: 150, s: "src/app.js" },
+    { id: "bk", x: 100, y: 280, label: "BuildKit", w: 150, s: "so input từng lệnh" },
+    { id: "l1", x: 470, y: 45, label: "FROM node:22-slim", w: 260 },
+    { id: "l2", x: 470, y: 135, label: "COPY . .", w: 260 },
+    { id: "l3", x: 470, y: 225, label: "RUN npm ci", w: 260 },
+    { id: "l4", x: 470, y: 315, label: "RUN npm run build", w: 260 },
+    { id: "l5", x: 470, y: 405, label: "CMD node dist/server.js", w: 260 },
   ],
   links: [["dev", "bk"], ["bk", "l1"], ["bk", "l2"], ["bk", "l3"], ["bk", "l4"], ["bk", "l5"]],
   variants: [
@@ -53,13 +53,13 @@ BK.sim({
     {
       name: "Tốt: lock file trước, code sau",
       nodes: [
-        { id: "dev", x: 100, y: 70, label: "Bạn sửa code", w: 150, s: "src/app.js" },
-        { id: "bk", x: 100, y: 230, label: "BuildKit", w: 150, s: "so input từng lệnh" },
-        { id: "l1", x: 470, y: 40, label: "FROM node:22-slim", w: 260 },
-        { id: "l2", x: 470, y: 115, label: "COPY package*.json ./", w: 260 },
-        { id: "l3", x: 470, y: 190, label: "RUN npm ci", w: 260 },
-        { id: "l4", x: 470, y: 265, label: "COPY . . + npm run build", w: 260 },
-        { id: "l5", x: 470, y: 340, label: "CMD node dist/server.js", w: 260 },
+        { id: "dev", x: 100, y: 90, label: "Bạn sửa code", w: 150, s: "src/app.js" },
+        { id: "bk", x: 100, y: 280, label: "BuildKit", w: 150, s: "so input từng lệnh" },
+        { id: "l1", x: 470, y: 45, label: "FROM node:22-slim", w: 260 },
+        { id: "l2", x: 470, y: 135, label: "COPY package*.json ./", w: 260 },
+        { id: "l3", x: 470, y: 225, label: "RUN npm ci", w: 260 },
+        { id: "l4", x: 470, y: 315, label: "COPY . . + npm run build", w: 260 },
+        { id: "l5", x: 470, y: 405, label: "CMD node dist/server.js", w: 260 },
       ],
       steps: [
         {
@@ -96,13 +96,13 @@ BK.sim({
     {
       name: "Đổi dependency + cache mount",
       nodes: [
-        { id: "dev", x: 100, y: 70, label: "Bạn thêm package", w: 150, s: "package-lock.json" },
-        { id: "bk", x: 100, y: 230, label: "BuildKit", w: 150, s: "so input từng lệnh" },
-        { id: "l1", x: 470, y: 40, label: "FROM node:22-slim", w: 260 },
-        { id: "l2", x: 470, y: 115, label: "COPY package*.json ./", w: 260 },
-        { id: "l3", x: 470, y: 190, label: "RUN --mount=type=cache npm ci", w: 260, s: "cache: /root/.npm" },
-        { id: "l4", x: 470, y: 265, label: "COPY . . + npm run build", w: 260 },
-        { id: "l5", x: 470, y: 340, label: "CMD node dist/server.js", w: 260 },
+        { id: "dev", x: 100, y: 90, label: "Bạn thêm package", w: 150, s: "package-lock.json" },
+        { id: "bk", x: 100, y: 280, label: "BuildKit", w: 150, s: "so input từng lệnh" },
+        { id: "l1", x: 470, y: 45, label: "FROM node:22-slim", w: 260 },
+        { id: "l2", x: 470, y: 135, label: "COPY package*.json ./", w: 260 },
+        { id: "l3", x: 470, y: 225, label: "RUN --mount=type=cache npm ci", w: 260, s: "cache: /root/.npm" },
+        { id: "l4", x: 470, y: 315, label: "COPY . . + npm run build", w: 260 },
+        { id: "l5", x: 470, y: 405, label: "CMD node dist/server.js", w: 260 },
       ],
       steps: [
         {

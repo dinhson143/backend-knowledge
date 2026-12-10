@@ -5,10 +5,10 @@ BK.sim({
   scenario: "Admin đổi giá sản phẩm từ 80 thành 99; so sánh latency và rủi ro của từng chiến lược.",
   context: "Ba variant khác nhau ở chỗ lần ghi đi vào đâu trước và app trả `200` **khi nào**. Theo dõi trạng thái dưới Cache và Database xem lúc nào lệch và bên nào sai, cùng latency trên mũi tên trả về (30ms và 2ms).",
   nodes: [
-    { id: "client", x: 90, y: 150, label: "Admin" },
-    { id: "app", x: 300, y: 150, label: "App Server" },
-    { id: "cache", x: 570, y: 65, label: "Cache", s: "price=80" },
-    { id: "db", x: 570, y: 225, label: "Database", s: "price=80" },
+    { id: "client", x: 85, y: 150, label: "Admin" },
+    { id: "app", x: 345, y: 150, label: "App Server" },
+    { id: "cache", x: 640, y: 65, label: "Cache", s: "price=80" },
+    { id: "db", x: 640, y: 225, label: "Database", s: "price=80" },
   ],
   variants: [
     {

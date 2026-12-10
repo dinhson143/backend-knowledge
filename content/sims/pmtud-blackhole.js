@@ -5,13 +5,13 @@ BK.sim({
   scenario: "Client gọi API qua tunnel VXLAN có MTU 1450; so lúc ICMP \"Fragmentation Needed\" về tới server với lúc firewall chặn ICMP.",
   context: "Mỗi bên báo MSS theo MTU link của chính nó trong SYN, nên không ai biết link hẹp ở giữa (https://www.rfc-editor.org/rfc/rfc9293#section-3.7.1). Gói IPv4 có bit DF thì router không được chia nhỏ: gói quá lớn bị rớt và router gửi về ICMP type 3, code 4 kèm Next-Hop MTU (https://www.rfc-editor.org/rfc/rfc1191#section-4). Mất ICMP thì bên gửi không bao giờ biết phải giảm (https://www.rfc-editor.org/rfc/rfc2923#section-2.1).",
   nodes: [
-    { id: "srv", x: 110, y: 130, label: "Server API", s: "link MTU 1500" },
-    { id: "fw", x: 300, y: 130, label: "Firewall" },
-    { id: "rt", x: 500, y: 130, label: "Router tunnel", s: "MTU 1450 (VXLAN)" },
-    { id: "cli", x: 690, y: 130, label: "Client", s: "link MTU 1500" },
+    { id: "srv", x: 110, y: 80, label: "Server API", s: "link MTU 1500" },
+    { id: "fw", x: 300, y: 250, label: "Firewall" },
+    { id: "rt", x: 500, y: 80, label: "Router tunnel", s: "MTU 1450 (VXLAN)" },
+    { id: "cli", x: 690, y: 250, label: "Client", s: "link MTU 1500" },
   ],
   links: [["srv", "fw"], ["fw", "rt"], ["rt", "cli"]],
-  h: 240,
+  h: 320,
   variants: [
     {
       name: "ICMP về được: server hạ PMTU",

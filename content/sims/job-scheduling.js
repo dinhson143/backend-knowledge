@@ -4,14 +4,14 @@ BK.sim({
   topics: ["job-scheduling"],
   scenario: "Lần chạy run-1 của đơn order-42 đã trừ tiền rồi treo trước khi ghi kết quả; supervisor cho chạy lại bằng run-2, rồi run-1 tỉnh dậy và ghi muộn.",
   context: "Mỗi đơn có một bản ghi trong **state store** (kho trạng thái bền): `ProcessState`, `LockedBy` (id của lần chạy đang giữ đơn), `CompleteBy` (hạn chót), `FailureCount`. Lần chạy quá hạn vẫn có thể đang sống, nên hai lần chạy có thể chồng nhau (https://learn.microsoft.com/en-us/azure/architecture/patterns/scheduler-agent-supervisor).",
-  h: 320,
+  h: 380,
   nodes: [
-    { id: "sched", x: 320, y: 40, label: "Scheduler" },
-    { id: "sup", x: 95, y: 250, label: "Supervisor" },
-    { id: "store", x: 320, y: 170, label: "State store", w: 160, s: "Pending · LockedBy=null" },
-    { id: "a1", x: 565, y: 85, label: "Agent run-1" },
-    { id: "a2", x: 565, y: 250, label: "Agent run-2" },
-    { id: "svc", x: 725, y: 170, label: "Dịch vụ thanh toán", w: 130, s: "chưa trừ tiền" },
+    { id: "sched", x: 110, y: 50, label: "Scheduler" },
+    { id: "sup", x: 110, y: 330, label: "Supervisor" },
+    { id: "store", x: 110, y: 190, label: "State store", w: 160, s: "Pending · LockedBy=null" },
+    { id: "a1", x: 440, y: 50, label: "Agent run-1" },
+    { id: "a2", x: 440, y: 330, label: "Agent run-2" },
+    { id: "svc", x: 700, y: 190, label: "Dịch vụ thanh toán", w: 140, s: "chưa trừ tiền" },
   ],
   variants: [
     {

@@ -4,13 +4,14 @@ BK.sim({
   topics: ["os-virtual-memory"],
   scenario: "Chương trình truy cập địa chỉ ảo `0x7f3a2c41` (trang `0x7f3a2`, offset `0xc41`): xem bốn ca TLB hit, TLB miss, ghi lần đầu và trang nằm trong swap.",
   context: "Với trang 4 KB, 12 bit thấp (`0xc41`) là offset giữ nguyên, chỉ số trang ảo cần dịch. Đếm số lần phải đi tới RAM hay đĩa trong mỗi ca: đó là chi phí.",
+  h: 470,
   nodes: [
-    { id: "CPU", x: 100, y: 70, label: "CPU (đọc/ghi)" },
-    { id: "TLB", x: 330, y: 70, label: "TLB" },
-    { id: "PT", x: 560, y: 70, label: "Page table (RAM)" },
-    { id: "RAM", x: 330, y: 230, label: "RAM: khung trang" },
-    { id: "K", x: 560, y: 230, label: "Kernel" },
-    { id: "D", x: 730, y: 230, label: "Swap (đĩa)", w: 110 },
+    { id: "TLB", x: 130, y: 60, label: "TLB" },
+    { id: "PT", x: 670, y: 60, label: "Page table (RAM)" },
+    { id: "CPU", x: 400, y: 210, label: "CPU (đọc/ghi)" },
+    { id: "RAM", x: 130, y: 350, label: "RAM: khung trang" },
+    { id: "K", x: 670, y: 350, label: "Kernel" },
+    { id: "D", x: 400, y: 425, label: "Swap (đĩa)", w: 110 },
   ],
   variants: [
     {

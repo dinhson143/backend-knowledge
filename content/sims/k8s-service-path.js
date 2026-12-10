@@ -5,14 +5,14 @@ BK.sim({
   scenario: "App ở namespace `shop` gọi `http://orders`; xem gói tin đi tới pod ở node khác, rồi xem request sau đi đâu khi một pod `orders` bị xoá.",
   context: "CoreDNS đổi tên Service thành ClusterIP; kube-proxy trên node gửi theo dõi Service và EndpointSlice rồi ghi luật iptables, mặc định chọn **ngẫu nhiên** một pod (https://kubernetes.io/docs/reference/networking/virtual-ips/). Mạng pod do CNI dựng chở gói tới IP pod ở node khác không qua NAT (https://kubernetes.io/docs/concepts/services-networking/). ClusterIP và IP pod trong sim là ví dụ.",
   nodes: [
-    { id: "app", x: 110, y: 70, label: "Pod app", s: "ns shop · node A" },
-    { id: "dns", x: 110, y: 250, label: "CoreDNS", s: "Service kube-dns" },
-    { id: "kp", x: 400, y: 70, label: "kube-proxy", s: "node A · iptables" },
-    { id: "api", x: 400, y: 250, label: "kube-apiserver", w: 150, s: "EndpointSlice orders" },
-    { id: "o1", x: 690, y: 70, label: "orders-1", s: "node B · ready" },
-    { id: "o2", x: 690, y: 250, label: "orders-2", s: "node C · ready" },
+    { id: "app", x: 110, y: 160, label: "Pod app", s: "ns shop · node A" },
+    { id: "dns", x: 110, y: 300, label: "CoreDNS", s: "Service kube-dns" },
+    { id: "kp", x: 400, y: 50, label: "kube-proxy", s: "node A · iptables" },
+    { id: "api", x: 400, y: 300, label: "kube-apiserver", w: 150, s: "EndpointSlice orders" },
+    { id: "o1", x: 690, y: 160, label: "orders-1", s: "node B · ready" },
+    { id: "o2", x: 690, y: 300, label: "orders-2", s: "node C · ready" },
   ],
-  h: 320,
+  h: 360,
   variants: [
     {
       name: "Request bình thường",

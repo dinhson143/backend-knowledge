@@ -5,11 +5,11 @@ BK.sim({
   scenario: "Script Python chạy một lệnh in ra 1.000.000 byte với `stdout=PIPE`; so `p.wait()` với `p.communicate()`.",
   context: "Output của con nằm trong **buffer pipe của kernel** tới khi cha đọc; trên Linux buffer là 65.536 byte (16 trang 4096 byte) (https://man7.org/linux/man-pages/man7/pipe.7.html). Pipe đầy thì `write()` của con bị chặn. Docs cảnh báo `wait()` deadlock trong đúng tình huống này (https://docs.python.org/3/library/subprocess.html#subprocess.Popen.wait).",
   nodes: [
-    { id: "parent", x: 120, y: 150, label: "Process cha", s: "Popen(stdout=PIPE)" },
-    { id: "pipe", x: 400, y: 150, label: "Pipe (kernel)", w: 160, s: "0 / 65.536 B" },
-    { id: "child", x: 680, y: 150, label: "Process con", s: "cần ghi 1.000.000 B" },
+    { id: "parent", x: 120, y: 80, label: "Process cha", s: "Popen(stdout=PIPE)" },
+    { id: "pipe", x: 400, y: 220, label: "Pipe (kernel)", w: 160, s: "0 / 65.536 B" },
+    { id: "child", x: 680, y: 80, label: "Process con", s: "cần ghi 1.000.000 B" },
   ],
-  h: 260,
+  h: 300,
   variants: [
     {
       name: "p.wait()",

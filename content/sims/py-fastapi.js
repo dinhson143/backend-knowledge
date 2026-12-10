@@ -2,17 +2,18 @@ BK.sim({
   id: "py-fastapi",
   title: "Event loop và threadpool 40 token trong một worker FastAPI",
   topics: ["py-fastapi"],
+  h: 340,
   scenario: "Một worker Uvicorn chạy app FastAPI; nhiều request cùng gọi PostgreSQL qua driver đồng bộ, mỗi câu query mất khoảng 0,5 s, và ta so endpoint khai báo `async def` với endpoint khai báo `def`.",
   context: "Endpoint `async def` chạy thẳng trên **event loop** (vòng lặp một thread điều phối mọi request của worker); endpoint `def` được FastAPI đẩy vào **threadpool** rồi await (https://fastapi.tiangolo.com/async/). Threadpool mặc định có **40 token**, mỗi token cho một thread chạy (https://starlette.dev/threadpool/).",
   variants: [
     {
       name: "async def + driver đồng bộ",
       nodes: [
-        { id: "c1", x: 90, y: 45, label: "Request 1" },
-        { id: "c234", x: 90, y: 150, label: "Request 2–4" },
-        { id: "health", x: 90, y: 255, label: "GET /health" },
-        { id: "loop", x: 380, y: 150, label: "Event loop", w: 150, s: "rảnh" },
-        { id: "db", x: 680, y: 150, label: "PostgreSQL", w: 140, s: "query 0,5 s" },
+        { id: "c1", x: 90, y: 55, label: "Request 1" },
+        { id: "c234", x: 90, y: 170, label: "Request 2–4" },
+        { id: "health", x: 90, y: 285, label: "GET /health" },
+        { id: "loop", x: 380, y: 170, label: "Event loop", w: 150, s: "rảnh" },
+        { id: "db", x: 680, y: 170, label: "PostgreSQL", w: 140, s: "query 0,5 s" },
       ],
       steps: [
         {
@@ -54,12 +55,12 @@ BK.sim({
     {
       name: "def + DB chậm",
       nodes: [
-        { id: "c", x: 90, y: 45, label: "Request 1–40" },
-        { id: "c41", x: 90, y: 150, label: "Request 41" },
-        { id: "health", x: 90, y: 255, label: "GET /health" },
-        { id: "loop", x: 300, y: 150, label: "Event loop", w: 130, s: "rảnh" },
-        { id: "pool", x: 510, y: 150, label: "Threadpool", w: 140, s: "0/40 token" },
-        { id: "db", x: 710, y: 150, label: "PostgreSQL", w: 140, s: "bình thường" },
+        { id: "c", x: 90, y: 55, label: "Request 1–40" },
+        { id: "c41", x: 90, y: 170, label: "Request 41" },
+        { id: "health", x: 90, y: 285, label: "GET /health" },
+        { id: "loop", x: 330, y: 60, label: "Event loop", w: 130, s: "rảnh" },
+        { id: "pool", x: 560, y: 270, label: "Threadpool", w: 140, s: "0/40 token" },
+        { id: "db", x: 700, y: 90, label: "PostgreSQL", w: 140, s: "bình thường" },
       ],
       steps: [
         {

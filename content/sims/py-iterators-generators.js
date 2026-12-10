@@ -4,19 +4,19 @@ BK.sim({
   topics: ["py-iterators-generators"],
   scenario: "Ví dụ minh hoạ (các con số chỉ để so sánh): job đọc file log 50 GB, lọc dòng ERROR và ghi vào DB theo lô 100 dòng, trong container giới hạn RAM 16 GB.",
   context: "Bản generator: `lines = read_lines(f)` (bên trong là `for line in f: yield line`), `rows = (parse(l) for l in lines)`, `errs = (r for r in rows if r.level == \"ERROR\")`, `batches = batched(errs, 100)`, rồi `for batch in batches: db.insert(batch)`. Bản list dùng `f.readlines()` và list comprehension cho cùng các tầng đó. Theo dõi node **RAM tiến trình**: nó lớn theo kích thước lô hay theo kích thước file.",
-  h: 310,
+  h: 370,
   variants: [
     {
       name: "Generator: kéo từng dòng",
       nodes: [
         { id: "db", x: 90, y: 50, label: "DB", w: 120, s: "0 dòng" },
-        { id: "loop", x: 280, y: 50, label: "for batch → insert", w: 150 },
-        { id: "ram", x: 620, y: 50, label: "RAM tiến trình", w: 136, s: "giới hạn 16 GB" },
-        { id: "file", x: 70, y: 240, label: "file 50 GB", w: 116 },
-        { id: "read", x: 235, y: 240, label: "read_lines()", w: 116 },
-        { id: "parse", x: 400, y: 240, label: "parse", w: 116 },
-        { id: "filter", x: 565, y: 240, label: "lọc ERROR", w: 116 },
-        { id: "batched", x: 730, y: 240, label: "batched(100)", w: 116 },
+        { id: "loop", x: 390, y: 50, label: "for batch → insert", w: 150 },
+        { id: "ram", x: 670, y: 50, label: "RAM tiến trình", w: 136, s: "giới hạn 16 GB" },
+        { id: "file", x: 75, y: 175, label: "file 50 GB", w: 116 },
+        { id: "read", x: 160, y: 300, label: "read_lines()", w: 116 },
+        { id: "parse", x: 355, y: 300, label: "parse", w: 116 },
+        { id: "filter", x: 550, y: 300, label: "lọc ERROR", w: 116 },
+        { id: "batched", x: 735, y: 300, label: "batched(100)", w: 116 },
       ],
       steps: [
         {
@@ -70,13 +70,13 @@ BK.sim({
       name: "List: đọc hết rồi mới xử lý",
       nodes: [
         { id: "db", x: 90, y: 50, label: "DB", w: 120, s: "0 dòng" },
-        { id: "loop", x: 280, y: 50, label: "script chính", w: 150 },
-        { id: "ram", x: 620, y: 50, label: "RAM tiến trình", w: 136, s: "giới hạn 16 GB" },
-        { id: "file", x: 70, y: 240, label: "file 50 GB", w: 116 },
-        { id: "read", x: 235, y: 240, label: "f.readlines()", w: 116 },
-        { id: "parse", x: 400, y: 240, label: "[parse(l) …]", w: 116 },
-        { id: "filter", x: 565, y: 240, label: "[r … ERROR]", w: 116 },
-        { id: "batched", x: 730, y: 240, label: "batched(100)", w: 116 },
+        { id: "loop", x: 390, y: 50, label: "script chính", w: 150 },
+        { id: "ram", x: 670, y: 50, label: "RAM tiến trình", w: 136, s: "giới hạn 16 GB" },
+        { id: "file", x: 75, y: 175, label: "file 50 GB", w: 116 },
+        { id: "read", x: 160, y: 300, label: "f.readlines()", w: 116 },
+        { id: "parse", x: 355, y: 300, label: "[parse(l) …]", w: 116 },
+        { id: "filter", x: 550, y: 300, label: "[r … ERROR]", w: 116 },
+        { id: "batched", x: 735, y: 300, label: "batched(100)", w: 116 },
       ],
       steps: [
         {

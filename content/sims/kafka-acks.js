@@ -5,14 +5,14 @@ BK.sim({
   scenario: "Partition P0 có 3 replica trên 3 broker; producer ghi `order#42` rồi broker leader chết.",
   context: "Message chỉ an toàn khi đã nằm trên broker **sẽ được bầu leader mới**; `acks` là số xác nhận producer chờ trước khi coi lần ghi thành công. Theo dõi dòng chữ dưới mỗi broker: offset cuối broker đó giữ.",
   nodes: [
-    { id: "producer", x: 90, y: 165, label: "Producer" },
-    { id: "b1", x: 380, y: 60, label: "Broker 1", s: "P0 leader · offset 41" },
-    { id: "b2", x: 380, y: 165, label: "Broker 2", s: "P0 follower · 41" },
-    { id: "b3", x: 380, y: 270, label: "Broker 3", s: "P0 follower · 41" },
-    { id: "consumer", x: 670, y: 165, label: "Consumer" },
+    { id: "producer", x: 70, y: 165, label: "Producer" },
+    { id: "b1", x: 520, y: 50, label: "Broker 1", s: "P0 leader · offset 41" },
+    { id: "b2", x: 360, y: 165, label: "Broker 2", s: "P0 follower · 41" },
+    { id: "b3", x: 520, y: 290, label: "Broker 3", s: "P0 follower · 41" },
+    { id: "consumer", x: 720, y: 165, label: "Consumer" },
   ],
   links: [["b1", "b2"], ["b2", "b3"]],
-  h: 330,
+  h: 360,
   variants: [
     {
       name: "acks=1",

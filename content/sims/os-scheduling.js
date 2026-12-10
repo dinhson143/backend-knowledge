@@ -9,11 +9,11 @@ BK.sim({
     {
       name: "Chỉ có cpu.max, không burst",
       nodes: [
-        { id: "req", x: 90, y: 150, label: "Request", w: 120 },
-        { id: "th", x: 300, y: 150, label: "4 worker thread", w: 150 },
-        { id: "quota", x: 540, y: 55, label: "cgroup cpu.max", w: 160, s: "20 ms / 100 ms" },
-        { id: "cpu", x: 540, y: 245, label: "4 CPU core", w: 150 },
-        { id: "stat", x: 720, y: 150, label: "cpu.stat", w: 150, s: "nr_throttled=0" },
+        { id: "req", x: 70, y: 150, label: "Request", w: 110 },
+        { id: "th", x: 330, y: 150, label: "4 worker thread", w: 150 },
+        { id: "quota", x: 565, y: 55, label: "cgroup cpu.max", w: 160, s: "20 ms / 100 ms" },
+        { id: "cpu", x: 565, y: 245, label: "4 CPU core", w: 150 },
+        { id: "stat", x: 728, y: 150, label: "cpu.stat", w: 136, s: "nr_throttled=0" },
       ],
       steps: [
         {
@@ -59,11 +59,11 @@ BK.sim({
     {
       name: "Thêm cpu.max.burst 20 ms",
       nodes: [
-        { id: "req", x: 90, y: 150, label: "Request", w: 120 },
-        { id: "th", x: 300, y: 150, label: "4 worker thread", w: 150 },
-        { id: "quota", x: 540, y: 55, label: "cgroup cpu.max", w: 160, s: "20/100 ms · burst 20" },
-        { id: "cpu", x: 540, y: 245, label: "4 CPU core", w: 150 },
-        { id: "stat", x: 720, y: 150, label: "cpu.stat", w: 150, s: "nr_throttled=0" },
+        { id: "req", x: 70, y: 150, label: "Request", w: 110 },
+        { id: "th", x: 330, y: 150, label: "4 worker thread", w: 150 },
+        { id: "quota", x: 565, y: 55, label: "cgroup cpu.max", w: 160, s: "20/100 ms · burst 20" },
+        { id: "cpu", x: 565, y: 245, label: "4 CPU core", w: 150 },
+        { id: "stat", x: 728, y: 150, label: "cpu.stat", w: 136, s: "nr_throttled=0" },
       ],
       steps: [
         {

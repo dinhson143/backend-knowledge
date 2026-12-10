@@ -5,13 +5,13 @@ BK.sim({
   scenario: "Ba worker A, B, C tranh một lock trên ZooKeeper; A giữ lock rồi chết, xem ai được đánh thức và vì sao không cả đàn cùng dậy.",
   context: "Recipe lock: mỗi client tạo znode **ephemeral sequential** dưới `/lock`; số nhỏ nhất giữ lock, còn lại **watch node ngay trước mình**. Ephemeral node sống bằng session tạo ra nó; mọi lệnh ghi đi qua leader nên số thứ tự là duy nhất (https://zookeeper.apache.org/doc/r3.9.3/recipes.html).",
   nodes: [
-    { id: "a", x: 100, y: 50, label: "Worker A" },
-    { id: "b", x: 100, y: 150, label: "Worker B" },
-    { id: "c", x: 100, y: 250, label: "Worker C" },
-    { id: "leader", x: 420, y: 150, label: "ZK leader", w: 150, s: "/lock: —" },
-    { id: "f", x: 680, y: 150, label: "ZK followers", w: 150, s: "đồng bộ qua leader" },
+    { id: "a", x: 100, y: 60, label: "Worker A" },
+    { id: "b", x: 100, y: 165, label: "Worker B" },
+    { id: "c", x: 100, y: 270, label: "Worker C" },
+    { id: "leader", x: 600, y: 60, label: "ZK leader", w: 150, s: "/lock: —" },
+    { id: "f", x: 600, y: 290, label: "ZK followers", w: 150, s: "đồng bộ qua leader" },
   ],
-  h: 300,
+  h: 340,
   steps: [
     {
       note: "A, B, C cùng `create /lock/n_ (EPHEMERAL_SEQUENTIAL)`; leader cấp `n_0001`, `n_0002`, `n_0003`.",

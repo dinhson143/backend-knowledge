@@ -5,10 +5,10 @@ BK.sim({
   scenario: "Order đi qua queue tới consumer; xem chuyện gì xảy ra khi message lỗi và khi traffic đột biến.",
   context: "Consumer ACK khi xong, NACK khi lỗi; message lỗi quá số lần cho phép sang **DLQ**. Theo dõi `depth` dưới Queue và số message trong DLQ: variant 1 là message lỗi, variant 2 là traffic vượt sức consumer.",
   nodes: [
-    { id: "producer", x: 90, y: 150, label: "Producer" },
-    { id: "queue", x: 330, y: 150, label: "Queue", s: "depth 0" },
-    { id: "consumer", x: 600, y: 65, label: "Consumer" },
-    { id: "dlq", x: 600, y: 225, label: "Dead Letter Queue", w: 150, s: "0 msg" },
+    { id: "producer", x: 75, y: 150, label: "Producer" },
+    { id: "queue", x: 380, y: 150, label: "Queue", s: "depth 0" },
+    { id: "consumer", x: 660, y: 65, label: "Consumer" },
+    { id: "dlq", x: 660, y: 225, label: "Dead Letter Queue", w: 150, s: "0 msg" },
   ],
   variants: [
     {

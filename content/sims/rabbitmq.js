@@ -10,8 +10,8 @@ BK.sim({
       name: "Mặc định: không khâu nào",
       nodes: [
         { id: "P", x: 80, y: 70, label: "Producer", w: 120 },
-        { id: "X", x: 250, y: 70, label: "Exchange", w: 120 },
-        { id: "q1", x: 440, y: 70, label: "Classic queue", w: 150, s: "node1 · trống" },
+        { id: "X", x: 255, y: 70, label: "Exchange", w: 110 },
+        { id: "q1", x: 475, y: 70, label: "Classic queue", w: 140, s: "node1 · trống" },
         { id: "C", x: 690, y: 70, label: "Consumer", w: 130, s: "auto-ack" },
         { id: "dlx", x: 690, y: 230, label: "DLX", w: 130, s: "chưa cấu hình" },
       ],
@@ -61,7 +61,7 @@ BK.sim({
       name: "Đủ bốn khâu an toàn",
       nodes: [
         { id: "P", x: 80, y: 70, label: "Producer", w: 120, s: "confirm mode" },
-        { id: "X", x: 250, y: 70, label: "Exchange", w: 120 },
+        { id: "X", x: 250, y: 150, label: "Exchange", w: 120 },
         { id: "q1", x: 440, y: 70, label: "Quorum · node1", w: 150, s: "leader" },
         { id: "C", x: 690, y: 70, label: "Consumer", w: 130, s: "manual ack · prefetch 100" },
         { id: "q3", x: 600, y: 230, label: "Quorum · node3", w: 150, s: "follower" },

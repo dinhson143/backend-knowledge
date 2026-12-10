@@ -9,9 +9,9 @@ BK.sim({
     {
       name: "HTTP/2 trên TCP",
       nodes: [
-        { id: "srv", x: 90, y: 150, label: "Server" },
-        { id: "net", x: 280, y: 150, label: "Mạng" },
-        { id: "rx", x: 480, y: 150, label: "TCP (kernel)", w: 150, s: "đã giao tới gói 0" },
+        { id: "srv", x: 90, y: 190, label: "Server" },
+        { id: "net", x: 285, y: 60, label: "Mạng" },
+        { id: "rx", x: 480, y: 190, label: "TCP (kernel)", w: 150, s: "đã giao tới gói 0" },
         { id: "A", x: 720, y: 45, label: "Stream A" },
         { id: "B", x: 720, y: 150, label: "Stream B" },
         { id: "C", x: 720, y: 255, label: "Stream C" },
@@ -56,9 +56,9 @@ BK.sim({
     {
       name: "HTTP/3 trên QUIC",
       nodes: [
-        { id: "srv", x: 90, y: 150, label: "Server" },
-        { id: "net", x: 280, y: 150, label: "Mạng" },
-        { id: "rx", x: 480, y: 150, label: "QUIC (trên UDP)", w: 150, s: "thứ tự theo stream" },
+        { id: "srv", x: 90, y: 190, label: "Server" },
+        { id: "net", x: 285, y: 60, label: "Mạng" },
+        { id: "rx", x: 480, y: 190, label: "QUIC (trên UDP)", w: 150, s: "thứ tự theo stream" },
         { id: "A", x: 720, y: 45, label: "Stream A" },
         { id: "B", x: 720, y: 150, label: "Stream B" },
         { id: "C", x: 720, y: 255, label: "Stream C" },

@@ -6,12 +6,12 @@ BK.sim({
   context: "**MDC** của Logback là map gắn với từng thread (ThreadLocal), logger chép giá trị trong map vào mỗi dòng log. Thread của pool được tạo sẵn và chạy task của nhiều request, nên context không tự đi theo task và cũng không tự mất khi task xong (https://logback.qos.ch/manual/mdc.html). Theo dõi dòng trạng thái dưới **MDC của T1**.",
   h: 300,
   nodes: [
-    { id: "reqA", x: 90, y: 60, label: "Request A", s: "user=alice" },
-    { id: "reqB", x: 90, y: 250, label: "Request B", s: "user=bob" },
-    { id: "handler", x: 280, y: 150, label: "Handler thread", w: 140, s: "MDC rỗng" },
-    { id: "t1", x: 470, y: 150, label: "Pool thread T1", w: 140, s: "rảnh" },
-    { id: "mdc", x: 720, y: 150, label: "MDC của T1", w: 140, s: "rỗng" },
-    { id: "log", x: 720, y: 40, label: "Logger", w: 140 },
+    { id: "reqA", x: 75, y: 60, label: "Request A", s: "user=alice" },
+    { id: "reqB", x: 75, y: 250, label: "Request B", s: "user=bob" },
+    { id: "handler", x: 220, y: 150, label: "Handler thread", w: 130, s: "MDC rỗng" },
+    { id: "t1", x: 505, y: 150, label: "Pool thread T1", w: 130, s: "rảnh" },
+    { id: "mdc", x: 735, y: 150, label: "MDC của T1", w: 120, s: "rỗng" },
+    { id: "log", x: 735, y: 40, label: "Logger", w: 120 },
   ],
   variants: [
     {

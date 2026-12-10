@@ -8,7 +8,7 @@ BK.sim({
     { id: "main", x: 110, y: 70, label: "Process chính", s: "__main__" },
     { id: "fut", x: 110, y: 240, label: "Future", s: "chưa có" },
     { id: "pool", x: 400, y: 70, label: "Pool (spawn)", s: "max_workers=4" },
-    { id: "worker", x: 690, y: 155, label: "Worker process", s: "GIL riêng" },
+    { id: "worker", x: 670, y: 230, label: "Worker process", s: "GIL riêng" },
   ],
   h: 290,
   variants: [

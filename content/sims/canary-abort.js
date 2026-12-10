@@ -5,13 +5,13 @@ BK.sim({
   scenario: "Deploy v2 lên 5% traffic cạnh baseline v1 cùng cỡ, analyzer so error rate và p99 hai bên; một lượt đạt, một lượt canary lỗi.",
   context: "Spinnaker khuyên so canary với baseline deploy cùng lúc, cùng cỡ, chạy đúng bản production, thay vì so với cụm production đang chạy lâu (https://spinnaker.io/docs/guides/user/canary/best-practices/). Với Argo Rollouts, phân tích trượt làm rollout abort và canary weight về 0 (https://argo-rollouts.readthedocs.io/en/stable/features/analysis/).",
   nodes: [
-    { id: "lb", x: 110, y: 150, label: "Load balancer", s: "100% → v1" },
+    { id: "lb", x: 110, y: 220, label: "Load balancer", s: "100% → v1" },
     { id: "prod", x: 400, y: 50, label: "Production v1", s: "chạy lâu, ấm" },
-    { id: "base", x: 400, y: 150, label: "Baseline v1", s: "chưa có" },
-    { id: "can", x: 400, y: 250, label: "Canary v2", s: "chưa có" },
-    { id: "an", x: 690, y: 150, label: "Analyzer", s: "chờ dữ liệu" },
+    { id: "base", x: 400, y: 145, label: "Baseline v1", s: "chưa có" },
+    { id: "can", x: 400, y: 305, label: "Canary v2", s: "chưa có" },
+    { id: "an", x: 690, y: 220, label: "Analyzer", s: "chờ dữ liệu" },
   ],
-  h: 300,
+  h: 360,
   variants: [
     {
       name: "Canary đạt",

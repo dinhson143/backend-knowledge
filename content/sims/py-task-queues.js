@@ -6,11 +6,11 @@ BK.sim({
   context: "Task `send_receipt(42)` gửi mail kèm `idempotency_key`, lưu PDF hoá đơn mất vài phút, rồi đánh dấu `receipt_sent_at`. Pod worker chạy trên Kubernetes với grace period mặc định 30 giây, broker là RabbitMQ. Mail API trong ví dụ bỏ qua request trùng key.",
   h: 310,
   nodes: [
-    { id: "web", x: 85, y: 150, label: "Web", w: 110 },
-    { id: "broker", x: 290, y: 150, label: "Broker (RabbitMQ)", w: 170, s: "ready: rỗng" },
-    { id: "old", x: 540, y: 50, label: "Worker cũ" },
-    { id: "new", x: 540, y: 250, label: "Worker mới", s: "chưa chạy" },
-    { id: "mail", x: 730, y: 150, label: "Mail API", w: 110 },
+    { id: "web", x: 65, y: 150, label: "Web", w: 100 },
+    { id: "broker", x: 320, y: 150, label: "Broker (RabbitMQ)", w: 170, s: "ready: rỗng" },
+    { id: "old", x: 535, y: 50, label: "Worker cũ" },
+    { id: "new", x: 535, y: 250, label: "Worker mới", s: "chưa chạy" },
+    { id: "mail", x: 735, y: 150, label: "Mail API", w: 100 },
   ],
   variants: [
     {
