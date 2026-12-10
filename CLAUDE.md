@@ -38,6 +38,7 @@ fonts/              self-hosted Noto Sans + JetBrains Mono (OFL), D91 → D220
 scripts/check.mjs   content gate
 scripts/e2e.mjs     browser check of every page and sim, incl. minimal a11y (headless Chrome, no deps)
 scripts/shot.mjs    screenshots for UI review: node scripts/shot.mjs <dir> "#/t/id|1440|light|name|1"
+scripts/links.mjs   manual dead-link check of every URL in content/ (not in CI): node scripts/links.mjs
 ```
 
 Adding a file = create it + add one line to `FILES` in `content/manifest.js` (check fails otherwise). Order of sims/problems in `FILES` is their display order (D6); topic order comes from `roadmap.js`.
