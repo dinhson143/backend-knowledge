@@ -61,15 +61,15 @@
   <text class="s" x="20" y="266">phút trong ngày</text>
   <text class="t" x="20" y="84" style="font-weight:650">Đã đặt</text>
   <text class="ms" x="740" y="26" text-anchor="end">starts = [480, 540, 600]</text>
-  <rect class="srv" x="241" y="70" width="88" height="30" rx="6"/>
+  <rect class="srv" x="241" y="70" width="88" height="36" rx="6"/>
   <text class="c" x="285" y="85">[0] chi</text>
-  <text class="sc" x="285" y="97">480–540</text>
-  <rect class="srv" x="331" y="70" width="88" height="30" rx="6"/>
+  <text class="sc" x="285" y="101">480–540</text>
+  <rect class="srv" x="331" y="70" width="88" height="36" rx="6"/>
   <text class="c" x="375" y="85">[1] an</text>
-  <text class="sc" x="375" y="97">540–600</text>
-  <rect class="srv" x="421" y="70" width="88" height="30" rx="6"/>
+  <text class="sc" x="375" y="101">540–600</text>
+  <rect class="srv" x="421" y="70" width="88" height="36" rx="6"/>
   <text class="c" x="465" y="85">[2] bình</text>
-  <text class="sc" x="465" y="97">600–660</text>
+  <text class="sc" x="465" y="101">600–660</text>
   <text class="t" x="20" y="142" style="font-weight:650">Hỏi 570–630</text>
   <rect class="bad" x="376" y="126" width="88" height="26" rx="6"/>
   <text class="c" x="420" y="143" style="fill:#b91c1c;font-weight:650">trùng</text>
@@ -85,9 +85,9 @@
   <text class="c" x="555" y="231">trống</text>
   <text class="ms" x="636" y="222">i = 3</text>
   <text class="grn" x="636" y="238">660 ≤ 660</text>
-  <path d="M510,100 L510,138" stroke="#d64545" stroke-width="1.6" stroke-dasharray="4 3" fill="none"/>
+  <path d="M510,106 L510,138" stroke="#d64545" stroke-width="1.6" stroke-dasharray="4 3" fill="none"/>
   <circle class="n" cx="475" cy="120" r="9"/><text class="nt" x="475" y="124">1</text>
-  <circle class="n" cx="522" cy="112" r="9"/><text class="nt" x="522" y="116">2</text>
+  <circle class="n" cx="522" cy="118" r="9"/><text class="nt" x="522" y="122">2</text>
   <circle class="n" cx="622" cy="142" r="9"/><text class="nt" x="622" y="146">3</text>
   <rect class="box" x="16" y="280" width="728" height="48" rx="10"/>
   <text class="t" x="28" y="300">Nửa mở [start, end): 540–600 và 600–660 liền nhau mà không trùng.</text>

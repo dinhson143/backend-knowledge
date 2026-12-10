@@ -5,6 +5,8 @@
  */
 window.GLOSSARY = [
   { group: "Phỏng vấn & phương pháp", items: [
+    ["ADR", "Architecture Decision Record", "Ghi chép ngắn một quyết định kiến trúc: bối cảnh, lựa chọn, hệ quả, để người sau hiểu vì sao làm vậy."],
+    ["DORA", "DevOps Research and Assessment", "Nhóm nghiên cứu đưa ra bốn chỉ số đo hiệu quả giao phần mềm: tần suất deploy, lead time, tỉ lệ thay đổi lỗi, thời gian khôi phục."],
     ["FR", "Functional Requirement", "Yêu cầu chức năng: hệ thống phải làm được gì.", "“User có thể đặt vé.”"],
     ["NFR", "Non-Functional Requirement", "Yêu cầu phi chức năng: hệ thống phải tốt tới mức nào (nhanh, bền, chịu tải).", "“Search < 500ms, 10M DAU.”"],
     ["HLD", "High-Level Design", "Sơ đồ kiến trúc tổng thể: các service, database, cache và luồng giữa chúng."],
@@ -42,6 +44,17 @@ window.GLOSSARY = [
     ["RTT", "Round-Trip Time", "Thời gian một request đi và nhận phản hồi về.", "Gọi Redis cùng datacenter ~0.5ms."],
   ] },
   { group: "Mạng & giao thức", items: [
+    ["RFC", "Request for Comments", "Tài liệu đặc tả chuẩn Internet do IETF phát hành, vd RFC 9110 cho HTTP."],
+    ["IETF", "Internet Engineering Task Force", "Tổ chức soạn và duyệt các chuẩn giao thức Internet (RFC)."],
+    ["IANA", "Internet Assigned Numbers Authority", "Đơn vị quản lý các con số dùng chung của Internet: port, mã trạng thái, múi giờ, khối IP."],
+    ["L4", "Layer 4 (Transport)", "Tầng vận chuyển trong mô hình OSI: TCP/UDP, nhìn thấy IP và port nhưng không đọc nội dung request.", "L4 LB chia kết nối theo IP:port."],
+    ["L7", "Layer 7 (Application)", "Tầng ứng dụng: đọc được HTTP (URL, header, cookie) nên route được theo nội dung.", "L7 LB chuyển `/api` sang service khác `/static`."],
+    ["QUIC", "QUIC", "Giao thức vận chuyển chạy trên UDP, có sẵn TLS 1.3 và nhiều stream độc lập; nền của HTTP/3, mất một gói không chặn các stream khác."],
+    ["URI", "Uniform Resource Identifier", "Chuỗi định danh tài nguyên; URL là URI có kèm cách truy cập."],
+    ["CIDR", "Classless Inter-Domain Routing", "Cách viết dải IP bằng địa chỉ kèm số bit mạng.", "`10.0.0.0/16` là 65.536 địa chỉ."],
+    ["CNAME", "Canonical Name record", "Bản ghi DNS trỏ một tên sang tên khác thay vì sang IP."],
+    ["NTP", "Network Time Protocol", "Giao thức đồng bộ đồng hồ máy theo server thời gian; vẫn còn lệch vài ms nên không dùng để xếp thứ tự sự kiện giữa các máy."],
+    ["UTC", "Coordinated Universal Time", "Giờ chuẩn quốc tế, không có giờ mùa hè; lưu thời gian ở UTC rồi đổi múi giờ khi hiển thị."],
     ["CORS", "Cross-Origin Resource Sharing", "Cơ chế để server cho phép trang ở origin khác gọi API của nó; do trình duyệt thực thi."],
     ["API", "Application Programming Interface", "Hợp đồng để chương trình này gọi chương trình khác."],
     ["URL", "Uniform Resource Locator", "Địa chỉ của một tài nguyên trên web."],
@@ -81,6 +94,12 @@ window.GLOSSARY = [
     ["GPS", "Global Positioning System", "Hệ thống định vị toàn cầu — nguồn toạ độ của điện thoại."],
   ] },
   { group: "Database & lưu trữ", items: [
+    ["DDL", "Data Definition Language", "Nhóm lệnh SQL thay đổi cấu trúc: CREATE, ALTER, DROP. Trên bảng lớn, DDL có thể khoá bảng."],
+    ["KV", "Key-Value", "Kiểu lưu trữ chỉ tra theo khoá, đổi lại đọc ghi rất nhanh và dễ chia shard.", "Redis, DynamoDB."],
+    ["RLS", "Row-Level Security", "Tính năng DB (vd PostgreSQL) tự lọc dòng theo người đang truy vấn bằng policy, dùng để tách dữ liệu tenant."],
+    ["HDFS", "Hadoop Distributed File System", "Hệ thống file phân tán của Hadoop: chia file thành block lớn, nhân bản sang nhiều máy."],
+    ["DAG", "Directed Acyclic Graph", "Đồ thị có hướng không có vòng; dùng mô tả các bước phụ thuộc nhau trong pipeline.", "Airflow chạy task theo DAG."],
+    ["DR", "Disaster Recovery", "Kế hoạch khôi phục khi mất cả một region hoặc data center; đo bằng RPO và RTO."],
     ["LSI", "Local Secondary Index", "Index phụ của DynamoDB dùng chung partition key với bảng nhưng khác sort key; phải khai báo lúc tạo bảng."],
     ["WCU", "Write Capacity Unit", "Đơn vị tính năng lực ghi của DynamoDB."],
     ["OLTP", "Online Transaction Processing", "Tải giao dịch nhiều, ngắn, đọc ghi vài dòng mỗi lần; đối lập với OLAP quét và tổng hợp."],
@@ -140,6 +159,7 @@ window.GLOSSARY = [
     ["OTP", "One-Time Password", "Mã dùng một lần, thường có TTL ngắn."],
   ] },
   { group: "Messaging & streaming", items: [
+    ["SNS", "Simple Notification Service", "Dịch vụ pub/sub của AWS: một topic đẩy message tới nhiều subscriber (SQS, Lambda, HTTP, email)."],
     ["DLQ", "Dead Letter Queue", "Queue chứa message xử lý lỗi quá số lần retry, để không chặn message khác."],
     ["SQS", "Simple Queue Service", "Dịch vụ message queue managed của AWS."],
     ["ISR", "In-Sync Replicas", "Các replica Kafka đang theo kịp leader; `acks=all` chờ đủ ISR."],
@@ -152,6 +172,9 @@ window.GLOSSARY = [
     ["EOS", "Exactly-Once Semantics", "Chế độ exactly-once của Kafka: idempotent producer + transaction; chỉ phủ đọc–xử lý–ghi giữa các topic Kafka."],
   ] },
   { group: "AWS & Kubernetes", items: [
+    ["ELB", "Elastic Load Balancing", "Họ load balancer của AWS: ALB (L7), NLB (L4), GWLB."],
+    ["CLI", "Command-Line Interface", "Công cụ dùng qua dòng lệnh."],
+    ["YAML", "YAML Ain't Markup Language", "Định dạng cấu hình dựa vào thụt lề; dùng cho manifest Kubernetes, CI pipeline."],
     ["AWS", "Amazon Web Services", "Nền tảng cloud của Amazon."],
     ["ECS", "Elastic Container Service", "Orchestrator container riêng của AWS."],
     ["EKS", "Elastic Kubernetes Service", "Kubernetes do AWS quản lý control plane."],
@@ -195,6 +218,16 @@ window.GLOSSARY = [
     ["SDK", "Software Development Kit", "Thư viện để gọi một dịch vụ từ code."],
   ] },
   { group: "Bảo mật", items: [
+    ["PII", "Personally Identifiable Information", "Dữ liệu định danh được một người: tên, email, số điện thoại, địa chỉ. Phải hạn chế thu, che trong log, xoá đúng hạn."],
+    ["GDPR", "General Data Protection Regulation", "Luật bảo vệ dữ liệu cá nhân của EU: quyền truy cập, quyền được xoá, báo cáo rò rỉ trong 72 giờ."],
+    ["MFA", "Multi-Factor Authentication", "Xác thực bằng từ hai yếu tố trở lên: mật khẩu cộng mã OTP, khoá cứng hoặc passkey."],
+    ["SSO", "Single Sign-On", "Đăng nhập một lần ở identity provider rồi dùng được nhiều ứng dụng."],
+    ["SAML", "Security Assertion Markup Language", "Chuẩn SSO dùng XML: identity provider ký một assertion nói user là ai, ứng dụng kiểm chữ ký rồi cho vào."],
+    ["ACL", "Access Control List", "Danh sách gắn trên tài nguyên ghi ai được làm gì với nó."],
+    ["ABAC", "Attribute-Based Access Control", "Phân quyền theo thuộc tính của user, tài nguyên và ngữ cảnh thay vì chỉ theo role.", "Cho sửa nếu `user.dept == doc.dept`."],
+    ["PKI", "Public Key Infrastructure", "Hệ thống CA, chứng chỉ và quy trình cấp, thu hồi để chứng minh khoá công khai thuộc về ai."],
+    ["WAF", "Web Application Firewall", "Tường lửa đọc request HTTP để chặn mẫu tấn công như SQL injection, XSS, bot."],
+    ["BOLA", "Broken Object Level Authorization", "Lỗi API số 1 của OWASP: đổi id trong URL là xem được object của người khác vì server không kiểm quyền theo từng object."],
     ["JWKS", "JSON Web Key Set", "Tập public key mà issuer công bố để bên nhận kiểm chữ ký JWT; mỗi key có `kid`."],
     ["STS", "Security Token Service", "Dịch vụ đổi một token lấy token khác (ví dụ RFC 8693 token exchange)."],
     ["SPIFFE", "Secure Production Identity Framework For Everyone", "Chuẩn định danh workload bằng SPIFFE ID dạng `spiffe://trust-domain/path`."],
@@ -228,6 +261,8 @@ window.GLOSSARY = [
     ["CRC16", "Cyclic Redundancy Check 16-bit", "Hàm kiểm tra lỗi; Redis Cluster dùng để tính hash slot."],
   ] },
   { group: "Phần cứng & runtime", items: [
+    ["JVM", "Java Virtual Machine", "Máy ảo chạy bytecode Java/Kotlin: JIT compile, GC, quản lý thread."],
+    ["SPA", "Single-Page Application", "Web app tải một trang rồi JS tự vẽ lại khi chuyển màn hình, gọi API lấy dữ liệu."],
     ["JIT", "Just-In-Time compilation", "Biên dịch sang mã máy ngay lúc chương trình chạy, nhắm vào đoạn code nóng."],
     ["MRO", "Method Resolution Order", "Thứ tự Python duyệt các class cha để tìm method (thuật toán C3)."],
     ["AST", "Abstract Syntax Tree", "Cây biểu diễn cấu trúc code sau khi parse, bỏ chi tiết ký tự."],
@@ -288,6 +323,7 @@ window.GLOSSARY = [
     ["MVP", "Minimum Viable Product", "Phiên bản nhỏ nhất của sản phẩm đủ để đưa cho người dùng thật và học hỏi."],
   ] },
   { group: "Thuật toán", items: [
+    ["BM25", "Best Matching 25", "Công thức chấm điểm độ liên quan trong full-text search: từ hiếm và xuất hiện nhiều trong tài liệu ngắn thì điểm cao; mặc định của Elasticsearch."],
     ["BFS", "Breadth-First Search", "Duyệt theo từng tầng (dùng queue) — tìm đường ngắn nhất không trọng số."],
     ["DFS", "Depth-First Search", "Duyệt đi sâu hết một nhánh rồi quay lui (dùng stack/đệ quy)."],
     ["DP", "Dynamic Programming", "Quy hoạch động: lưu kết quả bài toán con để không tính lại."],
