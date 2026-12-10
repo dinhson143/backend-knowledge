@@ -1,7 +1,7 @@
 // Kiểm tra toàn bộ nội dung. Chạy: node scripts/check.mjs  (thoát 1 khi có lỗi)
 // Nạp đúng những gì index.html nạp: content/manifest.js rồi các file nó chèn (trừ app.js), trong vm với window = global.
 // Luật lấy từ docs/content-system.md §4. Phát hiện loại lỗi mới → thêm một kiểm tra ở đây.
-import { readFileSync, readdirSync, statSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import vm from "node:vm";
 import { NONE } from "./visual-none.mjs";
 
@@ -274,7 +274,9 @@ const onDisk = walkDir("content/");
 const jsOnDisk = onDisk.filter((f) => f.endsWith(".js") && !NOT_LOADED.has(f));
 const inManifest = new Set(loaded.filter((f) => f.startsWith("content/") && f !== "content/manifest.js"));
 jsOnDisk.filter((f) => !inManifest.has(f)).forEach((f) => at(f, "", "file không có trong content/manifest.js"));
-jsOnDisk.forEach((f) => { const n = statSync(new URL(f, root)).size; if (n > MAX) at(f, "", `${Math.round(n / 1024)} KB > 40 KB — nên tách`); });
+// Kích thước tính theo nội dung, bỏ \r: checkout trên Windows (CRLF) không được làm file vượt ngưỡng mà CI (LF) không thấy
+const sizeOf = (f) => Buffer.byteLength(read(f).replace(/\r/g, ""));
+jsOnDisk.forEach((f) => { const n = sizeOf(f); if (n > MAX) at(f, "", `${Math.round(n / 1024)} KB > 40 KB — nên tách`); });
 // Sơ đồ SVG: diagrams: [{ src: "content/svg/<tên>.svg", caption, source? }] trên topic/problem
 const svgOnDisk = onDisk.filter((f) => f.startsWith("content/svg/"));
 const svgUsed = new Set();
@@ -303,7 +305,7 @@ svgOnDisk.forEach((f) => {
     for (const a of ["fill", "stroke", "stroke-width"])
       if (set.includes(a) && new RegExp(`\\s${a}="`).test(tag)) at(f, "", `thuộc tính ${a}="…" bị CSS của class ghi đè, dùng style="${a}:…": ${tag.slice(0, 80)}`);
   }
-  if (statSync(new URL(f, root)).size > MAX) at(f, "", "SVG > 40 KB");
+  if (sizeOf(f) > MAX) at(f, "", "SVG > 40 KB");
 });
 // Ghi chú của người viết lọt vào nội dung (D991): bài phải sửa claim hoặc bỏ, không để lời nhắn cho chính mình
 const NOTE = /chưa kiểm lại|kiểm lại trang|lấy từ trí nhớ|chưa đối chiếu|TODO|FIXME/i;
