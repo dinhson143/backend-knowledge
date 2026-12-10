@@ -68,6 +68,27 @@ BK.topic({
       },
     },
     {
+      title: "Ba cách dùng chung tài nguyên",
+      intro: "Scale up chính là kiểu shared-memory: mọi CPU trong một máy dùng chung RAM và đĩa. Hai kiểu còn lại bớt dần phần dùng chung để thêm được nhiều máy.",
+      table: {
+        head: ["Kiến trúc", "Dùng chung gì", "Ví dụ, giới hạn"],
+        rows: [
+          {
+            cells: ["**Shared-memory**", "Mọi CPU dùng chung RAM và mọi đĩa.", "Một máy lớn. Thêm CPU thì tranh chấp tăng; trần là máy lớn nhất."],
+            why: "DeWitt và Gray (CACM 1992) định nghĩa ba kiểu theo phân loại của Stonebraker, và chỉ ra vấn đề gốc là tranh chấp (interference): mỗi CPU thêm vào làm các CPU còn lại chậm đi (https://courses.cs.washington.edu/courses/cse444/25wi/papers/dewitt-cacm92.pdf).",
+          },
+          {
+            cells: ["**Shared-disk**", "Mỗi máy có RAM riêng nhưng cùng đọc ghi một kho lưu trữ chung.", "Aurora, Snowflake: thêm máy tính toán mà không phải chép dữ liệu."],
+            why: "Khi thêm DB instance, Aurora không tạo bản sao mới của bảng; instance mới nối thẳng vào cluster volume dùng chung đã chứa toàn bộ dữ liệu (https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Overview.StorageReliability.html). Snowflake tự mô tả kiến trúc của mình là lai giữa shared-disk và shared-nothing (https://docs.snowflake.com/en/user-guide/intro-key-concepts). Chi tiết xem bài RDS & Aurora: Multi-AZ và failover, và bài OLAP, Column Store & Warehouse.",
+          },
+          {
+            cells: ["**Shared-nothing**", "Không chung gì: mỗi node có CPU, RAM, đĩa và phần dữ liệu riêng.", "Database phân tán, MPP (massively parallel processing) như Teradata. Phải chọn cách partition."],
+            why: "Shared-nothing ít tranh chấp vì các node ít dùng chung tài nguyên. Mỗi node tự đọc đĩa và RAM của mình, mạng chỉ chở câu hỏi và kết quả đã lọc chứ không chở dữ liệu thô, nên hệ thống mở rộng được tới hàng trăm node (https://courses.cs.washington.edu/courses/cse444/25wi/papers/dewitt-cacm92.pdf). Hệ MPP chạy một query song song trên nhiều node như vậy. Cái giá là phải chia dữ liệu thành partition, và query cần dữ liệu ở nhiều partition sẽ chậm hơn. Xem bài Sharding & Partitioning.",
+          },
+        ],
+      },
+    },
+    {
       title: "Quyết định theo thứ tự",
       intro: "Bốn bước; bước sau chỉ làm khi bước trước không gỡ được bottleneck.",
       flow: true,

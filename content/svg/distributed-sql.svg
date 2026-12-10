@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 470" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Một transaction ghi trong CockroachDB: client gửi SQL tới node gateway; DistSender tra meta range để tìm range và leaseholder; leaseholder ghi write intent; Raft nhân bản sang đa số replica; Parallel Commits báo thành công khi record ở STAGING và mọi intent đã nhân bản; sau đó record thành COMMITTED và intent được dọn bất đồng bộ</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="468" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="26">Node nào cũng nhận SQL. Mỗi range có một leaseholder và nhân bản bằng Raft.</text>
+
+  <!-- Client -->
+  <rect class="app" x="20" y="56" width="130" height="64" rx="8"/>
+  <text class="hc" x="85" y="82">Client / app</text>
+  <text class="sc" x="85" y="102">BEGIN … COMMIT</text>
+
+  <!-- Node 1: gateway -->
+  <rect class="grp" x="176" y="40" width="216" height="196" rx="12"/>
+  <text class="hl" x="188" y="60">Node 1 · gateway</text>
+  <rect class="box" x="188" y="72" width="192" height="56" rx="8"/>
+  <text class="hc" x="284" y="94">Tầng SQL</text>
+  <text class="sc" x="284" y="114">SQL → thao tác key-value</text>
+  <rect class="box" x="188" y="144" width="192" height="80" rx="8"/>
+  <text class="hc" x="284" y="166">DistSender</text>
+  <text class="sc" x="284" y="186">cache meta2</text>
+  <text class="sc" x="284" y="204">chia batch theo range</text>
+
+  <!-- Meta range -->
+  <rect class="box" x="188" y="272" width="192" height="64" rx="8"/>
+  <text class="hc" x="284" y="296">Meta range</text>
+  <text class="sc" x="284" y="316">meta1 → meta2 → range</text>
+
+  <!-- Range R -->
+  <rect class="grp" x="420" y="40" width="324" height="296" rx="12"/>
+  <text class="hl" x="432" y="60">Range R · Raft group 3 replica</text>
+  <rect class="srv" x="432" y="72" width="300" height="110" rx="8"/>
+  <text class="hc" x="582" y="94">Node 2 · leaseholder</text>
+  <text class="sc" x="582" y="112">thường cũng là Raft leader</text>
+  <text class="c" x="590" y="134">write intent: giá trị tạm kèm lock</text>
+  <text class="c" x="590" y="156">txn record: STAGING → COMMITTED</text>
+  <text class="sc" x="590" y="173">nằm ở range của key đầu tiên</text>
+  <rect class="box" x="432" y="240" width="140" height="80" rx="8"/>
+  <text class="hc" x="502" y="264">Node 3</text>
+  <text class="sc" x="502" y="284">follower</text>
+  <text class="sc" x="502" y="302">ghi Raft log</text>
+  <rect class="box" x="592" y="240" width="140" height="80" rx="8"/>
+  <text class="hc" x="662" y="264">Node 4</text>
+  <text class="sc" x="662" y="284">follower</text>
+  <text class="sc" x="662" y="302">ghi Raft log</text>
+
+  <!-- ① Client → gateway -->
+  <path class="ln" d="M150,84 L186,84" marker-end="url(#a)"/>
+  <circle class="n" cx="163" cy="70" r="9"/><text class="nt" x="163" y="74">1</text>
+  <!-- ② DistSender tra meta range -->
+  <path class="ln" d="M284,224 L284,270" marker-end="url(#a)"/>
+  <circle class="n" cx="300" cy="247" r="9"/><text class="nt" x="300" y="251">2</text>
+  <!-- ③ DistSender → leaseholder -->
+  <path class="ln" d="M380,170 L430,170" marker-end="url(#a)"/>
+  <circle class="n" cx="406" cy="156" r="9"/><text class="nt" x="406" y="160">3</text>
+  <!-- ④ Raft: leaseholder → followers -->
+  <path class="ln" d="M502,182 L502,238" marker-end="url(#a)"/>
+  <path class="ln" d="M662,182 L662,238" marker-end="url(#a)"/>
+  <circle class="n" cx="518" cy="210" r="9"/><text class="nt" x="518" y="214">4</text>
+  <!-- ⑤ Báo thành công: leaseholder → gateway → client -->
+  <path class="ln dash" d="M430,100 L382,100" marker-end="url(#a)"/>
+  <path class="ln dash" d="M186,108 L152,108" marker-end="url(#a)"/>
+  <circle class="n" cx="406" cy="86" r="9"/><text class="nt" x="406" y="90">5</text>
+  <!-- ⑥ Record COMMITTED, dọn intent bất đồng bộ -->
+  <circle class="n" cx="452" cy="152" r="9"/><text class="nt" x="452" y="156">6</text>
+
+  <!-- Chú giải từng bước -->
+  <line x1="20" y1="356" x2="740" y2="356" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="380" r="8"/><text class="nt" x="28" y="384">1</text>
+  <text class="lg" x="42" y="384">Client gửi SQL tới node bất kỳ; node đó làm gateway.</text>
+  <circle class="n" cx="28" cy="404" r="8"/><text class="nt" x="28" y="408">2</text>
+  <text class="lg" x="42" y="408">DistSender tra meta range để tìm range và leaseholder.</text>
+  <circle class="n" cx="28" cy="428" r="8"/><text class="nt" x="28" y="432">3</text>
+  <text class="lg" x="42" y="432">Leaseholder ghi write intent: giá trị tạm kèm lock.</text>
+  <circle class="n" cx="388" cy="380" r="8"/><text class="nt" x="388" y="384">4</text>
+  <text class="lg" x="402" y="384">Raft: lệnh commit khi đa số replica đã ghi log.</text>
+  <circle class="n" cx="388" cy="404" r="8"/><text class="nt" x="388" y="408">5</text>
+  <text class="lg" x="402" y="408">Record ở STAGING, mọi intent đã nhân bản: báo thành công.</text>
+  <circle class="n" cx="388" cy="428" r="8"/><text class="nt" x="388" y="432">6</text>
+  <text class="lg" x="402" y="432">Sau đó record thành COMMITTED, intent được dọn dần.</text>
+  <text class="sc" x="380" y="456">Đường nét đứt: kết quả trả về. Bước 3 và 4 lặp lại cho mỗi range transaction chạm tới.</text>
+</svg>

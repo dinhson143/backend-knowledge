@@ -58,7 +58,7 @@ BK.topic({
       points: [
         {
           t: "**In-memory** — không chạm đĩa trên đường request.",
-          why: "RAM ~100ns, SSD ~100µs. RDB/AOF chạy nền, không nằm trên đường trả lời.",
+          why: "RAM ~100ns, SSD ~100µs. Nhưng lợi lớn hơn là dữ liệu nằm sẵn dưới dạng cấu trúc trong RAM, không phải qua buffer pool, latch và page của đĩa như DB truyền thống (bài Storage Engine: B-Tree, LSM, WAL). RDB/AOF chạy nền, không nằm trên đường trả lời.",
         },
         {
           t: "**Một thread thực thi lệnh** — không cần lock, mỗi lệnh atomic.",

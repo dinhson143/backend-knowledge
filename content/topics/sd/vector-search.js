@@ -64,12 +64,60 @@ BK.topic({
       why: "Vector kém với mã sản phẩm, \"lỗi E1234\". RRF cộng `1/(k + rank)` của mỗi danh sách, Elasticsearch mặc định `k = 60`; chỉ dùng thứ hạng nên không phải chỉnh trọng số (https://www.elastic.co/docs/reference/elasticsearch/rest-apis/reciprocal-rank-fusion).",
     },
     {
-      t: "**Embedding là dữ liệu dẫn xuất**: lưu kèm version model. Đổi model: sinh lại mọi vector vào index mới, chạy song song rồi chuyển đọc.",
-      why: "Vector hai model không so được; trộn trong một index thì kết quả vô nghĩa mà không báo lỗi.",
+      t: "**Embedding là dữ liệu dẫn xuất**: lưu kèm version model. Đổi model thì phải sinh lại mọi vector vào index mới.",
+      why: "Các bước nằm ở mục \"Đổi model embedding không dừng tìm kiếm\". Vector hai model không so được; trộn trong một index thì kết quả vô nghĩa mà không báo lỗi.",
     },
     {
       t: "**Chọn kho**: pgvector khi dữ liệu ở PostgreSQL cỡ vừa; Elasticsearch/OpenSearch khi cần hybrid; vector DB riêng hoặc FAISS khi tới tỷ vector.",
       why: "Thêm kho là thêm chỗ đồng bộ và giám sát, nên chỉ thêm kho riêng khi quy mô cỡ trăm triệu đến tỷ vector. pgvector lưu `vector` tới 16.000 chiều nhưng HNSW, IVFFlat chỉ index được tới 2.000 chiều (`halfvec` tới 4.000), kiểm khi chọn model (https://github.com/pgvector/pgvector).",
+    },
+  ],
+  sections: [
+    {
+      title: "Đổi model embedding không dừng tìm kiếm",
+      intro: "Vector hai model không so được với nhau, nên dựng index thứ hai, nạp đủ dữ liệu rồi mới chuyển truy vấn sang.",
+      flow: true,
+      points: [
+        {
+          t: "**Tạo index mới** — index riêng cho model mới, đúng số chiều; app vẫn truy vấn qua alias trỏ vào index cũ.",
+          why: "Alias là tên phụ trỏ tới index thật, nên đổi index đứng sau mà app không phải đổi tên (https://www.elastic.co/docs/manage-data/data-store/aliases). Hàm khoảng cách cũng phải khớp với model mới. Model mới thường khác số chiều nên field cũ không chứa được vector mới; kiểm giới hạn số chiều của kho ở ý \"Chọn kho\".",
+        },
+        {
+          t: "**Bật ghi kép (dual write)** — từ lúc này, mỗi tài liệu mới hoặc vừa sửa được embed bằng cả hai model, ghi vào cả hai index.",
+          why: "Nếu chỉ chạy backfill, tài liệu thay đổi trong lúc backfill sẽ thiếu hoặc cũ ở index mới. Bật ghi kép trước thì backfill chỉ cần phủ phần dữ liệu có từ trước đó.",
+        },
+        {
+          t: "**Backfill** — job nền đọc lại văn bản gốc theo lô, sinh embedding bằng model mới và ghi vào index mới.",
+          why: "Không chuyển được vector cũ sang model mới, nên phải giữ văn bản gốc để embed lại. Ghi theo id tài liệu (ghi đè, không chèn thêm) thì chạy lại lô lỗi không sinh bản trùng; giới hạn tốc độ để backfill không chiếm hết tài nguyên của đường ingest.",
+        },
+        {
+          t: "**So hai index** — đo recall@k và chất lượng xếp hạng của index mới trên tập truy vấn mẫu trước khi mở cho người dùng thật.",
+          why: "Model mới không chắc tốt hơn trên dữ liệu của mình. Cách đo chất lượng xếp hạng (NDCG, MRR) và kiểm chứng bằng A/B test nằm ở bài Search Relevance & Ranking Metrics.",
+        },
+        {
+          t: "**Chuyển alias rồi dọn index cũ** — đổi alias bằng một request nguyên tử, cùng lúc câu hỏi chuyển sang model mới.",
+          why: "Aliases API gộp nhiều action (bỏ alias khỏi index cũ, gắn vào index mới) thành một thao tác nguyên tử, nên alias không bao giờ trỏ vào cả hai và không có downtime (https://www.elastic.co/docs/manage-data/data-store/aliases). Câu hỏi embed bằng model cũ mà chạy trên index mới thì kết quả sai mà không báo lỗi. Giữ index cũ một thời gian để quay lại được, rồi mới tắt ghi kép và xoá. Đổi mapping cũng làm theo cách này, xem bài Elasticsearch Deep Dive.",
+        },
+      ],
+    },
+    {
+      title: "Rerank bằng cross-encoder sau ANN",
+      intro: "ANN so hai vector tính riêng cho câu hỏi và tài liệu. Rerank đọc cả hai cùng lúc để xếp lại một nhóm nhỏ ứng viên.",
+      flow: true,
+      points: [
+        {
+          t: "**Lấy nhiều ứng viên** — ANN hoặc hybrid search trả khoảng 100 ứng viên, nhiều hơn hẳn số kết quả cần hiển thị.",
+          why: "Rerank chỉ xếp lại, không tìm thêm được tài liệu mà ANN đã bỏ sót, nên recall của bước lấy ứng viên là giới hạn trên của cả hệ. Ví dụ của Sentence Transformers dùng bi-encoder lấy top-100 rồi cho cross-encoder xếp lại (https://sbert.net/examples/cross_encoder/applications/README.html); ví dụ của Elastic đặt `rank_window_size: 100` (https://www.elastic.co/docs/solutions/search/ranking/semantic-reranking).",
+        },
+        {
+          t: "**Cross-encoder chấm từng cặp** — model nhận cặp (câu hỏi, tài liệu) cùng lúc và trả một điểm liên quan cho mỗi cặp.",
+          why: "Bi-encoder (model sinh embedding) mã hoá câu hỏi và tài liệu riêng rẽ; cross-encoder đưa cả hai vào Transformer cùng lúc nên chính xác hơn, nhưng không sinh embedding nên không index trước được. Theo tài liệu của Sentence Transformers, gom cụm 10.000 câu bằng cross-encoder phải chấm khoảng 50 triệu cặp, mất khoảng 65 giờ; bi-encoder embed 10.000 câu chỉ mất 5 giây (https://sbert.net/examples/cross_encoder/applications/README.html).",
+        },
+        {
+          t: "**Cắt top-k theo điểm mới** — sắp xếp theo điểm cross-encoder rồi lấy top-k đưa cho người dùng hoặc cho LLM.",
+          why: "Elastic khuyên chỉ rerank một tập top-k nhỏ, ở một trong các bước cuối của pipeline, vì model rerank lớn và chạy ngay lúc truy vấn; cross-encoder tốn tính toán hơn nên latency cao hơn (https://www.elastic.co/docs/solutions/search/ranking/semantic-reranking). Latency tăng theo số ứng viên, nên chỉnh cỡ cửa sổ rerank (`rank_window_size`) theo ngân sách latency rồi đo lại chất lượng xếp hạng.",
+        },
+      ],
     },
   ],
   tips: [

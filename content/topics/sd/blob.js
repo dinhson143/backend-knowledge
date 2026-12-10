@@ -44,6 +44,27 @@ BK.topic({
       },
     },
     {
+      title: "Block, file hay object: chọn khi nào",
+      intro: "Ba kiểu lưu trữ khác nhau ở cách truy cập và cách sửa dữ liệu, nên không thay thế được cho nhau.",
+      table: {
+        head: ["Kiểu", "Truy cập và gắn", "Sửa dữ liệu", "Chọn khi"],
+        rows: [
+          {
+            cells: ["Block (EBS)", "Ổ đĩa ảo gắn vào một instance cùng AZ, mặc định chỉ một instance.", "Ghi đè từng block tại chỗ, hợp với kiểu đọc ghi ngẫu nhiên.", "Cần ổ cho hệ điều hành hoặc chỗ đặt file dữ liệu của database."],
+            why: "AWS khuyên dùng EBS cho dữ liệu cập nhật thường xuyên như database; volume và instance phải cùng AZ, chỉ vài loại volume cho gắn vào nhiều instance cùng lúc (Multi-Attach) (https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes.html). Cách chọn loại volume EBS có ở bài Nền EC2: Nitro, IMDS, EBS.",
+          },
+          {
+            cells: ["File (EFS, NFS)", "Cây thư mục chung qua NFS, nhiều máy ở nhiều AZ mount cùng lúc.", "Sửa được một đoạn trong file, có file locking và phân quyền kiểu POSIX.", "Nhiều server dùng chung một thư mục, như file upload của CMS."],
+            why: "NFS là giao thức chia sẻ file qua mạng. EFS dùng NFSv4, có strong consistency và file locking như một filesystem (https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html). Cách Kubernetes gắn EBS hay EFS cho pod nằm ở bài Kubernetes Storage: PV, PVC, CSI.",
+          },
+          {
+            cells: ["Object (S3)", "Gọi API qua HTTP theo key, nhiều client đọc song song được.", "Ghi lại cả object; đổi tên là copy sang key mới rồi xoá bản cũ.", "File lớn, ảnh, video, backup, data lake."],
+            why: "General purpose bucket không cho ghi nối (append) vào object; chỉ directory bucket của S3 Express One Zone mới cho nối thêm dữ liệu vào cuối object (https://docs.aws.amazon.com/AmazonS3/latest/userguide/directory-buckets-objects-append.html). Ở general purpose bucket, đổi tên là gọi `CopyObject` rồi xoá bản gốc (https://docs.aws.amazon.com/AmazonS3/latest/userguide/copy-object.html). Vì vậy đừng đặt file database lên S3 hay coi S3 là filesystem.",
+          },
+        ],
+      },
+    },
+    {
       title: "Cách dùng",
       points: [
         {
@@ -62,6 +83,10 @@ BK.topic({
           t: "**Chốt upload theo event** — metadata ở trạng thái chờ, chỉ chuyển sang sẵn sàng khi S3 báo object đã được tạo.",
           why: "Client có thể upload xong mà không gọi lại backend. Event giao at-least-once nên handler phải idempotent, tức xử lý cùng một event hai lần vẫn cho cùng kết quả (https://docs.aws.amazon.com/AmazonS3/latest/userguide/EventNotifications.html). Cách dọn part dở dang và file mồ côi nằm ở bài Handling Large Blobs.",
         },
+        {
+          t: "**Versioning** — ghi đè tạo version mới, xoá chỉ thêm delete marker, nên khôi phục được bản cũ.",
+          why: "Versioning bật theo từng bucket. Delete marker là dấu đánh dấu object đã bị xoá; nó trở thành version hiện tại, còn các version trước vẫn nằm nguyên trong bucket. Mỗi version là một object đầy đủ chứ không phải phần chênh lệch, nên version nào cũng tính dung lượng lưu trữ. Vì vậy nên đặt lifecycle rule (luật S3 tự xử lý object theo tuổi) để xoá các version cũ (noncurrent version) sau một thời gian (https://docs.aws.amazon.com/AmazonS3/latest/userguide/Versioning.html).",
+        },
       ],
     },
   ],
@@ -73,6 +98,10 @@ BK.topic({
     [
       "Client upload qua presigned URL xong, backend biết bằng cách nào?",
       "Nghe S3 event `ObjectCreated` rồi chuyển metadata từ chờ sang sẵn sàng, thay vì chỉ dựa vào client gọi lại.",
+    ],
+    [
+      "Vì sao không đặt file database lên S3?",
+      "Database cần ghi đè từng block tại chỗ, còn S3 chỉ ghi lại cả object qua HTTP. Database nên nằm trên block storage như EBS, S3 dành cho file lớn.",
     ],
   ],
 });

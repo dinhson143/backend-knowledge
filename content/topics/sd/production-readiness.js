@@ -95,6 +95,24 @@ BK.topic({
       },
     },
     {
+      title: "Well-Architected review: góc nhìn thứ hai",
+      intro: "Checklist tám nhóm ở trên nghiêng về vận hành. AWS Well-Architected review cho thêm một góc nhìn rộng hơn để soi cùng workload đó trước launch.",
+      points: [
+        {
+          t: "**Sáu pillar (trụ cột)** — operational excellence, security, reliability, performance efficiency, cost optimization và sustainability; mỗi pillar có một bộ câu hỏi riêng.",
+          why: "Well-Architected Framework dựa trên đúng sáu pillar này và đưa ra một bộ câu hỏi để đối chiếu kiến trúc với best practice của AWS (https://docs.aws.amazon.com/wellarchitected/latest/framework/definitions.html). Checklist tám nhóm ở trên ít hỏi về chi phí (cost optimization) và mức tiêu thụ tài nguyên, năng lượng (sustainability); hai pillar này lấp đúng chỗ trống đó. Phần chi phí xem Cloud Cost Awareness & FinOps.",
+        },
+        {
+          t: "**HRI** (high risk issue, vấn đề rủi ro cao) — thiếu một thực hành nền tảng, có thể gây thiệt hại lớn; nên chặn launch.",
+          why: "AWS xếp thực hành high risk là thực hành nền tảng, bắt buộc phải có trong một pillar; ví dụ HRI của pillar security là không bảo vệ tài khoản AWS. MRI (medium risk issue, vấn đề rủi ro trung bình) gây hại ít hơn, ví dụ không định kỳ audit và xoay vòng (rotate) credential (https://docs.aws.amazon.com/wellarchitected/latest/framework/definitions.html). Thiệt hại ở đây là thiệt hại cho doanh nghiệp. AWS không nói HRI phải chặn launch; đây là suy luận của site, áp luật phân loại của ORR ở trên vào kết quả review.",
+        },
+        {
+          t: "**Trao đổi, không phải audit** — chạy lại review ở mỗi milestone (mốc thay đổi lớn của workload) và so số HRI giữa các lần.",
+          why: "AWS viết rằng review kiến trúc là cuộc trao đổi mang tính xây dựng về các quyết định kiến trúc, không phải cơ chế audit. AWS khuyên làm review ở các milestone quan trọng và so kết quả giữa các vòng để theo dõi tiến bộ (https://docs.aws.amazon.com/wellarchitected/latest/framework/framework.html). Well-Architected Tool đếm số HRI, MRI của mỗi workload và cho đặt trạng thái cải thiện, trong đó có Risk Acknowledged (đã biết rủi ro và chấp nhận). Nếu chọn không làm một best practice, AWS khuyên ghi lại lý do và sự chấp thuận từ phía business (https://docs.aws.amazon.com/wellarchitected/latest/userguide/workloads.html).",
+        },
+      ],
+    },
+    {
       title: "Runbook chạy được lúc 3 giờ sáng",
       intro: "Các phần một runbook cần có để người trực mới, đang ngái ngủ, làm theo mà không phải đoán.",
       table: {

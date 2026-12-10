@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 536" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Vòng eval cho app LLM: app ghi trace theo OpenTelemetry GenAI; ca lỗi thật từ trace vào eval set; mỗi thay đổi prompt, model hay chunk chạy lại eval set nhiều trial; grader chấm bằng code, LLM judge và người; cổng CI so với baseline; qua cổng mới deploy, và trace mới lại nuôi eval set</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #475569; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="534" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="30">Trace production nuôi eval set; mỗi thay đổi phải qua eval trước khi deploy.</text>
+
+  <!-- Hàng trên: production → trace → eval set -->
+  <rect class="app" x="20" y="52" width="200" height="104" rx="8"/>
+  <text class="hc" x="120" y="76">App LLM (production)</text>
+  <text class="sc" x="120" y="98">span gọi model · retrieval</text>
+  <text class="sc" x="120" y="116">span execute_tool</text>
+  <text class="sc" x="120" y="134">token · latency · lỗi</text>
+
+  <rect class="srv" x="280" y="52" width="200" height="104" rx="8"/>
+  <text class="hc" x="380" y="76">Trace backend</text>
+  <text class="sc" x="380" y="98">OTel GenAI conventions</text>
+  <text class="sc" x="380" y="116">nội dung prompt: opt-in</text>
+  <text class="sc" x="380" y="134">lọc PII trước khi lưu</text>
+
+  <rect class="box" x="540" y="52" width="200" height="104" rx="8"/>
+  <text class="hc" x="640" y="76">Eval set</text>
+  <text class="sc" x="640" y="98">ca từ lỗi thật + edge case</text>
+  <text class="sc" x="640" y="116">input + tiêu chí đạt</text>
+  <text class="sc" x="640" y="134">bắt đầu khoảng 20–50 ca</text>
+
+  <!-- Hàng dưới: runner → grader → cổng CI -->
+  <rect class="srv" x="540" y="236" width="200" height="104" rx="8"/>
+  <text class="hc" x="640" y="260">Eval runner</text>
+  <text class="sc" x="640" y="282">mỗi ca chạy nhiều trial</text>
+  <text class="sc" x="640" y="300">lưu tham số + kết quả</text>
+  <text class="sc" x="640" y="318">chấm retrieval riêng</text>
+
+  <rect class="srv" x="280" y="236" width="200" height="104" rx="8"/>
+  <text class="hc" x="380" y="260">Grader</text>
+  <text class="sc" x="380" y="282">code: exact / string match</text>
+  <text class="sc" x="380" y="300">LLM judge: rubric rõ</text>
+  <text class="sc" x="380" y="318">người: hiệu chỉnh judge</text>
+
+  <rect class="app" x="20" y="236" width="200" height="104" rx="8"/>
+  <text class="hc" x="120" y="260">Cổng CI</text>
+  <text class="sc" x="120" y="282">so với baseline</text>
+  <text class="sc" x="120" y="300">regression eval gần 100%</text>
+  <text class="sc" x="120" y="318">trượt thì không deploy</text>
+
+  <!-- Đầu vào của bước 3 -->
+  <rect class="ext" x="540" y="372" width="200" height="48" rx="8"/>
+  <text class="hc" x="640" y="392">Thay đổi cần thử</text>
+  <text class="sc" x="640" y="410">prompt · model · chunk · tool</text>
+  <path class="ln dash" d="M640,372 L640,342" marker-end="url(#a)"/>
+
+  <!-- ① App → Trace backend -->
+  <path class="ln" d="M220,104 L278,104" marker-end="url(#a)"/>
+  <circle class="n" cx="249" cy="90" r="9"/><text class="nt" x="249" y="94">1</text>
+  <!-- ② Trace → Eval set -->
+  <path class="ln" d="M480,104 L538,104" marker-end="url(#a)"/>
+  <circle class="n" cx="509" cy="90" r="9"/><text class="nt" x="509" y="94">2</text>
+  <!-- ③ Eval set → Runner -->
+  <path class="ln" d="M640,156 L640,234" marker-end="url(#a)"/>
+  <circle class="n" cx="656" cy="196" r="9"/><text class="nt" x="656" y="200">3</text>
+  <!-- ④ Runner → Grader -->
+  <path class="ln" d="M540,288 L482,288" marker-end="url(#a)"/>
+  <circle class="n" cx="511" cy="274" r="9"/><text class="nt" x="511" y="278">4</text>
+  <!-- ⑤ Grader → Cổng CI -->
+  <path class="ln" d="M280,288 L222,288" marker-end="url(#a)"/>
+  <circle class="n" cx="251" cy="274" r="9"/><text class="nt" x="251" y="278">5</text>
+  <!-- ⑥ Cổng CI → deploy về production -->
+  <path class="ln" d="M120,236 L120,158" marker-end="url(#a)"/>
+  <circle class="n" cx="136" cy="196" r="9"/><text class="nt" x="136" y="200">6</text>
+  <text class="sc" x="174" y="200">deploy</text>
+
+  <!-- Chú giải từng bước -->
+  <line x1="20" y1="440" x2="740" y2="440" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="462" r="8"/><text class="nt" x="28" y="466">1</text>
+  <text class="lg" x="42" y="466">App ghi span gọi model, retrieval, tool vào trace.</text>
+  <circle class="n" cx="28" cy="486" r="8"/><text class="nt" x="28" y="490">2</text>
+  <text class="lg" x="42" y="490">Lấy ca lỗi và ca khó từ trace vào eval set.</text>
+  <circle class="n" cx="28" cy="510" r="8"/><text class="nt" x="28" y="514">3</text>
+  <text class="lg" x="42" y="514">Có thay đổi thì chạy lại cả eval set.</text>
+  <circle class="n" cx="388" cy="462" r="8"/><text class="nt" x="388" y="466">4</text>
+  <text class="lg" x="402" y="466">Grader chấm: code, LLM judge, người hiệu chỉnh.</text>
+  <circle class="n" cx="388" cy="486" r="8"/><text class="nt" x="388" y="490">5</text>
+  <text class="lg" x="402" y="490">Kém baseline ở regression eval thì CI chặn.</text>
+  <circle class="n" cx="388" cy="510" r="8"/><text class="nt" x="388" y="514">6</text>
+  <text class="lg" x="402" y="514">Qua cổng mới deploy; trace mới lại về bước 1.</text>
+</svg>

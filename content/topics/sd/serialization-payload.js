@@ -67,6 +67,7 @@ BK.topic({
     },
     {
       title: "Chọn cách nén HTTP",
+      intro: "Mức nén cao cho payload nhỏ hơn nhưng nén lâu hơn (https://nodejs.org/api/zlib.html). Response động nén mỗi request nên dùng mức vừa; asset tĩnh nén một lần nên dùng mức cao.",
       table: {
         head: ["Content-Encoding", "Đặc điểm", "Dùng khi"],
         rows: [
@@ -80,7 +81,7 @@ BK.topic({
           },
           {
             cells: ["`zstd`", "Nhiều mức nén, chỉnh được giữa tốc độ và tỉ lệ", "Client và server cùng hỗ trợ, cần nén nhanh"],
-            why: "RFC 8878 đăng ký `zstd` làm content coding và khuyên encoder không tạo frame cần cửa sổ quá 8 MB, để decoder bên nhận không phải giữ nhiều RAM (https://www.rfc-editor.org/rfc/rfc8878). Kiểm tra client đích có gửi `zstd` trong `Accept-Encoding` không.",
+            why: "RFC 8878 đăng ký `zstd` làm content coding và khuyên encoder không tạo frame cần cửa sổ quá 8 MB, để decoder bên nhận không phải giữ nhiều RAM (https://www.rfc-editor.org/rfc/rfc8878). Kiểm tra client đích có gửi `zstd` trong `Accept-Encoding` không. Mức âm (`--fast`) nén nhanh hơn nhưng file lớn hơn, còn mức cao nén chặt hơn nhưng chậm hơn. Tốc độ giải nén gần như giữ nguyên ở mọi mức, nên khi tăng mức thì chủ yếu bên nén tốn thêm CPU, bên nhận gần như không bị ảnh hưởng (https://github.com/facebook/zstd).",
           },
           {
             cells: ["Không nén", "Gửi nguyên byte", "Ảnh, video, file zip đã nén sẵn"],

@@ -50,7 +50,7 @@ BK.topic({
     },
     {
       t: "Index đặc biệt: **Geospatial** (PostGIS, Geohash, Quadtree), **Inverted index** (full-text search).",
-      why: "B-Tree chỉ sắp một chiều, không trả lời được “trong bán kính 2km” hay “văn bản chứa từ X”.",
+      why: "B-Tree chỉ sắp một chiều, không trả lời được “trong bán kính 2km” hay “văn bản chứa từ X”. Muốn biết khi nào nên chọn GIN (cho array, jsonb, full-text) hay BRIN (cho bảng lớn ghi theo thời gian tăng dần) thay cho B-Tree, xem bảng “Chọn loại index” trong bài PostgreSQL Deep Dive.",
     },
   ],
   sections: [
@@ -64,6 +64,10 @@ BK.topic({
         {
           t: "**Cột trong `INCLUDE` làm mất deduplication** — index có `INCLUDE` không dùng được B-Tree deduplication.",
           why: "Từ PostgreSQL 13, B-Tree gộp các key trùng thành posting list nên cột ít giá trị khác nhau nén rất nhỏ; index có `INCLUDE` thì không bao giờ dùng được (https://www.postgresql.org/docs/current/btree.html). Cột ít phân tán nên nằm trong key, đừng đưa cột gần unique (như id dòng) vào `INCLUDE` nếu chỉ để cho tiện.",
+        },
+        {
+          t: "**Partial index cho tập nhỏ** — chỉ index dòng thoả điều kiện, như đơn chưa thanh toán; `UNIQUE ... WHERE` cấm trùng trong tập đó.",
+          why: "Planner chỉ dùng partial index khi điều kiện `WHERE` của query suy ra được predicate (điều kiện lọc) của index. Việc so khớp này diễn ra lúc lập kế hoạch chứ không phải lúc chạy. Vì vậy query có tham số như `x < $1` trong prepared statement không dùng được index `WHERE x < 2`. Đừng tạo mỗi giá trị một partial index: nếu mỗi giá trị `category` có một index riêng, planner phải thử lần lượt từng index; một index `(category, data)` hoặc partitioning rẻ hơn (https://www.postgresql.org/docs/current/indexes-partial.html).",
         },
         {
           t: "**Dọn index thừa và trùng** — mỗi index là thuế ghi, nên bỏ index trùng khoá hay không còn được dùng.",

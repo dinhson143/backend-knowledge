@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 530" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Một tool call có xác thực tới MCP server qua Streamable HTTP: client gọi không token và nhận 401 kèm resource_metadata, lấy token OAuth 2.1 có resource là URI của MCP server, gửi POST tools/call kèm Bearer và header Mcp-Method, Mcp-Name qua gateway, server kiểm audience, scope và input, gọi API nội bộ bằng token riêng cho API đó, trả kết quả hoặc isError, rồi ghi audit log</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="528" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="26">MCP server là resource server OAuth: kiểm token theo user, gọi API nội bộ bằng token riêng.</text>
+
+  <!-- Host -->
+  <rect class="grp" x="16" y="44" width="190" height="196" rx="12"/>
+  <text class="hl" x="28" y="64">Host (app AI)</text>
+  <rect class="app" x="30" y="74" width="162" height="50" rx="8"/>
+  <text class="hc" x="111" y="95">LLM</text>
+  <text class="sc" x="111" y="113">chọn tool, đọc kết quả</text>
+  <path class="ln dash" d="M111,124 L111,138" marker-end="url(#a)"/>
+  <rect class="app" x="30" y="140" width="162" height="88" rx="8"/>
+  <text class="hc" x="111" y="166">MCP client</text>
+  <text class="sc" x="111" y="186">giữ token theo user</text>
+  <text class="sc" x="111" y="204">1 client nối 1 server</text>
+
+  <!-- Authorization server -->
+  <rect class="ext" x="30" y="300" width="162" height="76" rx="8"/>
+  <text class="hc" x="111" y="324">Authorization server</text>
+  <text class="sc" x="111" y="344">OAuth 2.1 + PKCE</text>
+  <text class="sc" x="111" y="362">aud = URI MCP server</text>
+
+  <!-- Gateway -->
+  <rect class="box" x="250" y="140" width="150" height="88" rx="8"/>
+  <text class="hc" x="325" y="164">Gateway</text>
+  <text class="sc" x="325" y="182">tuỳ chọn</text>
+  <text class="sc" x="325" y="198">route theo Mcp-Name</text>
+  <text class="sc" x="325" y="214">rate limit · log</text>
+
+  <!-- MCP server -->
+  <rect class="srv" x="440" y="130" width="150" height="108" rx="8"/>
+  <text class="hc" x="525" y="156">MCP server</text>
+  <text class="sc" x="525" y="178">kiểm audience, scope</text>
+  <text class="sc" x="525" y="196">validate input</text>
+  <text class="sc" x="525" y="214">stateless</text>
+  <circle class="n" cx="456" cy="146" r="9"/><text class="nt" x="456" y="150">4</text>
+
+  <!-- API nội bộ -->
+  <rect class="box" x="624" y="130" width="120" height="108" rx="8"/>
+  <text class="hc" x="684" y="160">API nội bộ</text>
+  <text class="sc" x="684" y="182">DB, service</text>
+  <text class="sc" x="684" y="200">token riêng</text>
+  <text class="sc" x="684" y="218">cho API này</text>
+
+  <!-- Audit log -->
+  <rect class="box" x="440" y="300" width="150" height="60" rx="8"/>
+  <text class="hc" x="515" y="324">Audit log</text>
+  <text class="sc" x="515" y="344">user · tool · kết quả</text>
+
+  <!-- 1: gọi không token, nhận 401 -->
+  <path class="ln" d="M194,156 L248,156" marker-start="url(#a)" marker-end="url(#a)"/>
+  <circle class="n" cx="221" cy="144" r="9"/><text class="nt" x="221" y="148">1</text>
+  <!-- 2: OAuth với authorization server -->
+  <path class="ln" d="M111,230 L111,298" marker-start="url(#a)" marker-end="url(#a)"/>
+  <circle class="n" cx="126" cy="264" r="9"/><text class="nt" x="126" y="268">2</text>
+  <!-- 3: POST tools/call có Bearer -->
+  <path class="ln" d="M192,186 L248,186" marker-end="url(#a)"/>
+  <path class="ln" d="M400,172 L438,172" marker-end="url(#a)"/>
+  <circle class="n" cx="221" cy="174" r="9"/><text class="nt" x="221" y="178">3</text>
+  <!-- 5: gọi API nội bộ -->
+  <path class="ln" d="M590,184 L622,184" marker-end="url(#a)"/>
+  <circle class="n" cx="607" cy="171" r="9"/><text class="nt" x="607" y="175">5</text>
+  <!-- 6: kết quả trả về -->
+  <path class="ln dash" d="M438,214 L402,214" marker-end="url(#a)"/>
+  <path class="ln dash" d="M248,214 L194,214" marker-end="url(#a)"/>
+  <circle class="n" cx="221" cy="228" r="9"/><text class="nt" x="221" y="232">6</text>
+  <!-- 7: ghi audit -->
+  <path class="ln" d="M515,238 L515,298" marker-end="url(#a)"/>
+  <circle class="n" cx="530" cy="268" r="9"/><text class="nt" x="530" y="272">7</text>
+
+  <!-- Chú giải từng bước -->
+  <line x1="20" y1="402" x2="740" y2="402" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="422" r="8"/><text class="nt" x="28" y="426">1</text>
+  <text class="lg" x="42" y="426">Gọi không token: nhận 401 kèm resource_metadata.</text>
+  <circle class="n" cx="28" cy="448" r="8"/><text class="nt" x="28" y="452">2</text>
+  <text class="lg" x="42" y="452">OAuth 2.1 + PKCE, gửi resource = URI MCP server.</text>
+  <circle class="n" cx="28" cy="474" r="8"/><text class="nt" x="28" y="478">3</text>
+  <text class="lg" x="42" y="478">POST tools/call: Bearer, Mcp-Method, Mcp-Name.</text>
+  <circle class="n" cx="28" cy="500" r="8"/><text class="nt" x="28" y="504">4</text>
+  <text class="lg" x="42" y="504">Kiểm audience, scope, input; thiếu scope trả 403.</text>
+  <circle class="n" cx="398" cy="422" r="8"/><text class="nt" x="398" y="426">5</text>
+  <text class="lg" x="412" y="426">Gọi API nội bộ bằng token riêng cho API đó.</text>
+  <circle class="n" cx="398" cy="448" r="8"/><text class="nt" x="398" y="452">6</text>
+  <text class="lg" x="412" y="452">Trả content, structuredContent hoặc isError.</text>
+  <circle class="n" cx="398" cy="474" r="8"/><text class="nt" x="398" y="478">7</text>
+  <text class="lg" x="412" y="478">Ghi audit: ai gọi tool nào, kết quả ra sao.</text>
+  <text class="lg" x="398" y="504">Nét đứt: kết quả trả về client.</text>
+</svg>

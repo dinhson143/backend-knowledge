@@ -120,6 +120,10 @@ BK.topic({
       why: "Ẩn khối gợi ý hay trả cache cũ không thêm tải cho ai. Fallback sang database hay sang region khác chuyển toàn bộ tải sang hệ đó đúng lúc nó có thể cũng đang yếu. Phân biệt này là cách đọc tổng hợp từ hai nguồn AWS ở trên.",
     },
     {
+      t: "**Harvest và yield** — mất một node thì trả kết quả thiếu một phần dữ liệu (giảm harvest) để request vẫn được trả lời (giữ yield).",
+      why: "Fox và Brewer đặt ra cặp thước đo này: yield là xác suất một request được trả lời xong, còn harvest là tỉ lệ dữ liệu có mặt trong câu trả lời (https://users.ece.cmu.edu/~adrian/731-sp04/readings/FB-cap.pdf). Bài báo lấy ví dụ Inktomi: trong cụm 100 node của search engine này, một node hỏng làm harvest giảm 1% cho tới khi phục hồi, còn request vẫn được trả lời. Ứng dụng không chấp nhận câu trả lời thiếu, như cảm biến chỉ báo có hoặc không có vật, thì khi lỗi chỉ còn cách không trả lời, tức giảm yield. Để giữ harvest cho phần quan trọng, bài báo chép phần dữ liệu ưu tiên cao lên nhiều node, nhờ vậy một node hỏng khó làm mất phần đó. Cách search trả kết quả một phần khi shard lỗi xem Distributed Search: query & fetch; quan hệ với CAP xem CAP & Consistency Models.",
+    },
+    {
       t: "**Giao dịch tiền giữ consistency** — không suy giảm bằng dữ liệu cũ; trả lỗi rõ hoặc chạy saga bù.",
       why: "AWS ghi rằng hệ xử lý giao dịch phải bảo đảm hoặc mọi cập nhật xảy ra hoặc không cập nhật nào, và gợi ý saga để bù bước trước (https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_mitigate_interaction_failure_graceful_degradation.html). Xem Bản đồ Multi-step Processes.",
     },

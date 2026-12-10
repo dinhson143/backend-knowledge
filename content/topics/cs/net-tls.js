@@ -62,6 +62,10 @@ BK.topic({
           why: "Kẻ giữa gửi lại được dữ liệu 0-RTT đã bắt, nên `POST /payments` có thể chạy hai lần (https://www.rfc-editor.org/rfc/rfc8446#section-8). Server chống replay thế nào (425 Too Early, hoãn xử lý): xem QUIC: connection ID, 0-RTT, recovery.",
         },
         {
+          t: "**Trao đổi khoá hybrid post-quantum** `X25519MLKEM768` chống việc máy tính lượng tử giải mã sau này, đổi lại ClientHello dài thêm hơn 1 KB.",
+          why: "Kẻ tấn công có thể lưu traffic đã mã hoá từ hôm nay rồi giải mã khi có máy tính lượng tử, nên dữ liệu cần giữ bí mật nhiều năm đã gặp rủi ro (https://www.ncsc.gov.uk/whitepaper/next-steps-preparing-for-post-quantum-cryptography). ML-KEM là cơ chế đóng gói khoá (KEM: dùng public key bên nhận để gói một bí mật chung) dựa trên bài toán lattice, chuẩn hoá trong FIPS 203 (https://csrc.nist.gov/pubs/fips/203/final). Ghép với X25519 thì khoá phiên vẫn an toàn miễn là còn một thuật toán chưa bị phá (https://www.rfc-editor.org/rfc/rfc9954). `key_share` của client dài 1216 byte thay vì 32 byte, server trả về 1120 byte (https://www.rfc-editor.org/rfc/rfc10024#section-4.1). Vì vậy ClientHello có thể không vừa một packet (https://www.rfc-editor.org/rfc/rfc9954#section-4), nên cần thử load balancer và firewall có đọc SNI trước khi bật.",
+        },
+        {
           t: "**mTLS** hợp service-to-service kiểu zero trust, API B2B và thiết bị IoT, không hợp người dùng trình duyệt.",
           why: "Với người dùng trình duyệt thì dùng session hay OAuth. mTLS xác thực service, quyền chi tiết vẫn ở tầng ứng dụng. Istio cấp và xoay vòng chứng chỉ tự động, không sửa code (https://istio.io/latest/docs/concepts/security/).",
         },

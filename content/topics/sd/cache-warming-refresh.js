@@ -67,6 +67,25 @@ BK.topic({
       ],
     },
     {
+      title: "Làm mới sớm ngẫu nhiên (XFetch)",
+      intro: "Không cần job nền hay lock: mỗi request tự quyết định ngẫu nhiên có nạp lại key trước hạn không (probabilistic early expiration). XFetch làm theo ba bước.",
+      flow: true,
+      points: [
+        {
+          t: "**Đọc value kèm Δ và hạn**: cùng với value, cache lưu thời gian lần tính lại trước đó tốn (Δ) và thời điểm key hết hạn.",
+          why: "Cần biết Δ vì số request cùng thấy miss phụ thuộc cả tốc độ đọc lẫn thời gian tính lại. Bài báo XFetch của Vattani, Chierichetti và Lowenstein (VLDB 2015) lấy ví dụ: key được đọc 10 lần mỗi giây và tính lại mất 3 giây, thì sẽ có 30 request cùng tính lại (https://www.vldb.org/pvldb/vol8/p886-vattani.pdf).",
+        },
+        {
+          t: "**Quyết định ngẫu nhiên**: request nạp lại khi `now − Δ·β·ln(rand()) ≥ expiry`, nên càng gần hạn thì xác suất nạp lại càng cao.",
+          why: "`rand()` nằm trong khoảng (0, 1) nên `−ln(rand())` là một số dương ngẫu nhiên theo phân phối mũ (exponential distribution). Mỗi request coi như mình đang ở một thời điểm trong tương lai, cách hiện tại trung bình Δ·β; nếu lúc đó key đã hết hạn thì nạp lại. β mặc định là 1; tăng β thì ít request cùng tính lại hơn, đổi lại key được làm mới sớm hơn (https://www.vldb.org/pvldb/vol8/p886-vattani.pdf).",
+        },
+        {
+          t: "**Request được chọn thì tính lại và ghi Δ mới**; các request khác vẫn đọc bản cũ còn hạn.",
+          why: "Bài báo chứng minh phân phối mũ là tối ưu và β không cần chỉnh theo tốc độ request, nên dùng mặc định là đủ. Vì không có lock, request đang giữ lock mà lỗi giữa chừng cũng không làm key kẹt tới khi lock hết hạn; đổi lại thỉnh thoảng vẫn có vài request cùng tính lại (https://www.vldb.org/pvldb/vol8/p886-vattani.pdf). Muốn chắc chắn chỉ một request nạp lại thì dùng single flight (gộp các request cùng key vào một lần nạp), xem Caching.",
+        },
+      ],
+    },
+    {
       title: "Làm nóng trước khi nhận traffic",
       points: [
         {

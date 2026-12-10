@@ -70,14 +70,31 @@ BK.topic({
           why: "Tên file là mục nằm trong thư mục, nên `fsync` file không đảm bảo tên file đã lên đĩa. Thiếu bước này, file tạo mới có thể biến mất sau khi mất điện (https://man7.org/linux/man-pages/man2/fsync.2.html). Xem File System & Journaling.",
         },
         {
-          t: "**Lỗi ghi có thể tới muộn**: `EIO` báo ở `write()`, `fsync()` hoặc `close()` sau đó.",
-          why: "Từ Linux 4.13, lỗi write-back được báo ở lần `fsync` tiếp theo, nên luôn kiểm tra giá trị trả về của `fsync` (https://man7.org/linux/man-pages/man2/write.2.html).",
+          t: "**Lỗi ghi có thể tới muộn**: `EIO` báo ở `write()`, `fsync()` hoặc `close()` sau đó. Đừng thử lại `fsync` đã lỗi.",
+          why: "Từ Linux 4.13, lỗi write-back được báo ở lần `fsync` tiếp theo (https://man7.org/linux/man-pages/man2/write.2.html). Sau lỗi write-back, kernel có thể đã bỏ luôn các trang trong page cache chưa ghi được, nên lần gọi sau vẫn báo thành công dù dữ liệu đã mất. Vì vậy PostgreSQL mặc định `data_sync_retry = off`: `fsync` lỗi thì server báo lỗi mức PANIC và dừng hẳn, khi chạy lại sẽ phục hồi từ WAL (https://www.postgresql.org/docs/current/runtime-config-error-handling.html).",
         },
         {
           t: "**Group commit** gom nhiều lần ghi vào một `fsync`.",
           why: "Chi phí `fsync` là chờ đĩa; chia cho nhiều giao dịch thì mỗi giao dịch rẻ đi. Redis `appendfsync always` gom các lệnh song song vào một `fsync` (https://redis.io/docs/latest/operate/oss_and_stack/management/persistence/).",
         },
       ],
+    },
+    {
+      title: "Khi `fsync` xong mà dữ liệu vẫn chưa bền",
+      intro: "Dữ liệu chỉ bền khi cả các tầng dưới kernel cũng ghi xuống nơi giữ được nội dung lúc mất điện.",
+      table: {
+        head: ["Tầng", "Vì sao báo xong sớm", "Cách tránh"],
+        rows: [
+          {
+            cells: ["Cache ghi của ổ hoặc RAID controller", "Cache write-back dùng bộ nhớ mất nội dung khi mất điện.", "Dùng controller có pin giữ điện cho cache (BBU), hoặc tắt cache write-back của ổ."],
+            why: "Cache write-back nhận dữ liệu trước rồi mới ghi xuống đĩa. Ổ SATA phổ thông và nhiều SSD có cache write-back không giữ được khi mất điện; nhiều SSD mặc định còn bỏ qua lệnh flush cache. Muốn kiểm tra ổ có ghi bền thật không, tài liệu PostgreSQL gợi ý dùng `diskchecker.pl` (https://www.postgresql.org/docs/current/wal-reliability.html).",
+          },
+          {
+            cells: ["Đĩa ảo của hypervisor", "Hypervisor có thể bỏ qua lệnh flush, giữ dữ liệu trong cache của host.", "Không chạy database trên đĩa ảo được cấu hình bỏ qua flush."],
+            why: "Ví dụ QEMU bật `cache.no-flush=on` thì không bao giờ phải ghi xuống đĩa mà có thể giữ mọi thứ trong cache. Host mất điện hoặc mất kết nối tới ổ thì nhiều khả năng image đĩa không dùng được nữa (https://www.qemu.org/docs/master/system/invocation.html).",
+          },
+        ],
+      },
     },
     {
       title: "Database chọn mức bền thế nào",
@@ -135,6 +152,6 @@ BK.topic({
   cards: [
     ["`flush()` và `fsync()` khác gì?", "`flush()` đẩy buffer của thư viện xuống kernel. `fsync()` chờ kernel ghi page cache xuống đĩa."],
     ["Vì sao ghi file mới còn phải `fsync` thư mục?", "Tên file nằm trong thư mục; `fsync` file không bảo đảm mục đó đã lên đĩa."],
-    ["Redis `appendfsync everysec` có thể mất bao nhiêu dữ liệu?", "Khoảng 1 giây ghi gần nhất khi máy chết."],
+    ["Vì sao PostgreSQL dừng hẳn (PANIC) khi `fsync` lỗi thay vì thử lại?", "Kernel có thể đã bỏ các trang chưa ghi, nên lần thử sau báo thành công dù dữ liệu đã mất. Chỉ phục hồi từ WAL mới an toàn."],
   ],
 });

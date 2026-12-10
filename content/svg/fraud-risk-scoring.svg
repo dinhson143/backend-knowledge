@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 530" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Chấm điểm rủi ro trên đường thanh toán: checkout gọi Risk service, đọc velocity counter, model cho điểm, rule engine chọn allow, 3DS, block hoặc review, quyết định đi tới issuer hoặc review queue, event được ghi và cập nhật counter, nhãn muộn từ refund và dispute dùng để train lại và cập nhật block list</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="528" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="26">Bước 1–5 nằm trong request thanh toán; bước 6–7 chạy bất đồng bộ.</text>
+
+  <!-- Thanh toán -->
+  <rect class="grp" x="16" y="40" width="176" height="360" rx="12"/>
+  <text class="hl" x="28" y="60">Thanh toán</text>
+  <rect class="app" x="28" y="76" width="152" height="64" rx="8"/>
+  <text class="hc" x="104" y="102">Checkout</text>
+  <text class="sc" x="104" y="122">Payment API</text>
+  <rect class="ext" x="28" y="224" width="152" height="64" rx="8"/>
+  <text class="hc" x="104" y="250">Issuer</text>
+  <text class="sc" x="104" y="270">authorization</text>
+  <rect class="box" x="28" y="320" width="152" height="64" rx="8"/>
+  <text class="hc" x="104" y="346">Review queue</text>
+  <text class="sc" x="104" y="366">người xem quyết định</text>
+
+  <!-- Risk service -->
+  <rect class="grp" x="208" y="40" width="336" height="360" rx="12"/>
+  <text class="hl" x="222" y="60">Risk service (đồng bộ, có timeout)</text>
+  <rect class="srv" x="224" y="76" width="304" height="72" rx="8"/>
+  <text class="hc" x="376" y="98">Model chấm điểm</text>
+  <text class="sc" x="376" y="118">feature của payment + velocity</text>
+  <text class="sc" x="376" y="136">điểm 0–99 → normal · elevated · highest</text>
+  <rect class="srv" x="224" y="184" width="304" height="120" rx="8"/>
+  <text class="hc" x="376" y="206">Rule engine</text>
+  <text class="c" x="376" y="230">Request 3DS → Allow → Block → Review</text>
+  <text class="sc" x="376" y="252">khớp allow, block hoặc review thì dừng</text>
+  <text class="sc" x="376" y="270">rule cùng loại không có thứ tự</text>
+  <text class="sc" x="376" y="288">thuộc tính thiếu: mọi so sánh là false</text>
+  <rect class="app" x="224" y="328" width="304" height="56" rx="8"/>
+  <text class="hc" x="376" y="350">Quyết định</text>
+  <text class="sc" x="376" y="370">allow · 3DS · block · review</text>
+
+  <!-- Dữ liệu & phản hồi -->
+  <rect class="grp" x="560" y="40" width="184" height="360" rx="12"/>
+  <text class="hl" x="572" y="60">Dữ liệu · phản hồi</text>
+  <rect class="box" x="572" y="76" width="160" height="72" rx="8"/>
+  <text class="hc" x="652" y="98">Velocity counter</text>
+  <text class="sc" x="652" y="118">theo thẻ, email, IP</text>
+  <text class="sc" x="652" y="136">cửa sổ giờ, ngày, tuần</text>
+  <rect class="box" x="572" y="184" width="160" height="64" rx="8"/>
+  <text class="hc" x="652" y="208">Event log</text>
+  <text class="sc" x="652" y="228">feature · điểm · rule</text>
+  <rect class="ext" x="572" y="264" width="160" height="56" rx="8"/>
+  <text class="hc" x="652" y="286">Nhãn muộn</text>
+  <text class="sc" x="652" y="306">refund · EFW · dispute</text>
+  <rect class="box" x="572" y="344" width="160" height="40" rx="8"/>
+  <text class="c" x="652" y="368">Train lại · block list</text>
+
+  <!-- ① Checkout → Risk service -->
+  <path class="ln" d="M180,108 L222,108" marker-end="url(#a)"/>
+  <circle class="n" cx="201" cy="94" r="9"/><text class="nt" x="201" y="98">1</text>
+  <!-- ② Đọc velocity -->
+  <path class="ln" d="M572,112 L530,112" marker-end="url(#a)"/>
+  <circle class="n" cx="551" cy="98" r="9"/><text class="nt" x="551" y="102">2</text>
+  <!-- ③ Điểm → rule engine -->
+  <path class="ln" d="M376,148 L376,182" marker-end="url(#a)"/>
+  <circle class="n" cx="392" cy="165" r="9"/><text class="nt" x="392" y="169">3</text>
+  <!-- ④ Rule → quyết định -->
+  <path class="ln" d="M376,304 L376,326" marker-end="url(#a)"/>
+  <circle class="n" cx="392" cy="315" r="9"/><text class="nt" x="392" y="319">4</text>
+  <!-- ⑤ Quyết định → issuer (allow, 3DS) và review queue -->
+  <path class="ln" d="M224,342 L200,342 L200,256 L182,256" marker-end="url(#a)"/>
+  <path class="ln dash" d="M224,370 L182,370" marker-end="url(#a)"/>
+  <circle class="n" cx="200" cy="300" r="9"/><text class="nt" x="200" y="304">5</text>
+  <!-- ⑥ Ghi event, cập nhật counter -->
+  <path class="ln" d="M528,356 L548,356 L548,216 L570,216" marker-end="url(#a)"/>
+  <path class="ln dash" d="M652,184 L652,150" marker-end="url(#a)"/>
+  <circle class="n" cx="548" cy="290" r="9"/><text class="nt" x="548" y="294">6</text>
+  <!-- ⑦ Nhãn muộn → train lại, block list -->
+  <path class="ln" d="M652,320 L652,342" marker-end="url(#a)"/>
+  <circle class="n" cx="668" cy="331" r="9"/><text class="nt" x="668" y="335">7</text>
+
+  <!-- Chú giải từng bước -->
+  <line x1="20" y1="420" x2="740" y2="420" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="440" r="8"/><text class="nt" x="28" y="444">1</text>
+  <text class="lg" x="42" y="444">Checkout gọi Risk service trước authorization.</text>
+  <circle class="n" cx="28" cy="462" r="8"/><text class="nt" x="28" y="466">2</text>
+  <text class="lg" x="42" y="466">Đọc velocity; counter không tính payment hiện tại.</text>
+  <circle class="n" cx="28" cy="484" r="8"/><text class="nt" x="28" y="488">3</text>
+  <text class="lg" x="42" y="488">Model cho điểm 0–99 và mức rủi ro.</text>
+  <circle class="n" cx="28" cy="506" r="8"/><text class="nt" x="28" y="510">4</text>
+  <text class="lg" x="42" y="510">Rule engine xét theo loại hành động, khớp thì dừng.</text>
+  <circle class="n" cx="388" cy="440" r="8"/><text class="nt" x="388" y="444">5</text>
+  <text class="lg" x="402" y="444">Block bị từ chối; còn lại tới issuer, review vào queue.</text>
+  <circle class="n" cx="388" cy="462" r="8"/><text class="nt" x="388" y="466">6</text>
+  <text class="lg" x="402" y="466">Ghi event quyết định; counter tăng cho lần sau.</text>
+  <circle class="n" cx="388" cy="484" r="8"/><text class="nt" x="388" y="488">7</text>
+  <text class="lg" x="402" y="488">Refund, EFW, dispute (thường trong 120 ngày) thành nhãn.</text>
+  <text class="lg" x="388" y="510" style="fill:#64748b">Nét đứt: nhánh review và cập nhật counter.</text>
+</svg>

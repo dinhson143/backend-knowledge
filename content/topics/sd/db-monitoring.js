@@ -134,6 +134,14 @@ BK.topic({
           t: "**Chặn `idle in transaction`** — đặt `idle_in_transaction_session_timeout` để DB tự cắt session treo.",
           why: "Mặc định là 0, tức tắt. Session mở transaction rồi ngồi yên vẫn giữ lock, và chặn VACUUM dọn tuple chết làm bảng phình (https://www.postgresql.org/docs/current/runtime-config-client.html). Cơ chế bảng phình: xem PostgreSQL Deep Dive.",
         },
+        {
+          t: "**Giới hạn query theo role** — `ALTER ROLE app_user SET statement_timeout = '30s'` để một query chạy mãi không giữ lock vô thời hạn.",
+          why: "`statement_timeout` huỷ mọi câu lệnh chạy lâu hơn thời gian đã đặt. Mặc định là 0, tức tắt; docs khuyên không đặt trong `postgresql.conf` vì giá trị ở đó áp cho mọi session (https://www.postgresql.org/docs/current/runtime-config-client.html). Đặt theo role thì role của app, vốn chỉ chạy request ngắn, nhận giới hạn chặt, còn role chạy báo cáo hay migration được nới rộng hơn. Giá trị gắn với role chỉ áp cho session đăng nhập sau khi đặt, nên các connection đang mở sẵn trong pool phải được mở lại mới nhận giá trị mới (https://www.postgresql.org/docs/current/sql-alterrole.html).",
+        },
+        {
+          t: "**Huỷ query đang làm nghẽn** — `pg_cancel_backend(pid)` huỷ câu lệnh đang chạy, còn `pg_terminate_backend(pid)` cắt cả session.",
+          why: "Nên thử huỷ câu lệnh trước, vì cách này giữ nguyên session và connection của app; `pid` lấy từ `pg_stat_activity` hoặc `pg_blocking_pids`. Chỉ cắt session khi nó đang `idle in transaction` mà vẫn giữ lock, vì lúc đó không có câu lệnh nào đang chạy để huỷ. Mặc định một role chỉ dùng được hai hàm này với session của chính nó (hoặc của role mà nó có quyền), còn superuser dùng được với mọi session. Muốn người trực sự cố dùng được thì cấp cho họ role `pg_signal_backend` (https://www.postgresql.org/docs/current/functions-admin.html). Bên MySQL, `KILL QUERY` huỷ câu lệnh nhưng giữ connection, còn `KILL CONNECTION` đóng hẳn connection; muốn huỷ thread của user khác thì cần quyền `CONNECTION_ADMIN` (https://dev.mysql.com/doc/refman/8.4/en/kill.html).",
+        },
       ],
     },
     {

@@ -25,7 +25,7 @@ window.ROADMAP = [
       { id: "s1.io", title: "Networking & API", topics: ["networking", "api-design", "batch-bulk-api", "serialization-payload", "api-partial-response", "api-partial-update", "lb-gateway-cdn", "cdn-push-pull", "edge-compute", "forward-reverse-proxy", "auth", "authz-models", "rate-limiting", "webrtc"] },
       { id: "s1.data", title: "Database", topics: ["data-modeling", "core-db", "indexing", "db-isolation-anomalies", "nosql-data-modeling"] },
       { id: "s1.scale", title: "Scalability & Availability", topics: ["latency-throughput", "queueing-utilization", "horizontal-scaling", "performance-scalability-elasticity", "scale-cube", "universal-scalability-law", "scale-up-first", "availability-redundancy"] },
-      { id: "s1.db-deep", title: "Đào sâu: Database Internals", optional: true, topics: ["db-query-tuning", "db-join-algorithms", "db-sql-handwriting", "storage-engines", "db-mvcc", "postgresql", "db-table-partitioning", "serializability-implementations"] },
+      { id: "s1.db-deep", title: "Đào sâu: Database Internals", optional: true, topics: ["db-query-tuning", "db-join-algorithms", "db-sql-handwriting", "storage-engines", "db-mvcc", "postgresql", "db-table-partitioning", "serializability-implementations", "temporal-data-history"] },
     ] },
   { id: "s2", title: "Scale dữ liệu", goal: "Học xong bạn biết khi nào một database không đủ, mở rộng bằng cache, shard, replica và nói rõ consistency model.",
     parts: [
@@ -36,7 +36,7 @@ window.ROADMAP = [
       { id: "s2.lifecycle", title: "Vòng đời dữ liệu", topics: ["data-tiering", "live-data-migration", "data-retention-deletion"] },
       { id: "s2.tech", title: "Công nghệ trọng tâm", topics: ["redis"] },
       { id: "s2.dist-deep", title: "Đào sâu: Distributed Systems", optional: true, topics: ["dist-failure-models", "linearizability", "state-machine-replication", "chain-replication", "gossip-failure-detection", "anti-entropy-repair", "time-ordering", "crdt-conflict-resolution", "distributed-snapshot"] },
-      { id: "s2.tech-deep", title: "Đào sâu: công nghệ", optional: true, topics: ["dynamodb", "cassandra"] },
+      { id: "s2.tech-deep", title: "Đào sâu: công nghệ", optional: true, topics: ["dynamodb", "cassandra", "distributed-sql", "mongodb"] },
       { id: "s2.patterns", title: "Common Patterns", topics: ["pattern-scaling-reads", "fan-out-timeline", "pattern-scaling-writes", "distributed-counter"] },
     ] },
   { id: "s3", title: "Async & Coordination", goal: "Học xong bạn tách được việc chậm khỏi request, xử lý sự kiện tin cậy, xử lý contention giữa nhiều máy và điều phối quy trình nhiều bước.",
@@ -48,7 +48,7 @@ window.ROADMAP = [
       { id: "s3.workflow-deep", title: "Đào sâu: workflow", optional: true, topics: ["wf-map-batch", "wf-dag"] },
       { id: "s3.tech-deep", title: "Đào sâu: công nghệ", optional: true, topics: ["zookeeper-etcd", "temporal", "kafka-kinesis-pulsar", "rabbitmq", "sqs-sns", "redis-streams-consumer-groups", "mqtt", "kafka-connect-schema-registry", "kafka-transactions", "kafka-consumer-autoscaling"] },
       { id: "s3.stream-deep", title: "Đào sâu: Stream Processing", optional: true, topics: ["apache-flink", "stream-windowing", "stream-reprocessing", "kafka-streams", "stream-deduplication", "complex-event-processing", "lambda-architecture"] },
-      { id: "s3.patterns", title: "Common Patterns", topics: ["pattern-realtime", "realtime-gateway-scale", "realtime-presence", "pattern-long-tasks"] },
+      { id: "s3.patterns", title: "Common Patterns", topics: ["pattern-realtime", "realtime-gateway-scale", "realtime-presence", "pattern-long-tasks", "offline-sync"] },
     ] },
   { id: "svc", title: "Hệ thống nhiều service", goal: "Học xong bạn tách được service theo nghiệp vụ, cho chúng tìm và gọi nhau an toàn, chia sẻ dữ liệu qua event hoặc CQRS và kiểm thử hợp đồng giữa các service.",
     parts: [
@@ -60,7 +60,7 @@ window.ROADMAP = [
   { id: "s4", title: "Lưu trữ chuyên dụng", goal: "Học xong bạn chọn đúng kho cho file lớn, tìm kiếm full-text, tìm theo vị trí hoặc vector, đếm/lọc ở quy mô lớn, và so sánh nhanh các công nghệ.",
     parts: [
       { id: "s4.stores", title: "Kho chuyên dụng", topics: ["blob", "distributed-file-system", "erasure-coding-durability", "object-store-design", "pattern-blobs", "upload-resumable", "content-defined-chunking", "image-pipeline", "live-video-ingest", "video-adaptive-streaming", "search", "search-distributed-query", "search-relevance-eval", "typeahead-system", "pattern-proximity", "vector-search", "bigdata-ds", "near-duplicate-detection", "olap-columnar", "time-series-db", "graph-db", "user-facing-analytics"] },
-      { id: "s4.ml", title: "Đào sâu: ML & LLM", optional: true, topics: ["ml-basics-for-swe", "ml-serving", "ml-monitoring-drift", "llm-inference-serving", "recsys-retrieval-ranking", "llm-app-architecture", "llm-agent-tool-use"] },
+      { id: "s4.ml", title: "Đào sâu: ML & LLM", optional: true, topics: ["ml-basics-for-swe", "ml-serving", "ml-monitoring-drift", "llm-inference-serving", "recsys-retrieval-ranking", "llm-app-architecture", "llm-agent-tool-use", "llm-gateway", "llm-eval-observability", "mcp-server-design", "fraud-risk-scoring"] },
       { id: "s4.choose", title: "Chọn công nghệ", topics: ["tech-cheatsheet", "managed-vs-self-hosted", "compute-choice"] },
       { id: "s4.tech-deep", title: "Đào sâu: công nghệ", optional: true, topics: ["elasticsearch", "query-understanding", "ab-testing-platform"] },
       { id: "s4.bigdata", title: "Đào sâu: Big Data", optional: true, topics: ["batch-processing", "data-pipelines", "data-quality-contracts", "data-lineage-catalog", "data-lakehouse", "dimensional-modeling", "batch-join-strategies", "graph-processing-pregel", "batch-ingestion-patterns", "query-federation", "reverse-etl-data-sharing", "semantic-metrics-layer", "batch-serving-views", "identity-resolution", "data-mesh-principles", "data-product-design"] },

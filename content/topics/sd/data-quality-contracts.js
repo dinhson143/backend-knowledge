@@ -46,7 +46,7 @@ BK.topic({
       ],
     },
     {
-      title: "Năm loại check",
+      title: "Sáu loại check",
       table: {
         head: ["Loại", "Hỏi gì", "Công cụ ví dụ"],
         rows: [
@@ -69,6 +69,10 @@ BK.topic({
           {
             cells: ["Giá trị hợp lệ", "Giá trị thuộc tập cho phép, khoá không trùng, khoá ngoại tồn tại?", "dbt `unique`, `accepted_values`, `relationships`."],
             why: "dbt có sẵn bốn generic test: `unique`, `not_null`, `accepted_values`, `relationships`. `relationships` kiểm mỗi `customer_id` có trong bảng customers, tức referential integrity (https://docs.getdbt.com/docs/build/data-tests).",
+          },
+          {
+            cells: ["Phân bố", "Trung bình, min, max, phân vị của cột có nằm trong khoảng thường thấy?", "GX `ExpectColumnValuesToBeBetween`, `ExpectColumnMeanToBeBetween`."],
+            why: "Loại check này bắt được dữ liệu sai dù vẫn đúng schema. Ví dụ cột `amount` đổi từ đồng sang nghìn đồng: không null, đúng kiểu, nhưng trung bình giảm cả nghìn lần. GX gom các check này vào nhóm distribution (phân bố): đặt khoảng cho từng giá trị, hoặc cho min, max, mean, median và quantile (phân vị; p95 là mốc có 95% giá trị nằm dưới). Nhóm này còn có `ExpectColumnKLDivergenceToBeLessThan`, so phân bố của cột với một phân bố tham chiếu. Vì phân bố thay đổi dần theo xu hướng và mùa vụ, GX khuyên lấy dữ liệu lịch sử làm mốc rồi cập nhật mốc định kỳ (https://docs.greatexpectations.io/docs/reference/learn/data_quality_use_cases/distribution).",
           },
         ],
       },
@@ -109,11 +113,12 @@ BK.topic({
         lines: [
           "from datetime import datetime, timedelta, timezone",
           "",
-          ["CONTRACT = {", "Bản rút gọn của contract: schema, volume, null rate, freshness."],
+          ["CONTRACT = {", "Bản rút gọn của contract: schema, volume, null rate, freshness, khoảng cho phép của trung bình."],
           "    \"columns\": {\"order_id\": int, \"amount\": int, \"loaded_at\": datetime},",
           "    \"min_rows\": 3,",
           "    \"max_null_rate\": {\"amount\": 0.2},",
           "    \"max_age\": timedelta(hours=12),",
+          "    \"mean_range\": {\"amount\": (50, 500)},",
           "}",
           "",
           "def check(rows, now):",
@@ -130,6 +135,10 @@ BK.topic({
           "        rate = sum(r.get(col) is None for r in rows) / max(len(rows), 1)",
           "        if rate > limit:",
           "            errs.append(\"null:\" + col)",
+          "    for col, (lo, hi) in CONTRACT[\"mean_range\"].items():",
+          "        vals = [r[col] for r in rows if isinstance(r.get(col), int)]",
+          ["        if vals and not lo <= sum(vals) / len(vals) <= hi:", "Trung bình nằm ngoài khoảng thường thấy."],
+          "            errs.append(\"mean:\" + col)",
           "    newest = max((r[\"loaded_at\"] for r in rows), default=None)",
           "    if newest is None or now - newest > CONTRACT[\"max_age\"]:",
           "        errs.append(\"freshness\")",
@@ -147,6 +156,9 @@ BK.topic({
           "",
           "typo = [dict(r, amount=\"100\") for r in good]",
           ["print(check(typo, now))", "['schema']: `amount` thành chuỗi."],
+          "",
+          "kvnd = [dict(r, amount=r[\"amount\"] // 1000) for r in good]",
+          ["print(check(kvnd, now))", "['mean:amount']: đúng schema, không null, nhưng trung bình giảm từ 100 xuống 0."],
           "assert check(good, now) == [] and check(good[:2], now) == [\"volume\"]",
         ],
       },
@@ -182,7 +194,7 @@ BK.topic({
     },
   ],
   tips: [
-    "Kể năm loại check rồi chỉ chỗ đặt: kiểm source trước khi biến đổi, kiểm output trước khi consumer đọc.",
+    "Kể sáu loại check rồi chỉ chỗ đặt: kiểm source trước khi biến đổi, kiểm output trước khi consumer đọc.",
     "Phân biệt rõ: schema registry chặn message sai schema; data contract thêm chất lượng, SLA và owner.",
   ],
   cards: [
