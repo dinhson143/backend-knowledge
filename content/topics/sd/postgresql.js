@@ -127,6 +127,14 @@ BK.topic({
           t: "**Dấu hiệu phải shard**: primary đã ở máy lớn nhất hợp lý mà vẫn nghẽn ghi, WAL hoặc dung lượng một máy không chứa nổi.",
           why: "Replica chỉ chia tải đọc; mọi lần ghi vẫn đi qua một primary.",
         },
+        {
+          t: "**Xung đột trên hot standby** — query đọc chạy lâu trên replica có thể bị huỷ giữa chừng vì nó chặn việc replay WAL.",
+          why: "Hot standby là replica nhận query đọc trong lúc vẫn replay WAL, tức áp dụng lại các thay đổi nhận từ primary. Hay gặp nhất là dọn dẹp sớm: VACUUM trên primary xoá dòng mà snapshot của query trên standby còn thấy, nên bảng bị update nhiều nhanh chóng làm huỷ query chạy lâu. Ngoài ra còn lock `ACCESS EXCLUSIVE` do DDL hoặc lệnh `LOCK` trên primary, và việc xoá database hay tablespace đang được dùng (https://www.postgresql.org/docs/current/hot-standby.html#HOT-STANDBY-CONFLICT). Standby chờ tối đa `max_standby_streaming_delay` (mặc định 30 giây) rồi huỷ query. Mốc này là tổng thời gian áp dụng WAL đã nhận, không tính riêng từng query: query trước đã làm replay chậm thì query xung đột sau còn rất ít thời gian chờ (https://www.postgresql.org/docs/current/runtime-config-replication.html#GUC-MAX-STANDBY-STREAMING-DELAY).",
+        },
+        {
+          t: "**Gỡ xung đột** — tăng delay, bật `hot_standby_feedback`, hoặc tách replica riêng cho báo cáo; cách nào cũng có giá.",
+          why: "Tăng delay thì replica tụt xa primary hơn, nên tài liệu PostgreSQL khuyên replica dùng cho failover để delay ngắn. Replica chuyên chạy query dài thì có thể để delay lớn, thậm chí `-1` (chờ đến khi query xong) (https://www.postgresql.org/docs/current/hot-standby.html#HOT-STANDBY-CONFLICT). `hot_standby_feedback` báo cho primary biết standby đang chạy query nào để VACUUM giữ lại dòng standby còn cần, đổi lại primary có thể phình (bloat) (https://www.postgresql.org/docs/current/runtime-config-replication.html#GUC-HOT-STANDBY-FEEDBACK). Số query bị huỷ theo từng nguyên nhân xem qua view `pg_stat_database_conflicts` trên chính standby (https://www.postgresql.org/docs/current/monitoring-stats.html#MONITORING-PG-STAT-DATABASE-CONFLICTS-VIEW). Khi nào nên đưa báo cáo sang kho riêng: xem OLAP, Column Store & Warehouse.",
+        },
       ],
     },
   ],

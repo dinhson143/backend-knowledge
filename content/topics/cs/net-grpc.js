@@ -74,6 +74,36 @@ BK.topic({
         },
       ],
     },
+    {
+      title: "Health check và gọi từ browser",
+      intro: "Đưa gRPC lên production thường gặp hai câu hỏi: load balancer và Kubernetes kiểm tra sức khoẻ backend gRPC bằng cách nào, và browser gọi được gRPC ra sao.",
+      points: [
+        {
+          t: "**`grpc.health.v1.Health`** là service health check chuẩn: `Check` là lời gọi unary, `Watch` là stream báo trạng thái mỗi khi nó thay đổi.",
+          why: "Trạng thái là `SERVING` (nhận request được) hoặc `NOT_SERVING` (tạm không nhận), đặt riêng cho từng tên service; tên rỗng `\"\"` là sức khoẻ của cả server. Thư viện gRPC có sẵn service này, nhưng ứng dụng phải tự cập nhật trạng thái. `Check` hợp với hệ thống monitor tập trung hoặc load balancer; tên service chưa đăng ký thì server trả status `NOT_FOUND` (https://grpc.io/docs/guides/health-checking/, https://github.com/grpc/grpc/blob/master/doc/health-checking.md).",
+        },
+        {
+          t: "**Client-side health check** bật bằng `healthCheckConfig` trong service config: client gọi `Watch` trên mỗi kết nối và chỉ gửi request tới backend đang `SERVING`.",
+          why: "Backend chuyển sang `NOT_SERVING` thì client ngừng gửi tới nó cho tới khi nó báo `SERVING` trở lại; backend mới kết nối cũng chưa nhận request cho tới khi báo `SERVING`. Nhờ vậy client biết thay đổi ngay qua stream mà không phải gọi `Check` liên tục (https://grpc.io/docs/guides/health-checking/).",
+        },
+        {
+          t: "**Kubernetes có probe `grpc:`** (stable từ Kubernetes v1.27): kubelet gọi thẳng health service, không cần mở thêm cổng HTTP `/healthz` hay đóng gói kèm `grpc-health-probe`.",
+          why: "Probe chỉ dùng được khi app đã cài gRPC Health Checking Protocol. Mặc định probe kết nối tới IP của pod bằng plaintext (không TLS), nên server gRPC phải lắng nghe trên IP đó. Probe không nhận named port, và mọi lỗi đều tính là probe thất bại. Chế độ TLS (`mode: TLS`) còn ở mức alpha và chỉ chạy khi bật feature gate `GRPCContainerProbeTLS` (https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/). Cách chọn liveness, readiness hay startup probe xem bài Chạy ổn định trên Kubernetes.",
+        },
+        {
+          t: "**Khi tắt server**, báo cho health service trước để nó gửi `NOT_SERVING` tới các client đang `Watch`, rồi mới đóng kết nối.",
+          why: "Tài liệu gRPC yêu cầu báo cho thư viện health check khi server shutdown để nó thông báo tới mọi client đang kết nối (https://grpc.io/docs/guides/health-checking/). Trình tự drain đầy đủ xem bài Graceful shutdown: drain traffic.",
+        },
+        {
+          t: "**Browser cần gRPC-Web**: client gọi qua một proxy, proxy chuyển tiếp sang gRPC thường tới backend.",
+          why: "Proxy mặc định là Envoy với filter `envoy.grpc_web`. gRPC-Web chỉ hỗ trợ unary và server streaming (server streaming chỉ chạy ở chế độ `grpcwebtext`); client streaming và bidirectional streaming chưa được hỗ trợ (https://github.com/grpc/grpc-web). Frontend thường ở origin khác proxy nên còn phải cấu hình CORS (https://grpc.io/docs/platforms/web/basics/).",
+        },
+        {
+          t: "**JSON transcoding** cho client bên ngoài gọi bằng REST/JSON mà backend vẫn chỉ có một service gRPC.",
+          why: "Mỗi method khai báo đường dẫn HTTP bằng annotation `google.api.http`. Filter `grpc_json_transcoder` của Envoy nhận request JSON qua HTTP rồi chuyển thành lời gọi gRPC. Envoy cần proto descriptor của service, sinh bằng `protoc`, để biết cách ánh xạ JSON sang message gRPC (https://www.envoyproxy.io/docs/envoy/latest/configuration/http/http_filters/grpc_json_transcoder_filter). So sánh REST và gRPC khi thiết kế API xem bài API Design.",
+        },
+      ],
+    },
   ],
   tips: [
     "Hỏi \"retry thế nào cho an toàn\": nêu deadline tổng, backoff có jitter, chỉ retry mã tạm thời và thao tác idempotent.",

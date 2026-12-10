@@ -132,6 +132,43 @@ BK.topic({
             cells: ["Thay object mà không gián đoạn", "`create_before_destroy = true`", "Mặc định xoá trước, tạo sau nên có khoảng trống."],
             why: "Thiết lập này đảo thứ tự thay thế và lan sang các resource phụ thuộc (https://developer.hashicorp.com/terraform/language/meta-arguments/lifecycle).",
           },
+          {
+            cells: ["Tạo nhiều bản từ một danh sách, mỗi phần tử một bản", "`for_each` với map hoặc set, mỗi bản có key riêng", "Với `count`, xoá một phần tử giữa list làm các bản sau bị sửa."],
+            why: "`count` đánh địa chỉ bản theo chỉ số như `aws_instance.server[0]`, `[1]` (https://developer.hashicorp.com/terraform/language/meta-arguments/count); `for_each` nhận diện bản theo key của map hoặc phần tử của set (https://developer.hashicorp.com/terraform/language/meta-arguments/for_each). Suy ra từ cơ chế: bỏ phần tử thứ hai của list ba phần tử thì `[1]` nhận giá trị của phần tử thứ ba và `[2]` bị xoá. Với `for_each`, chỉ bản có key bị bỏ mới bị xoá. Key phải biết được lúc plan, nên không dùng được ID do API sinh sau apply. Đổi từ `count` sang `for_each` cần block `moved` nối từng chỉ số sang key (https://developer.hashicorp.com/terraform/language/modules/develop/refactoring).",
+          },
+        ],
+      },
+    },
+    {
+      title: "Kiểm tra và chặn trước khi apply",
+      intro: "`validate` chỉ bắt lỗi cú pháp và kiểu. Các cơ chế dưới đây kiểm tra điều kiện nghiệp vụ, mỗi cái chạy và chặn ở thời điểm riêng.",
+      table: {
+        head: ["Cơ chế", "Chạy lúc nào", "Khi sai thì sao"],
+        rows: [
+          {
+            cells: ["Block `validation` trong `variable`", "Trước khi tạo plan.", "Báo lỗi với `error_message` và dừng cả lần chạy."],
+            why: "Dùng để chặn input sai ngay từ đầu, ví dụ `instance_type` không nằm trong danh sách cho phép (https://developer.hashicorp.com/terraform/language/validate).",
+          },
+          {
+            cells: ["`precondition` trong `lifecycle`", "Lúc plan, trước khi tạo resource, data source hoặc output.", "Báo lỗi và chặn thay đổi của object đó."],
+            why: "Precondition kiểm tra giả định mà resource cần, ví dụ AMI phải là x86_64; trong lúc apply nó cũng chặn các hành động đã plan cho resource đó (https://developer.hashicorp.com/terraform/language/validate).",
+          },
+          {
+            cells: ["`postcondition` trong `lifecycle`", "Sau khi plan và apply một resource hoặc đọc xong data source.", "Chặn bước phụ thuộc phía sau, không hoàn tác việc đã làm."],
+            why: "Vì không rollback, object đã tạo vẫn còn và state vẫn ghi nhận nó; postcondition chỉ ngăn lỗi lan sang resource phụ thuộc (https://developer.hashicorp.com/terraform/language/validate).",
+          },
+          {
+            cells: ["Block `check`", "Bước cuối của plan hoặc apply.", "Chỉ cảnh báo, không chặn."],
+            why: "Hợp cho kiểm tra sức khoẻ sau triển khai, ví dụ gọi endpoint xem trả 200, vì một lần kiểm tra thất bại không nên làm hỏng cả lần apply (https://developer.hashicorp.com/terraform/language/validate).",
+          },
+          {
+            cells: ["`terraform test` với file `.tftest.hcl`", "Khi chạy lệnh test, thường trong CI của module.", "Assertion sai thì test fail."],
+            why: "Mỗi file có các block `run` chạy lần lượt, mỗi `run` có `assert`. Mặc định `command = apply` tạo hạ tầng thật, rồi Terraform cố xoá mọi resource đã tạo khi chạy xong file; `command = plan` không tạo gì nên chạy như unit test. Từ Terraform 1.7 có thể mock dữ liệu provider trả về (https://developer.hashicorp.com/terraform/language/tests).",
+          },
+          {
+            cells: ["Policy-as-code trên plan JSON", "Sau plan, trước apply, như một cổng trong CI.", "Plan vi phạm policy thì không được apply."],
+            why: "`terraform show -json tfplan` đổi file plan sang JSON để công cụ policy đọc (https://developer.hashicorp.com/terraform/cli/commands/show). Ví dụ của Open Policy Agent đọc `resource_changes`, từ chối plan đổi IAM hoặc có quá nhiều thay đổi (https://www.openpolicyagent.org/docs/latest/terraform/). HCP Terraform chạy policy Sentinel, OPA hoặc Terraform policy trên plan của mỗi run (https://developer.hashicorp.com/terraform/cloud-docs/policy-enforcement).",
+          },
         ],
       },
     },
@@ -145,8 +182,38 @@ BK.topic({
           "terraform validate",
           ["terraform plan -input=false -out=tfplan -detailed-exitcode", "Mã thoát 0: không đổi, 2: có thay đổi, 1: lỗi."],
           ["terraform show -no-color tfplan > plan.txt", "Đăng nội dung plan lên PR để review."],
+          ["terraform show -json tfplan > plan.json", "Đưa cho công cụ policy, ví dụ OPA, chặn plan vi phạm."],
           ["terraform apply -input=false tfplan", "Sau khi duyệt: áp đúng plan đã lưu."],
           ["terraform plan -refresh-only -input=false -detailed-exitcode", "Job định kỳ: mã 2 nghĩa là có drift."],
+        ],
+      },
+    },
+    {
+      title: "Terraform hay công cụ IaC khác?",
+      intro: "Câu hỏi hay gặp là chọn Terraform, CloudFormation hay CDK. Khác biệt chính nằm ở ngôn ngữ viết, ai giữ state và phạm vi cloud.",
+      table: {
+        head: ["Công cụ", "Viết bằng", "State và xem trước thay đổi", "Hợp khi"],
+        rows: [
+          {
+            cells: ["Terraform", "HCL, khai báo.", "Tự giữ state ở backend bạn chọn; xem trước bằng `plan`.", "Hạ tầng trải nhiều cloud và dịch vụ ngoài AWS qua provider."],
+            why: "Từ ngày 10/8/2023 HashiCorp chuyển Terraform từ giấy phép mã nguồn mở MPL 2.0 sang Business Source License (BSL, còn viết BUSL) (https://www.hashicorp.com/en/license-faq).",
+          },
+          {
+            cells: ["OpenTofu", "HCL, gần như Terraform.", "Như Terraform; đọc được state do Terraform tới 1.5.x tạo.", "Muốn công cụ kiểu Terraform nhưng giữ giấy phép mã nguồn mở."],
+            why: "OpenTofu là bản fork của Terraform, ra đời để phản ứng với việc HashiCorp đổi sang BSL, và thuộc Linux Foundation (https://opentofu.org/faq/).",
+          },
+          {
+            cells: ["CloudFormation", "Template YAML hoặc JSON.", "AWS giữ trạng thái của stack; xem trước bằng change set.", "Chỉ dùng AWS và không muốn tự giữ state."],
+            why: "Change set liệt kê resource sẽ thêm, sửa, xoá hoặc thay, và stack chỉ đổi khi bạn execute nó (https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-changesets.html). Drift detection so giá trị thật với template và chỉ báo cáo, không tự sửa (https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-stack-drift.html).",
+          },
+          {
+            cells: ["AWS CDK", "TypeScript, JavaScript, Python, Java, C#, Go.", "Sinh template CloudFormation rồi triển khai qua CloudFormation.", "Team AWS muốn dùng vòng lặp, kế thừa và test của ngôn ngữ lập trình."],
+            why: "CDK triển khai qua CloudFormation nên thừa hưởng rollback khi lỗi của CloudFormation (https://docs.aws.amazon.com/cdk/v2/guide/home.html). Cần hiểu khái niệm CloudFormation để đọc lỗi khi triển khai.",
+          },
+          {
+            cells: ["Pulumi", "TypeScript, Python, Go, .NET, Java, cả YAML.", "Giữ state ở backend; engine so state với chương trình để ra thao tác.", "Muốn ngôn ngữ lập trình thật mà không gắn với CloudFormation."],
+            why: "Vòng lặp và hàm của ngôn ngữ chỉ dựng nên trạng thái mong muốn; việc tạo, sửa, xoá do engine quyết định, giống plan của Terraform. Pulumi Cloud là backend quản lý sẵn nhưng không bắt buộc (https://www.pulumi.com/docs/iac/concepts/).",
+          },
         ],
       },
     },

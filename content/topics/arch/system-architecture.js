@@ -55,7 +55,7 @@ BK.topic({
           "Khó theo dõi luồng; eventual consistency",
           "Nhiều bên phản ứng cùng sự kiện",
         ],
-        why: "Broker giữ event khi consumer chậm, hấp thụ traffic đột biến. Phải xử lý trùng, thứ tự, schema event.",
+        why: "Broker giữ event khi consumer chậm, hấp thụ traffic đột biến. Phải xử lý trùng, thứ tự, schema event. Có hai topology: broker, nơi các service tự nghe và phát event tiếp (choreography), và mediator, nơi một thành phần điều phối từng bước (orchestration); so sánh ở Event-Driven Architecture.",
       },
       {
         cells: [
@@ -70,6 +70,75 @@ BK.topic({
     ],
   },
   sections: [
+    {
+      title: "Các kiểu kiến trúc khác",
+      intro: "Mỗi kiểu mạnh ở một vài đặc tính và yếu ở đặc tính khác. Cách xếp hạng đặc tính trước khi chọn kiểu có ở Architecture Characteristics & Trade-off.",
+      table: {
+        head: ["Kiến trúc", "Ý tưởng chính", "Mạnh ở", "Bẫy hay gặp", "Hợp khi"],
+        rows: [
+          {
+            cells: [
+              "N-tier (layered)",
+              "Chia layer theo trách nhiệm, đặt các layer lên những tier máy riêng.",
+              "Dễ hiểu, đưa hệ thống on-premise lên cloud mà ít phải sửa.",
+              "Tier giữa chỉ chuyển tiếp CRUD; không deploy riêng được từng tính năng.",
+              "Ứng dụng doanh nghiệp truyền thống, ít khi cập nhật.",
+            ],
+            why: "Layer trên chỉ gọi layer dưới: closed layer chỉ gọi layer liền dưới, open layer gọi được mọi layer bên dưới (https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/n-tier). Tách tier ra máy riêng giúp scale và chịu lỗi (fault tolerance) tốt hơn, nhưng mỗi tier thêm một lần gọi mạng. Tier giữa chỉ chuyển tiếp CRUD xuống DB thì thêm latency mà không thêm logic nào. Một thay đổi thường chạm nhiều layer ngang, nên kiểu này hợp với domain ít đổi. Chia layer bên trong một codebase: xem Kiến trúc code: Layered đến Clean.",
+          },
+          {
+            cells: [
+              "Web-Queue-Worker",
+              "Web front end nhận request, đẩy việc nặng qua queue cho worker.",
+              "Đơn giản, scale front end và worker độc lập với nhau.",
+              "Ghi DB xong mà chưa gửi được message thì worker không bao giờ chạy.",
+              "Domain đơn giản nhưng có việc nặng, chạy lâu hoặc batch.",
+            ],
+            why: "Front end và worker đều stateless; worker chạy khi có message hoặc theo lịch (https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/web-queue-worker). Front end ghi DB rồi chết trước khi gửi message thì phần việc của worker mất, nên Microsoft khuyên dùng transactional outbox (xem Outbox & CDC). Thiếu thiết kế cẩn thận, cả hai phần phình thành khối monolith, và schema hay code dùng chung tạo phụ thuộc ngầm.",
+          },
+          {
+            cells: [
+              "Pipes and filters (pipeline)",
+              "Chia xử lý thành các filter nối nhau bằng pipe, mỗi filter làm một việc.",
+              "Thêm, thay hoặc đổi thứ tự bước; scale riêng từng filter.",
+              "Filter chậm nhất quyết định throughput; retry làm một bước chạy hai lần.",
+              "Xử lý nhiều bước như resize ảnh, không cần trả lời đồng bộ.",
+            ],
+            why: "Throughput của pipeline bị chặn bởi filter, pipe hoặc tài nguyên chung có năng lực thấp nhất (https://learn.microsoft.com/en-us/azure/architecture/patterns/pipes-and-filters). Filter có thể gửi kết quả đi rồi chết trước khi báo xong, nên retry gửi lại lần nữa; vì vậy mỗi filter phải idempotent. Kiểu này không hợp khi cần một transaction atomic xuyên nhiều filter. Cài đặt ở mức code: xem Chain & Pipeline.",
+          },
+          {
+            cells: [
+              "Microkernel (plug-in)",
+              "Core nhỏ giữ luồng chính, tính năng thêm bằng plug-in qua extension point.",
+              "Thêm tính năng mới mà không phải sửa và release lại core.",
+              "Hợp đồng plug-in khó đổi; plug-in chạy chung process có thể làm hỏng core.",
+              "Sản phẩm cần khách hàng hoặc bên thứ ba tự mở rộng.",
+            ],
+            why: "Đây là cùng ý với Plug-in Architecture & Extension Point, chỉ áp cho cả hệ thống thay vì một module. Cách core tìm, nạp, kiểm version và cô lập plug-in nằm ở bài đó.",
+          },
+          {
+            cells: [
+              "Space-based",
+              "Mỗi processing unit giữ dữ liệu trong data grid trên RAM, DB được ghi sau.",
+              "Chịu tải đột biến rất lớn vì request không phải chờ DB.",
+              "DB được ghi bất đồng bộ, node chết trước khi flush là mất cập nhật.",
+              "Tải đột biến cực cao, khó đoán trước, mà DB không theo kịp.",
+            ],
+            why: "Tên và mô hình lấy từ sách Fundamentals of Software Architecture (https://www.oreilly.com/library/view/fundamentals-of-software/9781492043447/). Processing unit là một bản app chạy độc lập; data grid là vùng nhớ RAM dùng chung của nhiều node. Data grid như Apache Ignite đứng trước DB: đọc bằng read-through, ghi bằng write-behind, tức gom update rồi flush bất đồng bộ (https://ignite.apache.org/docs/latest/persistence/external-storage). Tài liệu Ignite cảnh báo write-behind có thể mất update khi node chết. Nhờ vậy DB không còn là nút cổ chai, đổi lại DB không còn giữ bản dữ liệu mới nhất.",
+          },
+          {
+            cells: [
+              "SOA với ESB",
+              "Service chia theo nghiệp vụ, ESB đứng giữa định tuyến và đổi định dạng.",
+              "Nối nhiều hệ thống cũ khác giao thức qua một điểm chung.",
+              "ESB là single point of failure; service dần dính chặt vào nhau.",
+              "Tích hợp nhiều hệ thống doanh nghiệp đã có sẵn.",
+            ],
+            why: "SOA là service-oriented architecture; ESB (enterprise service bus) là bus tích hợp trung tâm. ESB nhận request, định tuyến tới service đích và chuyển sang định dạng service đó hiểu được; ESB chết thì client và service không gọi được nhau (https://aws.amazon.com/what-is/service-oriented-architecture/). AWS coi microservices là bước tiến hoá của SOA: service nhỏ hơn, tự công bố API nhẹ và chấp nhận nhân bản dữ liệu thay vì dùng chung, nên không cần bus trung tâm.",
+          },
+        ],
+      },
+    },
     {
       title: "Những điều hay bị hỏi",
       points: [

@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 540" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Một request qua Application Load Balancer: client hỏi DNS để lấy IP của một node LB, nối tới listener HTTPS, listener xét rule theo priority, action forward chọn target group, target group chọn một target healthy theo round robin và thêm X-Forwarded-For; health check chạy liên tục cho từng target group</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="538" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="26">ALB đọc HTTP nên chọn target group theo host và path; mỗi target group tự chọn target healthy.</text>
+
+  <!-- Client và DNS -->
+  <rect class="box" x="20" y="56" width="112" height="80" rx="8"/>
+  <text class="hc" x="76" y="80">DNS</text>
+  <text class="sc" x="76" y="100">tên LB → IP node</text>
+  <text class="sc" x="76" y="118">TTL 60 s</text>
+  <rect class="app" x="20" y="200" width="112" height="70" rx="8"/>
+  <text class="hc" x="76" y="230">Client</text>
+  <text class="sc" x="76" y="250">trình duyệt, app</text>
+
+  <!-- Application Load Balancer -->
+  <rect class="grp" x="150" y="40" width="330" height="370" rx="12"/>
+  <text class="hl" x="162" y="58">Application Load Balancer</text>
+  <rect class="srv" x="162" y="68" width="308" height="24" rx="6"/>
+  <text class="c" x="316" y="85">mỗi AZ bật một node LB, mỗi node một IP</text>
+
+  <rect class="srv" x="162" y="196" width="100" height="78" rx="8"/>
+  <text class="hc" x="212" y="218">Listener</text>
+  <text class="sc" x="212" y="238">HTTPS :443</text>
+  <text class="sc" x="212" y="256">kết thúc TLS</text>
+
+  <rect class="box" x="290" y="102" width="180" height="230" rx="8"/>
+  <text class="hc" x="380" y="122">Listener rule</text>
+  <text class="sc" x="380" y="140">số priority nhỏ xét trước</text>
+  <rect class="app" x="300" y="152" width="160" height="38" rx="6"/>
+  <text class="c" x="380" y="167">1 · host api.example.com</text>
+  <text class="sc" x="380" y="183">forward → TG-api</text>
+  <rect class="app" x="300" y="198" width="160" height="38" rx="6"/>
+  <text class="c" x="380" y="213">2 · path /img/*</text>
+  <text class="sc" x="380" y="229">forward → TG-img</text>
+  <rect class="app" x="300" y="244" width="160" height="38" rx="6"/>
+  <text class="c" x="380" y="259">3 · path /hook</text>
+  <text class="sc" x="380" y="275">forward → TG-fn</text>
+  <rect class="ext" x="300" y="290" width="160" height="32" rx="6"/>
+  <text class="c" x="380" y="310">default → fixed-response</text>
+
+  <rect class="box" x="162" y="350" width="308" height="48" rx="8"/>
+  <text class="hc" x="316" y="370">Health check từng target group</text>
+  <text class="sc" x="316" y="388">ALB: mặc định 30 s một lần, trượt 2 lần thì loại</text>
+
+  <!-- Target group -->
+  <rect class="grp" x="496" y="40" width="248" height="370" rx="12"/>
+  <text class="hl" x="508" y="58">Target group trong VPC</text>
+
+  <rect class="srv" x="508" y="66" width="224" height="114" rx="8"/>
+  <text class="hc" x="556" y="100">TG-api</text>
+  <text class="sc" x="556" y="118">type ip</text>
+  <text class="sc" x="556" y="134">round robin</text>
+  <rect class="box" x="622" y="76" width="100" height="44" rx="6"/>
+  <text class="c" x="672" y="95">AZ a</text>
+  <text class="sc" x="672" y="111">10.0.1.5</text>
+  <rect class="box" x="622" y="128" width="100" height="44" rx="6"/>
+  <text class="c" x="672" y="147">AZ b</text>
+  <text class="sc" x="672" y="163">10.0.2.7</text>
+
+  <rect class="srv" x="508" y="192" width="224" height="70" rx="8"/>
+  <text class="hc" x="620" y="216">TG-img</text>
+  <text class="sc" x="620" y="236">type instance · do Auto Scaling</text>
+  <text class="sc" x="620" y="252">tự đăng ký instance</text>
+
+  <rect class="srv" x="508" y="274" width="224" height="70" rx="8"/>
+  <text class="hc" x="620" y="298">TG-fn</text>
+  <text class="sc" x="620" y="318">type lambda</text>
+  <text class="sc" x="620" y="334">đúng một Lambda function</text>
+
+  <text class="sc" x="620" y="372">target trượt health check</text>
+  <text class="sc" x="620" y="390">không được chọn nữa</text>
+
+  <!-- ① Client hỏi DNS -->
+  <path class="ln" d="M76,198 L76,138" marker-end="url(#a)"/>
+  <circle class="n" cx="92" cy="168" r="9"/><text class="nt" x="92" y="172">1</text>
+  <!-- ② Client → Listener -->
+  <path class="ln" d="M132,235 L160,235" marker-end="url(#a)"/>
+  <circle class="n" cx="146" cy="221" r="9"/><text class="nt" x="146" y="225">2</text>
+  <!-- ③ Listener → Rule -->
+  <path class="ln" d="M262,235 L288,235" marker-end="url(#a)"/>
+  <circle class="n" cx="275" cy="221" r="9"/><text class="nt" x="275" y="225">3</text>
+  <!-- ④ Rule 1 → TG-api -->
+  <path class="ln" d="M460,171 L488,171 L488,100 L506,100" marker-end="url(#a)"/>
+  <circle class="n" cx="488" cy="136" r="9"/><text class="nt" x="488" y="140">4</text>
+  <!-- Rule 2, 3 → TG khác (đường phụ) -->
+  <path class="ln dash" d="M460,217 L506,217" marker-end="url(#a)"/>
+  <path class="ln dash" d="M460,263 L490,263 L490,309 L506,309" marker-end="url(#a)"/>
+  <!-- ⑤ TG-api chọn target ở AZ b -->
+  <path class="ln" d="M592,150 L620,150" marker-end="url(#a)"/>
+  <circle class="n" cx="606" cy="164" r="9"/><text class="nt" x="606" y="168">5</text>
+  <!-- ⑥ Health check -->
+  <path class="ln dash" d="M470,380 L540,380" marker-end="url(#a)"/>
+  <circle class="n" cx="508" cy="366" r="9"/><text class="nt" x="508" y="370">6</text>
+
+  <!-- Chú giải từng bước -->
+  <line x1="20" y1="430" x2="740" y2="430" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="452" r="8"/><text class="nt" x="28" y="456">1</text>
+  <text class="lg" x="42" y="456">Client hỏi DNS, nhận IP của một node LB.</text>
+  <circle class="n" cx="28" cy="478" r="8"/><text class="nt" x="28" y="482">2</text>
+  <text class="lg" x="42" y="482">Client nối tới listener; HTTPS thì LB kết thúc TLS.</text>
+  <circle class="n" cx="28" cy="504" r="8"/><text class="nt" x="28" y="508">3</text>
+  <text class="lg" x="42" y="508">Rule xét theo priority; không rule nào khớp thì default.</text>
+  <circle class="n" cx="388" cy="452" r="8"/><text class="nt" x="388" y="456">4</text>
+  <text class="lg" x="402" y="456">Action forward gửi request vào một target group.</text>
+  <circle class="n" cx="388" cy="478" r="8"/><text class="nt" x="388" y="482">5</text>
+  <text class="lg" x="402" y="482">Chọn target healthy, cross-zone nên AZ nào cũng được.</text>
+  <circle class="n" cx="388" cy="504" r="8"/><text class="nt" x="388" y="508">6</text>
+  <text class="lg" x="402" y="508">Health check chạy liên tục; target trượt bị loại.</text>
+</svg>

@@ -216,6 +216,45 @@ BK.topic({
       ],
     },
     {
+      title: "Job: ba kiểu chạy, giới hạn retry và dọn dẹp",
+      intro: "Job thay pod lỗi bằng pod mới tới khi đủ `completions` pod thành công, chạy cùng lúc tối đa `parallelism` pod; hai trường này quyết định kiểu Job (https://kubernetes.io/docs/concepts/workloads/controllers/job/).",
+      table: {
+        head: ["Kiểu", "Khai báo", "Xong khi", "Dùng cho"],
+        rows: [
+          {
+            cells: ["Không song song", "Bỏ trống cả hai, mặc định đều là 1", "Một pod thành công", "Migration, backfill một lần"],
+            why: "Job chỉ tạo pod mới khi pod trước lỗi, nên lúc chạy bình thường cả Job chỉ có một pod.",
+          },
+          {
+            cells: ["Số lần hoàn thành cố định", "`completions: N`, `parallelism` mặc định 1", "Đủ N pod thành công", "Việc chia sẵn được thành N phần"],
+            why: "Số pod chạy cùng lúc không vượt số lần hoàn thành còn thiếu, nên `parallelism` lớn hơn bị bỏ qua. Thêm `completionMode: Indexed` thì mỗi pod nhận một chỉ số để tự chọn shard; cách chia shard và retry theo chỉ số xem Job Scheduling & Delayed Jobs.",
+          },
+          {
+            cells: ["Work queue", "Bỏ trống `completions`, đặt `parallelism`", "Một pod thành công và mọi pod đã dừng", "Nhiều worker cùng rút việc từ queue"],
+            why: "Pod tự hỏi queue hay service ngoài để biết lấy việc gì và khi nào hết việc. Sau khi một pod thành công, Job không tạo pod mới, nên pod chỉ được thoát thành công khi queue đã thật sự cạn.",
+          },
+        ],
+      },
+      points: [
+        {
+          t: "**`activeDeadlineSeconds` được ưu tiên hơn `backoffLimit`**: hết thời hạn thì Job Failed với lý do `DeadlineExceeded`, dù còn lượt retry.",
+          why: "Mọi pod đang chạy bị dừng. Job đang retry pod lỗi cũng không tạo thêm pod khi đã chạm thời hạn (https://kubernetes.io/docs/concepts/workloads/controllers/job/). Với Job migration ở mục trên, đây là cách chắc chắn để CI nhận kết quả Failed thay vì chờ một pod kẹt.",
+        },
+        {
+          t: "**`podFailurePolicy` tách lỗi vĩnh viễn**: exit code của lỗi logic thì dừng Job ngay (`FailJob`), pod bị evict khi drain node thì không trừ lượt retry (`Ignore`).",
+          why: "Không có luật này, lỗi logic bị retry đủ `backoffLimit` lần, còn một đợt nâng cấp node có thể làm Job hết lượt retry dù code không lỗi (https://kubernetes.io/docs/tasks/job/pod-failure-policy/). Chi tiết luật và `backoffLimitPerIndex` xem Job Scheduling & Delayed Jobs.",
+        },
+        {
+          t: "**Cùng một việc có thể chạy hai lần**, kể cả khi `parallelism` và `completions` đều là 1 và `restartPolicy: Never`.",
+          why: "Trang Job ghi rõ chương trình đôi khi được khởi động hai lần, và pod mới phải tự xử lý file tạm, lock, output dở dang của lần trước (https://kubernetes.io/docs/concepts/workloads/controllers/job/). Vì vậy migration và backfill phải idempotent: chạy lại không ghi trùng hay hỏng dữ liệu.",
+        },
+        {
+          t: "**Job xong không tự xoá**: đặt `ttlSecondsAfterFinished` để controller xoá Job cùng pod của nó sau N giây kể từ khi Job Complete hoặc Failed.",
+          why: "Bỏ trống thì Job và pod nằm lại mãi; `0` nghĩa là xoá ngay khi xong, nên mất cơ hội đọc log của pod lỗi. Controller so timestamp lưu trong Job để biết đã hết TTL chưa, nên lệch đồng hồ trong cluster có thể làm xoá sớm hoặc muộn (https://kubernetes.io/docs/concepts/workloads/controllers/ttlafterfinished/). Job do CronJob tạo thì CronJob tự dọn theo giới hạn lịch sử của nó.",
+        },
+      ],
+    },
+    {
       title: "Bẫy hay gặp",
       points: [
         {

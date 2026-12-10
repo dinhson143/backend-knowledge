@@ -92,6 +92,31 @@ BK.topic({
         },
       ],
     },
+    {
+      title: "Nguồn CDC theo từng DB",
+      intro: "Mỗi DB ghi thay đổi vào log riêng và thường chỉ giữ log có hạn. Câu cần hỏi: connector dừng lâu hơn mức giữ đó thì chuyện gì xảy ra?",
+      table: {
+        head: ["Nguồn", "Mốc đọc tiếp", "Log giữ bao lâu", "Connector dừng quá lâu"],
+        rows: [
+          {
+            cells: ["PostgreSQL: WAL qua replication slot", "LSN (vị trí trong WAL) mà slot đã xác nhận", "Slot giữ WAL tới khi được đọc", "Đĩa primary đầy. Nếu đặt `max_slot_wal_keep_size`, slot bị huỷ và connector phải snapshot lại"],
+            why: "Ngược với ba nguồn dưới: PostgreSQL không bỏ log mà giữ lại, nên bên chịu hậu quả là primary chứ không phải connector (xem các ý về slot ở trên).",
+          },
+          {
+            cells: ["MySQL: binlog", "File và vị trí binlog, hoặc tập GTID", "`binlog_expire_logs_seconds`, mặc định 30 ngày", "Binlog cần đọc đã bị xoá, connector báo lỗi và phải snapshot lại"],
+            why: "Debezium yêu cầu `binlog_format = ROW` và `binlog_row_image = FULL` để mỗi event mang đủ giá trị các cột. Bật GTID (`gtid_mode = ON`), tức id toàn cục của mỗi transaction, thì connector theo được thay đổi khi chuyển sang replica đã bắt kịp sau failover. Với `snapshot.mode = when_needed`, connector tự snapshot lại khi vị trí đã lưu không còn trên server (https://debezium.io/documentation/reference/stable/connectors/mysql.html). Công cụ migrate cũng đọc binlog theo cách này, xem Migrate dữ liệu sang kho mới.",
+          },
+          {
+            cells: ["MongoDB: change streams", "Resume token (`resumeAfter`, `startAfter`)", "Cửa sổ của oplog, tức log replication có kích thước giới hạn", "Token đã trôi khỏi oplog thì không resume được, phải đồng bộ lại từ đầu"],
+            why: "Change streams chỉ có trên replica set và sharded cluster. Muốn resume, oplog phải còn thao tác gắn với token; nếu không, phải mở change stream mới và đồng bộ lại toàn bộ dữ liệu. Resume phải dùng đúng pipeline và option như lúc tạo token, nếu không thì kết quả khó đoán, dữ liệu có thể sai lệch hoặc stream không resume được (https://www.mongodb.com/docs/manual/changeStreams/).",
+          },
+          {
+            cells: ["DynamoDB Streams", "Shard iterator trỏ tới sequence number của record", "24 giờ, không cấu hình được", "Record quá 24 giờ có thể bị xoá, thay đổi đó mất khỏi stream"],
+            why: "Record quá 24 giờ có thể bị xoá bất cứ lúc nào. Mỗi record xuất hiện đúng một lần, thứ tự chỉ được đảm bảo trong từng item. Shard cha phải đọc xong trước shard con (https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Streams.html). Cách dùng làm CDC xem DynamoDB Deep Dive.",
+          },
+        ],
+      },
+    },
   ],
   tips: [
     "Vẽ \"ghi DB rồi bắn event vào Kafka\" thì tự hỏi \"crash giữa hai bước thì sao?\" và trả lời bằng **outbox**.",

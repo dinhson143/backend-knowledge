@@ -49,8 +49,8 @@ BK.topic({
       why: "View đọc thẳng cây gốc, nên đổi map gốc thì view thấy ngay. `subMap(from, to)` lấy `from` nhưng bỏ `to`, giống khoảng nửa mở (https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/TreeMap.html).",
     },
     {
-      t: "`TreeMap` **không đồng bộ**: nhiều thread cùng sửa thì phải khoá ngoài.",
-      why: "Tài liệu Java gợi ý bọc bằng `Collections.synchronizedSortedMap` ngay lúc tạo. Trong phỏng vấn DSA chỉ cần nhắc khi đề có nhiều thread.",
+      t: "`TreeMap` **không đồng bộ**: nhiều thread cùng sửa thì bọc lock ngoài, hoặc dùng `ConcurrentSkipListMap`.",
+      why: "Tài liệu Java gợi ý bọc bằng `Collections.synchronizedSortedMap` ngay lúc tạo, nhưng khi đó mọi thao tác xếp hàng qua một lock. `ConcurrentSkipListMap` là ordered map thread-safe dựng trên skip list: `get`, `put`, `remove` tốn O(log n) kỳ vọng, và nhiều thread đọc, ghi đồng thời được; đổi lại nó không nhận key hay value `null` (https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ConcurrentSkipListMap.html).",
     },
   ],
   sections: [
@@ -158,6 +158,28 @@ BK.topic({
           "assert h.min() == 3 and h.size == 2",
         ],
       },
+    },
+    {
+      title: "Skip list: ordered set trong hệ thống thật",
+      intro: "Hệ thống thật hay cài ordered set bằng **skip list**: danh sách liên kết đã sắp xếp, có thêm vài tầng con trỏ để đi tắt.",
+      points: [
+        {
+          t: "**Cơ chế** — mỗi phần tử lên tầng trên với xác suất p; tìm bằng cách đi ngang ở tầng cao rồi xuống dần.",
+          why: "Mọi phần tử đều có ở tầng 1, còn mỗi node ở tầng i có xác suất p được lên thêm tầng i+1, nên tầng càng cao càng thưa và đi tắt được xa. Khi tìm, ta đi ngang ở tầng cao cho đến khi bước tiếp sẽ vượt quá key, rồi xuống một tầng. Pugh, người đề xuất skip list, chứng minh độ dài đường tìm kỳ vọng là O(log n); chèn và xoá chỉ là tìm rồi nối lại vài con trỏ quanh vị trí đó. Bài báo khuyên chọn p = 1/4, hoặc p = 1/2 nếu cần thời gian chạy ít dao động hơn (https://15721.courses.cs.cmu.edu/spring2018/papers/08-oltpindexes1/pugh-skiplists-cacm1990.pdf).",
+        },
+        {
+          t: "**Thay cho cây cân bằng** — code đơn giản hơn, và duyệt một khoảng chỉ là đi tiếp ở tầng dưới cùng.",
+          why: "Skip list cân bằng bằng số ngẫu nhiên thay vì xoay cây. Vì vậy chèn chỉ sửa vài con trỏ quanh vị trí mới, và tầng của node được chọn một lần lúc chèn rồi không đổi. Tầng dưới cùng chính là danh sách đã sắp xếp, nên khi tìm được điểm đầu thì chỉ việc đọc tuần tự. Cái giá là bảo đảm chỉ mang tính xác suất: trường hợp xấu nhất vẫn có thể chậm, nhưng không có chuỗi đầu vào nào luôn gây ra nó (https://15721.courses.cs.cmu.edu/spring2018/papers/08-oltpindexes1/pugh-skiplists-cacm1990.pdf).",
+        },
+        {
+          t: "**Redis sorted set** ghép skip list với hash table; lệnh và độ phức tạp có trong bài Redis chuyên sâu.",
+          why: "Hash table tra thẳng score của một member, còn skip list giữ thứ tự cho `ZRANGE`. Tài liệu Redis ghi mỗi lần thêm phần tử tốn O(log(N)), còn khi đọc theo thứ tự thì dữ liệu đã sắp xếp sẵn, không phải làm thêm gì (https://redis.io/docs/latest/develop/data-types/sorted-sets/).",
+        },
+        {
+          t: "**Memtable của RocksDB** mặc định là skip list; vai trò của memtable có trong bài Storage Engine: B-Tree, LSM, WAL.",
+          why: "Skip list vừa ghi nhanh vừa quét được toàn bộ theo thứ tự khi flush memtable ra SST file. Wiki RocksDB còn ghi nó là loại memtable duy nhất hỗ trợ chèn đồng thời từ nhiều thread. Các loại dựa trên hash phải sao chép rồi sắp xếp lại khi cần quét có thứ tự (https://github.com/facebook/rocksdb/wiki/MemTable).",
+        },
+      ],
     },
     {
       title: "Bài LeetCode tiêu biểu",

@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 560" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Một request đi qua Amazon API Gateway REST API: client gọi endpoint của stage; resource policy chặn sớm deny tường minh; authorizer xác thực, có thể gọi Lambda authorizer; usage plan và throttle theo token bucket; tra cache của stage; cache miss thì integration gọi Lambda backend trong tối đa 29 giây; response được map rồi trả về client</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lab { font-size: 11px; fill: #64748b; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="558" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="26">Mỗi tầng của gateway có thể trả lỗi sớm; chỉ request qua hết mới tới Lambda.</text>
+
+  <!-- Client -->
+  <rect class="app" x="20" y="176" width="110" height="64" rx="8"/>
+  <text class="hc" x="75" y="202">Client</text>
+  <text class="sc" x="75" y="222">web, mobile, đối tác</text>
+
+  <!-- API Gateway -->
+  <rect class="grp" x="160" y="40" width="400" height="380" rx="12"/>
+  <text class="hl" x="174" y="62">API Gateway: REST API, stage prod</text>
+
+  <rect class="srv" x="176" y="80" width="170" height="60" rx="8"/>
+  <text class="hc" x="261" y="102">Endpoint của stage</text>
+  <text class="sc" x="261" y="122">edge, regional, private</text>
+
+  <rect class="srv" x="374" y="80" width="170" height="60" rx="8"/>
+  <text class="hc" x="459" y="102">Resource policy</text>
+  <text class="sc" x="459" y="122">chặn deny tường minh</text>
+
+  <rect class="srv" x="374" y="180" width="170" height="60" rx="8"/>
+  <text class="hc" x="459" y="202">Authorizer</text>
+  <text class="sc" x="459" y="220">IAM, Cognito, JWT, Lambda</text>
+  <text class="sc" x="459" y="234">lỗi: 401 hoặc 403</text>
+
+  <rect class="srv" x="176" y="180" width="170" height="60" rx="8"/>
+  <text class="hc" x="261" y="202">Usage plan, throttle</text>
+  <text class="sc" x="261" y="220">API key, token bucket</text>
+  <text class="sc" x="261" y="234">vượt mức: 429</text>
+
+  <rect class="srv" x="176" y="280" width="170" height="60" rx="8"/>
+  <text class="hc" x="261" y="302">Cache của stage</text>
+  <text class="sc" x="261" y="320">chỉ REST API, mặc định GET</text>
+  <text class="sc" x="261" y="334">hit: trả ngay</text>
+
+  <rect class="srv" x="374" y="280" width="170" height="60" rx="8"/>
+  <text class="hc" x="459" y="302">Integration</text>
+  <text class="sc" x="459" y="320">mapping request, response</text>
+  <text class="sc" x="459" y="334">timeout 29 giây</text>
+
+  <!-- Bên ngoài gateway -->
+  <rect class="ext" x="580" y="180" width="160" height="60" rx="8"/>
+  <text class="hc" x="660" y="202">Lambda authorizer</text>
+  <text class="sc" x="660" y="220">cache theo identity</text>
+  <text class="sc" x="660" y="234">source trong TTL</text>
+
+  <rect class="box" x="580" y="280" width="160" height="60" rx="8"/>
+  <text class="hc" x="660" y="302">Lambda backend</text>
+  <text class="sc" x="660" y="320">proxy integration</text>
+  <text class="sc" x="660" y="334">rồi tới DynamoDB</text>
+
+  <!-- 1 Client → Endpoint -->
+  <path class="ln" d="M130,196 L148,196 L148,110 L174,110" marker-end="url(#a)"/>
+  <circle class="n" cx="148" cy="152" r="9"/><text class="nt" x="148" y="156">1</text>
+  <!-- 2 Endpoint → Resource policy -->
+  <path class="ln" d="M346,110 L372,110" marker-end="url(#a)"/>
+  <circle class="n" cx="360" cy="96" r="9"/><text class="nt" x="360" y="100">2</text>
+  <!-- 3 Resource policy → Authorizer -->
+  <path class="ln" d="M459,140 L459,178" marker-end="url(#a)"/>
+  <circle class="n" cx="475" cy="159" r="9"/><text class="nt" x="475" y="163">3</text>
+  <!-- Authorizer gọi Lambda authorizer -->
+  <path class="ln dash" d="M544,210 L578,210" marker-end="url(#a)"/>
+  <!-- 4 Authorizer → Usage plan -->
+  <path class="ln" d="M374,210 L348,210" marker-end="url(#a)"/>
+  <circle class="n" cx="361" cy="196" r="9"/><text class="nt" x="361" y="200">4</text>
+  <!-- 5 Usage plan → Cache -->
+  <path class="ln" d="M261,240 L261,278" marker-end="url(#a)"/>
+  <circle class="n" cx="277" cy="259" r="9"/><text class="nt" x="277" y="263">5</text>
+  <!-- Cache miss → Integration -->
+  <path class="ln" d="M346,310 L372,310" marker-end="url(#a)"/>
+  <text class="lab" x="348" y="302">miss</text>
+  <!-- 6 Integration → Lambda backend -->
+  <path class="ln" d="M544,310 L578,310" marker-end="url(#a)"/>
+  <circle class="n" cx="561" cy="296" r="9"/><text class="nt" x="561" y="300">6</text>
+  <!-- 7 Response về client -->
+  <path class="ln dash" d="M459,340 L459,392 L75,392 L75,242" marker-end="url(#a)"/>
+  <circle class="n" cx="300" cy="392" r="9"/><text class="nt" x="300" y="396">7</text>
+
+  <!-- Chú giải từng bước -->
+  <line x1="20" y1="440" x2="740" y2="440" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="462" r="8"/><text class="nt" x="28" y="466">1</text>
+  <text class="lg" x="42" y="466">Client gọi URL của stage qua endpoint.</text>
+  <circle class="n" cx="28" cy="484" r="8"/><text class="nt" x="28" y="488">2</text>
+  <text class="lg" x="42" y="488">Resource policy chặn sớm request bị deny tường minh.</text>
+  <circle class="n" cx="28" cy="506" r="8"/><text class="nt" x="28" y="510">3</text>
+  <text class="lg" x="42" y="510">Authorizer xác thực; Lambda authorizer có cache.</text>
+  <circle class="n" cx="28" cy="528" r="8"/><text class="nt" x="28" y="532">4</text>
+  <text class="lg" x="42" y="532">So API key với usage plan, throttle bằng token bucket.</text>
+  <circle class="n" cx="388" cy="462" r="8"/><text class="nt" x="388" y="466">5</text>
+  <text class="lg" x="402" y="466">Tra cache của stage; hit thì trả về ngay.</text>
+  <circle class="n" cx="388" cy="484" r="8"/><text class="nt" x="388" y="488">6</text>
+  <text class="lg" x="402" y="488">Cache miss: integration gọi Lambda, chờ tối đa 29 giây.</text>
+  <circle class="n" cx="388" cy="506" r="8"/><text class="nt" x="388" y="510">7</text>
+  <text class="lg" x="402" y="510">Response được map rồi trả về client.</text>
+</svg>

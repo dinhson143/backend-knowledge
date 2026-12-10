@@ -3,7 +3,7 @@ BK.topic({
   track: "cloud",
   section: "cloud-aws",
   title: "Nền EC2: Nitro, IMDS, EBS",
-  goal: "Giải thích EC2 chạy trên Nitro, lấy credential qua IMDSv2 và chọn ổ EBS hay instance store",
+  goal: "Giải thích Nitro và IMDSv2, chọn loại instance và chọn ổ EBS hay instance store",
   needs: ["aws-iam"],
   tldr: {
     t: "EC2 chạy trên **Nitro**: card riêng lo mạng và ổ, hypervisor mỏng. Code lấy credential role qua **IMDSv2**. Dữ liệu cần giữ đặt trên **EBS**; instance store mất khi stop.",
@@ -40,6 +40,52 @@ BK.topic({
           },
         ],
       },
+    },
+    {
+      title: "Chọn loại instance",
+      intro: "Tên như `c7gn.xlarge` gồm series, thế hệ, tuỳ chọn và kích thước sau dấu chấm. Đọc được tên là biết máy hợp workload nào.",
+      table: {
+        head: ["Phần trong tên", "Nghĩa", "Ví dụ hay gặp"],
+        rows: [
+          {
+            cells: ["Series (chữ đầu)", "Loại tài nguyên mà máy mạnh hơn mức thường.", "`m` cân bằng, `c` nhiều CPU, `r` nhiều RAM, `i` ổ local, `t` burstable."],
+            why: "Burstable nghĩa là CPU được vượt mức nền bằng credit (giải thích bên dưới). Chọn sai series nghĩa là trả tiền cho tài nguyên không dùng: service giữ cache lớn trong RAM hợp `r` hơn `c` cùng số vCPU (https://docs.aws.amazon.com/ec2/latest/instancetypes/instance-type-names.html).",
+          },
+          {
+            cells: ["Thế hệ (chữ số)", "Số càng lớn thì phần cứng càng mới.", "`m7`, `m8`."],
+          },
+          {
+            cells: ["Bộ xử lý (tuỳ chọn)", "Hãng CPU của máy.", "`g` là Graviton (ARM), `a` là AMD, `i` là Intel."],
+            why: "Graviton là CPU ARM do AWS thiết kế, nên mọi binary và image chạy trên máy `g` phải build cho `arm64` (https://docs.aws.amazon.com/ec2/latest/instancetypes/instance-type-names.html).",
+          },
+          {
+            cells: ["Năng lực thêm (tuỳ chọn)", "Phần cứng bổ sung so với bản thường.", "`d` có instance store, `n` tối ưu mạng và EBS, `e` thêm RAM hoặc ổ."],
+            why: "Với series như `m`, `c`, `r`, chữ `d` (ví dụ `m6gd`) cho biết máy có instance store, còn bản không có `d` chỉ dùng EBS. Series `i` là ngoại lệ: tên không có `d` nhưng máy vẫn có instance store vì được thiết kế cho ổ local. Chữ `e` thêm RAM ở series RAM, thêm ổ ở series ổ (https://docs.aws.amazon.com/ec2/latest/instancetypes/instance-type-names.html).",
+          },
+        ],
+      },
+      points: [
+        {
+          t: "**Graviton cần image `arm64`**: AMI và container image phải khớp kiến trúc của CPU.",
+          why: "AMI phải tương thích với loại instance, trong đó có kiến trúc bộ xử lý (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ComponentsAMIs.html). Image chỉ build cho `amd64` sẽ không chạy trên node Graviton, nên trộn x86 và Graviton trong một node group cần image multi-arch (xem Build, tag, push, deploy).",
+        },
+        {
+          t: "**Instance `t` chạy bằng CPU credit**: dưới mức baseline thì tích credit, vượt baseline thì tiêu credit.",
+          why: "Một CPU credit bằng một vCPU chạy 100% trong một phút. Baseline là mức CPU mà credit nhận vào bằng credit tiêu đi, ví dụ `t3.large` có baseline 30% mỗi vCPU; credit tích tối đa bằng lượng nhận trong 24 giờ (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/burstable-credits-baseline-concepts.html).",
+        },
+        {
+          t: "**Chế độ `standard` hết credit thì CPU bị hạ dần về baseline**, nên service chạy chậm hẳn sau vài giờ tải cao liên tục.",
+          why: "Khi không còn credit tích luỹ, instance `standard` không vượt baseline được cho tới khi tích thêm credit (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/burstable-performance-instances-standard-mode.html). Triệu chứng là latency tăng trong khi `CPUUtilization` đứng yên ở mức baseline; xem metric `CPUCreditBalance` về 0 để xác nhận.",
+        },
+        {
+          t: "**Chế độ `unlimited` không bị hạ CPU** nhưng tính thêm tiền nếu CPU trung bình 24 giờ vượt baseline.",
+          why: "T3, T3a, T4g và các thế hệ T mới mặc định chạy `unlimited`; T2 mặc định `standard`. Hết credit, instance tiêu surplus credit và trả dần khi CPU xuống dưới baseline; phần chưa trả được tính phí theo vCPU-giờ, theo dõi bằng `CPUSurplusCreditsCharged` (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/burstable-performance-instances-unlimited-mode-concepts.html).",
+        },
+        {
+          t: "**Service chạy CPU cao liên tục thì dùng instance có CPU cố định** như `m` hoặc `c`, không dùng `t`.",
+          why: "AWS so `t3.large` với `m5.large`: nếu CPU trung bình 24 giờ trên 42,5% thì `t3.large` ở chế độ `unlimited` đắt hơn máy `m` cùng cỡ mà hiệu năng như nhau (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/burstable-performance-instances-unlimited-mode-concepts.html). `t` hợp với tải thường thấp, thỉnh thoảng tăng vọt: web nhỏ, môi trường dev, job thưa.",
+        },
+      ],
     },
     {
       title: "Lấy credential qua IMDSv2",

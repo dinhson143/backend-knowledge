@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 500" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Một control thay đổi production đi tới báo cáo audit: đọc yêu cầu PCI DSS 6.5.1, viết thành control chung, ép bằng branch protection và CI, hệ thống tự ghi PR và deploy, job thu bằng chứng vào kho không sửa được, auditor kiểm cả kỳ quan sát</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .doc { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="498" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="26">Control do hệ thống ép thì bản ghi của chính hệ thống trở thành bằng chứng cho cả kỳ.</text>
+
+  <!-- Cột 1: yêu cầu và control -->
+  <rect class="grp" x="16" y="40" width="200" height="300" rx="12"/>
+  <text class="hl" x="28" y="60">Yêu cầu và control</text>
+  <rect class="doc" x="30" y="76" width="172" height="84" rx="8"/>
+  <text class="hc" x="116" y="98">PCI DSS 6.5.1</text>
+  <text class="sc" x="116" y="118">lý do · duyệt · test</text>
+  <text class="sc" x="116" y="136">cách quay lại</text>
+  <rect class="doc" x="30" y="226" width="172" height="96" rx="8"/>
+  <text class="hc" x="116" y="248">Control chung</text>
+  <text class="sc" x="116" y="268">mọi merge vào main</text>
+  <text class="sc" x="116" y="284">cần người khác duyệt</text>
+  <text class="sc" x="116" y="304">phủ SOC 2, ISO, PCI</text>
+
+  <!-- Cột 2: hệ thống của bạn -->
+  <rect class="grp" x="236" y="40" width="248" height="300" rx="12"/>
+  <text class="hl" x="248" y="60">Hệ thống của bạn</text>
+  <rect class="app" x="252" y="226" width="216" height="96" rx="8"/>
+  <text class="hc" x="360" y="248">Branch protection + CI</text>
+  <text class="sc" x="360" y="268">số approval tối thiểu</text>
+  <text class="sc" x="360" y="284">check phải pass</text>
+  <text class="sc" x="360" y="304">chặn cả admin bypass</text>
+  <rect class="app" x="252" y="76" width="216" height="84" rx="8"/>
+  <text class="hc" x="360" y="98">Bản ghi tự sinh</text>
+  <text class="sc" x="360" y="118">PR · người duyệt · CI</text>
+  <text class="sc" x="360" y="136">lần deploy · timestamp</text>
+
+  <!-- Cột 3: bằng chứng và audit -->
+  <rect class="grp" x="504" y="40" width="240" height="300" rx="12"/>
+  <text class="hl" x="516" y="60">Bằng chứng và audit</text>
+  <rect class="srv" x="520" y="76" width="208" height="84" rx="8"/>
+  <text class="hc" x="624" y="98">Kho bằng chứng</text>
+  <text class="sc" x="624" y="118">job thu định kỳ</text>
+  <text class="sc" x="624" y="136">không sửa được</text>
+  <rect class="box" x="520" y="226" width="208" height="96" rx="8"/>
+  <text class="hc" x="624" y="248">Auditor</text>
+  <text class="sc" x="624" y="268">kiểm cả kỳ quan sát</text>
+  <text class="sc" x="624" y="284">ghi exception</text>
+  <text class="sc" x="624" y="304">báo cáo · certificate</text>
+
+  <!-- ① đọc yêu cầu: huy hiệu ở góc khung 6.5.1 -->
+  <circle class="n" cx="202" cy="76" r="9"/><text class="nt" x="202" y="80">1</text>
+  <!-- ② yêu cầu → control chung -->
+  <path class="ln" d="M116,160 L116,224" marker-end="url(#a)"/>
+  <circle class="n" cx="132" cy="200" r="9"/><text class="nt" x="132" y="204">2</text>
+  <!-- ③ control → branch protection -->
+  <path class="ln" d="M202,274 L250,274" marker-end="url(#a)"/>
+  <circle class="n" cx="226" cy="260" r="9"/><text class="nt" x="226" y="264">3</text>
+  <!-- ④ branch protection → bản ghi -->
+  <path class="ln" d="M360,226 L360,162" marker-end="url(#a)"/>
+  <circle class="n" cx="376" cy="194" r="9"/><text class="nt" x="376" y="198">4</text>
+  <!-- ⑤ bản ghi → kho bằng chứng -->
+  <path class="ln" d="M468,118 L518,118" marker-end="url(#a)"/>
+  <circle class="n" cx="494" cy="104" r="9"/><text class="nt" x="494" y="108">5</text>
+  <!-- ⑥ kho → auditor -->
+  <path class="ln" d="M624,160 L624,224" marker-end="url(#a)"/>
+  <circle class="n" cx="640" cy="194" r="9"/><text class="nt" x="640" y="198">6</text>
+  <!-- exception quay lại control -->
+  <path class="ln dash" d="M624,322 L624,358 L116,358 L116,324" marker-end="url(#a)"/>
+  <text class="sc" x="370" y="374">exception: sửa control hoặc cách ép, rồi thu lại bằng chứng</text>
+
+  <!-- Chú giải từng bước -->
+  <line x1="20" y1="392" x2="740" y2="392" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="412" r="8"/><text class="nt" x="28" y="416">1</text>
+  <text class="lg" x="42" y="416">Đọc yêu cầu: framework nói cần đạt gì.</text>
+  <circle class="n" cx="28" cy="436" r="8"/><text class="nt" x="28" y="440">2</text>
+  <text class="lg" x="42" y="440">Viết một control nội bộ phủ nhiều framework.</text>
+  <circle class="n" cx="28" cy="460" r="8"/><text class="nt" x="28" y="464">3</text>
+  <text class="lg" x="42" y="464">Ép bằng branch protection và CI, không ai merge thẳng.</text>
+  <circle class="n" cx="388" cy="412" r="8"/><text class="nt" x="388" y="416">4</text>
+  <text class="lg" x="402" y="416">Hệ thống tự ghi PR, người duyệt, CI và deploy.</text>
+  <circle class="n" cx="388" cy="436" r="8"/><text class="nt" x="388" y="440">5</text>
+  <text class="lg" x="402" y="440">Job thu bằng chứng liên tục vào kho không sửa được.</text>
+  <circle class="n" cx="388" cy="460" r="8"/><text class="nt" x="388" y="464">6</text>
+  <text class="lg" x="402" y="464">Auditor kiểm cả kỳ, ghi exception, ra báo cáo.</text>
+</svg>

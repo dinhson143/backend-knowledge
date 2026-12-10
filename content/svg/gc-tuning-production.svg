@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 560" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Quy trình chỉnh GC trên production: bật GC log, đọc bốn số, đặt cạnh p99, phân loại theo triệu chứng (pause dài, GC chạy dày, live heap tăng mãi), đổi một núm trên canary rồi so trước và sau</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdeeee; stroke: #e08a8a; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #475569; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="558" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="26">Đo trước, đổi một núm mỗi lần, so trên canary. Không chỉnh GC theo cảm giác.</text>
+
+  <!-- Hàng 1: service → log → bốn số → p99 -->
+  <rect class="app" x="16" y="44" width="160" height="96" rx="8"/>
+  <text class="hc" x="96" y="68">Service</text>
+  <text class="sc" x="96" y="88">JVM · Go · Node</text>
+  <text class="sc" x="96" y="106">đang nhận traffic thật</text>
+
+  <rect class="box" x="208" y="44" width="160" height="96" rx="8"/>
+  <text class="hc" x="288" y="68">GC log</text>
+  <text class="sc" x="288" y="88">-Xlog:gc*:file=…</text>
+  <text class="sc" x="288" y="104">GODEBUG=gctrace=1</text>
+  <text class="sc" x="288" y="120">--trace-gc</text>
+
+  <rect class="srv" x="400" y="44" width="160" height="96" rx="8"/>
+  <text class="hc" x="480" y="68">Bốn số</text>
+  <text class="sc" x="480" y="86">tốc độ cấp phát</text>
+  <text class="sc" x="480" y="100">tần suất GC</text>
+  <text class="sc" x="480" y="114">pause p99 và max</text>
+  <text class="sc" x="480" y="128">live heap sau GC</text>
+
+  <rect class="box" x="592" y="44" width="152" height="96" rx="8"/>
+  <text class="hc" x="668" y="68">Đặt cạnh p99</text>
+  <text class="sc" x="668" y="88">gai latency có</text>
+  <text class="sc" x="668" y="104">trùng lúc GC không?</text>
+
+  <!-- Hàng 2: ba triệu chứng -->
+  <rect class="ext" x="16" y="196" width="232" height="104" rx="8"/>
+  <text class="hc" x="132" y="220">Pause dài, trùng gai p99</text>
+  <text class="sc" x="132" y="242">G1: chỉnh MaxGCPauseMillis</text>
+  <text class="sc" x="132" y="258">hoặc chuyển sang ZGC</text>
+  <text class="sc" x="132" y="278">Go: xem assist trong trace</text>
+
+  <rect class="ext" x="264" y="196" width="232" height="104" rx="8"/>
+  <text class="hc" x="380" y="220">GC dày, live heap nhỏ</text>
+  <text class="sc" x="380" y="242">giảm tốc độ cấp phát</text>
+  <text class="sc" x="380" y="258">hoặc tăng heap, GOGC</text>
+  <text class="sc" x="380" y="278">đổi RAM lấy CPU</text>
+
+  <rect class="bad" x="512" y="196" width="232" height="104" rx="8"/>
+  <text class="hc" x="628" y="220">Live heap tăng mãi</text>
+  <text class="sc" x="628" y="242">không phải việc của GC</text>
+  <text class="sc" x="628" y="258">đây là leak: so hai snapshot</text>
+  <text class="sc" x="628" y="278">tăng heap chỉ hoãn OOM</text>
+
+  <!-- Hàng 3: canary → so sánh -->
+  <rect class="app" x="96" y="352" width="248" height="64" rx="8"/>
+  <text class="hc" x="220" y="376">Canary: đổi một núm</text>
+  <text class="sc" x="220" y="396">phần còn lại giữ cấu hình cũ</text>
+
+  <rect class="srv" x="416" y="352" width="248" height="64" rx="8"/>
+  <text class="hc" x="540" y="376">So trước và sau</text>
+  <text class="sc" x="540" y="396">p99, CPU cho GC, RSS so với limit</text>
+
+  <!-- ① Service → GC log -->
+  <path class="ln" d="M176,92 L206,92" marker-end="url(#a)"/>
+  <circle class="n" cx="191" cy="78" r="9"/><text class="nt" x="191" y="82">1</text>
+  <!-- ② GC log → Bốn số -->
+  <path class="ln" d="M368,92 L398,92" marker-end="url(#a)"/>
+  <circle class="n" cx="383" cy="78" r="9"/><text class="nt" x="383" y="82">2</text>
+  <!-- ③ Bốn số → p99 -->
+  <path class="ln" d="M560,92 L590,92" marker-end="url(#a)"/>
+  <circle class="n" cx="575" cy="78" r="9"/><text class="nt" x="575" y="82">3</text>
+  <!-- ④ Phân loại: từ p99 xuống ba nhánh -->
+  <path class="ln" d="M668,140 L668,168 L132,168 L132,194" marker-end="url(#a)"/>
+  <path class="ln" d="M380,168 L380,194" marker-end="url(#a)"/>
+  <path class="ln" d="M628,168 L628,194" marker-end="url(#a)"/>
+  <circle class="n" cx="700" cy="168" r="9"/><text class="nt" x="700" y="172">4</text>
+  <!-- ⑤ Hai nhánh GC → canary -->
+  <path class="ln" d="M132,300 L132,326 L200,326 L200,350" marker-end="url(#a)"/>
+  <path class="ln" d="M380,300 L380,326 L260,326 L260,350" marker-end="url(#a)"/>
+  <circle class="n" cx="230" cy="326" r="9"/><text class="nt" x="230" y="330">5</text>
+  <!-- Nhánh leak: sang quy trình săn leak -->
+  <path class="ln dash" d="M628,300 L628,330 L744,330"/>
+  <text class="sc" x="690" y="344">sang săn leak</text>
+  <!-- ⑥ canary → so sánh -->
+  <path class="ln" d="M344,384 L414,384" marker-end="url(#a)"/>
+  <circle class="n" cx="379" cy="370" r="9"/><text class="nt" x="379" y="374">6</text>
+
+  <!-- Chú giải từng bước -->
+  <line x1="20" y1="440" x2="740" y2="440" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="462" r="8"/><text class="nt" x="28" y="466">1</text>
+  <text class="lg" x="42" y="466">Bật GC log ghi ra file, có xoay vòng.</text>
+  <circle class="n" cx="28" cy="486" r="8"/><text class="nt" x="28" y="490">2</text>
+  <text class="lg" x="42" y="490">Rút ra bốn số từ log trong cùng khung giờ.</text>
+  <circle class="n" cx="28" cy="510" r="8"/><text class="nt" x="28" y="514">3</text>
+  <text class="lg" x="42" y="514">Xem gai p99 có trùng lúc GC pause không.</text>
+  <circle class="n" cx="28" cy="534" r="8"/><text class="nt" x="28" y="538">4</text>
+  <text class="lg" x="42" y="538">Gọi tên triệu chứng trước khi chọn núm.</text>
+  <circle class="n" cx="388" cy="462" r="8"/><text class="nt" x="388" y="466">5</text>
+  <text class="lg" x="402" y="466">Đổi đúng một núm, chỉ trên canary.</text>
+  <circle class="n" cx="388" cy="486" r="8"/><text class="nt" x="388" y="490">6</text>
+  <text class="lg" x="402" y="490">So p99, CPU cho GC và RSS với nhóm cũ.</text>
+  <text class="lg" x="388" y="514">Chưa đạt thì quay lại bước 2 với số đo mới.</text>
+  <text class="lg" x="388" y="534">Nét đứt: live heap tăng mãi là leak, không chỉnh GC.</text>
+</svg>

@@ -126,6 +126,10 @@ BK.topic({
           why: "`UseContainerSupport` bật mặc định nên JVM đọc memory limit, rồi `MaxRAMPercentage` mặc định 25 lấy một phần tư làm heap tối đa (https://docs.oracle.com/en/java/javase/21/docs/specs/man/java.html). Đặt quá cao thì metaspace, thread stack, direct buffer đẩy container vượt limit.",
         },
         {
+          t: "**Node: tự đặt trần old space thấp hơn limit; CPython: không có cờ giới hạn heap**, nên memory limit của container là trần duy nhất.",
+          why: "Old space là vùng heap V8 giữ object sống lâu, trần của nó đặt bằng `--max-old-space-size` (MiB) hoặc `--max-old-space-size-percentage` (phần trăm bộ nhớ hệ thống). Tài liệu không ghi giá trị mặc định, nên hãy đặt rõ và chừa chỗ cho `Buffer` cùng bộ nhớ ngoài heap V8 (https://nodejs.org/api/cli.html). Nếu heap cộng phần ngoài heap vượt memory limit, kernel có thể kill container (OOM kill) trước khi app kịp báo hết heap (https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/). Cách đọc dấu hiệu heap gần trần nằm ở bài Đọc GC log và tinh chỉnh GC. Heap của CPython do trình thông dịch tự quản lý và cấp phát theo nhu cầu, người dùng không điều khiển được heap đó (https://docs.python.org/3/c-api/memory.html).",
+        },
+        {
           t: "**`GOMEMLIMIT` thấp hơn limit 5–10%**: đây là limit mềm, Go GC cố giữ dưới nó nhưng không cam kết.",
           why: "Go GC guide khuyên chừa 5–10% headroom cho memory runtime không thấy, và nói rõ memory limit là soft (https://go.dev/doc/gc-guide). Guide khuyên dùng memory limit khi Go là chương trình duy nhất trong một vùng memory dành riêng, như container có memory limit.",
         },

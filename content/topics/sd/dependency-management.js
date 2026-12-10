@@ -115,6 +115,28 @@ BK.topic({
       ],
     },
     {
+      title: "Vòng đời hỗ trợ của runtime và base image",
+      intro: "Runtime và distro của base image cũng có ngày **EOL** (end of life): qua ngày đó không còn bản vá bảo mật, dù lockfile và bot vẫn chạy đều.",
+      points: [
+        {
+          t: "**Python: mỗi bản sống 5 năm** — 2 năm đầu nhận bugfix, sau đó chỉ nhận bản vá bảo mật.",
+          why: "Từ 3.13, sau 2 năm (trước đó là 18 tháng) Python chỉ nhận security fix và không phát hành binary mới (https://devguide.python.org/versions/). Đủ 5 năm sau ngày ra mắt thì ngừng hẳn, ví dụ 3.11 dự kiến EOL vào 2027-10. Khi service còn chạy một bản đã sang pha chỉ vá bảo mật thì nên lên kế hoạch nâng ngay.",
+        },
+        {
+          t: "**Node: production chỉ dùng bản LTS**; mỗi bản LTS được sửa lỗi nghiêm trọng trong khoảng 30 tháng.",
+          why: "Node.js khuyến nghị production chỉ chạy Active LTS hoặc Maintenance LTS (https://nodejs.org/en/about/previous-releases). Tới Node 26, bản có số major lẻ hết hỗ trợ sau 6 tháng và chỉ bản số chẵn lên LTS. Từ Node 27, mỗi năm một major và major nào cũng lên LTS sau 6 tháng ở pha Current.",
+        },
+        {
+          t: "**Distro của base image hết hạn** — tag cũ vẫn build được nhưng không còn bản vá.",
+          why: "Debian LTS kéo dài mỗi bản stable lên ít nhất 5 năm; Debian 11 (bullseye) hết LTS ngày 2026-08-31, Debian 12 (bookworm) tới 2028-06-30 (https://wiki.debian.org/LTS). Image dựng trên bullseye vẫn chạy bình thường nên dễ bị quên, trong khi CVE mới của OS không còn được vá. Cách vá image cho cả fleet: xem Patch OS & Node Image cho fleet.",
+        },
+        {
+          t: "**Giữ danh mục version đang chạy** của từng service, cảnh báo trước EOL vài tháng và giao việc nâng cho người phụ trách.",
+          why: "Nâng major runtime thường kéo theo đổi base image, sửa code dùng API bị bỏ và chạy lại test hiệu năng, nên không tự xong qua một PR của bot. Để sát ngày EOL thì team phải nâng vội hoặc chạy tiếp trên bản không còn bản vá. Database engine trên dịch vụ managed như RDS cũng có hạn hỗ trợ riêng: xem Managed Service hay tự vận hành.",
+        },
+      ],
+    },
+    {
       title: "Bẫy hay gặp",
       points: [
         {

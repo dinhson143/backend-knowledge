@@ -86,6 +86,40 @@ BK.topic({
         ],
       },
     },
+    {
+      title: "Giảm cấp phát khi GC là điểm nóng",
+      intro: "Khi profile cho thấy GC tốn nhiều CPU, cách sửa ở mức code là tạo ít object hơn. Cơ chế GC và cách tìm leak: xem Memory & Garbage Collection.",
+      points: [
+        {
+          t: "**Đo bằng allocation profile** — trong Go, xem view `alloc_space` của `pprof` và so số liệu trước với sau khi sửa.",
+          why: "Docs GC của Go: tốc độ cấp phát quyết định GC chạy bao nhiêu lần (https://go.dev/doc/gc-guide#Eliminating_heap_allocations). `alloc_space` là tổng byte đã cấp phát từ lúc chạy, phản ánh trực tiếp tốc độ đó, nên chỉ ra chỗ sửa được lợi nhiều nhất. Còn `inuse_space` chỉ cho thấy các object đang còn sống trên heap.",
+        },
+        {
+          t: "**Cấp phát sẵn theo kích thước** — `make([]T, 0, n)` trong Go, `new ArrayList<>(n)` hoặc `ensureCapacity` trong Java, `strings.Builder.Grow(n)`.",
+          why: "Khi `append` hết capacity, Go cấp phát mảng nền (backing array) mới rồi chép dữ liệu sang (https://pkg.go.dev/builtin#append); `make([]int, 0, 10)` cấp sẵn mảng 10 phần tử (https://pkg.go.dev/builtin#make). Javadoc của ArrayList: gọi `ensureCapacity` trước khi thêm nhiều phần tử có thể giảm số lần cấp phát lại (https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/ArrayList.html).",
+        },
+        {
+          t: "**Dùng lại buffer trong vòng lặp** — đặt độ dài về 0 (`buf = buf[:0]` trong Go) thay vì tạo buffer mới mỗi vòng.",
+          why: "Mảng nền giữ nguyên capacity nên vòng sau ghi đè lên vùng nhớ cũ, không cấp phát thêm. Package `fmt` của Go làm đúng như vậy trước khi trả printer về pool (https://cs.opensource.google/go/go/+/master:src/fmt/print.go).",
+        },
+        {
+          t: "**`sync.Pool` cho object tạm dùng chung** — lấy bằng `Get`, dùng xong trả bằng `Put`; pool có thể xoá object bất cứ lúc nào.",
+          why: "Goroutine gọi `Get` để lấy object cũ; pool rỗng thì hàm `New` tạo object mới. Docs: pool cache object đã cấp phát nhưng chưa dùng để giảm áp lực cho GC (https://pkg.go.dev/sync#Pool). Nó hợp với object tạm mà nhiều client độc lập dùng đồng thời, như buffer output của `fmt`. Còn free list (danh sách object rảnh để dùng lại) nằm trong một object sống ngắn thì không hợp: docs khuyên để object đó tự quản free list riêng sẽ hiệu quả hơn. Object có thể biến mất không báo trước, nên đừng dùng pool để giữ thứ phải sống lâu như connection.",
+        },
+        {
+          t: "**Giới hạn cỡ object trong pool** — đặt ngưỡng, buffer vượt ngưỡng thì bỏ cho GC thu hồi.",
+          why: "Comment trong `fmt`: dùng `sync.Pool` đúng cách đòi mỗi phần tử tốn bộ nhớ xấp xỉ nhau, nên `fmt` bỏ buffer lớn hơn 64 KB (https://cs.opensource.google/go/go/+/master:src/fmt/print.go, https://golang.org/issue/23199). Nếu không, một request lớn hiếm hoi để lại buffer khổng lồ trong pool, và lần `Get` sau nhận lại nó, giữ cả vùng nhớ lớn đó dù chỉ cần vài byte.",
+        },
+        {
+          t: "**Trả về pool là thôi dùng** — .NET `ArrayPool<T>`: `Rent` trả mảng dài **ít nhất** bằng số yêu cầu, `Return` xong không được đọc hay ghi mảng đó nữa.",
+          why: "Docs coi việc trả một mảng hai lần hoặc dùng tiếp sau khi trả là lỗi bảo mật nghiêm trọng (double-free, use-after-free), có thể làm hỏng hoặc lộ dữ liệu. `clearArray: true` xoá nội dung để người thuê sau không đọc được (https://learn.microsoft.com/en-us/dotnet/api/system.buffers.arraypool-1.return). Mảng có thể dài hơn yêu cầu nên code phải tự giữ độ dài thật (https://learn.microsoft.com/en-us/dotnet/api/system.buffers.arraypool-1).",
+        },
+        {
+          t: "**Trên JVM, đừng pool object thường** — cấp phát trong TLAB chỉ tốn vài lệnh; chỉ pool tài nguyên đắt như connection, thread, direct buffer lớn.",
+          why: "TLAB (thread-local allocation buffer) là vùng heap riêng của từng thread; code đã biên dịch cấp phát bằng cách đẩy một con trỏ trong vùng đó, không cần đồng bộ (https://openjdk.org/groups/hotspot/docs/HotSpotGlossary.html). Direct `ByteBuffer` thường nằm ngoài heap, cấp phát và giải phóng đắt hơn buffer thường, docs khuyên chỉ dùng cho buffer lớn sống lâu (https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/nio/ByteBuffer.html). Pool object nhỏ chỉ thêm code reset và rủi ro dùng object sau khi đã trả về pool. Pool cho tài nguyên đắt: xem Connection Pool và Thread Pool.",
+        },
+      ],
+    },
   ],
   tips: [
     "Vòng coding: nói độ phức tạp trước khi viết, rồi đề xuất cấu trúc dữ liệu tốt hơn nếu interviewer hỏi tối ưu.",

@@ -101,6 +101,40 @@ BK.topic({
         ],
       },
     },
+    {
+      title: "Giảm cấp phát trên hot path",
+      intro: "Allocation rate (byte cấp phát mỗi giây) quyết định phần lớn tần suất GC, nên bớt cấp phát ở hot path (đoạn code chạy nhiều nhất) giảm GC rõ nhất (https://go.dev/doc/gc-guide#Eliminating_heap_allocations).",
+      points: [
+        {
+          t: "**Đo trước khi sửa** — chỉ tối ưu chỗ mà allocation profile chỉ ra là hot spot, đừng dùng pool hay cấp phát trước theo cảm tính.",
+          why: "Trong Go, view `alloc_space` của heap profile cộng dồn số byte đã cấp phát theo từng stack trace. Vì vậy nó khớp thẳng với allocation rate và chỉ ra chỗ sửa mang lại lợi ích lớn nhất (https://go.dev/doc/gc-guide#Heap_profiling). Cách lấy profile trên production: xem Production Profiling.",
+        },
+        {
+          t: "**Cấp phát trước dung lượng** — biết trước khoảng bao nhiêu phần tử thì đặt capacity ngay: Go `make([]T, 0, n)`, Java `new ArrayList<>(n)`.",
+          why: "Mỗi lần mảng bên dưới đầy, runtime cấp phát mảng lớn hơn rồi chép sang, và mảng cũ thành rác cho GC. Javadoc của `ArrayList` nói `ensureCapacity` trước khi thêm nhiều phần tử giúp giảm số lần cấp phát lại (https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/ArrayList.html). Vì sao resize vẫn O(1) amortized: xem Amortized analysis.",
+        },
+        {
+          t: "**Nối chuỗi trong vòng lặp bằng `StringBuilder`**, không bằng `+=`: `String` của Java là bất biến, nên mỗi lần `+=` tạo một chuỗi mới.",
+          why: "`StringBuilder` giữ một buffer có thể sửa; chừng nào độ dài chưa vượt capacity thì không cần cấp phát buffer mới, và constructor `StringBuilder(int capacity)` cho đặt sẵn capacity (https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/StringBuilder.html).",
+        },
+        {
+          t: "**Tái dùng buffer** — giữ buffer qua nhiều lần dùng, chỉ đặt lại độ dài về 0 thay vì cấp phát buffer mới.",
+          why: "Trong Go là `buf = buf[:0]`: đặt độ dài về 0 giữ nguyên mảng bên dưới, nên lần ghi sau dùng lại vùng nhớ cũ mà không tạo rác. Package `fmt` của Go làm đúng như vậy với buffer của nó trước khi đưa vào pool (https://go.dev/src/fmt/print.go).",
+        },
+        {
+          t: "**Object pool (`sync.Pool` của Go)** — kho object tạm đã cấp phát nhưng đang rảnh, để dùng lại thay vì cấp phát mới.",
+          why: "Lấy ra bằng `Get`, trả lại bằng `Put`; mục đích là giảm áp lực lên GC. Tài liệu `sync` lấy `fmt` làm ví dụ dùng đúng: nhiều goroutine cùng in, mỗi lần mượn một printer tạm rồi trả lại. Ngược lại, tài liệu cũng nói một free list (danh sách object rảnh để dùng lại) nằm trong một object sống ngắn thì không hợp dùng `Pool` (https://pkg.go.dev/sync#Pool).",
+        },
+        {
+          t: "**Pool có thể tự xoá item** — chỉ pool object tạm, không pool thứ cần đóng như connection hay file.",
+          why: "Mọi item trong `Pool` có thể bị gỡ tự động mà không báo trước (https://pkg.go.dev/sync#Pool), nên một connection nằm trong đó có thể bị GC dọn mà không ai gọi `Close`. Giữ và giới hạn connection là việc của Connection Pool.",
+        },
+        {
+          t: "**Trả object sạch, vừa cỡ** — reset state trước khi `Put`, và bỏ hẳn buffer đã phình quá một ngưỡng thay vì trả vào pool.",
+          why: "Object không reset mang dữ liệu của request trước sang request sau. Buffer lớn mà trả vào pool thì chiếm RAM mãi không nhả; `fmt` đặt ngưỡng 64 KiB vì pool cần các phần tử có chi phí bộ nhớ gần bằng nhau (https://go.dev/src/fmt/print.go, https://golang.org/issue/23199).",
+        },
+      ],
+    },
   ],
   tips: [
     {

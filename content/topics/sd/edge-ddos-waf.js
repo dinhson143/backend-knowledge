@@ -43,6 +43,27 @@ BK.topic({
       },
     },
     {
+      title: "Tấn công làm cạn kết nối và stream",
+      intro: "Ba kiểu này làm cạn kết nối, stream hoặc bộ nhớ mà không cần nhiều request hoàn chỉnh, nên phải chặn theo từng kết nối ở proxy.",
+      table: {
+        head: ["Kiểu", "Làm cạn bằng cách", "Chặn bằng"],
+        rows: [
+          {
+            cells: ["Slowloris, slow POST", "Giữ nhiều kết nối, gửi header hoặc body nhỏ giọt", "Timeout đọc header và body, giới hạn kết nối mỗi IP"],
+            why: "Mỗi kết nối giữ một worker mà gần như không tốn băng thông; request chưa gửi xong thì chưa được đếm, nên rate-based rule của WAF không thấy. Slowloris từng làm sập Apache bản cũ, khi chưa có `mod_reqtimeout`, chỉ bằng các request gửi dở (https://cveawg.mitre.org/api/cve/CVE-2007-6750). Nginx trả `408` nếu header không tới đủ trong `client_header_timeout` (mặc định 60s), còn `client_body_timeout` chỉ đo khoảng giữa hai lần đọc nên body nhỏ giọt vẫn lọt (https://nginx.org/en/docs/http/ngx_http_core_module.html#client_body_timeout). Apache có `RequestReadTimeout` với `MinRate` để đòi tốc độ gửi tối thiểu (https://httpd.apache.org/docs/2.4/mod/mod_reqtimeout.html), còn `limit_conn` của Nginx giới hạn kết nối mỗi IP (https://nginx.org/en/docs/http/ngx_http_limit_conn_module.html). App dành một thread cho mỗi kết nối nên đứng sau proxy bất đồng bộ (như event MPM của Apache), để kết nối chậm chỉ chiếm proxy (https://httpd.apache.org/docs/2.4/misc/security_tips.html).",
+          },
+          {
+            cells: ["HTTP/2 Rapid Reset (CVE-2023-44487)", "Mở stream rồi huỷ ngay bằng `RST_STREAM`, lặp liên tục", "Vá server; đếm reset mỗi kết nối rồi đóng bằng `GOAWAY`"],
+            why: "Stream đã huỷ không tính vào trần stream đồng thời, nên client mở tiếp mãi còn server vẫn phải xử lý từng stream. Kiểu này bị khai thác thật từ tháng 8 đến tháng 10 năm 2023 (https://cveawg.mitre.org/api/cve/CVE-2023-44487). RFC 9113 cho phép coi hoạt động đáng ngờ là connection error loại `ENHANCE_YOUR_CALM` và yêu cầu implementation theo dõi, đặt giới hạn cho các frame dễ bị lạm dụng (https://www.rfc-editor.org/rfc/rfc9113#section-10.5). Cơ chế đếm stream chi tiết: xem bài HTTP/1.1, HTTP/2, HTTP/3.",
+          },
+          {
+            cells: ["HTTP/2 CONTINUATION flood (4/2024)", "Gửi mãi frame `CONTINUATION` không có cờ `END_HEADERS`, nên header không bao giờ kết thúc", "Vá server; giới hạn tổng kích thước header của một request trước khi giải mã"],
+            why: "Header chỉ hoàn tất khi nhận cờ `END_HEADERS`, mà nhiều implementation không giới hạn số frame `CONTINUATION`. Tuỳ server, phần header tích luỹ gây hết bộ nhớ, hoặc việc giải mã Huffman từng frame làm cạn CPU: Envoy tốn khoảng một core cho mỗi 300 Mbit/s traffic tấn công. Lighttpd chặn bằng cách giới hạn header thô ở 64 KB và chỉ giải mã HPACK khi đã có `END_HEADERS` (https://kb.cert.org/vuls/id/421644). `SETTINGS_MAX_HEADER_LIST_SIZE` chỉ là lời khuyên cho phía gửi, nên server phải tự áp giới hạn (https://www.rfc-editor.org/rfc/rfc9113#section-10.5.1).",
+          },
+        ],
+      },
+    },
+    {
       title: "Origin chỉ nhận traffic từ CDN",
       intro: "Mỗi lớp chặn một đường vòng; kết hợp lớp mạng với lớp chứng minh request đi qua đúng cấu hình CDN của bạn.",
       table: {

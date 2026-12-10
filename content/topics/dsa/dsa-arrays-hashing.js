@@ -33,7 +33,7 @@ BK.topic({
   points: [
     { t: "**Key phải hashable**: `list` không làm key được, đổi sang `tuple` hoặc chuỗi (https://docs.python.org/3/faq/design.html#why-must-dictionary-keys-be-immutable).", why: "Hash của key phải cố định suốt đời key. List sửa được tại chỗ nên hash có thể đổi và key bị lạc." },
     { t: "`Counter.most_common()` xếp các phần tử bằng số lần theo thứ tự gặp đầu tiên (https://docs.python.org/3/library/collections.html#collections.Counter.most_common).", why: "Đề yêu cầu thứ tự ổn định khi hoà thì không cần tự sắp lại." },
-    { t: "**O(1) là trung bình**: nhiều key va chạm cùng bucket thì một lần tra có thể tới O(n).", why: "Worst case O(n) mỗi lần tra, hiếm với hash tốt; Python còn salt hash của `str` để chống key va chạm cố ý. Xem list, dict, set: Internals & Big-O." },
+    { t: "**O(1) là trung bình**: nhiều key va chạm cùng bucket thì một lần tra có thể tới O(n).", why: "Worst case O(n) mỗi lần tra, hiếm với hash tốt và key ngẫu nhiên. Khi key do người dùng chọn, worst case thành lỗ hổng: xem mục \"Worst case trong backend: hash flooding\" bên dưới và list, dict, set: Internals & Big-O." },
   ],
   sections: [
     {
@@ -102,6 +102,17 @@ BK.topic({
           ["Longest Consecutive bằng set", "O(n)", "O(n)"],
         ],
       },
+    },
+    {
+      title: "Worst case trong backend: hash flooding",
+      intro: "Hash flooding (HashDoS) là kiểu tấn công gửi nhiều key có cùng hash. Mọi key dồn vào một bucket nên chèn n key tốn O(n²) và giữ CPU bận.",
+      points: [
+        { t: "**Năm 2011, bản tin bảo mật oCERT-2011-003** báo lỗi này ở Java, PHP, Python, V8, Ruby đến 1.8.7 và các server, framework Tomcat, Jetty, Rack (https://ocert.org/advisories/ocert-2011-003.html).", why: "Framework parse tham số của request POST vào một hash map. Hàm hash đoán trước được, lại không giới hạn số tham số, nên một request với hàng nghìn tên tham số va chạm giữ CPU ở 100% trong thời gian dài." },
+        { t: "**Python** salt hash của `str` và `bytes` bằng giá trị ngẫu nhiên mỗi process, mặc định từ 3.3 (https://docs.python.org/3/reference/datamodel.html#object.__hash__).", why: "Từ 3.4 hàm hash là SipHash với secret key 128 bit sinh lúc khởi động (https://peps.python.org/pep-0456/). Hash không đổi trong một process nhưng khác giữa các lần chạy, nên kẻ tấn công không tính trước được key va chạm. Hệ quả phụ: thứ tự duyệt `set` chứa chuỗi đổi giữa các lần chạy. Biến môi trường `PYTHONHASHSEED` cố định seed để tái lập lỗi, nhưng cố định trên production là tự tắt lớp bảo vệ này." },
+        { t: "**Go** cho mỗi map một seed ngẫu nhiên riêng, sinh lại khi map bị xoá hết (https://github.com/golang/go/blob/master/src/internal/runtime/maps/map.go).", why: "Seed theo từng map chứ không theo process, nên dò ra va chạm của một map không dùng được cho map khác. Việc sinh lại seed khi map rỗng nhằm làm khó tấn công va chạm (https://go.dev/issue/25237)." },
+        { t: "**Java `HashMap`** không salt hash; từ Java 8, bucket quá dài đổi từ danh sách liên kết thành cây đỏ-đen (https://openjdk.org/jeps/180).", why: "Cây được tạo khi thêm phần tử vào bucket đã có từ 8 phần tử (`TREEIFY_THRESHOLD`). `String.hashCode()` là công thức cố định `s[0]*31^(n-1) + ... + s[n-1]` (https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html#hashCode()), nên kẻ tấn công tính trước được key va chạm. Cây giữ worst case O(log n) mỗi lần tra khi key có hash khác nhau hoặc so sánh được (`Comparable`). Bảng còn nhỏ hơn 64 ô (`MIN_TREEIFY_CAPACITY`) thì resize thay vì đổi thành cây; khi resize, bucket còn từ 6 phần tử trở xuống (`UNTREEIFY_THRESHOLD`) trở lại danh sách (https://github.com/openjdk/jdk/blob/master/src/java.base/share/classes/java/util/HashMap.java). Câu phỏng vấn quen thuộc \"HashMap xử lý va chạm thế nào\" hỏi đúng cơ chế này." },
+        { t: "**Giới hạn số key mỗi request**: số tham số, số field JSON, kích thước body. Tomcat từ chối request quá `maxParameterCount`, mặc định 1000 (https://tomcat.apache.org/tomcat-11.0-doc/config/http.html).", why: "Seed ngẫu nhiên làm khó tìm key va chạm, còn giới hạn số key chặn luôn chi phí O(n²) dù hash có bị đoán ra. Cũng đừng tự viết hàm hash đơn giản cho key người dùng điều khiển: dùng map chuẩn của runtime, vốn đã có các lớp bảo vệ trên." },
+      ],
     },
     {
       title: "Bài LeetCode tiêu biểu",

@@ -107,6 +107,76 @@ BK.topic({
         ],
       },
     },
+    {
+      title: "EventBridge: bus, rule, archive và Pipes",
+      intro: "Amazon EventBridge cũng đẩy event tới nhiều đích như SNS, nhưng định tuyến theo nội dung event. Bảng dưới đây là các khối cần nắm.",
+      table: {
+        head: ["Khối", "Làm gì", "Lưu ý"],
+        rows: [
+          {
+            cells: ["Event bus", "Nhận event rồi chuyển tới các đích khớp điều kiện.", "Có bus default, bus tự tạo, và bus partner cho SaaS."],
+            why: "Bus default tự nhận event của các dịch vụ AWS, ví dụ EC2 đổi trạng thái (https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-event-bus.html). Bus partner nhận event từ SaaS như Stripe, Shopify, Okta qua một partner event source; chỉ account của partner được gửi vào bus đó (https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-saas.html).",
+          },
+          {
+            cells: ["Rule và event pattern", "Rule so event với pattern JSON; khớp thì gửi tới tối đa 5 target.", "Một event có thể khớp nhiều rule."],
+            why: "Target là đích nhận event, như Lambda, SQS, Step Functions; giới hạn 5 target mỗi rule không nâng được, mặc định 300 rule mỗi bus (https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-quota.html). Pattern so được `prefix`, `suffix`, `anything-but`, `numeric` theo khoảng, `cidr` cho IP và `$or` giữa nhiều trường (https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-create-pattern-operators.html).",
+          },
+          {
+            cells: ["Archive và replay", "Archive lưu event khớp pattern; replay gửi lại chúng vào đúng bus nguồn.", "Event replay mang trường `replay-name`."],
+            why: "Không đặt số ngày lưu thì archive giữ event vô thời hạn. Event có thể vào archive trễ, nên docs khuyên chờ 10 phút rồi mới replay. Replay gửi lại event theo từng khung một phút, tính theo thời gian của event, nên không giữ đúng thứ tự lúc ghi. Consumer phải idempotent, tức nhận trùng một event vẫn cho cùng kết quả (https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-archive.html).",
+          },
+          {
+            cells: ["Gửi sang account khác", "Rule ở account gửi đặt target là bus của account nhận.", "Bus nhận phải cho phép bằng resource policy."],
+            why: "Event chỉ đi một chặng: account nhận chuyển tiếp sang account thứ ba thì event không tới. Bus nhận cho phép mọi account thì nên đặt trường `account` trong pattern của mọi rule, để rule không chạy vì event từ account lạ (https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-cross-account.html).",
+          },
+          {
+            cells: ["Schema registry", "Lưu cấu trúc event dạng OpenAPI 3 hoặc JSONSchema Draft4.", "Sinh code binding (lớp kiểu dữ liệu của event) cho producer và consumer."],
+            why: "EventBridge có sẵn schema cho mọi event của dịch vụ AWS; schema của event tự tạo thì upload hoặc bật schema discovery để suy ra từ event chạy qua bus (https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-schema.html). Nhờ vậy consumer biết event có những trường nào trước khi viết pattern.",
+          },
+          {
+            cells: ["EventBridge Pipes", "Nối một nguồn tới một đích: nguồn → lọc → enrich → đích.", "Dùng cho tích hợp điểm–điểm, không phải fan-out."],
+            why: "Enrich là bước gọi đồng bộ Lambda, Step Functions Express, API Gateway hoặc API destination để bổ sung dữ liệu trước khi giao (https://docs.aws.amazon.com/eventbridge/latest/userguide/pipes-enrichment.html). Docs lấy ví dụ: SQS đơn hàng là nguồn, API destination trả địa chỉ khách, Step Functions là đích. Muốn fan-out thì đặt đích của pipe là một event bus (https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-pipes.html).",
+          },
+          {
+            cells: ["Custom Event Bus (loại mới)", "Mỗi subscriber lọc event và giao tới đúng một target; bus giữ event 1–365 ngày.", "Chia sẻ sang account khác qua AWS RAM thay cho resource policy."],
+            why: "Bus kiểu rule và target nay gọi là Custom Event Bus - Classic. Vì bus mới giữ event, subscriber có thể đọc lại từ một mốc trong quá khứ. Bus còn giao theo thứ tự FIFO trong từng event group và loại event trùng (dedup) trong cửa sổ 5 phút (https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-custom-bus-what-is.html). Phần lập lịch bằng EventBridge Scheduler nằm ở bài Job Scheduling & Delayed Jobs.",
+          },
+        ],
+      },
+    },
+    {
+      title: "SNS hay EventBridge",
+      intro: "Hai dịch vụ đều fan-out một event tới nhiều đích. Chọn theo số đích, cách lọc, throughput và replay. Số liệu là quota mặc định của bus Classic.",
+      table: {
+        head: ["Tiêu chí", "SNS standard topic", "EventBridge (bus Classic)"],
+        rows: [
+          {
+            cells: ["Fan-out", "Tới 12.500.000 subscription mỗi topic.", "Mỗi rule tối đa 5 target; nhiều rule cùng khớp một event."],
+            why: "Số subscription của SNS lấy ở trang quota SNS (https://docs.aws.amazon.com/general/latest/gr/sns.html); số target mỗi rule ở trang quota EventBridge (https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-quota.html). Cần giao tới hàng nghìn endpoint thì SNS hợp hơn.",
+          },
+          {
+            cells: ["Lọc", "Filter policy theo attribute hoặc body; 200 policy mỗi topic.", "Event pattern trên mọi trường của event, so được cả prefix, khoảng số, dải IP."],
+            why: "Giới hạn 200 filter policy mỗi topic nằm ở trang quota SNS (https://docs.aws.amazon.com/general/latest/gr/sns.html). EventBridge thêm wildcard, nhưng chỉ 30 rule có wildcard mỗi bus (https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-quota.html).",
+          },
+          {
+            cells: ["Throughput publish", "30.000 message/s mỗi account ở us-east-1.", "`PutEvents` 10.000 request/s ở us-east-1; region nhỏ chỉ 400."],
+            why: "Cả hai là quota mềm, xin nâng được và khác nhau theo region (https://docs.aws.amazon.com/general/latest/gr/sns.html). EventBridge còn giới hạn số lần gọi target, 18.750/s ở us-east-1; vượt thì lần gọi bị trễ chứ không mất (https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-quota.html).",
+          },
+          {
+            cells: ["Retry và DLQ", "Giao tới SQS, Lambda: retry tới 100.015 lần trong 23 ngày; DLQ đặt theo subscription.", "Mặc định retry trong 24 giờ, tối đa 185 lần; DLQ đặt theo từng target."],
+            why: "EventBridge retry với exponential backoff và jitter; hết lượt mà không có DLQ thì event bị bỏ (https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-rule-retry-policy.html). Lỗi thiếu quyền hay target không tồn tại thì không retry mà sang thẳng DLQ; DLQ phải là SQS standard (https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-rule-dlq.html).",
+          },
+          {
+            cells: ["Lưu và replay", "Chỉ FIFO topic có archive, giữ tới 365 ngày.", "Archive lọc bằng pattern, replay về bus nguồn."],
+            why: "Với SNS, subscriber tự đặt `ReplayPolicy` để nhận lại message trong một khoảng thời gian (https://docs.aws.amazon.com/sns/latest/dg/fifo-message-archiving-replay.html). Với EventBridge, replay chạy lại qua rule của bus nên có thể chỉ định rule nhận (https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-archive.html).",
+          },
+          {
+            cells: ["Chọn khi", "Fan-out rất rộng, SMS, email, mobile push, hoặc FIFO tới SQS.", "Định tuyến theo nội dung, event dịch vụ AWS hoặc SaaS, nhiều account."],
+            why: "SNS giao tới người dùng qua SMS, email, push (https://docs.aws.amazon.com/sns/latest/dg/sns-event-destinations.html); EventBridge hợp với việc định tuyến nhiều nguồn tới nhiều đích (https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-event-bus.html). Hai dịch vụ vẫn ghép được với nhau: rule EventBridge đặt target là SNS topic hoặc SQS queue.",
+          },
+        ],
+      },
+    },
   ],
   points: [
     {

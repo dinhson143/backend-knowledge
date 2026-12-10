@@ -74,6 +74,36 @@ BK.topic({
   ],
   sections: [
     {
+      title: "Hệ cũ: nâng cấp hash mật khẩu và thêm pepper",
+      intro: "Hệ cũ hay còn `md5(pw)` hoặc bcrypt với work factor thấp. Server chỉ có mật khẩu gốc lúc người dùng đăng nhập, nên việc nâng cấp xoay quanh lúc đó.",
+      points: [
+        {
+          t: "**Lưu thuật toán cùng hash**: chuỗi theo định dạng PHC (Password Hashing Competition) như `$argon2id$v=19$m=19456,t=2,p=1$<salt>$<hash>` tự mô tả cách tạo ra nó.",
+          why: "Work factor (còn gọi là cost) là độ tốn công để tính một hash. OWASP khuyên lưu thuật toán và work factor cùng mật khẩu theo định dạng chuẩn như PHC string, để trong thời gian chuyển đổi hệ chạy được cả hash cũ lẫn mới (https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html#upgrading-legacy-hashes). Chuỗi ghi lần lượt thuật toán, phiên bản, tham số, salt và hash, nên khi kiểm tra mật khẩu, code đọc tiền tố để biết gọi thuật toán nào.",
+        },
+        {
+          t: "**Hash lại khi đăng nhập**: kiểm tra bằng thuật toán cũ; nếu đúng, tính hash mới bằng Argon2id rồi ghi đè hash cũ.",
+          why: "argon2-cffi có `check_needs_rehash(hash)` để biết hash có được tạo bằng tham số hiện tại không, và khuyên kiểm tra sau mỗi lần xác thực thành công. Đó là lúc duy nhất server có mật khẩu gốc (https://argon2-cffi.readthedocs.io/en/stable/api.html#argon2.PasswordHasher.check_needs_rehash). Cách này cũng dùng để tăng work factor: OWASP khuyên chờ người dùng đăng nhập lần tới rồi hash lại với work factor mới (https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html#work-factors).",
+        },
+        {
+          t: "**Bọc hash cũ ngay**: với tài khoản lâu không đăng nhập, lưu `argon2id(md5(pw))` mà không cần mật khẩu gốc.",
+          why: "OWASP gọi đây là cách dùng hash cũ làm input cho thuật toán mạnh hơn, ví dụ `bcrypt(md5($password))`. Hash lồng nhiều lớp có thể dễ bị bẻ hơn, nên ở lần đăng nhập kế tiếp vẫn phải thay bằng hash tính thẳng từ mật khẩu. Cách còn lại là xoá hash của các tài khoản lâu không dùng và bắt người dùng đặt lại mật khẩu khi quay lại. Cách này an toàn nhưng làm phiền người dùng và đội hỗ trợ (https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html#upgrading-legacy-hashes).",
+        },
+        {
+          t: "**Chọn work factor bằng cách đo**: thử trên chính server của ứng dụng, giữ thời gian tính một hash dưới một giây.",
+          why: "OWASP nói không có work factor lý tưởng chung, phải thử nghiệm trên server thật. Theo quy tắc chung, một lần tính hash nên mất dưới một giây, vì work factor quá cao sẽ làm chậm ứng dụng. Lợi thế của work factor là tăng dần được khi phần cứng mạnh lên (https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html#work-factors).",
+        },
+        {
+          t: "**Pepper là secret dùng chung cho mọi mật khẩu**, cất trong secrets vault hoặc HSM, không nằm trong DB chứa hash.",
+          why: "Khác salt (riêng từng mật khẩu, lưu cạnh hash), pepper nằm ngoài DB nên kẻ chỉ lấy được DB sẽ thiếu một đầu vào và không thể thử đoán mật khẩu. Có hai cách dùng: thêm pepper vào mật khẩu trước khi hash, hoặc hash như thường rồi tính HMAC của kết quả với pepper làm key (https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html#peppering).",
+        },
+        {
+          t: "**Đổi pepper buộc người dùng đặt lại mật khẩu**, vì không tính lại được hash khi thiếu mật khẩu gốc.",
+          why: "OWASP ghi rõ: pepper bị lộ thì phải đổi, mà đổi pepper cần biết mật khẩu của người dùng, nên mọi tài khoản được bảo vệ bằng pepper cũ phải đặt lại mật khẩu (https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html#peppering).",
+        },
+      ],
+    },
+    {
       title: "Ví dụ: thư viện chuẩn Python (hashlib, secrets)",
       code: {
         lang: "python",

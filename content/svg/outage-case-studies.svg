@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 500" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Sự cố DynamoDB us-east-1 tháng 10/2025: DNS Planner sinh plan mới; Enactor A chậm còn cầm plan cũ; Enactor B áp plan mới nhất rồi dọn plan cũ; Enactor A ghi đè plan cũ lên Route 53; cleanup xoá đúng plan đang dùng nên bản ghi DNS rỗng; DynamoDB và EC2 lỗi theo</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .bad { fill: #fff1eb; stroke: #c2410c; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #475569; text-anchor: middle; }
+      .er { font-size: 12px; font-weight: 650; fill: #9a3412; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .lr { stroke: #c2410c; stroke-width: 1.6; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nr { fill: #c2410c; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="498" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="28">Mỗi Enactor chạy riêng đều đúng; chạy xen nhau theo thứ tự xấu thì xoá sạch bản ghi DNS.</text>
+
+  <!-- Planner và kho plan -->
+  <rect class="app" x="20" y="52" width="160" height="70" rx="8"/>
+  <text class="hc" x="100" y="80">DNS Planner</text>
+  <text class="sc" x="100" y="100">theo dõi load balancer</text>
+
+  <rect class="box" x="20" y="196" width="160" height="124" rx="8"/>
+  <text class="hc" x="100" y="220">Plan theo phiên bản</text>
+  <text class="c" x="100" y="246">vN · mới nhất</text>
+  <text class="sc" x="100" y="266">…</text>
+  <text class="c" x="100" y="290">vK · cũ hơn nhiều</text>
+  <text class="sc" x="100" y="308">bị cleanup xoá</text>
+
+  <!-- Enactor ở ba AZ -->
+  <rect class="bad" x="250" y="52" width="180" height="70" rx="8"/>
+  <text class="hc" x="340" y="78">Enactor A (AZ 1)</text>
+  <text class="sc" x="340" y="98">cầm vK · retry chậm</text>
+  <text class="sc" x="340" y="113">bất thường</text>
+
+  <rect class="srv" x="250" y="196" width="180" height="70" rx="8"/>
+  <text class="hc" x="340" y="222">Enactor B (AZ 2)</text>
+  <text class="sc" x="340" y="242">áp vN nhanh · rồi dọn</text>
+  <text class="sc" x="340" y="257">plan cũ</text>
+
+  <rect class="box dash" x="250" y="300" width="180" height="48" rx="8"/>
+  <text class="c" x="340" y="322">Enactor C (AZ 3)</text>
+  <text class="sc" x="340" y="339">chạy dự phòng</text>
+
+  <!-- Route 53 và hậu quả -->
+  <rect class="bad" x="520" y="52" width="220" height="138" rx="8"/>
+  <text class="hc" x="630" y="78">Route 53</text>
+  <text class="sc" x="630" y="100">dynamodb.us-east-1</text>
+  <text class="sc" x="630" y="116">.amazonaws.com</text>
+  <text class="er" x="630" y="146">bản ghi: rỗng, không IP</text>
+  <text class="sc" x="630" y="168">automation không tự sửa được</text>
+
+  <rect class="box" x="520" y="252" width="220" height="96" rx="8"/>
+  <text class="hc" x="630" y="276">Client và dịch vụ AWS</text>
+  <text class="sc" x="630" y="298">DynamoDB API lỗi DNS</text>
+  <text class="sc" x="630" y="316">EC2 DWFM mất lease</text>
+  <text class="sc" x="630" y="334">rồi congestive collapse</text>
+
+  <!-- ① Planner → kho plan -->
+  <path class="ln" d="M100,122 L100,194" marker-end="url(#a)"/>
+  <circle class="n" cx="116" cy="158" r="9"/><text class="nt" x="116" y="162">1</text>
+  <!-- ② kho plan → Enactor A (plan cũ) -->
+  <path class="ln" d="M180,296 L212,296 L212,100 L248,100" marker-end="url(#a)"/>
+  <circle class="n" cx="212" cy="160" r="9"/><text class="nt" x="212" y="164">2</text>
+  <!-- ③ Enactor B → Route 53 (plan mới) -->
+  <path class="ln" d="M430,214 L475,214 L475,170 L518,170" marker-end="url(#a)"/>
+  <circle class="n" cx="475" cy="232" r="9"/><text class="nt" x="475" y="236">3</text>
+  <!-- ④ Enactor A → Route 53 (ghi đè plan cũ) -->
+  <path class="lr" d="M430,88 L518,88" marker-end="url(#r)"/>
+  <circle class="nr" cx="474" cy="74" r="9"/><text class="nt" x="474" y="78">4</text>
+  <!-- ⑤ Enactor B cleanup xoá vK -->
+  <path class="lr" d="M248,248 L182,280" marker-end="url(#r)"/>
+  <circle class="nr" cx="226" cy="276" r="9"/><text class="nt" x="226" y="280">5</text>
+  <!-- ⑥ Route 53 → client -->
+  <path class="lr" d="M630,190 L630,250" marker-end="url(#r)"/>
+  <circle class="nr" cx="646" cy="220" r="9"/><text class="nt" x="646" y="224">6</text>
+
+  <!-- Chú giải từng bước -->
+  <line x1="20" y1="380" x2="740" y2="380" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="402" r="8"/><text class="nt" x="28" y="406">1</text>
+  <text class="lg" x="42" y="406">Planner sinh plan DNS mới, đánh số phiên bản.</text>
+  <circle class="n" cx="28" cy="426" r="8"/><text class="nt" x="28" y="430">2</text>
+  <text class="lg" x="42" y="430">Enactor A cầm plan cũ vK và retry chậm bất thường.</text>
+  <circle class="n" cx="28" cy="450" r="8"/><text class="nt" x="28" y="454">3</text>
+  <text class="lg" x="42" y="454">Enactor B áp plan mới nhất vN lên Route 53.</text>
+  <circle class="nr" cx="388" cy="402" r="8"/><text class="nt" x="388" y="406">4</text>
+  <text class="lg" x="402" y="406">A ghi đè vK; phép kiểm "mới hơn" đã lỗi thời.</text>
+  <circle class="nr" cx="388" cy="426" r="8"/><text class="nt" x="388" y="430">5</text>
+  <text class="lg" x="402" y="430">Cleanup của B xoá vK đang dùng: bản ghi rỗng.</text>
+  <circle class="nr" cx="388" cy="450" r="8"/><text class="nt" x="388" y="454">6</text>
+  <text class="lg" x="402" y="454">DynamoDB mất DNS, EC2 và dịch vụ khác lỗi theo.</text>
+  <text class="sc" x="380" y="484">Số xanh dương: bước đúng khi đứng riêng. Số cam: bước gây hỏng khi xảy ra sau bước trước.</text>
+</svg>

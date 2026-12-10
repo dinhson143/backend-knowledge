@@ -123,6 +123,32 @@ BK.topic({
       },
     },
     {
+      title: "Lambda gắn vào VPC",
+      intro: "Mặc định function ra được Internet. Khi gắn vào VPC của bạn để kết nối RDS hay ElastiCache, function chỉ còn thấy tài nguyên trong VPC đó.",
+      points: [
+        {
+          t: "**Hyperplane ENI** là card mạng ảo Lambda tạo cho mỗi tổ hợp subnet và security group, dùng chung cho các function cùng tổ hợp.",
+          why: "ENI (Elastic Network Interface) được tạo lúc gắn VPC chứ không phải lúc gọi. Trong lúc tạo, function mới ở trạng thái `Pending` và chưa gọi được; bước này có thể mất vài phút. Mỗi ENI chịu tối đa 65.000 kết nối, vượt mức đó thì Lambda tự thêm ENI. Function không được gọi suốt 14 ngày thì Lambda thu hồi ENI và chuyển function sang `Inactive`: lần gọi kế tiếp thất bại, function quay lại `Pending` cho tới khi có ENI mới (https://docs.aws.amazon.com/lambda/latest/dg/configuration-vpc.html).",
+        },
+        {
+          t: "**Ra Internet phải qua NAT gateway**: đặt function vào subnet private có route tới NAT; đặt vào subnet public thì vẫn không ra được.",
+          why: "Function trong VPC không có IP public, nên subnet public (route thẳng tới internet gateway) không cho nó ra ngoài. Thiếu đường ra thì lời gọi tới API bên ngoài treo cho tới khi function hết timeout (https://docs.aws.amazon.com/lambda/latest/dg/configuration-vpc-internet.html). Cách NAT đổi địa chỉ: xem IP, CIDR, Subnet & NAT.",
+        },
+        {
+          t: "**Gọi dịch vụ AWS** (S3, DynamoDB, Secrets Manager) thì dùng **VPC endpoint**, đường riêng tới dịch vụ AWS không qua Internet.",
+          why: "Nhờ endpoint, function khỏi phụ thuộc NAT. Không có endpoint mà cũng không có NAT thì lệnh SDK gọi S3 hay đọc secret cũng timeout giống như gọi API bên ngoài. Gateway endpoint cho S3 không tính phí (https://docs.aws.amazon.com/lambda/latest/dg/configuration-vpc-internet.html). Chọn gateway hay interface endpoint: xem Mạng VPC và chi phí.",
+        },
+        {
+          t: "**Security group của function** được dùng làm nguồn trong rule inbound của RDS hoặc RDS Proxy; function phải nằm cùng VPC với database.",
+          why: "Lambda kết nối RDS chỉ khi function nằm trong VPC của database (https://docs.aws.amazon.com/lambda/latest/dg/services-rds.html). Lambda có thể xoá rồi tạo lại ENI để cân bằng tải hoặc thay ENI lỗi (https://docs.aws.amazon.com/lambda/latest/dg/configuration-vpc.html), nên IP nguồn của function không cố định. Rule cho phép theo security group vẫn đúng khi ENI đổi, còn rule theo dải IP thì không. Chi tiết: xem Security Group & Network ACL.",
+        },
+        {
+          t: "**IPv6 ra ngoài** cần bật `Ipv6AllowedForDualStack` và mọi subnet gắn vào đều phải dual-stack.",
+          why: "Tuỳ chọn này mặc định tắt, và Lambda không hỗ trợ IPv6 ra ngoài khi subnet chỉ có IPv6. Với IPv6, đường ra Internet là egress-only internet gateway chứ không phải NAT (https://docs.aws.amazon.com/lambda/latest/dg/configuration-vpc.html). Dual-stack là gì: xem IPv6, dual-stack & Happy Eyeballs.",
+        },
+      ],
+    },
+    {
       title: "Bẫy hay gặp",
       points: [
         {

@@ -106,11 +106,36 @@ BK.topic({
       ],
     },
     {
+      title: "SPA giữ token ở đâu",
+      intro: "RFC 10017 (BCP 212, 8/2026) so ba kiến trúc cho app chạy trong trình duyệt. Chúng khác nhau ở chỗ mã độc do XSS chèn vào trang lấy được gì.",
+      table: {
+        head: ["Kiến trúc", "OAuth client là ai", "Trình duyệt giữ gì", "XSS làm được gì"],
+        rows: [
+          {
+            cells: ["BFF (Backend for Frontend)", "Backend, dạng confidential client.", "Chỉ cookie session `HttpOnly`; backend gắn token rồi chuyển request tới API.", "Không lấy được token, nhưng gửi được request qua BFF khi trang còn mở."],
+            why: "Cookie MUST có `Secure`, `HttpOnly` và SHOULD có `SameSite=Strict`, tiền tố `__Host-Http-` (§6.1.3.2). Trình duyệt tự gửi cookie nên BFF MUST chống CSRF, ví dụ bắt mọi request mang một header tự đặt (§6.1.3.3.2): header lạ buộc preflight CORS nên trang khác origin không giả được (§6.1.3.3, https://www.rfc-editor.org/rfc/rfc10017#section-6.1). BFF ở đây là lớp giữ token, khác nghĩa gom API trong bài API Gateway, BFF & API Composition.",
+          },
+          {
+            cells: ["Token-mediating backend", "Backend, dạng confidential client.", "Cookie session và access token do backend trả cho JavaScript.", "Lấy được access token để dùng từ máy khác, nhưng không lấy được refresh token."],
+            why: "Backend giữ refresh token nên kẻ tấn công không tự gia hạn được, nhưng access token nằm trong JavaScript thì mã độc đọc được và mang đi (§6.2, https://www.rfc-editor.org/rfc/rfc10017#section-6.2).",
+          },
+          {
+            cells: ["SPA thuần (browser-based client)", "Chính mã JavaScript, dạng public client dùng PKCE.", "Cả access token lẫn refresh token.", "Lấy cả hai token, hoặc tự chạy luồng đăng nhập mới để xin token riêng."],
+            why: "Authorization server MUST xoay vòng refresh token hoặc gắn nó với key của client (sender-constrained), và MUST đặt hạn tối đa hoặc cho hết hạn khi lâu không dùng (§6.3.2.3). `localStorage` đọc được bằng mọi JavaScript cùng origin (§5). DPoP buộc client ký mỗi request bằng private key để chứng minh token là của mình. Khi key không xuất được khỏi trình duyệt, token bị lấy không dùng được ở máy khác; nhưng kẻ tấn công vẫn chạy được luồng mới và gắn token vào key của nó (§6.3.4.2.2, https://www.rfc-editor.org/rfc/rfc10017#section-6.3). DPoP chi tiết: xem Token gắn người gửi: DPoP và mTLS.",
+          },
+        ],
+      },
+    },
+    {
       title: "Bẫy hay gặp",
       points: [
         {
           t: "Lưu JWT trong `localStorage`.",
-          why: "Một lỗi XSS là mất token. Dùng cookie `HttpOnly`; với SPA thì để BFF giữ token.",
+          why: "Một lỗi XSS là mất token, vì mọi JavaScript cùng origin đọc được `localStorage` (RFC 10017 §5, https://www.rfc-editor.org/rfc/rfc10017#section-5). Với SPA, dùng BFF để token không bao giờ tới trình duyệt (xem mục SPA giữ token ở đâu).",
+        },
+        {
+          t: "Đăng xuất chỉ xoá cookie của app.",
+          why: "Session ở IdP còn sống nên lần sau user được đăng nhập lại ngay, và các app khác dùng chung SSO vẫn mở. Cách báo IdP và lan việc đăng xuất sang mọi app (RP-Initiated, Back-Channel Logout): xem Vòng đời session: timeout và thu hồi.",
         },
         {
           t: "Access token sống 24 giờ cho đỡ refresh.",

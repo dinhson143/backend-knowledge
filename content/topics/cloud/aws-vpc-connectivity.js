@@ -76,6 +76,40 @@ BK.topic({
       ],
     },
     {
+      title: "DNS khi nối VPC và on-prem",
+      intro: "Gọi bằng IP được mà gọi bằng tên lại lỗi thì thường là DNS chưa được nối theo. DNS công cộng (resolver, TTL, cache) nằm ở bài DNS.",
+      points: [
+        {
+          t: "**Private hosted zone** chứa record chỉ trả lời cho các VPC được gắn (associate) với nó.",
+          why: "Muốn nhận câu trả lời từ zone này, máy phải ở trong một VPC đã gắn hoặc hỏi qua inbound endpoint. Máy ở ngoài hỏi thì nhận câu trả lời của DNS công cộng và không thấy record của zone. VPC phải bật cả `enableDnsHostnames` và `enableDnsSupport` (https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/hosted-zones-private.html, https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/hosted-zone-private-considerations.html).",
+        },
+        {
+          t: "**Split-horizon DNS**: tạo public và private hosted zone cùng tên để một tên trả lời khác nhau từ trong và ngoài VPC.",
+          why: "Record trong zone public quyết định traffic từ internet, record trong zone private quyết định traffic trong các VPC đã gắn. Ví dụ `api.example.com` trỏ ra load balancer public với user, nhưng trỏ về IP private với service nội bộ (https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/hosted-zone-private-considerations.html).",
+        },
+        {
+          t: "**Gắn private hosted zone với VPC của account khác** phải làm bằng CLI, SDK hoặc API, theo hai bước.",
+          why: "Account sở hữu zone tạo authorization cho từng VPC (`create-vpc-association-authorization`), rồi account sở hữu VPC gọi `associate-vpc-with-hosted-zone`. Console của Route 53 không làm được cả hai bước này. AWS khuyên xoá authorization sau khi gắn xong; việc xoá không gỡ liên kết đã có, chỉ chặn việc gắn lại về sau (https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/hosted-zone-private-associate-vpcs-different-accounts.html).",
+        },
+        {
+          t: "**Route 53 VPC Resolver** là DNS server có sẵn trong mỗi VPC, ở địa chỉ VPC+2; máy ngoài VPC không hỏi thẳng được.",
+          why: "VPC+2 là địa chỉ đầu dải CIDR của VPC cộng 2. Nó tự trả lời tên nội bộ của VPC, record trong private hosted zone, và đi hỏi đệ quy cho tên public. Ví dụ VPC `10.0.0.0/16` có DNS server ở `10.0.0.2`. Trước đây dịch vụ này tên là Route 53 Resolver (https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/resolver.html).",
+        },
+        {
+          t: "**Inbound endpoint** cho on-prem hỏi tên trong VPC; **outbound endpoint** cùng **forwarding rule** cho VPC hỏi tên trên on-prem.",
+          why: "Inbound endpoint là các IP private trong VPC. DNS server on-prem cần rule chuyển tiếp tên miền (ví dụ `aws.example.com`) tới các IP đó qua VPN hoặc Direct Connect. Chiều ngược lại, mỗi forwarding rule ghi một tên miền và gửi truy vấn qua outbound endpoint tới DNS server on-prem. Rule chỉ có tác dụng sau khi được gắn với VPC (https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/resolver-forwarding-inbound-queries.html, https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/resolver-rules-managing.html).",
+        },
+        {
+          t: "**Chia sẻ forwarding rule qua AWS Resource Access Manager** để account khác gắn rule vào VPC của họ mà không phải tự dựng endpoint.",
+          why: "Resource Access Manager là dịch vụ chia sẻ tài nguyên giữa các account. Account được chia sẻ gắn rule vào VPC như rule của mình nhưng không sửa hay xoá được rule. Nếu chủ rule xoá rule hoặc ngừng chia sẻ, các VPC đó mất rule như khi gỡ liên kết (https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/resolver-rules-managing.html).",
+        },
+        {
+          t: "**Bật private DNS cho interface endpoint** để tên public của service AWS, như `monitoring.us-east-2.amazonaws.com`, trả về IP private của endpoint.",
+          why: "Interface endpoint là cửa vào PrivateLink tới service AWS, nằm trong subnet của bạn. AWS tạo một private hosted zone ẩn cho tên mặc định của service, nên SDK đang gọi endpoint public tự đi qua PrivateLink mà không sửa code. Zone ẩn này chỉ có hiệu lực trong VPC; on-prem muốn dùng thì phải hỏi qua inbound endpoint (https://docs.aws.amazon.com/vpc/latest/privatelink/privatelink-access-aws-services.html).",
+        },
+      ],
+    },
+    {
       title: "Bẫy hay gặp",
       points: [
         {
@@ -85,6 +119,10 @@ BK.topic({
         {
           t: "**Không dùng DNS của VPC peer**: không truy vấn được Amazon DNS server của VPC bên kia.",
           why: "Hostname DNS công khai của instance bên kia mặc định phân giải ra IP public. Bật DNS resolution cho peering thì nó phân giải ra IP private (https://docs.aws.amazon.com/vpc/latest/peering/vpc-peering-basics.html).",
+        },
+        {
+          t: "**Zone private che tên public**: tên không có trong zone private thì nhận NXDOMAIN, không hỏi tiếp ra internet.",
+          why: "Khi nhiều zone khớp, VPC Resolver chọn zone cụ thể nhất (`accounting.example.com` thắng `example.com`) và chỉ tìm trong zone đó, trừ khi bật public DNS fallback. Nếu có forwarding rule cùng tên miền với một private hosted zone gắn cùng VPC, rule được ưu tiên và truy vấn bị gửi về on-prem (https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/hosted-zone-private-considerations.html).",
         },
         {
           t: "**Chuyển từ peering sang TGW** cần đổi cả hai VPC cùng lúc vì MTU khác nhau.",

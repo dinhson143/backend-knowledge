@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 560" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Đọc cây con của comment 1 bằng WITH RECURSIVE: non-recursive term lấy comment gốc vào working table và kết quả; recursive term JOIN working table với comments theo parent_id ra intermediate table; hàng mới vào kết quả rồi thay working table; working table rỗng thì dừng; điều kiện depth hoặc CYCLE trong recursive term chặn vòng lặp vô hạn</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .cl { font-size: 12px; fill: #1f2937; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .edge { stroke: #94a3b8; stroke-width: 1.2; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="558" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="26">Đọc cả cây con của comment 1 trên bảng adjacency list bằng một câu WITH RECURSIVE.</text>
+
+  <!-- Bảng comments -->
+  <rect class="grp" x="16" y="40" width="200" height="380" rx="12"/>
+  <text class="hl" x="28" y="60">Bảng comments</text>
+  <rect class="box" x="28" y="72" width="176" height="124" rx="8"/>
+  <text class="hl" x="44" y="92">id</text>
+  <text class="hl" x="104" y="92">parent_id</text>
+  <line x1="36" y1="100" x2="196" y2="100" stroke="#e2e8f0"/>
+  <text class="cl" x="44" y="118">1</text><text class="cl" x="104" y="118">NULL</text>
+  <text class="cl" x="44" y="136">2</text><text class="cl" x="104" y="136">1</text>
+  <text class="cl" x="44" y="154">3</text><text class="cl" x="104" y="154">1</text>
+  <text class="cl" x="44" y="172">4</text><text class="cl" x="104" y="172">2</text>
+  <text class="cl" x="44" y="190">5</text><text class="cl" x="104" y="190">3</text>
+
+  <line class="edge" x1="116" y1="240" x2="76" y2="290"/>
+  <line class="edge" x1="116" y1="240" x2="156" y2="290"/>
+  <line class="edge" x1="76" y1="300" x2="76" y2="340"/>
+  <line class="edge" x1="156" y1="300" x2="156" y2="340"/>
+  <circle class="app" cx="116" cy="236" r="14"/><text class="c" x="116" y="240">1</text>
+  <circle class="app" cx="76" cy="296" r="14"/><text class="c" x="76" y="300">2</text>
+  <circle class="app" cx="156" cy="296" r="14"/><text class="c" x="156" y="300">3</text>
+  <circle class="app" cx="76" cy="356" r="14"/><text class="c" x="76" y="360">4</text>
+  <circle class="app" cx="156" cy="356" r="14"/><text class="c" x="156" y="360">5</text>
+  <text class="sc" x="116" y="400">parent_id trỏ lên comment cha</text>
+
+  <!-- Engine -->
+  <rect class="grp" x="232" y="40" width="316" height="380" rx="12"/>
+  <text class="hl" x="244" y="60">PostgreSQL chạy WITH RECURSIVE</text>
+
+  <rect class="srv" x="248" y="72" width="284" height="56" rx="8"/>
+  <text class="hc" x="390" y="94">Non-recursive term</text>
+  <text class="sc" x="390" y="114">SELECT … FROM comments WHERE id = 1</text>
+
+  <rect class="app" x="248" y="160" width="120" height="64" rx="8"/>
+  <text class="hc" x="308" y="186">Working table</text>
+  <text class="sc" x="308" y="206">dòng vòng trước</text>
+
+  <rect class="srv" x="400" y="160" width="132" height="64" rx="8"/>
+  <text class="hc" x="466" y="182">Recursive term</text>
+  <text class="sc" x="466" y="200">parent_id = w.id</text>
+  <text class="sc" x="466" y="216">index trên parent_id</text>
+
+  <rect class="app" x="400" y="268" width="132" height="64" rx="8"/>
+  <text class="hc" x="466" y="294">Intermediate</text>
+  <text class="sc" x="466" y="314">dòng mới vòng này</text>
+
+  <rect class="box" x="248" y="268" width="120" height="64" rx="8"/>
+  <text class="hc" x="308" y="294">Dừng</text>
+  <text class="sc" x="308" y="314">working rỗng</text>
+
+  <rect class="ext" x="400" y="356" width="132" height="52" rx="8"/>
+  <text class="hc" x="466" y="378">Chặn lặp vô hạn</text>
+  <text class="sc" x="466" y="396">depth &lt; N hoặc CYCLE</text>
+
+  <!-- Kết quả -->
+  <rect class="grp" x="564" y="40" width="180" height="380" rx="12"/>
+  <text class="hl" x="576" y="60">Kết quả (UNION ALL)</text>
+  <rect class="box" x="576" y="72" width="156" height="276" rx="8"/>
+  <text class="c" x="654" y="106">Vòng 0: 1</text>
+  <text class="c" x="654" y="186">Vòng 1: 2, 3</text>
+  <text class="c" x="654" y="246">Vòng 2: 4, 5</text>
+  <text class="c" x="654" y="304">Vòng 3: không có dòng</text>
+  <text class="sc" x="654" y="378">thứ tự hiển thị:</text>
+  <text class="sc" x="654" y="396">SEARCH DEPTH FIRST</text>
+
+  <!-- ① Non-recursive term → working table và kết quả -->
+  <path class="ln" d="M308,128 L308,158" marker-end="url(#a)"/>
+  <circle class="n" cx="324" cy="143" r="9"/><text class="nt" x="324" y="147">1</text>
+  <path class="ln" d="M532,102 L574,102" marker-end="url(#a)"/>
+  <circle class="n" cx="553" cy="88" r="9"/><text class="nt" x="553" y="92">1</text>
+  <!-- ② Working → recursive term → intermediate -->
+  <path class="ln" d="M368,184 L398,184" marker-end="url(#a)"/>
+  <circle class="n" cx="384" cy="170" r="9"/><text class="nt" x="384" y="174">2</text>
+  <path class="ln" d="M466,224 L466,266" marker-end="url(#a)"/>
+  <!-- ③ Intermediate → kết quả, và thay working table -->
+  <path class="ln" d="M532,300 L574,300" marker-end="url(#a)"/>
+  <circle class="n" cx="553" cy="286" r="9"/><text class="nt" x="553" y="290">3</text>
+  <path class="ln dash" d="M400,300 L384,300 L384,212 L370,212" marker-end="url(#a)"/>
+  <circle class="n" cx="384" cy="256" r="9"/><text class="nt" x="384" y="260">3</text>
+  <!-- ④ Working rỗng → dừng -->
+  <path class="ln" d="M308,224 L308,266" marker-end="url(#a)"/>
+  <circle class="n" cx="324" cy="245" r="9"/><text class="nt" x="324" y="249">4</text>
+  <!-- Điều kiện chặn vòng lặp nằm trong recursive term, áp lên dòng mới -->
+  <path class="ln dash" d="M466,356 L466,334" marker-end="url(#a)"/>
+
+  <!-- Chú giải từng bước -->
+  <line x1="20" y1="436" x2="740" y2="436" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="456" r="8"/><text class="nt" x="28" y="460">1</text>
+  <text class="lg" x="42" y="460">Non-recursive term lấy comment gốc, đưa vào cả working table và kết quả.</text>
+  <circle class="n" cx="28" cy="476" r="8"/><text class="nt" x="28" y="480">2</text>
+  <text class="lg" x="42" y="480">Recursive term JOIN working table với comments theo parent_id, ra con trực tiếp vào intermediate table.</text>
+  <circle class="n" cx="28" cy="496" r="8"/><text class="nt" x="28" y="500">3</text>
+  <text class="lg" x="42" y="500">Dòng mới vào kết quả, rồi thay toàn bộ working table; intermediate table được làm rỗng.</text>
+  <circle class="n" cx="28" cy="516" r="8"/><text class="nt" x="28" y="520">4</text>
+  <text class="lg" x="42" y="520">Tầng lá không có con nên working table rỗng: câu truy vấn dừng và trả kết quả.</text>
+  <rect class="ext" x="20" y="529" width="16" height="14" rx="3"/>
+  <text class="lg" x="42" y="540">Không phải bước riêng: điều kiện depth &lt; N hoặc CYCLE nằm trong recursive term, chặn dữ liệu trỏ vòng.</text>
+</svg>

@@ -95,6 +95,33 @@ BK.topic({
       ],
     },
     {
+      title: "Bật DEBUG tạm thời khi có sự cố",
+      intro: "Mục tiêu là đổi mức log lúc process đang chạy, không cần deploy lại, và chắc chắn mức đó được trả về sau sự cố.",
+      flow: true,
+      points: [
+        {
+          t: "**Chọn logger hẹp nhất** — một package hay một nhóm logger, không phải root logger.",
+          why: "Bật DEBUG ở root kéo theo log của mọi thư viện (driver DB, HTTP client), khối lượng log tăng vọt và queue log dễ đầy, như đã nói ở phần ghi qua queue. Spring Boot cho đặt mức cho một logger hoặc một logger group (https://docs.spring.io/spring-boot/api/rest/actuator/loggers.html), và đặt cho group thì đổi mức của mọi logger trong group cùng lúc (https://docs.spring.io/spring-boot/reference/features/logging.html).",
+        },
+        {
+          t: "**Đổi mức qua kênh quản trị** — endpoint của framework hoặc một key trong dynamic config (cấu hình đổi được lúc chạy).",
+          why: "Với Spring Boot Actuator, `POST /actuator/loggers/{name}` kèm body `{\"configuredLevel\": \"DEBUG\"}` đặt mức cho logger đó (https://docs.spring.io/spring-boot/api/rest/actuator/loggers.html). Nếu dùng dynamic config, service theo dõi key đó rồi gọi `setLevel` cho logger. Python còn có `logging.config.listen()` nhận config mới qua socket localhost. Một phần config đó đi qua `eval()`, nên phải truyền `verify` (https://docs.python.org/3/library/logging.config.html#logging.config.listen; chi tiết ở Bẫy bảo mật riêng của Python). Cách đưa thay đổi config tới mọi instance an toàn: xem Dynamic Config: rollout như deploy.",
+        },
+        {
+          t: "**Thu hẹp theo request hoặc tenant** khi chỉ cần soi một luồng xử lý, thay vì bật cho cả logger.",
+          why: "`DynamicThresholdFilter` của Logback đọc một key trong MDC (Mapped Diagnostic Context, map ngữ cảnh gắn với thread), ví dụ `userId`. Ngưỡng mức được chọn theo giá trị của key: `user1` ghi từ DEBUG, user khác chỉ từ ERROR (https://logback.qos.ch/apidocs/ch.qos.logback.classic/ch/qos/logback/classic/turbo/DynamicThresholdFilter.html). Filter chỉ loại sự kiện dưới ngưỡng, còn sự kiện qua được vẫn phải qua mức của logger, nên logger cần đặt mức đủ thấp (ví dụ trong tài liệu đặt TRACE). Giá trị MDC thường lấy từ header hay baggage (cặp key-value đi kèm request qua các service), nên header đó chỉ được tin khi đến từ hệ thống nội bộ.",
+        },
+        {
+          t: "**Hẹn giờ trả mức về** ngay khi bật, không trông vào việc người trực nhớ tắt.",
+          why: "API loggers của Actuator chỉ có đặt mức và xoá mức, không có thời hạn. Xoá mức bằng `configuredLevel: null` thì logger quay về cấu hình mặc định (https://docs.spring.io/spring-boot/reference/actuator/loggers.html). Thời hạn phải do công cụ gọi API hoặc key dynamic config có ngày hết hạn đảm nhận. Quên tắt thì chi phí và rủi ro lộ dữ liệu của DEBUG kéo dài sau sự cố.",
+        },
+        {
+          t: "**Giới hạn ai được đổi và ghi lại mỗi lần đổi.**",
+          why: "Spring Boot mặc định chỉ mở `health` qua HTTP và dặn đặt endpoint khác sau firewall hoặc Spring Security (https://docs.spring.io/spring-boot/reference/actuator/endpoints.html). Ai gọi được endpoint loggers thì có thể bật TRACE cho mọi logger để làm ngập hệ thống log. Họ cũng làm lộ được dữ liệu mà chỉ mức DEBUG mới in ra. Vì vậy mỗi lần đổi cần ghi ai đổi, logger nào, mức nào, lúc nào.",
+        },
+      ],
+    },
+    {
       title: "Chặn PII trong code",
       points: [
         {

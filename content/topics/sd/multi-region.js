@@ -104,6 +104,32 @@ BK.topic({
         },
       ],
     },
+    {
+      title: "Object storage sang region khác",
+      intro: "Object S3 không tự sang region khác: phải bật Cross-Region Replication (CRR), một rule tự chép object mới sang bucket ở region khác. Độ bền trong region: xem Blob Storage.",
+      points: [
+        {
+          t: "**CRR chạy bất đồng bộ** — RPO của blob bằng độ trễ replication, và object lớn có thể mất vài giờ mới sang.",
+          why: "S3 chép object tự động và bất đồng bộ sang bucket đích, giữ nguyên metadata và version ID (https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication.html). Không bật gì thêm thì bảng so sánh của AWS chỉ hứa CRR chép xong trong 24–48 giờ, không có SLA (cùng trang trên). Object càng lớn thì chép càng lâu (https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication-requirements.html).",
+        },
+        {
+          t: "**RTC cho RPO đo được** — S3 Replication Time Control chép phần lớn object trong vài giây và 99,9% trong vòng 15 phút, có SLA cam kết.",
+          why: "Bật RTC thì rule tự bật thêm replication metrics: số thao tác và tổng dung lượng đang chờ chép, thời gian chép lâu nhất. Nhờ đó biết RPO thật trước khi quyết định failover. Event `OperationMissedThreshold` báo khi có object chưa chép xong sau 15 phút. SLA không áp dụng khi tốc độ chép vượt quota mặc định 1 Gbps, hoặc khi số request mỗi giây vượt mức hướng dẫn của S3 (https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication-time-control.html).",
+        },
+        {
+          t: "**Cả hai bucket phải bật versioning** — rule chỉ chép object tạo sau khi bật; object có từ trước phải chạy S3 Batch Replication.",
+          why: "Tắt versioning ở bucket đích làm replication lỗi với trạng thái `FAILED` (https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication-requirements.html). Batch Replication là job chạy theo yêu cầu, dùng cho object có trước rule, object chép lỗi, hoặc chép lại sang một đích mới; RTC không áp cho job này (https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-batch-replication-batch.html). Quên bước này thì region DR thiếu toàn bộ dữ liệu cũ.",
+        },
+        {
+          t: "**Lệnh xoá mặc định không sang** — delete marker không được chép, còn xoá theo version ID thì không bao giờ được chép.",
+          why: "Rule có phần tử `Filter` (cấu hình replication bản mới) không chép delete marker trừ khi bật delete marker replication. `DELETE` kèm version ID chỉ xoá version đó ở nguồn, để chống xoá ác ý (https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication-what-is-isnot-replicated.html). Bật delete marker replication thì hai bucket giống nhau hơn khi failover, nhưng xoá nhầm cũng lan sang.",
+        },
+        {
+          t: "**Replication không thay backup** — bản ghi đè bị hỏng hay file bị ransomware mã hoá vẫn được chép sang đích thành version mới.",
+          why: "Muốn không ai xoá được version cũ trong một thời hạn thì dùng S3 Object Lock; bucket nguồn bật Object Lock thì bucket đích cũng phải bật, và thông tin retention được chép theo object (https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication-requirements.html). Cách dựng backup bất biến: xem Backup Strategy & Immutable Backup.",
+        },
+      ],
+    },
   ],
   tips: [
     "Hỏi \"cả region sập thì sao\" thì hỏi lại **RPO/RTO** trước rồi mới chọn chiến lược, đừng nhảy thẳng vào active/active.",

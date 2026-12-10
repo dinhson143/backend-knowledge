@@ -101,6 +101,10 @@ BK.topic({
           t: "**Anycast không chờ TTL** — Global Accelerator giữ IP tĩnh, đổi endpoint cho kết nối mới khi endpoint hỏng.",
           why: "IP tĩnh được anycast từ edge AWS; client không cần resolve lại nên cache DNS không làm chậm failover. Kết nối đang mở vẫn đi tới endpoint cũ tới idle timeout, 340 giây với TCP (https://docs.aws.amazon.com/global-accelerator/latest/dg/introduction-how-it-works.html).",
         },
+        {
+          t: "**Runtime và pool giữ IP cũ** — đặt TTL cache DNS của runtime và tuổi tối đa cho kết nối để app resolve lại sau failover.",
+          why: "JVM cache kết quả lookup ngay trong process theo `networkaddress.cache.ttl`. Mặc định JVM giữ trong một khoảng do bản cài đặt quyết định, giữ mãi mãi nếu có security manager, còn lookup lỗi được giữ 10 giây (https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/net/InetAddress.html). Pool HTTP hay DB chỉ resolve khi mở kết nối mới, nên kết nối cũ vẫn đi tới IP cũ. Giới hạn tuổi kết nối như Go `SetConnMaxLifetime` buộc pool đóng kết nối quá tuổi và mở kết nối mới, nhờ đó resolve lại DNS (https://pkg.go.dev/database/sql#DB.SetConnMaxLifetime). Cách cấu hình pool nằm ở bài Connection Pool.",
+        },
       ],
     },
   ],
@@ -112,7 +116,7 @@ BK.topic({
     },
   ],
   cards: [
-    ["Đổi DNS sang region dự phòng rồi mà user vẫn lỗi, vì sao?", "Resolver còn cache IP cũ tới hết TTL, và kết nối keep-alive không resolve lại."],
+    ["Đổi DNS sang region dự phòng rồi mà user vẫn lỗi, vì sao?", "Resolver và cache DNS trong runtime còn giữ IP cũ, và kết nối keep-alive trong pool không resolve lại cho tới khi bị đóng."],
     ["Mọi endpoint đều unhealthy thì Route 53 trả gì?", "Coi mọi record là khoẻ và chọn theo routing policy, không trả rỗng."],
     ["Khi nào chọn geolocation thay latency-based?", "Khi cần user luôn về cùng region, như dữ liệu theo nước hoặc quyền phân phối nội dung."],
   ],

@@ -65,6 +65,24 @@ BK.topic({
         },
       ],
     },
+    {
+      title: "Batch song song và retry đúng cách trên Kubernetes Job",
+      intro: "CronJob chỉ quyết định khi nào tạo Job; còn chia việc và retry thế nào là việc của chính Job (https://kubernetes.io/docs/concepts/workloads/controllers/job/).",
+      points: [
+        {
+          t: "**Indexed Job** chia batch thành các phần cố định (shard): mỗi pod nhận chỉ số qua biến `JOB_COMPLETION_INDEX` rồi làm phần việc của nó.",
+          why: "Bật bằng `completionMode: Indexed`; chỉ số chạy từ 0 tới `completions - 1`. Job chỉ xong khi mỗi chỉ số có một pod thành công, nên không cần queue để phát việc đã biết trước. Dù hiếm, đôi khi có hơn một pod chạy cùng một chỉ số (node hỏng, kubelet khởi động lại, pod bị evict, tức bị đẩy khỏi node). Chỉ pod thành công đầu tiên được tính, nên mỗi shard phải ghi kết quả idempotent, giống các bước chạy lại ở trên.",
+        },
+        {
+          t: "**`backoffLimitPerIndex`** đếm số lần lỗi riêng cho từng chỉ số, nên một shard lỗi liên tục không kéo các shard còn lại dừng theo.",
+          why: "Mặc định, mọi pod lỗi đều được tính chung vào `backoffLimit` (mặc định 6) của cả Job. Pod lỗi được tạo lại sau khoảng chờ tăng dần 10s, 20s, 40s…, tối đa mười phút. Với giới hạn theo chỉ số, shard dùng hết lượt retry bị ghi vào `status.failedIndexes`, nhờ đó biết đúng phần nào cần chạy lại. Job vẫn bị đánh dấu Failed nếu còn chỉ số lỗi, và `maxFailedIndexes` dừng cả Job sớm khi số shard hỏng vượt ngưỡng.",
+        },
+        {
+          t: "**`podFailurePolicy`** tách lỗi vĩnh viễn khỏi lỗi tạm: `FailJob` theo exit code dừng cả Job ngay, `Ignore` không tính pod bị gián đoạn vào `backoffLimit`.",
+          why: "Khi exit code (mã thoát của container) cho thấy lỗi logic hoặc dữ liệu sai, retry thêm sáu lần chỉ tốn tài nguyên; `FailJob` dừng luôn các pod còn chạy. Điều kiện `DisruptionTarget` gắn cho pod bị preemption (nhường chỗ cho pod ưu tiên cao hơn) hoặc bị evict, ví dụ khi node bị drain trước lúc máy Spot bị thu hồi. Luật `Ignore` cho điều kiện này tạo pod thay thế mà không trừ lượt retry. Các luật được xét theo thứ tự và chỉ luật khớp đầu tiên được áp dụng, và pod template phải đặt `restartPolicy: Never`. Khi dùng cùng giới hạn theo chỉ số, có thêm action `FailIndex` để đánh dấu lỗi riêng một shard mà không retry tiếp.",
+        },
+      ],
+    },
   ],
   points: [
     {

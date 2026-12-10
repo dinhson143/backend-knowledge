@@ -71,6 +71,27 @@ BK.topic({
       ],
     },
     {
+      title: "Lấy IP client sau LB L4",
+      intro: "LB L4 không đọc HTTP nên không thêm `X-Forwarded-For`. Mặc định app chỉ thấy IP của LB, nên rate limit theo IP coi mọi client là một.",
+      table: {
+        head: ["Cách", "App lấy IP client từ đâu", "Đánh đổi"],
+        rows: [
+          {
+            cells: ["PROXY protocol v2", "Header nhị phân LB chèn vào đầu kết nối TCP.", "App, hoặc nginx đứng trước app, phải bật chế độ đọc header này."],
+            why: "Theo đặc tả, header nằm ở đầu mỗi kết nối (v1 dạng text, v2 nhị phân), và bên nhận phải được cấu hình rõ là chờ header, không được đoán có hay không. Bên nhận cũng chỉ nên nhận header từ proxy tin cậy, nếu không client tự gửi header để giả địa chỉ (https://www.haproxy.org/download/1.8/doc/proxy-protocol.txt). Trên NLB, health check cũng mang header này, nên target không parse được sẽ trả lỗi như HTTP 400 và bị đánh dấu unhealthy. NLB với listener TCP nối thêm header chứ không ghi đè header có sẵn, nên target có thể nhận nhiều header. Nếu target còn đường vào khác ngoài NLB thì header đầu tiên chưa chắc do NLB gửi (https://docs.aws.amazon.com/elasticloadbalancing/latest/network/edit-target-group-attributes.html).",
+          },
+          {
+            cells: ["Giữ IP nguồn (client IP preservation)", "IP nguồn của chính kết nối, vì LB không thay IP nguồn của gói tin.", "Firewall của target phải mở cho IP client, không chỉ IP của LB."],
+            why: "NLB mặc định bật tính năng này với target kiểu `instance`, nhưng tắt với target kiểu `ip` khi dùng TCP hoặc TLS. Muốn bật thì đặt thuộc tính `preserve_client_ip.enabled`; thay đổi chỉ áp dụng cho kết nối TCP mở sau đó. Gói tin phải đi thẳng từ LB tới target, nên target phải nằm cùng VPC với LB hoặc trong VPC peer cùng Region, và không đi qua Transit Gateway (https://docs.aws.amazon.com/elasticloadbalancing/latest/network/edit-target-group-attributes.html). Target thấy IP nào trong từng trường hợp: xem bài Elastic Load Balancing: ALB, NLB, GWLB.",
+          },
+          {
+            cells: ["Kubernetes `externalTrafficPolicy: Local`", "IP nguồn của kết nối; node chỉ chuyển cho pod trên chính nó.", "Bỏ được một hop nhưng tải giữa các pod có thể lệch."],
+            why: "Service kiểu `LoadBalancer` mặc định dùng `externalTrafficPolicy: Cluster`: IP nguồn bị che và request có thể đi thêm một hop sang node khác, đổi lại tải được chia đều. `Local` giữ IP nguồn, nhưng LB của một số cloud chia đều theo node và không biết mỗi node có bao nhiêu pod, nên node chạy một pod nhận tải ngang node chạy năm pod (https://kubernetes.io/docs/tasks/access-application-cluster/create-external-load-balancer/).",
+          },
+        ],
+      },
+    },
+    {
       title: "Cần nhớ",
       points: [
         {

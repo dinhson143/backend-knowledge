@@ -69,6 +69,29 @@ BK.topic({
       },
     },
     {
+      title: "Đăng xuất khi có SSO (OpenID Connect)",
+      intro: "Với SSO, user có phiên ở app và phiên ở IdP (Identity Provider, nơi đăng nhập một lần cho nhiều app). Đăng xuất phải cắt cả hai.",
+      flow: true,
+      points: [
+        {
+          t: "**App xoá phiên của mình** — xoá phiên và refresh token ở server của app; phiên ở IdP vẫn còn.",
+          why: "Nếu dừng ở bước này, phiên ở IdP vẫn còn. Lần đăng nhập sau IdP cấp token ngay mà không hỏi mật khẩu, nên user tưởng đăng xuất không có tác dụng. Spec RP-Initiated Logout để app tự quyết có xoá phiên cục bộ trước khi chuyển hướng hay không. Nên xoá, vì user có thể không đồng ý đăng xuất ở IdP và khi đó app không nhận được thông báo nào (https://openid.net/specs/openid-connect-rpinitiated-1_0.html).",
+        },
+        {
+          t: "**Chuyển user tới IdP** — redirect tới `end_session_endpoint` kèm `id_token_hint` và `post_logout_redirect_uri` đã đăng ký trước.",
+          why: "`end_session_endpoint` lấy từ discovery metadata của IdP. `post_logout_redirect_uri` phải khớp chính xác một URI đã đăng ký; không khớp thì IdP không redirect về app. Thiếu `id_token_hint`, hoặc token đó không thuộc phiên hiện tại, thì IdP bắt buộc hỏi user có muốn đăng xuất không. Lý do: request đăng xuất không kèm `id_token_hint` hợp lệ ai cũng tạo được, nên có thể bị lợi dụng để đăng xuất user ngoài ý muốn (spec gọi là từ chối dịch vụ) (https://openid.net/specs/openid-connect-rpinitiated-1_0.html).",
+        },
+        {
+          t: "**IdP báo các app khác** — Back-Channel Logout: server IdP gửi POST một `logout_token` (một JWT) thẳng tới `backchannel_logout_uri` của từng app, không qua trình duyệt.",
+          why: "Logout token bắt buộc có `iss`, `aud`, `iat`, `exp`, `jti`, `events` (chứa key `http://schemas.openid.net/event/backchannel-logout`), cùng `sid` hoặc `sub`. Token cấm có `nonce`, để token này không thể bị dùng giả làm ID token trong phản hồi đăng nhập (https://openid.net/specs/openid-connect-backchannel-1_0.html). Cách thay thế là Front-Channel Logout: IdP mở URL logout của từng app trong iframe. Cách này dễ hỏng âm thầm khi trình duyệt chặn nội dung bên thứ ba, vì iframe không đọc được cookie phiên của app. Spec ghi Back-Channel chưa thấy bị ảnh hưởng (https://openid.net/specs/openid-connect-frontchannel-1_0.html). SAML có cơ chế tương tự là Single Logout, xem SAML và SSO doanh nghiệp.",
+        },
+        {
+          t: "**App kiểm tra token, xoá phiên** — kiểm tra như ID token, xoá mọi phiên khớp `sid` (hoặc `iss` + `sub`), trả 200.",
+          why: "Chữ ký và các claim được kiểm tra như với ID token. Thành công thì trả 200 kèm `Cache-Control: no-store`; token sai ở bất kỳ bước kiểm tra nào thì trả 400 (https://openid.net/specs/openid-connect-backchannel-1_0.html). `sid` là session id do IdP cấp và nằm trong ID token. App phải lưu nó cạnh phiên cục bộ ngay lúc đăng nhập, giống index từ `user_id` sang session id; không lưu thì lúc nhận logout token app không biết phải xoá phiên nào.",
+        },
+      ],
+    },
+    {
       title: "Thu hồi và bẫy hay gặp",
       points: [
         {
@@ -86,6 +109,10 @@ BK.topic({
         {
           t: "**Lưu thời điểm và cách xác thực** trong phiên, để quyết định khi nào cần step-up.",
           why: "NIST: phiên không được coi ở mức cao hơn lần xác thực tạo ra nó (https://pages.nist.gov/800-63-4/sp800-63b/session/). OIDC có claim `auth_time` và tham số `max_age` cho việc này (https://openid.net/specs/openid-connect-core-1_0.html). Xem SAML và SSO doanh nghiệp.",
+        },
+        {
+          t: "**Back-Channel không thay được timeout ngắn**: logout token bị bắt được có thể bị phát lại, còn khi endpoint của app sập thì IdP không gửi lại mãi.",
+          why: "Spec cho app tuỳ chọn kiểm tra `jti` để từ chối token trùng với token vừa nhận, và khuyên đặt `exp` không quá hai phút. IdP chỉ nên gửi lại khi nghi lần trước hỏng vì lỗi tạm thời, và phải giãn thời gian giữa các lần (https://openid.net/specs/openid-connect-backchannel-1_0.html). Chỉ cần lỡ một lần báo, phiên ở app sẽ sống tới idle hoặc absolute timeout, nên hai ngưỡng đó vẫn là lớp chặn cuối.",
         },
         {
           t: "**Cho user xem và đăng xuất từng phiên đang mở**, báo khi có đăng nhập mới.",
