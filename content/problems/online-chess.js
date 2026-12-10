@@ -19,15 +19,15 @@ BK.problem({
     },
     {
       t: "Nước đi tới đối thủ p99 dưới 200 ms trong cùng region",
-      why: "Ván bullet một phút chia 60 giây cho vài chục nước, nên mỗi trăm ms trễ là phần đáng kể của thời gian suy nghĩ.",
+      why: "Ván bullet một phút chia 60 giây cho khoảng 40 nước, tức chừng 1,5 giây mỗi nước. Trễ 200 ms đã ăn hơn một phần mười thời gian đó, nên trễ cao hơn làm ván không còn chơi được.",
     },
     {
       t: "**Đồng hồ công bằng**: server là nguồn sự thật, trễ mạng không cướp giờ của người chơi",
       why: "Đồng hồ ở client bị sửa được và mỗi máy lệch giờ khác nhau. Server tính thời gian theo lúc nhận nước, có bù phần trễ mạng trong một trần cố định.",
     },
     {
-      t: "Mỗi người chỉ ở **một ván đang chơi** cho mỗi lượt tìm trận",
-      why: "Hai matchmaker cùng chọn một người thì một ván chắc chắn bị bỏ và đối thủ kia mất thời gian chờ.",
+      t: "Mỗi lượt tìm trận đưa người chơi vào **đúng một ván**",
+      why: "Hai matchmaker cùng chọn một người thì người đó chỉ chơi được một ván. Ván còn lại bị bỏ và đối thủ của ván đó mất thời gian chờ.",
     },
   ],
   capacity: "Giả định 10 triệu người chơi, peak 500.000 ván đồng thời = 1 triệu kết nối WebSocket. Ván trung bình 10 phút và 80 nước (ply): 80 / 600 s ≈ 0,13 nước/s mỗi ván × 500.000 ≈ 67.000 nước/s, gửi cho 2 người là 134.000 tin/s chưa tính người xem. Ván mới: 500.000 / 600 s ≈ 830 ván/s ≈ 1.700 lượt vào hàng chờ/s. Mỗi nước khoảng 50 byte nên một ván ≈ 4 KB; trung bình bằng 1/3 peak thì 830 × 86.400 / 3 ≈ 24 triệu ván/ngày × 4 KB ≈ 96 GB/ngày. Một game server giữ 10.000 ván thì peak cần 50 server.",
@@ -199,7 +199,7 @@ BK.problem({
       great: "Ghi `(game_id, ply)` bền rồi mới ack; client gửi lại theo ply, vào lại bằng `lastPly`.",
       why: {
         bad: "Server chết là mất cả ván. Không có số thứ tự nên client không biết mình đã thấy tới đâu.",
-        good: "Server chết giữa phát và ghi thì đối thủ đã thấy một nước mà DB không có, hai bàn cờ lệch nhau.",
+        good: "Hơn mức trên vì server chết sau khi ghi thì ván vẫn còn trong DB. Nhưng server chết giữa lúc phát và lúc ghi thì đối thủ đã thấy một nước mà DB không có, nên hai bàn cờ lệch nhau.",
         great: "Nước chỉ tồn tại với người khác sau khi đã bền. Client gửi lại cùng ply thì `INSERT ... ON CONFLICT DO NOTHING` bỏ bản trùng và server trả lại ack cũ (https://www.postgresql.org/docs/current/sql-insert.html). Ping/pong phát hiện kết nối chết (https://www.rfc-editor.org/rfc/rfc6455#section-5.5.2), lần vào lại chỉ kéo các ply sau `lastPly`.",
       },
     },
@@ -211,7 +211,7 @@ BK.problem({
       why: {
         bad: "Client bị sửa được để không bao giờ hết giờ. Hai máy lệch giờ thì không có cách đối chiếu.",
         good: "Công bằng hơn nhưng người mạng chậm bị trừ cả thời gian gói tin đi về. Đo bằng wall clock thì NTP chỉnh giờ cũng làm đồng hồ nhảy.",
-        great: "`CLOCK_MONOTONIC` không nhảy khi giờ hệ thống bị chỉnh (https://man7.org/linux/man-pages/man2/clock_gettime.2.html). Phần trễ ước từ RTT ping/pong được trả lại cho người chơi nhưng có trần để không bị lợi dụng. Hết giờ mà đối thủ không thể chiếu hết thì là hoà theo FIDE Điều 6.9 (https://handbook.fide.com/chapter/E012023).",
+        great: "`CLOCK_MONOTONIC` không nhảy khi giờ hệ thống bị chỉnh (https://man7.org/linux/man-pages/man2/clock_gettime.2.html). Phần trễ ước từ RTT (thời gian gói tin đi và về) đo bằng ping/pong được trả lại cho người chơi nhưng có trần để không bị lợi dụng. Hết giờ mà đối thủ không thể chiếu hết thì là hoà theo FIDE Điều 6.9 (https://handbook.fide.com/chapter/E012023).",
       },
     },
     {
@@ -221,8 +221,8 @@ BK.problem({
       great: "Ván có đúng một chủ, gateway route theo `game_id` qua bảng sở hữu có lease.",
       why: {
         bad: "Mỗi nước phải đọc lại cả ván và hai nước tới cùng lúc ở hai server có thể cùng được chấp nhận.",
-        good: "Hai người của một ván có thể dính vào hai server khác nhau, nên vẫn cần chỗ hợp nhất và khoá giữa chúng.",
-        great: "Gán ván cho server bằng consistent hashing hoặc bảng sở hữu, mỗi chủ giữ lease có hạn. Với etcd, lease hết hạn khi không nhận keepalive trong TTL và key gắn lease bị xoá, nên server khác nhận ván rồi dựng lại từ DB (https://etcd.io/docs/v3.5/learning/api/). Câu ghi nước kèm epoch của lease để chủ cũ còn sống không ghi được nữa.",
+        good: "Hơn mức trên vì mỗi người luôn về cùng một server có sẵn trạng thái trong RAM. Nhưng sticky theo người chứ không theo ván, nên hai người của một ván có thể nằm ở hai server khác nhau và vẫn cần chỗ hợp nhất cùng khoá giữa chúng.",
+        great: "Gán ván cho server bằng consistent hashing hoặc bảng sở hữu có lease: với etcd, lease hết hạn khi không nhận keepalive trong TTL và key gắn lease bị xoá, nên server khác nhận ván rồi dựng lại từ DB (https://etcd.io/docs/v3.5/learning/api/). Câu ghi nước kèm epoch (số tăng mỗi lần đổi chủ) để chủ cũ còn sống không ghi được nữa. Xem Lease-based Work Distribution.",
       },
     },
   ],
@@ -253,7 +253,7 @@ BK.problem({
       points: [
         {
           t: "WS gateway giữ kết nối; game server sở hữu ván, route theo `game_id`.",
-          why: "Một triệu kết nối và 67.000 nước/s cần nhiều máy. Tách gateway cho phép deploy logic ván mà không cắt kết nối người chơi (xem Realtime Gateway Ở Quy Mô Lớn).",
+          why: "Một triệu kết nối và 67.000 nước/s cần nhiều máy. Tách gateway cho phép deploy logic ván mà không cắt kết nối người chơi. Xem Realtime Gateway Ở Quy Mô Lớn.",
         },
         {
           t: "Hàng chờ là Redis sorted set theo thể thức, score là rating.",
@@ -261,7 +261,7 @@ BK.problem({
         },
         {
           t: "Move log phân mảnh theo `game_id`; mỗi ván nằm trọn một shard.",
-          why: "67.000 câu ghi bền mỗi giây vượt sức một node DB. Mọi nước của một ván cùng shard nên khoá `(game_id, ply)` vẫn kiểm được trong một câu ghi (xem Sharding & Partitioning).",
+          why: "67.000 câu ghi bền mỗi giây vượt sức một node DB. Mọi nước của một ván cùng shard nên khoá `(game_id, ply)` vẫn kiểm được trong một câu ghi. Xem Sharding & Partitioning.",
         },
         {
           t: "Người xem nhận nước qua pub/sub, tách khỏi đường của hai người chơi.",
@@ -279,7 +279,7 @@ BK.problem({
         },
         {
           t: "Server chết: lease hết, server khác nhận ván và dựng lại từ DB.",
-          why: "Epoch tăng theo mỗi lần đổi chủ và đi kèm câu ghi, nên chủ cũ bị treo rồi sống lại không ghi đè được.",
+          why: "Epoch đi kèm mọi câu ghi nước, DB từ chối câu ghi mang epoch cũ. Nhờ vậy chủ cũ bị treo rồi sống lại không ghi đè được nước của chủ mới.",
         },
         {
           t: "Deadline hết giờ lưu bền; job quét ván quá hạn chốt kết quả.",
@@ -301,7 +301,7 @@ BK.problem({
         },
         {
           t: "Rating Glicko-2 cập nhật qua outbox, xử lý lặp an toàn.",
-          why: "Người mới bắt đầu ở 1500, RD 350, volatility 0,06; RD tăng khi lâu không chơi (https://www.glicko.net/glicko/glicko2.pdf). Glickman tính theo rating period gồm nhiều ván, nên cập nhật sau từng ván là coi mỗi ván một kỳ. Khoá theo `game_id` để một ván không cộng rating hai lần.",
+          why: "Người mới bắt đầu ở 1500, RD 350, volatility 0,06; RD tăng khi lâu không chơi (https://www.glicko.net/glicko/glicko2.pdf). Glickman tính theo rating period gồm nhiều ván và khuyên trung bình 10–15 ván mỗi người một kỳ, nên cập nhật sau từng ván là đánh đổi độ chính xác lấy phản hồi tức thì. Khoá theo `game_id` để một ván không cộng rating hai lần.",
         },
         {
           t: "Metric: độ trễ nước p99, lag theo region, số ván không có chủ.",
@@ -309,7 +309,7 @@ BK.problem({
         },
         {
           t: "Deploy game server bằng drain: ngừng nhận ván mới, chuyển ván đang chơi.",
-          why: "Ván blitz kéo dài vài phút. Pod có grace period, mặc định 30 giây, rồi mới bị gửi KILL, nên `terminationGracePeriodSeconds` phải đủ để chuyển hết ván (https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/).",
+          why: "Pod bị dừng có grace period, mặc định 30 giây, hết hạn thì bị gửi SIGKILL (https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/). Ván blitz kéo dài vài phút nên không chờ ván xong được. Server nhả lease để server khác dựng lại ván từ DB, và `terminationGracePeriodSeconds` phải đủ để chuyển hết ván.",
         },
       ],
     },

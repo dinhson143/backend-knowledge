@@ -164,9 +164,9 @@ BK.problem({
       good: "API thêm `WHERE tenant_id` ở mọi truy vấn.",
       great: "Tenant từ token, ép ở tầng dữ liệu (RLS hoặc filter bắt buộc), và test cô lập.",
       why: {
-        bad: "Client đổi tham số là đọc được tenant khác; tenant id phải suy từ danh tính đã verify.",
+        bad: "Client chỉ cần sửa tham số là đọc được dữ liệu tenant khác, vì server tin một giá trị do người gọi tự chọn. Tenant id phải suy ra từ danh tính đã verify trong token.",
         good: "Đúng hướng, nhưng một truy vấn quên điều kiện là lộ. Cô lập bằng quy ước dễ vỡ khi có người thêm endpoint mới.",
-        great: "Row-level security của Postgres áp chính sách ở tầng DB (https://www.postgresql.org/docs/current/ddl-rowsecurity.html). Với search engine, API đóng gói client để luôn gắn filter tenant, và có test tự động đảm bảo tenant A không bao giờ nhận id của tenant B.",
+        great: "Row-level security (RLS) của Postgres áp chính sách lọc dòng ở tầng DB, nhưng chủ bảng và superuser mặc định bỏ qua nó, nên app phải kết nối bằng role riêng hoặc bật `FORCE ROW LEVEL SECURITY` (https://www.postgresql.org/docs/current/ddl-rowsecurity.html). Với search engine, API đóng gói client để luôn gắn filter tenant, và có test tự động đảm bảo tenant A không bao giờ nhận id của tenant B.",
       },
     },
     {
@@ -176,7 +176,7 @@ BK.problem({
       great: "Đo trên tenant lớn nhất; tách khi cần relevance, fuzzy hoặc tải đọc ảnh hưởng DB chính; đồng bộ qua outbox + CDC.",
       why: {
         bad: "Thêm một hệ thống phải vận hành, đồng bộ và giữ nhất quán, trong khi Postgres với trigram đã đủ cho nhiều trường hợp.",
-        good: "Đúng hướng nhưng thiếu tiêu chí. Chậm vì thiếu index thì tuning, không phải tách.",
+        good: "Đúng hướng nhưng thiếu tiêu chí đo được. Truy vấn chậm vì thiếu index hay sai kế hoạch thì sửa truy vấn trong Postgres rẻ hơn dựng thêm một hệ thống. Xem EXPLAIN & Query Tuning.",
         great: "Tiêu chí: p99 của tenant lớn vượt ngân sách dù đã tuning, cần xếp hạng, chính tả hoặc ngôn ngữ, hoặc truy vấn search làm chậm giao dịch. Dữ liệu sang engine qua outbox/CDC với id ổn định để idempotent, và Postgres vẫn là nguồn sự thật.",
       },
     },
@@ -201,7 +201,10 @@ BK.problem({
       title: "Tenant lớn nhất làm chậm",
       angle: "Tải tăng 100× và dữ liệu lệch: tối ưu cho tenant lớn nhất, không cho trung bình.",
       points: [
-        "Chạy replica đọc cho search và cache kết quả ngắn hạn theo (tenant, q).",
+        {
+          t: "Chạy replica đọc cho search và cache kết quả ngắn hạn theo (tenant, q).",
+          why: "Cao điểm ~15k QPS tìm kiếm không nên tranh tài nguyên với giao dịch trên primary. Độ tươi vài giây là đủ nên replica trễ nhẹ và cache vài giây đều chấp nhận được.",
+        },
         "Dùng `EXPLAIN (ANALYZE, BUFFERS)` trên tenant lớn nhất làm tiêu chí chấp nhận, không trên dữ liệu mẫu nhỏ.",
       ],
     },

@@ -90,8 +90,8 @@ BK.problem({
           {
             note: "Indexer tách từ khoá và **ZADD** bài vào `kw:time` của từng từ.",
             msgs: [["kafka", "indexer", "PostCreated 42"], ["indexer", "index", "ZADD redis:time ts 42", "ok"]],
-            set: { indexer: "\"học redis cache\" → redis, cache", index: "redis:time [42, …]" },
-            detail: "Bỏ stopword như \"học\" để không sinh danh sách khổng lồ vô dụng. Dùng sorted set với điểm là thời gian thay vì list, nên replay event chỉ ghi đè cùng giá trị chứ không thêm bản trùng.",
+            set: { indexer: "\"redis và cache\" → redis, cache", index: "redis:time [42, …]" },
+            detail: "Bỏ stopword (từ chức năng có ở gần như mọi bài, như \"và\", \"là\") để không sinh danh sách khổng lồ vô dụng. Dùng sorted set với điểm là thời gian thay vì list, nên replay event chỉ ghi đè cùng giá trị chứ không thêm bản trùng.",
           },
           {
             note: "Định kỳ dồn phần đuôi xuống **Blob cold** rồi cắt Redis còn phần đầu nóng.",
@@ -194,7 +194,7 @@ BK.problem({
       great: "Shard theo từ khoá, thêm replica đọc cho từ khoá nóng, và giao các phép giao nhiều từ cho Search Service thay vì Redis.",
       why: {
         bad: "Index đầy đủ cỡ petabyte, vượt xa RAM một máy. Một node chết là mất toàn bộ tìm kiếm.",
-        good: "Ghi một bài chạm ~20 shard nhưng đọc một từ chỉ chạm một shard. Từ khoá như tên sự kiện lớn dồn cả lượng đọc và ghi vào một shard.",
+        good: "Ghi một bài chạm ~20 shard nhưng đọc một từ chỉ chạm một shard. Điểm yếu là từ khoá nóng, như tên một sự kiện lớn, dồn cả lượng đọc lẫn ghi vào một shard, và truy vấn nhiều từ phải giao các danh sách nằm ở nhiều shard khác nhau.",
         great: "Redis Cluster chỉ chạy `ZINTERSTORE` khi mọi key cùng hash slot (https://redis.io/docs/latest/develop/using-commands/multi-key-operations/). Search Service lấy top vài nghìn mỗi từ rồi giao trong bộ nhớ; cache kết quả TTL ngắn gánh từ khoá nóng.",
       },
     },
@@ -260,10 +260,13 @@ BK.problem({
       points: [
         {
           t: "Bài xoá vào tập tombstone; Search Service lọc tombstone trước khi trả.",
-          why: "Gỡ bài khỏi ~20 sorted set và các segment bất biến tốn kém và chậm. Lọc lúc đọc cho hiệu lực ngay, việc dọn index chạy nền sau.",
+          why: "Tombstone là dấu đánh dấu bài đã xoá, giữ trong một tập nhỏ tra nhanh. Gỡ bài khỏi ~20 sorted set và các segment bất biến thì tốn kém và chậm. Lọc lúc đọc cho hiệu lực ngay, việc dọn index chạy nền sau.",
         },
         "Like dedupe theo `(user_id, post_id)` và rate limit theo tài khoản để bot không bơm thứ hạng.",
-        "Cảnh báo khi consumer lag của indexer vượt 1 phút, vì đó chính là lời hứa độ tươi.",
+        {
+          t: "Cảnh báo khi consumer lag của indexer vượt 1 phút.",
+          why: "Consumer lag là khoảng cách giữa event mới nhất trong Kafka và event indexer đã xử lý, quy ra thời gian. Lag vượt 1 phút nghĩa là bài mới không còn tìm thấy được trong 1 phút như NFR đã hứa.",
+        },
         "Giới hạn độ dài truy vấn và số từ khoá mỗi truy vấn để chặn truy vấn giao quá đắt.",
       ],
     },
@@ -271,7 +274,7 @@ BK.problem({
       title: "Petabyte index và từ khoá hiếm",
       angle: "Từ vận hành sang tiến hoá: index lớn hơn RAM cả cụm, chi phí phải theo tần suất tìm.",
       points: [
-        "Redis chỉ giữ vài nghìn phần tử đầu mỗi từ khoá; từ khoá nhiều tháng không ai tìm thì xuống hẳn cold.",
+        "Redis chỉ giữ khoảng 10.000 phần tử đầu mỗi từ khoá; từ khoá nhiều tháng không ai tìm thì xuống hẳn cold.",
         {
           t: "Sắp theo like chỉ phục vụ top K bài mỗi từ khoá; cuộn sâu hơn thì quét segment cold rồi sắp.",
           why: "Segment cold xếp theo thời gian, nên sắp theo like ở phần đuôi phải đọc nhiều segment. Rất ít người cuộn quá vài trang kết quả theo like, nên trang sâu chậm là chấp nhận được.",

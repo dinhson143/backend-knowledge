@@ -26,7 +26,7 @@ BK.problem({
     },
     {
       t: "Số series có trần theo tenant",
-      why: "Mỗi tổ hợp label là một series chiếm RAM ở ingester (https://prometheus.io/docs/practices/naming/#labels). Một deploy thêm label `user_id` có thể làm sập cả cụm, nên giới hạn phải được ép ở đường ghi. Cách chọn label: xem đề Pipeline observability cho nền tảng microservice trên Kubernetes.",
+      why: "Mỗi tổ hợp label là một series chiếm RAM ở ingester (https://prometheus.io/docs/practices/naming/#labels). Một deploy thêm label `user_id` có thể làm sập cả cụm, nên giới hạn phải được ép ngay ở đường ghi.",
     },
   ],
   capacity: "Giả định 50.000 host, mỗi host ~1.000 series active (metric hệ thống và app), lấy mẫu mỗi 10 s: 50 triệu series, 5 triệu mẫu/s. Ở 1,5 byte/mẫu (Prometheus ghi trung bình 1–2 byte): 5.000.000 × 86.400 × 1,5 B ≈ 650 GB/ngày, giữ thô 30 ngày ≈ 19 TB trên object storage; giữ thô 1 năm ≈ 240 TB. Replication 3: 150 triệu bản series trong RAM; nếu mỗi ingester ôm ~1,5 triệu series thì cần ~100 ingester. Alert: 20.000 rule đánh giá mỗi phút ≈ 330 query/s. Dashboard: 2.000 dashboard đang mở × 20 panel, refresh 30 s ≈ 1.300 query/s. Số minh hoạ, không phải số đo.",
@@ -183,7 +183,7 @@ BK.problem({
       why: {
         bad: "5 triệu dòng mỗi giây kèm index là tải ghi mà một DB quan hệ không chịu nổi. Xoá dữ liệu cũ bằng DELETE sinh dead tuple, và mỗi mẫu tốn hàng chục byte header.",
         good: "Ghi ngang tốt và xoá theo TTL được. Nhưng mỗi mẫu vẫn là một cell riêng nên nén kém, và query theo label phải tự dựng index ngược.",
-        great: "Mẫu liên tiếp của cùng series nén còn 1–2 byte; hết hạn thì bỏ nguyên block (https://prometheus.io/docs/prometheus/latest/storage/). Ghi thành công khi 2 trên 3 replica nhận (https://grafana.com/docs/mimir/latest/references/architecture/hash-ring/). Xem Time-Series Database.",
+        great: "Mẫu liên tiếp của cùng series nén còn 1–2 byte, và hết hạn thì bỏ nguyên block thay vì xoá từng dòng (https://prometheus.io/docs/prometheus/latest/storage/). Hash ring chia 5 triệu mẫu/s nhân 3 replica cho ~100 ingester, mỗi node chỉ nhận ~150.000 mẫu/s và ghi thành công khi 2 trên 3 replica nhận (https://grafana.com/docs/mimir/latest/references/architecture/hash-ring/). Xem Time-Series Database.",
       },
     },
     {
@@ -261,8 +261,8 @@ BK.problem({
           why: "Zone-aware replication rải replica của một series sang các zone khác nhau (https://grafana.com/docs/mimir/latest/references/architecture/components/ingester/).",
         },
         {
-          t: "Agent đệm bằng WAL và retry có backoff khi nhận 5xx hoặc 429; không retry 4xx khác.",
-          why: "Spec remote write bắt buộc retry 5xx có backoff và cấm retry 4xx trừ 429 (https://prometheus.io/docs/specs/prw/remote_write_spec/). Retry 4xx chỉ làm bão request mà không bao giờ thành công.",
+          t: "Agent đệm bằng WAL và retry có backoff khi nhận 5xx; không retry 4xx, riêng 429 tuỳ chọn.",
+          why: "Spec remote write bắt buộc retry 5xx có backoff, cấm retry 4xx và chỉ cho phép (không bắt buộc) retry 429 (https://prometheus.io/docs/specs/prw/remote_write_spec/). Retry 4xx chỉ làm bão request mà không bao giờ thành công, còn retry 429 khi server quá tải dễ khiến agent tụt lại xa hơn.",
         },
         {
           t: "Chạy hai Prometheus giống nhau làm cặp HA; distributor chỉ ghi một bản.",
@@ -270,7 +270,7 @@ BK.problem({
         },
         {
           t: "Nhận mẫu đến muộn trong một cửa sổ có hạn.",
-          why: "`out_of_order_time_window` nhận mẫu cũ hơn thời điểm mới nhất của TSDB trong khoảng cấu hình (https://prometheus.io/docs/prometheus/latest/configuration/configuration/). Agent mất mạng vài phút gửi lại vẫn được nhận.",
+          why: "`out_of_order_time_window` nhận mẫu cũ hơn thời điểm mới nhất của TSDB trong khoảng cấu hình; mặc định là 0 nên phải bật rõ (https://prometheus.io/docs/prometheus/latest/configuration/configuration/). Đặt cửa sổ vài phút thì agent mất mạng ngắn rồi gửi lại vẫn được nhận.",
         },
       ],
     },
@@ -280,7 +280,7 @@ BK.problem({
       points: [
         {
           t: "Trần theo tenant: tốc độ ghi ở distributor (429), số series active ở ingester (4xx).",
-          why: "Lỗi của một tenant chỉ làm tenant đó mất dữ liệu (https://grafana.com/docs/mimir/latest/references/architecture/components/distributor/).",
+          why: "Distributor trả 429 khi tenant vượt tốc độ ghi (https://grafana.com/docs/mimir/latest/references/architecture/components/distributor/), còn ingester bỏ series vượt `max_global_series_per_user` như lỗi 4xx (https://grafana.com/docs/mimir/latest/manage/mimir-runbooks/). Nhờ vậy lỗi của một tenant chỉ làm tenant đó mất dữ liệu.",
         },
         {
           t: "Dashboard cardinality theo metric và label, báo khi tenant gần trần.",
@@ -299,7 +299,7 @@ BK.problem({
       points: [
         {
           t: "Retention theo độ phân giải: thô vài tuần, 5 phút và 1 giờ lâu hơn.",
-          why: "Downsampling thêm block chứ không thay block thô, nên chỉ tiết kiệm khi rút ngắn retention thô (https://thanos.io/tip/components/compact.md/). Thanos khuyến nghị giữ các mức bằng nhau, nên rút retention thô là đánh đổi mất chi tiết cũ.",
+          why: "Downsampling thêm block chứ không thay block thô, giữ đủ ba mức thì chỗ lưu tăng tới khoảng 3 lần, nên chỉ tiết kiệm khi rút ngắn retention thô (https://thanos.io/tip/components/compact.md/). Thanos khuyến nghị giữ các mức bằng nhau, nên rút retention thô là đánh đổi mất chi tiết cũ.",
         },
         {
           t: "Tìm metric không ai query hay dùng trong rule, rồi bỏ ở agent.",

@@ -41,7 +41,7 @@ BK.problem({
     "**Service authz** tách khỏi gateway để đổi policy mà không deploy lại, và dùng chung cho mọi route.",
     "**Decision cache** trong gateway cắt hop thêm vào cho đa số request, đổi lại thu hồi chậm tối đa bằng TTL.",
     "**Policy store** giữ bảng route → permission và role như dữ liệu kiểm thử được, authz chỉ đọc.",
-    "Route thiết bị bypass ext_authz theo danh sách tường minh, upstream tự verify chữ ký để khỏi nghẽn ở authz.",
+    "Route thiết bị bypass ext_authz (filter hỏi authz của gateway) theo danh sách tường minh, upstream tự verify chữ ký để khỏi nghẽn ở authz.",
   ],
   hld: {
     id: "hld-central-api-gateway",
@@ -121,7 +121,7 @@ BK.problem({
           {
             note: "Nhóm path thiết bị **tắt ext_authz**; gateway chuyển thẳng và upstream tự verify.",
             msgs: [["gw", "svc", "forward (không hỏi authz)", "warn"]],
-            detail: "Bypass là ngoại lệ có danh sách path tường minh, kiểm thử được. Envoy cho tắt ext_authz theo route (https://www.envoyproxy.io/docs/envoy/latest/configuration/http/http_filters/ext_authz_filter).",
+            detail: "Bypass là ngoại lệ có danh sách path tường minh, kiểm thử được. Envoy tắt ext_authz theo route bằng `disabled: true` trong `ExtAuthzPerRoute` (https://www.envoyproxy.io/docs/envoy/latest/configuration/http/http_filters/ext_authz_filter).",
           },
           {
             note: "Upstream verify chữ ký, cửa sổ timestamp và thiết bị chưa bị thu hồi.",
@@ -150,7 +150,7 @@ BK.problem({
             ],
             set: { cache: "phục vụ tiếp" },
             lesson: "Fail-closed cho route nhạy cảm; fail-open chỉ cho route công khai, bằng cấu hình tường minh.",
-            detail: "Fail-open nghĩa là authz chết thì ai cũng qua, là lỗ hổng. Envoy mặc định từ chối khi authz lỗi và chỉ cho qua nếu bật `failure_mode_allow` (https://www.envoyproxy.io/docs/envoy/latest/configuration/http/http_filters/ext_authz_filter).",
+            detail: "Fail-open nghĩa là authz chết thì ai cũng qua, là lỗ hổng. Envoy mặc định từ chối khi authz lỗi và chỉ cho qua nếu bật `failure_mode_allow` (https://www.envoyproxy.io/docs/envoy/latest/api-v3/extensions/filters/http/ext_authz/v3/ext_authz.proto). Mã trả về mặc định là 403; đặt `status_on_error` thành 503 để client biết nên thử lại.",
           },
         ],
       },
@@ -164,8 +164,8 @@ BK.problem({
       great: "Cache + single-flight cho key đang tải, circuit breaker và giới hạn connection tới authz, tắt ext_authz cho route đã tự xác thực.",
       why: {
         bad: "Thêm một hop mạng vào mọi request và tải authz bằng tải cả hệ thống. Authz chậm là mọi API chậm theo.",
-        good: "Cắt phần lớn lời gọi nên latency và tải authz giảm mạnh. Nhưng key hết hạn đồng loạt làm nhiều request cùng gọi authz (stampede), như sim Cache stampede và single flight.",
-        great: "Single-flight để một request tải, các request khác chờ. Circuit breaker chặn lan sự cố (https://www.envoyproxy.io/docs/envoy/latest/intro/arch_overview/upstream/circuit_breaking). Route thiết bị bỏ hẳn hop authz vì đã có chữ ký.",
+        good: "Với hit 90%, authz chỉ nhận ~2k trong 20k req/s và request trúng cache giữ được p99 < 10ms. Nhưng key hết hạn đồng loạt làm nhiều request cùng gọi authz (stampede). Xem Cache stampede và single flight.",
+        great: "Single-flight cho một request cùng key gọi authz, các request khác chờ kết quả đó. Giới hạn connection và request đang chờ tới authz (circuit breaker của Envoy) khiến authz chậm chỉ làm hỏng phần request vượt ngưỡng chứ không treo cả gateway (https://www.envoyproxy.io/docs/envoy/latest/intro/arch_overview/upstream/circuit_breaking), còn route thiết bị bỏ hẳn hop authz vì đã có chữ ký. Xem Timeout, Retry & Circuit Breaker.",
       },
     },
     {
@@ -175,8 +175,8 @@ BK.problem({
       great: "TTL ngắn làm trần, cộng invalidate chủ động theo user khi khoá, và key chứa phiên bản role.",
       why: {
         bad: "User bị khoá vẫn gọi API tới khi token hết hạn, có thể hàng chục phút. Với tài khoản bị lộ thì quá dài.",
-        good: "Độ trễ thu hồi tối đa bằng TTL, chấp nhận được khi TTL cỡ vài chục giây. Đổi lại thêm một lần tra cache mỗi request.",
-        great: "Sự kiện khoá đẩy tới các gateway để xoá key của user ngay, TTL chỉ là lưới an toàn khi thông báo mất. Đổi role tăng version trong key nên quyết định cũ không bao giờ trùng key mới.",
+        good: "Độ trễ thu hồi tối đa bằng TTL, nên TTL 30s đáp ứng NFR thu hồi trong vài chục giây. Đổi lại thêm một lần tra cache mỗi request, và khoá gấp một tài khoản bị lộ vẫn phải chờ tới 30s.",
+        great: "Sự kiện khoá đẩy tới các gateway để xoá ngay các key của user đó, TTL chỉ là lưới an toàn khi sự kiện bị mất. Đổi role tăng version trong key nên quyết định cũ không bao giờ trùng key mới.",
       },
     },
     {
@@ -187,7 +187,7 @@ BK.problem({
       why: {
         bad: "Kẻ tấn công chỉ cần làm authz chậm hoặc chết là vào được mọi route. Đây là lỗ hổng chứ không phải khả dụng.",
         good: "An toàn nhưng cả hệ thống ngừng khi authz chết, kể cả route công khai không cần quyền.",
-        great: "Request đã có quyết định trong cache vẫn qua; route công khai khai báo riêng nên không phụ thuộc authz. Envoy hỗ trợ cả hai chế độ qua cấu hình (https://www.envoyproxy.io/docs/envoy/latest/configuration/http/http_filters/ext_authz_filter).",
+        great: "Request đã có quyết định trong cache vẫn qua; route công khai khai báo riêng nên không phụ thuộc authz. Hệ thống vẫn an toàn mà phần lớn người dùng không thấy sự cố. Envoy chọn chế độ qua `failure_mode_allow`, mặc định `false` (https://www.envoyproxy.io/docs/envoy/latest/api-v3/extensions/filters/http/ext_authz/v3/ext_authz.proto).",
       },
     },
     {
@@ -198,7 +198,7 @@ BK.problem({
       why: {
         bad: "Client tự đặt `X-Actor` thành admin và mạo danh bất kỳ ai. Audit log ghi sai người.",
         good: "Header đến upstream đáng tin nếu mọi đường vào đều qua gateway. Truy cập thẳng vào upstream (bỏ qua gateway) vẫn mạo danh được.",
-        great: "mTLS hoặc security group chỉ cho gateway gọi upstream đóng đường vòng (https://learn.microsoft.com/en-us/azure/architecture/patterns/gateway-offloading). Test contract bảng route → permission và test từng header bị xoá giữ cam kết không bị hỏng khi sửa cấu hình.",
+        great: "mTLS hoặc security group chỉ cho gateway gọi upstream nên không còn đường vòng; Microsoft gọi đây là chống bypass gateway (https://learn.microsoft.com/en-us/azure/architecture/patterns/gateway-offloading). Xem TLS & mTLS. Test contract bảng route → permission và test từng header bị xoá giữ cam kết không bị hỏng khi sửa cấu hình.",
       },
     },
   ],
@@ -229,7 +229,7 @@ BK.problem({
         },
         {
           t: "Single-flight và giới hạn connection tới authz để tránh stampede khi key hết hạn đồng loạt.",
-          why: "Nhiều request cùng key mà cùng gọi authz làm tải đột biến đúng lúc cache trống. Xem sim Cache stampede và single flight.",
+          why: "Nhiều request cùng key mà cùng gọi authz làm tải đột biến đúng lúc cache trống. Xem Cache stampede và single flight.",
         },
         "Cache public key thiết bị để verify không phải tra DB; vẫn tra danh sách thu hồi mỗi request.",
         "Rate limit theo principal ở gateway để một client lỗi không đè authz.",
@@ -241,12 +241,12 @@ BK.problem({
       points: [
         {
           t: "Mặc định fail-closed; fail-open chỉ cho route public khai báo rõ.",
-          why: "Fail-open khi authz chết là ai cũng qua. Envoy có `failure_mode_allow` tắt mặc định (https://www.envoyproxy.io/docs/envoy/latest/configuration/http/http_filters/ext_authz_filter).",
+          why: "Fail-open khi authz chết là ai cũng qua. Envoy có `failure_mode_allow`, mặc định `false` (https://www.envoyproxy.io/docs/envoy/latest/api-v3/extensions/filters/http/ext_authz/v3/ext_authz.proto).",
         },
         "Dùng quyết định còn hạn trong cache khi authz chết; hết cache thì 503 có Retry-After thay vì treo.",
         {
           t: "Timeout ngắn và circuit breaker từ gateway tới authz.",
-          why: "Treo chờ authz làm cạn connection của gateway. Breaker giữ gateway sống để vẫn phục vụ route public và cache hit.",
+          why: "Treo chờ authz làm cạn connection của gateway. Breaker giữ gateway sống để vẫn phục vụ route public và cache hit. Xem Timeout, Retry & Circuit Breaker.",
         },
         "Authz đọc policy từ snapshot đã nạp, policy store chậm hay chết không chặn quyết định.",
       ],

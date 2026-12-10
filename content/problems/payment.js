@@ -18,15 +18,15 @@ BK.problem({
     },
     {
       t: "Durable + audit được (sổ cái đầy đủ)",
-      why: "Tiền phải giải trình được với kế toán, kiểm toán và cơ quan quản lý. Dẫn tới ledger double-entry append-only, không UPDATE/DELETE bút toán.",
+      why: "Tiền phải giải trình được với kế toán, kiểm toán và cơ quan quản lý. Vì vậy dùng ledger double-entry (mỗi giao dịch ghi một bên nợ và một bên có bằng nhau) và chỉ append, không UPDATE hay DELETE bút toán.",
     },
     {
       t: "Strong consistency cho trạng thái thanh toán",
-      why: "Báo sai trạng thái là giao hàng không thu tiền, hoặc ngược lại. Dùng DB ACID và transaction cho chuyển trạng thái.",
+      why: "Báo sai trạng thái thì merchant giao hàng mà không thu được tiền, hoặc thu tiền mà không giao hàng. Mỗi lần chuyển trạng thái là một lệnh cập nhật có điều kiện trong transaction, nên hai request không thể đẩy cùng một intent đi hai hướng.",
     },
     {
       t: "~10k TPS lúc peak; bảo mật PCI DSS",
-      why: "Khó ở tính đúng đắn, không ở throughput: suy luận là 10k TPS vừa sức Postgres có partition. Tokenize vào Card Vault để thu hẹp phạm vi PCI DSS (cách giảm phạm vi, không phải điều PCI bắt buộc).",
+      why: "PCI DSS là chuẩn bảo mật bắt buộc với mọi hệ thống lưu hoặc xử lý số thẻ. Tokenize số thẻ vào Card Vault để chỉ Vault nằm trong phạm vi đó; đây là cách thu hẹp phạm vi, không phải điều PCI bắt buộc.",
     },
   ],
   capacity: "Giả định peak ~10k TPS. Suy luận: mức này Postgres có partition (rồi shard theo merchant) gánh được; khó là tính đúng đắn khi gọi hệ thống bên ngoài không tin cậy.",
@@ -40,8 +40,7 @@ BK.problem({
   hldWhy: [
     "**Payment Service** chạy state machine và ghi trạng thái trước mỗi lần gọi PSP, vì bên ngoài không tin cậy.",
     "**Card Vault** cô lập số thẻ để phần còn lại chỉ thấy token.",
-    "**Postgres** vì intent và ledger cần ACID.",
-    "Ledger cùng DB với intent để chuyển trạng thái và ghi bút toán nằm trong một transaction.",
+    "**Postgres** giữ cả intent và ledger: cả hai cần ACID, và nằm chung DB thì chuyển trạng thái với ghi bút toán vào cùng một transaction.",
   ],
   hld: {
     id: "hld-payment",
@@ -97,7 +96,7 @@ BK.problem({
               ["pay", "psp", "charge $50 · idem pi_1"],
               ["psp", "pay", "approved", "ok"],
             ],
-            detail: "Authorize giữ tiền trên thẻ, capture mới chuyển tiền; key `pi_1` để PSP không trừ lần hai khi retry; key này chỉ có ở API của PSP, mạng thẻ như Visa không nhận nó. Thường Vault tự forward request kèm số thẻ (proxy) để Payment Service khỏi vào phạm vi PCI.",
+            detail: "Authorize giữ tiền trên thẻ, capture mới chuyển tiền; key `pi_1` để PSP không trừ lần hai khi retry. Idempotency key là tính năng của API PSP, không phải của mạng thẻ phía sau. Thường Vault tự forward request kèm số thẻ (proxy) để Payment Service khỏi vào phạm vi PCI.",
           },
           {
             note: "Cập nhật trạng thái + ghi **ledger double-entry** trong một transaction.",
@@ -109,7 +108,7 @@ BK.problem({
             note: "Báo merchant qua **webhook** (retry tới khi nhận 2xx).",
             msgs: [["pay", "merchant", "webhook succeeded", "ok"], ["pay", "customer", "Thành công", "ok"]],
             lesson: "Ghi trạng thái trước khi gọi bên ngoài, ledger bất biến, webhook có retry.",
-            detail: "Retry exponential backoff tới vài ngày nên merchant có thể nhận trùng, phải idempotent theo event id. Đừng giao hàng theo redirect browser vì khách có thể tắt tab.",
+            detail: "Retry exponential backoff kéo dài vài ngày (Stripe thử tới ba ngày, https://docs.stripe.com/webhooks) nên merchant có thể nhận trùng và phải bỏ trùng theo event id. Merchant không giao hàng theo redirect của browser vì khách có thể tắt tab trước khi redirect. Xem Webhook Delivery.",
           },
         ],
       },
@@ -163,7 +162,7 @@ BK.problem({
               ["pay", "psp", "GET status pi_2"],
               ["psp", "pay", "approved", "ok"],
             ],
-            detail: "**Reconciler** hỏi kết quả thật thay vì đoán; PSP trả `approved` nghĩa là tiền đã trừ. PSP báo không tìm thấy thì retry cùng key hoặc void trước, không đánh FAILED ngay vì request cũ vẫn có thể tới muộn. Retry cùng key chỉ an toàn khi PSP còn giữ key, Stripe giữ ít nhất 24 giờ (https://docs.stripe.com/api/idempotent_requests).",
+            detail: "**Reconciler** hỏi kết quả thật thay vì đoán; PSP trả `approved` nghĩa là tiền đã trừ. PSP báo không tìm thấy thì retry cùng key hoặc void trước, không đánh FAILED ngay vì request cũ vẫn có thể tới muộn. Retry cùng key chỉ an toàn khi PSP còn giữ key; Stripe chỉ xoá key khi key đã cũ ít nhất 24 giờ (https://docs.stripe.com/api/idempotent_requests).",
           },
           {
             note: "Hoàn tất trạng thái + ledger; cuối ngày đối soát với file settlement của ngân hàng.",
@@ -196,7 +195,7 @@ BK.problem({
       why: {
         bad: "`UPDATE balance` ghi đè giá trị cũ, không còn dấu vết. Đọc số dư lên app rồi ghi lại thì hai update đồng thời có thể mất cập nhật mà không ai biết.",
         good: "Lưu được lịch sử từng giao dịch. Nhưng thiếu bất biến tự kiểm tra (vào bằng ra), sai sót vẫn lọt.",
-        great: "Mỗi giao dịch là cặp debit/credit tổng bằng 0, nên lệch là thấy ngay. Append-only không sửa được lịch sử và audit log ghi lại mọi thao tác; reconciliation với settlement file bắt sai lệch với ngân hàng.",
+        great: "Mỗi giao dịch là cặp debit/credit tổng bằng 0, nên lệch là thấy ngay. Append-only không sửa được lịch sử, còn đối soát với settlement file của ngân hàng bắt sai lệch giữa sổ của mình và tiền thật. Xem Money, Ledger & Reconciliation.",
       },
     },
     {
@@ -207,7 +206,7 @@ BK.problem({
       why: {
         bad: "Merchant đang deploy hay lỗi tạm thì không bao giờ biết đơn đã thanh toán.",
         good: "Retry bù lỗi tạm. Nhưng crash sau commit mà trước khi gửi thì mất event, và retry dồn dập đè sập merchant đang hồi phục.",
-        great: "Outbox ghi cùng transaction nên commit rồi thì event không mất; backoff cho merchant kịp hồi phục. HMAC xác thực nguồn; merchant xử lý idempotent theo event id để bỏ trùng do at-least-once.",
+        great: "Event ghi vào bảng outbox cùng transaction với trạng thái, nên đã commit thì event không mất; backoff cho merchant thời gian hồi phục. Chữ ký HMAC cho merchant biết event thật từ mình, còn event id giúp merchant bỏ bản trùng do giao at-least-once. Xem Outbox & CDC.",
       },
     },
   ],
@@ -250,13 +249,16 @@ BK.problem({
       points: [
         {
           t: "Event từ PSP gửi về được dedupe theo event id và không được giả định thứ tự.",
-          why: "Stripe nói event có thể tới trùng và không đảm bảo thứ tự. Khi event đến sớm hơn dự kiến, hãy lấy lại trạng thái hiện tại của object bằng API thay vì tin thứ tự tới (https://docs.stripe.com/webhooks).",
+          why: "Stripe ghi rõ một event có thể tới nhiều lần và không đảm bảo thứ tự tới. Lưu event id đã xử lý để bỏ trùng; khi event tới trước các event liên quan, gọi API lấy object còn thiếu thay vì chờ theo thứ tự (https://docs.stripe.com/webhooks).",
         },
         {
           t: "PSP chết thì mở circuit breaker; chỉ intent chưa gửi mới chuyển được sang PSP khác.",
-          why: "Intent đã gửi đi mà chưa rõ kết quả có thể đã bị trừ tiền. Gửi sang PSP thứ hai lúc đó là rủi ro charge hai lần, nên phải hỏi lại PSP cũ trước.",
+          why: "Circuit breaker ngừng gọi PSP đang lỗi trong một khoảng, để request không dồn vào chờ timeout. Intent đã gửi mà chưa rõ kết quả có thể đã bị trừ tiền, gửi sang PSP thứ hai lúc đó là charge hai lần, nên phải hỏi lại PSP cũ trước. Xem Timeout, Retry & Circuit Breaker.",
         },
-        "Hoàn tiền là một saga có bước đền bù, có trạng thái riêng và idempotency key riêng.",
+        {
+          t: "Hoàn tiền có trạng thái riêng, idempotency key riêng và ghi bút toán đảo thay vì sửa bút toán cũ.",
+          why: "Hoàn tiền cũng gọi PSP nên gặp cùng rủi ro timeout và retry như charge; key riêng giúp PSP không hoàn hai lần. Bút toán đảo chỉ ghi sau khi PSP xác nhận, nên ledger luôn khớp với tiền đã thật sự hoàn.",
+        },
         "Quy trình nhiều bước chạy trên durable execution để crash giữa chừng thì chạy tiếp, không làm lại từ đầu.",
       ],
     },
@@ -271,7 +273,7 @@ BK.problem({
         "Số tiền và đơn vị lấy từ server, không bao giờ lấy từ client lúc confirm.",
         {
           t: "Thêm trạng thái chờ khách xác thực thêm (3-D Secure) giữa `CREATED` và `PROCESSING`.",
-          why: "Thanh toán thẻ có thể cần khách hoàn tất bước xác thực ngoài luồng trước khi charge. Intent đứng yên ở trạng thái chờ này cho tới khi có kết quả xác thực.",
+          why: "3-D Secure là bước ngân hàng phát hành thẻ yêu cầu khách tự xác thực, ví dụ qua app ngân hàng, trước khi charge. Intent đứng ở trạng thái chờ cho tới khi có kết quả; Stripe gọi trạng thái này là `requires_action` (https://docs.stripe.com/payments/paymentintents/lifecycle).",
         },
         "Khoá API của merchant có phạm vi hẹp, xoay vòng được, và mọi truy cập vào ledger ghi audit.",
       ],

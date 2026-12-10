@@ -185,7 +185,7 @@ BK.problem({
       why: {
         bad: "Worker đứng chờ endpoint treo tới hết timeout. Với số liệu giả định, một khách 10% lưu lượng treo 15 s giữ ~8.700 kết nối, nhiều hơn cả pool nên mọi khách cùng trễ.",
         good: "Endpoint khác partition không bị chặn, nhưng các endpoint chung partition vẫn kẹt sau message đang retry. Kafka chỉ đảm bảo consumer đọc một partition đúng thứ tự đã ghi (https://kafka.apache.org/44/getting-started/introduction/), nên retry tại chỗ chặn mọi message phía sau.",
-        great: "Delivery chờ trong store với `next_attempt_at`, không giữ worker nào. Worker lấy việc tới hạn bằng `FOR UPDATE SKIP LOCKED`, Postgres nói cách này tránh tranh khoá giữa nhiều consumer của bảng kiểu queue (https://www.postgresql.org/docs/current/sql-select.html#SQL-FOR-UPDATE-SHARE). Giới hạn N in-flight mỗi endpoint chặn trên số worker một khách chiếm được.",
+        great: "Delivery chờ trong store với `next_attempt_at`, không giữ worker nào. Worker lấy việc tới hạn bằng `FOR UPDATE SKIP LOCKED`, Postgres nói cách này tránh tranh khoá giữa nhiều consumer của bảng kiểu queue (https://www.postgresql.org/docs/current/sql-select.html#SQL-FOR-UPDATE-SHARE). Giới hạn N in-flight mỗi endpoint chặn trên số worker một khách chiếm được, còn chia lượt giữ cho khách nhỏ không phải xếp sau backlog của khách lớn.",
       },
     },
     {
@@ -196,7 +196,7 @@ BK.problem({
       why: {
         bad: "Retry dồn dập làm endpoint đang quá tải chết hẳn và tốn worker bên gửi. Endpoint chết 2 ngày thì hết lượt sau vài phút, event coi như mất.",
         good: "Giãn cách đúng hướng nhưng không jitter thì mọi delivery lỗi cùng lúc lại retry cùng lúc. Số lần tối đa tính theo lần thay vì theo thời gian thì không phủ được sự cố kéo dài vài ngày.",
-        great: "Jitter rải lần thử theo thời gian (https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/). `410` thì disable ngay, `429` tôn trọng `Retry-After` (https://www.rfc-editor.org/rfc/rfc9110#section-10.2.3), `3xx` coi là lỗi. Stripe retry tới 3 ngày ở live mode rồi cho gửi lại thủ công (https://docs.stripe.com/webhooks).",
+        great: "Lịch trải khoảng 3 ngày phủ được sự cố 2 ngày; Stripe cũng retry tới 3 ngày ở live mode rồi cho gửi lại thủ công (https://docs.stripe.com/webhooks). Jitter cộng độ ngẫu nhiên vào backoff để các delivery lỗi cùng lúc không retry cùng lúc (https://builder.aws.com/content/3EumjoZascWd1oZiEgL8ORlv3qE/timeouts-retries-and-backoff-with-jitter). Mã lỗi quyết định cách phản ứng: `410` thì disable ngay, `429` tôn trọng `Retry-After` (https://www.rfc-editor.org/rfc/rfc9110#section-10.2.3), `3xx` coi là lỗi.",
       },
     },
     {
@@ -206,7 +206,7 @@ BK.problem({
       great: "Không hứa thứ tự toàn cục; payload mang version của object hoặc chỉ là thin event để khách gọi API lấy trạng thái mới nhất.",
       why: {
         bad: "Retry và replay làm event đến trễ hơn event sau nó, và timeout làm bên gửi phải gửi lại. Giữ thứ tự tuyệt đối nghĩa là một event lỗi chặn mọi event sau của endpoint đó.",
-        good: "Đúng với thực tế: Stripe nói rõ có thể giao trùng và không đảm bảo thứ tự, khuyên dedup theo event id (https://docs.stripe.com/webhooks). Nhưng khách vẫn không biết event nào mới hơn khi hai event cùng giây.",
+        good: "Đúng với thực tế: Stripe nói rõ có thể giao trùng và không đảm bảo thứ tự, khuyên dedup theo event id (https://docs.stripe.com/webhooks). Nhưng khách vẫn không biết event nào mới hơn, vì `created` chỉ tính theo giây nên hai event có thể cùng mốc.",
         great: "Version tăng dần cho phép bên nhận bỏ cập nhật cũ hơn bản đang có. Thin event chỉ báo có thay đổi, khách đọc bản mới nhất qua API nên thứ tự không còn quan trọng. Standard Webhooks coi thin payload dễ tiến hoá hơn: đổi thin thành full được, ngược lại thì không.",
       },
     },
@@ -218,7 +218,7 @@ BK.problem({
       why: {
         bad: "Ai biết URL cũng gửi được event giả như \"đã thanh toán\". Worker trong mạng nội bộ gọi URL tuỳ ý là SSRF: khách khai `http://169.254.169.254/` là đọc được metadata cloud.",
         good: "Chữ ký chặn giả mạo, nhưng kiểm URL lúc đăng ký thì DNS có thể đổi sang IP nội bộ sau đó (DNS rebinding). Thiếu timestamp trong phần ký thì request cũ bị bắt được có thể gửi lại.",
-        great: "Standard Webhooks ký `msg_id.timestamp.payload`; khi xoay, Stripe gửi một chữ ký cho mỗi secret còn hiệu lực trong tối đa 7 ngày (https://docs.stripe.com/webhooks). OWASP khuyên kiểm mọi IP sau khi resolve và chỉ kết nối tới IP đã kiểm (https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html).",
+        great: "Timestamp nằm trong phần ký nên bên nhận từ chối được request cũ, còn id giúp dedup; Standard Webhooks ký đúng chuỗi `msg_id.timestamp.payload`. Khi xoay, Stripe gửi một chữ ký cho mỗi secret còn hiệu lực trong tối đa 7 ngày, nên khách đổi code mà không rớt event (https://docs.stripe.com/webhooks). Proxy kiểm IP sau khi resolve rồi chỉ kết nối tới IP đã kiểm, đúng khuyến nghị của OWASP, nên DNS rebinding không lọt (https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html).",
       },
     },
   ],

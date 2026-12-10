@@ -16,11 +16,11 @@ BK.problem({
   nfr: [
     {
       t: "Token đầu tiên hiện trong khoảng **1–2 giây** (time to first token, p95)",
-      why: "User thấy chữ chạy thì chịu chờ cả câu trả lời dài. TTFT gồm thời gian xếp hàng chờ GPU và thời gian prefill prompt, nên hàng đợi phải ngắn và prompt không phình vô hạn.",
+      why: "User thấy chữ chạy thì chịu chờ cả câu trả lời dài. TTFT gồm thời gian xếp hàng chờ GPU và thời gian prefill (model đọc cả prompt trước khi sinh token đầu), nên hàng đợi phải ngắn và prompt không phình vô hạn.",
     },
     {
       t: "GPU là tài nguyên đắt và khan hiếm: giữ GPU luôn bận nhưng không quá tải",
-      why: "Không thể scale GPU tức thì như pod CPU, nên hệ thống phải xếp hàng, ưu tiên và từ chối có kiểm soát. Throughput một GPU phụ thuộc số chuỗi chạy cùng batch và bộ nhớ KV cache còn trống.",
+      why: "Không thể scale GPU tức thì như pod CPU, nên hệ thống phải xếp hàng, ưu tiên và từ chối có kiểm soát. Throughput một GPU phụ thuộc số chuỗi chạy cùng batch và bộ nhớ KV cache còn trống (KV cache là phần bộ nhớ GPU giữ trạng thái attention của các token đã đọc).",
     },
     {
       t: "Câu trả lời đã bắt đầu thì không mất khi client rớt kết nối",
@@ -183,7 +183,7 @@ BK.problem({
       good: "Gateway mở stream tới model và proxy từng token qua SSE trên cùng kết nối.",
       great: "Worker ghi token vào Redis Stream theo Run; gateway đọc lại theo `Last-Event-ID`.",
       why: {
-        bad: "User nhìn màn hình trống 10–30 giây. Câu trả lời sinh lâu hơn 60 s bị nginx cắt, vì `proxy_read_timeout` mặc định 60 s tính giữa hai lần đọc mà upstream không gửi byte nào (https://nginx.org/en/docs/http/ngx_http_proxy_module.html).",
+        bad: "User nhìn màn hình trống 10–30 giây, vượt xa mục tiêu token đầu trong 1–2 giây. Câu trả lời sinh lâu hơn 60 s bị nginx cắt, vì `proxy_read_timeout` mặc định 60 s tính giữa hai lần đọc mà upstream không gửi byte nào (https://nginx.org/en/docs/http/ngx_http_proxy_module.html).",
         good: "Token đầu hiện ngay, nhưng vòng đời lượt sinh gắn với một kết nối TCP. Rớt mạng hay deploy gateway là mất phần còn lại; nginx còn phải tắt `proxy_buffering` hoặc nhận header `X-Accel-Buffering: no` (https://nginx.org/en/docs/http/ngx_http_proxy_module.html).",
         great: "SSE cho trình duyệt tự nối lại và gửi `Last-Event-ID` (https://html.spec.whatwg.org/multipage/server-sent-events.html). Gateway gọi `XREAD BLOCK` từ id đó, nhận đúng các entry sau nó (https://redis.io/docs/latest/commands/xread/). Gateway không trạng thái, deploy chỉ làm client nối lại.",
       },
@@ -196,7 +196,7 @@ BK.problem({
       why: {
         bad: "Round-robin không biết replica nào đang đầy bộ nhớ: request dài và ngắn trộn ngẫu nhiên, replica đầy thì request xếp hàng mù bên trong. Xem Model Serving & Feature Store.",
         good: "vLLM gộp request mới vào batch đang chạy (continuous batching) và quản lý KV cache theo khối bằng PagedAttention (https://docs.vllm.ai/en/latest/). Nhưng khi KV cache không đủ, engine tạm dừng request và tính lại sau, làm tăng độ trễ (https://docs.vllm.ai/en/latest/configuration/optimization.html).",
-        great: "Router chỉ giao khi replica còn chỗ nên ít bị preempt. Replica giữ prefix cache theo hash các khối token, nên lượt mới của cùng hội thoại dùng lại KV của phần lịch sử chung (https://docs.vllm.ai/en/latest/design/prefix_caching.html). Hàng đợi vượt ngưỡng thì trả 429 hoặc đổi model nhỏ.",
+        great: "Router chỉ giao khi replica còn chỗ nên ít bị preempt, và thời gian chờ nằm ở hàng đợi đo được, giữ được mục tiêu token đầu 1–2 giây. Replica giữ prefix cache theo hash các khối token, nên lượt mới của cùng hội thoại dùng lại KV của phần lịch sử chung (https://docs.vllm.ai/en/latest/design/prefix_caching.html). Hàng đợi vượt ngưỡng thì trả 429 hoặc đổi model nhỏ.",
       },
     },
     {
@@ -270,7 +270,7 @@ BK.problem({
         },
         {
           t: "Replica GPU chết thì Run đánh dấu lỗi, client nhận event `error` và nút \"Sinh lại\".",
-          why: "Sinh lại từ giữa câu không có trạng thái để tiếp tục, vì KV cache nằm trong bộ nhớ GPU đã mất. Router không tự retry âm thầm để tránh hai câu trả lời khác nhau cùng hiện.",
+          why: "Không thể sinh tiếp từ giữa câu, vì KV cache của Run nằm trong bộ nhớ GPU đã mất. Router không tự retry âm thầm để tránh hai câu trả lời khác nhau cùng hiện.",
         },
         "Run kẹt ở `streaming` quá hạn được job quét chuyển sang lỗi và trả lại quota đã giữ.",
       ],
@@ -308,7 +308,7 @@ BK.problem({
         },
         {
           t: "Tách prefill và decode ra hai nhóm GPU khi prompt dài chiếm phần lớn công việc.",
-          why: "Prefill nặng tính toán, decode nặng băng thông bộ nhớ. vLLM V1 bật sẵn chunked prefill: chia prefill dài thành khúc và ưu tiên decode, nhưng prefill vẫn chiếm phần batch (https://docs.vllm.ai/en/latest/configuration/optimization.html). Tách hai nhóm cho mỗi nhóm scale riêng; vLLM có disaggregated prefill (https://docs.vllm.ai/en/latest/).",
+          why: "Prefill nặng tính toán, decode nặng băng thông bộ nhớ. vLLM V1 bật sẵn chunked prefill: chia prefill dài thành khúc và ưu tiên decode, nhưng prefill vẫn chiếm phần batch (https://docs.vllm.ai/en/latest/configuration/optimization.html). Tách hai nhóm GPU thì mỗi nhóm scale theo đúng loại tải của nó; vLLM hỗ trợ disaggregated prefill (https://docs.vllm.ai/en/latest/).",
         },
         "Tác vụ không cần trả lời ngay (tóm tắt nền, đặt tiêu đề hội thoại) chạy lúc thấp điểm với ưu tiên thấp nhất.",
       ],

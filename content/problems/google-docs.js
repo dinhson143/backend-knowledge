@@ -14,19 +14,19 @@ BK.problem({
   nfr: [
     {
       t: "Thay đổi hiện < 100ms",
-      why: "Trễ trên 100ms đã thấy giật, mất cảm giác cộng tác. Dẫn tới WebSocket, doc giữ trong RAM, áp op local trước rồi đồng bộ sau (optimistic).",
+      why: "Trễ trên 100ms đã thấy giật, mất cảm giác cộng tác. Vì vậy dùng WebSocket, giữ doc trong RAM của server, và client áp op lên bản local trước rồi mới đồng bộ (optimistic update).",
     },
     {
       t: "Mọi người **hội tụ** cùng nội dung (eventual consistency)",
-      why: "Thiếu thuật toán hội tụ thì mỗi người thấy một nội dung khác. Dẫn tới OT (hoặc CRDT): áp xong cùng tập op thì có cùng doc.",
+      why: "Thiếu thuật toán hội tụ thì mỗi người thấy một nội dung khác. Vì vậy dùng OT (Operational Transformation: server dịch vị trí của op theo các op đồng thời) hoặc CRDT, để ai áp xong cùng tập op cũng có cùng doc.",
     },
     {
       t: "~100 người cùng sửa một doc",
-      why: "Op của một doc vừa sức một server. Nhờ đó gom doc về một server để OT tập trung là khả thi.",
+      why: "Op của ~100 người gõ vừa sức một server, nên gom cả doc về một server để chạy OT tập trung là khả thi.",
     },
     {
       t: "Không mất edit",
-      why: "Mất chữ đã gõ là lỗi nặng nhất của editor. Append ops log trước khi ack, client giữ op chưa ack để gửi lại.",
+      why: "Mất chữ đã gõ là lỗi nặng nhất của editor. Vì vậy server append op vào ops log trước khi ack, còn client giữ op chưa ack để gửi lại.",
     },
   ],
   capacity: "Hàng triệu doc nhưng mỗi doc ít người → bài toán là gom người của cùng doc về một chỗ.",
@@ -145,7 +145,7 @@ BK.problem({
       why: {
         bad: "Khoá cả doc thì mỗi lúc chỉ một người gõ. Last-write-wins thì bản sau xoá sạch thay đổi của người kia.",
         good: "Nhiều người sửa được các đoạn khác nhau. Nhưng cùng đoạn vẫn chặn nhau, nối/tách đoạn làm ranh giới khoá đổi.",
-        great: "OT biến đổi op theo op đồng thời nên không ai bị chặn và các bản hội tụ. CRDT gắn id duy nhất cho từng ký tự nên hội tụ không cần server, hợp offline.",
+        great: "OT biến đổi op theo op đồng thời nên không ai phải chờ khoá, giữ được độ trễ dưới 100ms mà các bản vẫn hội tụ. CRDT gắn id duy nhất cho từng ký tự nên hội tụ không cần server xếp thứ tự, hợp sửa offline. Xem Conflict Resolution & CRDT.",
       },
     },
     {
@@ -155,8 +155,8 @@ BK.problem({
       great: "Consistent hashing `docId` tới server, ZooKeeper quản lý membership; đổi chủ bằng lease và fencing token.",
       why: {
         bad: "Một máy giới hạn RAM và kết nối, lại là single point of failure.",
-        good: "Nhiều server chia tải. Nhưng OT cần một thứ tự duy nhất mỗi doc, nhiều server cùng nhận op phải phối hợp qua mạng, chậm và phức tạp.",
-        great: "Người cùng doc về cùng server nên OT xếp thứ tự tại một chỗ; ZooKeeper giữ membership để mọi bên thống nhất doc nào thuộc đâu. Server mới cầm fencing token từ ZooKeeper (zxid hoặc version znode); ops log từ chối ghi có token nhỏ hơn token lớn nhất đã thấy, nên server cũ bị pause không ghi được (https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html). Client gửi lại op chưa ack, bỏ trùng theo `(clientId, seq)`.",
+        good: "Nhiều server chia được tải kết nối. Nhưng OT cần một thứ tự duy nhất mỗi doc, nên khi người cùng doc rơi vào nhiều server, mỗi op phải phối hợp thứ tự qua mạng, khó giữ dưới 100ms và dễ sai.",
+        great: "Người cùng doc về cùng server nên OT xếp thứ tự tại một chỗ, còn hàng triệu doc chia đều cho nhiều server; ZooKeeper giữ membership để mọi bên thống nhất doc nào thuộc server nào. Khi đổi chủ, server mới cầm fencing token (zxid hoặc version znode) và ops log từ chối token cũ, nên server cũ bị pause không ghi chen được (https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html); client gửi lại op chưa ack thì server bỏ trùng theo `(clientId, seq)`. Xem Distributed Lock.",
       },
     },
     {
@@ -166,7 +166,7 @@ BK.problem({
       great: "Ops log (Cassandra, partition theo docId) + snapshot định kỳ + compaction.",
       why: {
         bad: "Mỗi phím gõ ghi lại cả doc vài MB, và mất lịch sử sửa.",
-        good: "Mỗi thay đổi chỉ ghi vài byte và giữ lịch sử. Nhưng mở doc phải replay hàng triệu op từ đầu.",
+        good: "Mỗi thay đổi chỉ ghi vài byte và giữ được lịch sử. Nhưng doc lâu năm có hàng triệu op, mở doc phải replay tất cả từ đầu nên chậm.",
         great: "Mở doc chỉ load snapshot rồi replay vài op sau nó. Compaction chỉ xoá op đã nằm trong snapshot **và** cũ hơn N ngày, nên log không phình mà vẫn giữ lịch sử gần.",
       },
     },
@@ -209,7 +209,6 @@ BK.problem({
           t: "Client lưu op chưa ack, nối lại với `(clientId, last_acked_version)` rồi gửi lại.",
           why: "Server mới nạp doc từ snapshot và ops log, nên mọi op đã ack đều còn. Op chưa ack gửi lại và server bỏ trùng theo `(clientId, seq)`.",
         },
-        "Op chỉ được ack sau khi ghi bền, nên mất một server không làm mất chữ đã báo là lưu.",
         {
           t: "Deploy server bằng cách drain: ngừng nhận doc mới, chuyển doc đang mở sang node khác rồi mới tắt.",
           why: "Mỗi lần restart ngắt toàn bộ kết nối WebSocket của node đó. Chuyển có kiểm soát tránh cả nghìn client cùng nối lại một lúc.",
@@ -239,7 +238,7 @@ BK.problem({
       points: [
         {
           t: "Khi cần sửa offline dài, chuyển sang CRDT ở tầng dữ liệu của doc, giữ nguyên lớp kết nối và ops log.",
-          why: "CRDT hội tụ không cần server xếp thứ tự, nên hợp offline. Đổi lại mỗi ký tự giữ metadata, và Yjs vẫn giữ tombstone cho phần đã xoá dù đã bỏ nội dung (https://github.com/yjs/yjs).",
+          why: "CRDT hội tụ không cần server xếp thứ tự, nên hợp offline. Đổi lại mỗi ký tự giữ metadata, và Yjs vẫn giữ tombstone (bản ghi cho biết phần nào đã xoá) dù đã bỏ nội dung (https://github.com/yjs/yjs).",
         },
         {
           t: "Cursor và presence để ở kênh riêng, không vào lịch sử doc dù đổi mô hình dữ liệu.",

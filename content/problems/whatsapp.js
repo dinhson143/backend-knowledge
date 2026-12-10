@@ -18,7 +18,7 @@ BK.problem({
     },
     {
       t: "**Guaranteed delivery**",
-      why: "Người nhận có thể offline bất kỳ lúc nào, mất tin là mất niềm tin. Lưu trước khi gửi, inbox chờ ack, retry at-least-once kèm dedupe.",
+      why: "Người nhận có thể offline bất kỳ lúc nào, mất tin là mất niềm tin. Nên lưu tin trước khi gửi, giữ trong inbox tới khi client ack, và gửi lại theo kiểu at-least-once (có thể giao lặp) kèm dedupe theo id.",
     },
     {
       t: "Hàng tỷ user, hàng trăm triệu kết nối đồng thời",
@@ -90,7 +90,7 @@ BK.problem({
           {
             note: "Publish lên kênh của Bob; Pub/Sub chuyển tới Server 2.",
             msgs: [["cs1", "pubsub", "PUBLISH user:bob"], ["pubsub", "cs2", "msg#501", "ok"]],
-            detail: "Redis Pub/Sub là **fire-and-forget**: không lưu, không retry. Nên inbox phải ghi trước, Pub/Sub chỉ là đường nhanh.",
+            detail: "Redis Pub/Sub giao **at-most-once**: subscriber rớt mạng đúng lúc đó thì tin mất hẳn, Redis không lưu và không gửi lại (https://redis.io/docs/latest/develop/pubsub/). Vì vậy inbox phải ghi trước, Pub/Sub chỉ là đường nhanh.",
           },
           {
             note: "Đẩy xuống Bob; Bob ack thì xoá khỏi inbox (delivered).",
@@ -127,7 +127,7 @@ BK.problem({
           {
             note: "Publish không tới ai, **không sao**: tin vẫn nằm trong inbox.",
             msgs: [["cs1", "pubsub", "PUBLISH user:bob", "warn"]],
-            detail: "**Push notification** (APNs/FCM) quyết định theo **presence** hoặc **ack timeout**, không theo kết quả 0 của `PUBLISH`. Trong Redis Cluster, `PUBLISH` chỉ đếm subscriber trên node nhận lệnh và socket chết dở vẫn được tính (https://redis.io/docs/latest/commands/publish/).",
+            detail: "**Push notification** (APNs/FCM) quyết định theo **presence** hoặc **ack timeout**, không theo kết quả 0 của `PUBLISH`. Trong Redis Cluster, `PUBLISH` chỉ đếm subscriber trên node nhận lệnh (https://redis.io/docs/latest/commands/publish/), và kết nối đã chết mà server chưa phát hiện vẫn được đếm.",
           },
           {
             note: "Bob online lại: subscribe và **kéo inbox** về.",
@@ -156,7 +156,7 @@ BK.problem({
       why: {
         bad: "Một server chỉ giữ vài trăm nghìn kết nối, không chứa nổi hàng trăm triệu user. Còn là single point of failure.",
         good: "Biết trước user ở server nào nên gửi thẳng. Nhưng thêm/bớt server thì một phần user phải reconnect, và mọi server phải theo dõi membership qua ZooKeeper.",
-        great: "Người gửi chỉ publish vào kênh, không cần biết topology hay server nào. User sang server khác chỉ cần subscribe lại.",
+        great: "Người gửi chỉ publish vào kênh, không cần biết topology hay server nào. User sang server khác chỉ cần subscribe lại, không phải cập nhật bảng định tuyến nào. Đổi lại Pub/Sub không lưu tin, nên vẫn cần inbox bền để bảo đảm giao tin.",
       },
     },
     {
@@ -198,14 +198,17 @@ BK.problem({
       points: [
         {
           t: "Tin nhóm ghi vào inbox từng thành viên (fan-out on write), nhóm tối đa 100 người nên chi phí chấp nhận được.",
-          why: "Một lần gửi nhân lên số thành viên, nhưng đọc cực rẻ. Nhóm lớn hơn nhiều thì phải đổi sang fan-out lúc đọc.",
+          why: "Một lần gửi nhân lên số thành viên, nhưng đọc cực rẻ. Nhóm lớn hơn nhiều thì phải đổi sang fan-out lúc đọc. Xem Fan-out on Write & Fan-out on Read.",
         },
         {
           t: "Pub/Sub dùng sharded Pub/Sub trong Redis Cluster để tin không phát tới mọi node.",
           why: "Từ Redis 7.0 kênh shard gán vào slot như key, và tin chỉ lan trong một shard (https://redis.io/docs/latest/develop/pubsub/). Pub/Sub thường thì mọi node đều nhận.",
         },
         "Media upload thẳng lên object storage bằng URL ký sẵn; tin chỉ mang tham chiếu và khoá giải mã.",
-        "Trạng thái online gộp theo lô và có độ trễ nhỏ, không đẩy từng thay đổi tới mọi người quen.",
+        {
+          t: "Trạng thái online gộp theo lô và có độ trễ nhỏ, không đẩy từng thay đổi tới mọi người quen.",
+          why: "Điện thoại rớt mạng và nối lại liên tục, nên đẩy ngay từng lần đổi trạng thái tới mọi liên hệ sẽ tạo nhiều tin hơn cả tin nhắn thật. Xem Presence: online, offline, last seen.",
+        },
       ],
     },
     {
@@ -214,13 +217,12 @@ BK.problem({
       points: [
         {
           t: "Client kết nối lại với backoff cộng jitter, tránh cả triệu máy cùng quay lại một lúc.",
-          why: "Chat server chết làm mọi kết nối của nó đứt đồng thời. Retry đồng loạt tạo đợt sóng thứ hai đè nốt các server còn lại.",
+          why: "Chat server chết làm mọi kết nối của nó đứt đồng thời. Retry đồng loạt tạo đợt sóng thứ hai đè nốt các server còn lại; jitter rải các lần thử ra theo thời gian. Xem Timeout, Retry & Circuit Breaker.",
         },
         {
           t: "Mỗi chat có sequence tăng dần; client thấy hụt số thì xin phần thiếu từ server.",
           why: "Sequence do server cấp nên không lệ thuộc đồng hồ máy. Reconnect có thể nhận trùng hoặc hụt, sequence giúp phát hiện cả hai.",
         },
-        "Reconnect thì subscribe kênh trước rồi mới kéo inbox, để tin đến giữa chừng không lọt.",
       ],
     },
     {
@@ -242,11 +244,14 @@ BK.problem({
       points: [
         {
           t: "Mỗi thiết bị có inbox riêng; tin mã hoá riêng cho từng thiết bị của người nhận.",
-          why: "Thiết bị gửi giữ một phiên mã hoá riêng với từng thiết bị nhận (https://signal.org/docs/specifications/sesame/). Điện thoại và máy tính cùng nhận một tin nhưng bản mã khác nhau. Thêm thiết bị mới thì chỉ nhận tin từ lúc đăng ký.",
+          why: "Thiết bị gửi giữ một phiên mã hoá riêng với từng thiết bị nhận (https://signal.org/docs/specifications/sesame/). Điện thoại và máy tính cùng nhận một tin nhưng bản mã khác nhau. Thiết bị mới chỉ nhận tin gửi sau khi nó đăng ký, vì người gửi chỉ mã hoá cho các thiết bị đã biết lúc gửi.",
         },
         "Typing indicator và presence là dữ liệu tạm: không lưu, mất cũng không sao.",
         "Sửa hoặc xoá tin phát đi như event mới trỏ vào tin gốc, không ghi đè bản đã giao.",
-        "Media hết hạn cùng TTL tin nhắn; tin chuyển tiếp dùng lại blob đã mã hoá thay vì tải lên lại. Suy luận: với mã hoá đầu cuối, hai lần gửi cùng một file cho ra ciphertext khác nhau nên không dedup được theo hash của bản rõ.",
+        {
+          t: "Media hết hạn cùng TTL tin nhắn; tin chuyển tiếp dùng lại blob đã mã hoá thay vì tải lên lại.",
+          why: "Với mã hoá đầu cuối, hai lần tải lên cùng một file cho ra bản mã (ciphertext) khác nhau, nên server không dedup được theo hash. Chuyển tiếp chỉ gửi lại tham chiếu và khoá của blob cũ, đỡ cả băng thông lẫn dung lượng lưu.",
+        },
       ],
     },
   ],

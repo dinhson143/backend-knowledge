@@ -9,11 +9,11 @@ BK.problem({
   nfr: [
     {
       t: "10k click/s trung bình, peak cao hơn nhiều",
-      why: "Peak gấp nhiều lần trung bình (campaign, giờ cao điểm). Kafka làm buffer giữa ingest và xử lý, partition để scale ngang.",
+      why: "Peak gấp nhiều lần trung bình khi campaign lớn chạy hoặc vào giờ cao điểm. Kafka làm vùng đệm giữa ingest và xử lý, nên Flink tụt lại vài phút cũng không làm chậm redirect; thêm partition để scale ngang.",
     },
     {
       t: "Query < 1s",
-      why: "Advertiser xem dashboard tương tác, chậm là khó chịu. Chỉ query bảng đã pre-aggregate trong OLAP columnar, không quét raw.",
+      why: "Dashboard là màn hình tương tác: advertiser đổi khoảng thời gian rồi chờ biểu đồ. Muốn dưới 1s thì chỉ query bảng đã gộp sẵn trong OLAP columnar, không bao giờ quét raw.",
     },
     {
       t: "**Không mất click, không đếm trùng** (liên quan tiền)",
@@ -24,7 +24,7 @@ BK.problem({
       why: "Advertiser chỉ cần chỉnh campaign theo xu hướng, trễ vài phút được. Nhờ đó aggregate theo cửa sổ phút thay vì cập nhật counter từng click.",
     },
   ],
-  capacity: "~864M click/ngày → raw event phải vào log bền vững; query chạy trên bảng đã aggregate.",
+  capacity: "10k × 86,400 s ≈ 864M click/ngày → raw event phải vào log bền vững; query chạy trên bảng đã aggregate.",
   entities: ["Ad", "Click event", "Aggregated metric (ad, minute, count)"],
   api: ["GET /click?adId&impressionId → 302 advertiser URL", "GET /ads/{id}/metrics?from&to&granularity"],
   hldWhy: [
@@ -124,7 +124,7 @@ BK.problem({
             msgs: [["s3", "olap", "fix ad7 10:01 = 1540", "ok"]],
             set: { olap: "ad7 10:01 = 1540 ✓" },
             lesson: "Stream cho tốc độ, batch cho độ chính xác, không lệch tiền với advertiser.",
-            detail: "Spark sửa 1532 thành 1540 (8 click đến trễ): **Lambda architecture** thu nhỏ. Hoá đơn dựa trên số đã đối soát.",
+            detail: "Spark sửa 1532 thành 1540 (8 click đến trễ): **Lambda architecture** thu nhỏ, hoá đơn dựa trên số đã đối soát. Xem Lambda Architecture: batch + speed.",
           },
         ],
       },
@@ -139,7 +139,7 @@ BK.problem({
       why: {
         bad: "Mỗi click là một transaction, 10k write/s trung bình làm DB nghẽn. DB chậm thì redirect chậm theo.",
         good: "Kafka hấp thụ write tốt, partition theo `adId` cho Flink đếm mỗi ad một chỗ. Nhưng ad cực hot dồn vào một partition, consumer đó thành bottleneck.",
-        great: "Key salting rải click của ad hot ra N partition cho N consumer. Flink cộng các count con, vẫn đúng vì phép đếm có tính cộng.",
+        great: "Key salting rải click của ad hot ra N partition cho N consumer, nên một ad không còn giới hạn bởi tốc độ của một consumer. Flink cộng các count con và kết quả vẫn đúng vì phép đếm cộng dồn được. Xem Hot Key & Data Skew.",
       },
     },
     {
@@ -149,7 +149,7 @@ BK.problem({
       great: "Dedupe theo `impressionId` đã ký ở Click Processor, đối soát batch từ raw S3.",
       why: {
         bad: "Counter nằm trong RAM nên crash là mất số chưa flush. Nhiều server cũng không đếm nhất quán chung được.",
-        good: "Checkpoint lưu state + offset nên crash không mất hay trùng trong pipeline, nếu sink ghi idempotent. Nhưng click trùng từ nguồn (bấm hai lần, bot, retry) đã thành hai event nên vẫn bị đếm.",
+        good: "Checkpoint (ảnh chụp định kỳ state và offset Kafka) cho phép khôi phục đúng chỗ, nên crash không mất hay trùng trong pipeline, nếu sink ghi idempotent. Nhưng click trùng từ nguồn (bấm hai lần, bot, retry) đã thành hai event nên vẫn bị đếm.",
         great: "Dedupe `impressionId` (`SET NX` có TTL) trước Kafka loại click lặp và id giả, vì server ký id lúc hiển thị. Batch reconciliation trên S3 là lớp kiểm tra thứ hai cho dữ liệu tiền.",
       },
     },
@@ -161,7 +161,7 @@ BK.problem({
       why: {
         bad: "`COUNT(*)` trên vài tháng raw là quét hàng chục tỷ row (~864M mỗi ngày), mất phút tới giờ.",
         good: "Gộp theo (ad, phút) giảm số row rất nhiều. Nhưng query 30 ngày vẫn cộng 43,200 bucket mỗi ad, và row-store đọc cả row dù cần một cột.",
-        great: "Columnar chỉ đọc cột cần và nén mạnh nên scan aggregate nhanh hơn nhiều lần. Rollup giờ/ngày giảm 60–1440 lần số row cho query khoảng dài.",
+        great: "Columnar chỉ đọc cột cần và nén mạnh nên scan aggregate nhanh hơn nhiều lần. Rollup giờ/ngày giảm 60–1440 lần số row, nên query 30 ngày chỉ còn 720 hoặc 30 dòng mỗi ad và vẫn dưới 1s. Xem OLAP, Column Store & Warehouse.",
       },
     },
   ],
@@ -204,13 +204,12 @@ BK.problem({
         },
         {
           t: "Event muộn: đặt allowed lateness cho window, phần muộn hơn nữa đi side output để batch sửa.",
-          why: "Mặc định allowed lateness bằng 0 và event muộn bị bỏ. Window bắn lại khi có event muộn nên sink phải ghi đè theo khoá (ad, phút), không cộng dồn (https://nightlies.apache.org/flink/flink-docs-stable/docs/dev/datastream/operators/windows/).",
+          why: "Mặc định allowed lateness bằng 0 và event muộn bị bỏ. Window bắn lại khi có event muộn nên sink phải ghi đè theo khoá (ad, phút), không cộng dồn (https://nightlies.apache.org/flink/flink-docs-stable/docs/dev/datastream/operators/windows/). Xem Windowing & Stream Join.",
         },
         {
           t: "Bảng OLAP dùng khoá (ad, phút) và đọc bằng `FINAL` hoặc `argMax` khi cần số khử trùng.",
           why: "ReplacingMergeTree chỉ khử trùng khi merge nền, thời điểm không đoán trước, nên truy vấn thường vẫn có thể thấy dòng trùng (https://clickhouse.com/docs/reference/engines/table-engines/mergetree-family/replacingmergetree).",
         },
-        "Consumer restart đọc lại từ checkpoint hoặc offset; số liệu lệch còn lại do bước đối soát từ S3 sửa.",
       ],
     },
     {
@@ -224,7 +223,7 @@ BK.problem({
         "HMAC của `impressionId` có thời hạn và khoá xoay vòng; click quá hạn hoặc sai chữ ký bị từ chối.",
         {
           t: "Giới hạn tốc độ click theo IP và theo ad ở Click Processor trước khi ghi Kafka.",
-          why: "Chặn sớm giữ log sạch và rẻ hơn lọc sau.",
+          why: "Click rác bị chặn trước Kafka thì không chiếm partition, không vào Flink và không phải đối soát lại. Rate limit chỉ chặn được kiểu bơm thô; bot rải nhiều IP vẫn cần luồng gắn cờ phía sau.",
         },
         "IP và user agent là dữ liệu cá nhân: băm hoặc cắt bớt, và áp thời hạn lưu cho raw.",
         "Cảnh báo khi độ trễ OLAP so với Kafka vượt ngưỡng hoặc số đối soát lệch quá tỉ lệ cho phép.",

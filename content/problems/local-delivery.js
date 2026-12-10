@@ -27,7 +27,7 @@ BK.problem({
     },
     {
       t: "Quy mô giả định: 10.000 kho, 100.000 mặt hàng, 10 triệu đơn mỗi ngày",
-      why: "Dữ liệu tồn kho nhỏ, cái khó là tải đọc và tranh chấp ở món sắp hết.",
+      why: "Tồn kho chỉ khoảng 5 GB nên vừa một database. Cái khó là tải đọc ở trang danh mục và tranh chấp ở món sắp hết.",
     },
   ],
   capacity: "Giả định 10 triệu đơn/ngày, 5 món mỗi đơn, 20 lần xem hàng cho mỗi đơn, peak ×5, mỗi kho bán 5.000 mặt hàng, mỗi dòng tồn ~100 byte, bán kính giao 10 km. Đặt đơn: 10.000.000 / 86.400 ≈ 116 đơn/s, peak ≈ 580 đơn/s, tức ≈ 2.900 lệnh trừ tồn/s. Xem hàng: 200 triệu/ngày ≈ 2.300/s, peak ≈ 11.600/s. Tồn kho: 10.000 kho × 5.000 mặt hàng mỗi kho = 50 triệu dòng × ~100 byte ≈ 5 GB, vừa một database. ETA: bán kính 10 km phủ khoảng 314 km², với ô H3 độ phân giải 8 (~0,74 km²) là ~425 ô mỗi kho, tổng ≈ 4,25 triệu cặp (kho, ô). Ma trận tính theo origin × destination: một kho × 425 ô = 425 phần tử, dưới trần 625 (trần chỉ 100 nếu dùng `TRAFFIC_AWARE_OPTIMAL`), nên một lần làm mới tốn ≈ 10.000 request.",
@@ -172,9 +172,9 @@ BK.problem({
       good: "`SELECT … FOR UPDATE` từng dòng rồi trừ.",
       great: "UPDATE có điều kiện `qty >= n` theo thứ tự cố định, một transaction cho cả đơn.",
       why: {
-        bad: "Hai request cùng đọc 1, cùng thấy đủ, cùng ghi 0: lost update và hai đơn cho một hộp sữa. Xem Dealing with Contention.",
-        good: "Đúng nhưng tốn thêm một vòng đọc, và hai đơn khoá các dòng theo thứ tự khác nhau có thể deadlock.",
-        great: "Ở Read Committed, UPDATE thứ hai chờ rồi đánh giá lại `WHERE` trên dòng mới (https://www.postgresql.org/docs/current/transaction-iso.html). Khoá các dòng theo cùng thứ tự `(dc_id, item_id)` tránh deadlock (https://www.postgresql.org/docs/current/explicit-locking.html). Lệnh nào cập nhật 0 dòng thì rollback cả đơn.",
+        bad: "Hai request cùng đọc 1, cùng thấy đủ rồi cùng ghi 0, nên lần ghi sau đè lần trước (lost update) và một hộp sữa thành hai đơn. Xem Dealing with Contention.",
+        good: "Khoá dòng trước khi đọc nên không bán quá tồn, nhưng mỗi món tốn thêm một vòng SELECT và giữ khoá lâu hơn. Hai đơn khoá các dòng theo thứ tự khác nhau còn có thể deadlock.",
+        great: "Ở Read Committed, UPDATE thứ hai chờ rồi đánh giá lại `WHERE` trên dòng mới (https://www.postgresql.org/docs/current/transaction-iso.html). Khoá các dòng theo cùng thứ tự `(dc_id, item_id)` tránh deadlock (https://www.postgresql.org/docs/current/explicit-locking.html). Lệnh nào cập nhật 0 dòng thì rollback cả đơn, nên mỗi món chỉ một câu lệnh mà vẫn all-or-nothing.",
       },
     },
     {
@@ -184,7 +184,7 @@ BK.problem({
       great: "Tính sẵn bảng ô H3 → kho kèm thời gian đi đường, làm mới theo lịch.",
       why: {
         bad: "Quét 10.000 kho mỗi request là phí, và sông hay cao tốc làm kho gần theo đường chim bay có thể xa theo đường đi.",
-        good: "Geo index lọc nhanh (xem Proximity-Based Services) nhưng gọi API bản đồ trên đường đọc thêm độ trễ mạng và chi phí theo từng request.",
+        good: "Geo index lọc nhanh các kho trong bán kính (xem Proximity-Based Services). Nhưng gọi API bản đồ ngay trên đường đọc thêm một vòng mạng ra ngoài, khó giữ dưới 100 ms, và số lần gọi tăng theo 11.600 lượt xem mỗi giây lúc peak.",
         great: "Ô H3 độ phân giải 8 có diện tích trung bình khoảng 0,74 km² (https://h3geo.org/docs/core-library/restable/), nên vị trí khách đổi thành khoá tra cứu. Job dùng ma trận tuyến đường, tối đa 625 phần tử mỗi request, chỉ 100 nếu chọn `TRAFFIC_AWARE_OPTIMAL` (https://developers.google.com/maps/documentation/routes/compute_route_matrix). Tắc đường giờ cao điểm thì làm mới bảng theo khung giờ.",
       },
     },
@@ -195,8 +195,8 @@ BK.problem({
       great: "Cache tồn theo kho cập nhật qua CDC, đặt đơn kiểm lại trên leader.",
       why: {
         bad: "Đường đọc tranh tài nguyên với đường đặt đơn trên cùng leader, và peak làm cả hai chậm.",
-        good: "Replica gánh được tải đọc nhưng lag không giới hạn trước, và mỗi request vẫn là một query cộng nhiều dòng. Xem Scaling Reads.",
-        great: "Hash `inv:{dc}` giữ tồn từng món; một `HMGET` mỗi kho ứng viên, O(N) theo số món hỏi (https://redis.io/docs/latest/commands/hmget/), rồi cộng trong app. CDC cập nhật sau commit (xem Outbox & CDC). Cache lệch chỉ làm khách thấy sai vài giây, còn 409 ở bước đặt mới là câu trả lời đúng.",
+        good: "Replica gánh bớt tải đọc khỏi leader, nhưng độ trễ sao chép (replication lag) không có trần cố định, và mỗi lượt xem vẫn là một query cộng nhiều dòng. Xem Scaling Reads.",
+        great: "Hash `inv:{dc}` giữ tồn từng món; mỗi kho ứng viên chỉ cần một `HMGET`, chi phí O(N) theo số món hỏi (https://redis.io/docs/latest/commands/hmget/), rồi app cộng lại, nên dễ dưới 100 ms. CDC cập nhật sau commit (xem Outbox & CDC). Cache lệch chỉ làm khách thấy sai vài giây, còn 409 ở bước đặt mới là câu trả lời đúng.",
       },
     },
     {
@@ -205,9 +205,9 @@ BK.problem({
       good: "Chia đơn cho nhiều kho bằng nhiều transaction riêng.",
       great: "Ưu tiên một kho đủ hàng có ETA nhỏ nhất; chia kho chỉ trong cùng region để vẫn một transaction.",
       why: {
-        bad: "Kho thứ hai cách thêm 6 phút vẫn có hàng mà khách bị từ chối, mất đơn vô ích.",
+        bad: "Kho thứ hai chỉ xa hơn 6 phút vẫn có hàng mà khách bị từ chối, nên mất đơn vô ích.",
         good: "Transaction thứ hai thất bại sau khi transaction đầu đã commit thì phải bù bằng compensating transaction của saga (https://learn.microsoft.com/en-us/azure/architecture/patterns/saga). Hai shipper còn làm chi phí giao gấp đôi.",
-        great: "ETA = thời gian chờ nhặt (hàng đợi ở kho × thời gian nhặt trung bình) + thời gian đi đường. Shard theo region và gán mỗi ô cho kho của đúng một region, nên trừ tồn nhiều kho vẫn là một transaction trong một database. Xem Sharding & Partitioning.",
+        great: "Một kho đủ hàng nghĩa là một shipper và một transaction; ETA = thời gian chờ nhặt (hàng đợi ở kho × thời gian nhặt trung bình) + thời gian đi đường. Khi buộc phải chia, mỗi ô chỉ gán cho kho của đúng một region và shard theo region, nên trừ tồn nhiều kho vẫn là một transaction trong một database, không cần saga. Xem Sharding & Partitioning.",
       },
     },
   ],
@@ -235,7 +235,10 @@ BK.problem({
       points: [
         "Tính sẵn bảng ô H3 → kho kèm thời gian đi đường.",
         "Cache tồn theo kho trong Redis, CDC cập nhật sau commit.",
-        "Shard tồn kho và đơn theo region, mỗi region một cụm Postgres.",
+        {
+          t: "Shard tồn kho và đơn theo region, mỗi region một cụm Postgres.",
+          why: "Tồn kho chỉ khoảng 5 GB nên không shard vì dung lượng mà để chia tải đặt đơn và cô lập sự cố giữa các vùng. Mỗi ô thuộc đúng một region nên một đơn không bao giờ vắt qua hai shard.",
+        },
       ],
     },
     {

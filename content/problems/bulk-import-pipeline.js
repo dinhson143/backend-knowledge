@@ -18,7 +18,7 @@ BK.problem({
     },
     {
       t: "Resume được: crash giữa chừng chỉ mất công của lô đang chạy",
-      why: "Xử lý file vài phút tới vài chục phút nên worker chết là chuyện thường. Trạng thái lưu theo lô trong DB nên tiến độ không nằm trong bộ nhớ worker.",
+      why: "Một file là hàng trăm lô chạy trong vài phút, đủ lâu để gặp lúc deploy lại hoặc worker crash. Trạng thái lưu theo lô trong DB chứ không trong bộ nhớ worker, nên crash chỉ mất một lô cỡ 2 s.",
     },
     {
       t: "Idempotent: chạy lại một lô hay cả file không tạo dòng trùng",
@@ -29,7 +29,7 @@ BK.problem({
       why: "Quản trị viên cần sửa đúng dòng sai rồi nhập lại. Báo cáo chỉ có tổng số buộc họ dò cả file bằng tay.",
     },
   ],
-  capacity: "Giả định file 500.000 dòng, mỗi dòng ~200 byte: file ~100 MB. Chia lô 1.000 dòng được 500 lô. Mỗi lô ghi ~2 s; 10 worker song song thì cả file xong sau 500 × 2 / 10 = 100 s. Ghi vào DB chính ~5.000 dòng/s, nên trần song song là 10 để chừa chỗ cho tải thường. Bảng kết quả 500.000 dòng × ~100 byte ≈ 50 MB mỗi lần import.",
+  capacity: "Giả định file 500.000 dòng, mỗi dòng ~200 byte: file ~100 MB. Chia lô 1.000 dòng được 500 lô. Mỗi lô ghi ~2 s (~500 dòng/s mỗi worker); 10 worker song song thì cả file xong sau 500 × 2 / 10 = 100 s. Giả định DB chính chịu ~10.000 dòng ghi/s: trần 10 worker giữ import ở ~5.000 dòng/s, chừa một nửa cho tải thường. Bảng kết quả 500.000 dòng × ~100 byte ≈ 50 MB mỗi lần import.",
   entities: ["ImportOperation (id, fileVersion, status, totals)", "Batch (operationId, index, status, attempts)", "RowResult (operationId, row, status, error)", "Target record (khoá tự nhiên)"],
   api: [
     "POST /imports { filename, size } → 201 { operationId, uploadUrl (presigned) }",
@@ -39,7 +39,7 @@ BK.problem({
   ],
   hldWhy: [
     "**Object storage + presigned URL** nhận file thẳng từ client để API không phải gánh 100 MB mỗi lần upload.",
-    "**Start queue** và worker đọc file đã pin `VersionId`, validate rồi chia thành các lô nhỏ ghi vào bảng Batch.",
+    "**Splitter** nhận lệnh qua start queue, đọc file đã pin `VersionId`, validate rồi chia thành các lô ghi vào bảng Batch.",
     "**Work queue** giao từng lô cho worker; visibility timeout dài hơn thời gian xử lý một lô, lô hỏng nhiều lần vào **DLQ**.",
     "**Operation DB** giữ trạng thái từng lô và kết quả từng dòng nên resume và báo cáo đọc từ đây, không từ bộ nhớ worker.",
     "**Worker pool có trần song song** ghi theo khoá tự nhiên bằng upsert, để retry an toàn và DB chính không bị chiếm hết.",
@@ -88,7 +88,7 @@ BK.problem({
             ],
             set: { db: "op PENDING", store: "file v1" },
             lesson: "API chỉ xử lý metadata; byte của file không đi qua backend.",
-            detail: "Presigned URL cho phép đúng một thao tác trong thời hạn ngắn mà client không cần khoá storage. Bật versioning để mỗi lần upload có `VersionId` bất biến.",
+            detail: "Presigned URL cho phép đúng một thao tác trong thời hạn ngắn mà client không cần access key của storage. Bật versioning để mỗi lần upload có `VersionId` bất biến.",
           },
           {
             note: "Start: **Splitter** đọc đúng version file, validate và chia lô.",
@@ -166,20 +166,20 @@ BK.problem({
       good: "Một worker chạy tuần tự, cứ N dòng ghi checkpoint vào DB.",
       great: "Trạng thái theo lô trong DB, visibility timeout giao lại lô chưa xong.",
       why: {
-        bad: "File 500.000 dòng chạy lại từ đầu tốn gấp đôi thời gian và tải DB, và nếu ghi không idempotent thì sinh dòng trùng.",
-        good: "Checkpoint nằm ngoài tiến trình nên crash chỉ làm lại đoạn sau checkpoint cuối, đoạn đó vẫn cần ghi idempotent. Nhưng một worker tuần tự quá chậm cho file lớn, và không chia việc song song được.",
-        great: "Splitter ghi bảng Batch rồi mỗi lô là một message; message chưa xoá sẽ hiện lại khi hết visibility timeout (https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html). Đặt timeout lớn hơn thời gian xử lý lô dài nhất, nếu không lô bị giao hai lần khi vẫn đang chạy.",
+        bad: "Crash ở dòng 490.000 thì phải ghi lại gần như cả file 500.000 dòng, tốn gấp đôi thời gian và tải DB. Nếu ghi không idempotent, lần chạy lại còn sinh dòng trùng.",
+        good: "Checkpoint nằm ngoài tiến trình nên crash chỉ làm lại đoạn sau checkpoint cuối, nhưng đoạn đó vẫn cần ghi idempotent. Điểm yếu là một worker tuần tự: 500 lô × 2 s mất khoảng 17 phút, so với 100 s khi 10 worker chạy song song.",
+        great: "Splitter ghi bảng Batch rồi mỗi lô là một message; message chưa xoá sẽ hiện lại khi hết visibility timeout (https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html). Timeout phải dài hơn lô chậm nhất, nếu không lô bị giao cho worker thứ hai khi worker đầu vẫn đang chạy. Lô có thể lâu bất thường thì worker gia hạn định kỳ bằng `ChangeMessageVisibility` (heartbeat).",
       },
     },
     {
       q: "Retry có tạo bản ghi trùng không?",
       bad: "INSERT từng dòng.",
       good: "Kiểm tra tồn tại rồi mới INSERT.",
-      great: "Upsert theo khoá tự nhiên, kèm khoá (operation, batch) cho kết quả.",
+      great: "Upsert theo khoá tự nhiên, kết quả dòng ghi theo khoá (operation, row).",
       why: {
-        bad: "Queue giao at-least-once nên lô có thể tới hai lần; INSERT thuần sinh bản ghi trùng hoặc lỗi unique làm lô hỏng oan.",
-        good: "Hai worker cùng kiểm rồi cùng INSERT vẫn trùng vì kiểm và ghi không atomic.",
-        great: "`INSERT ... ON CONFLICT (khoá) DO UPDATE` là một câu atomic (https://www.postgresql.org/docs/current/sql-insert.html#SQL-ON-CONFLICT). Khoá tự nhiên như mã thiết bị bền hơn id sinh mới, vì cùng dòng luôn ra cùng khoá. Kết quả dòng ghi theo (operation, row) nên chạy lại chỉ ghi đè.",
+        bad: "Queue giao at-least-once (mỗi message tới ít nhất một lần, có thể hơn) nên lô có thể tới hai lần. INSERT thuần khi đó sinh bản ghi trùng, hoặc lỗi unique làm cả lô hỏng oan.",
+        good: "Đúng khi chỉ một worker chạy lô, nhưng lô bị giao lại lúc lần đầu chưa xong thì hai worker cùng thấy \"chưa có\" rồi cùng INSERT. Kiểm và ghi là hai câu riêng, không atomic, nên vẫn trùng.",
+        great: "`INSERT ... ON CONFLICT (khoá) DO UPDATE` đảm bảo kết quả insert hoặc update atomic kể cả khi nhiều phiên chạy đồng thời (https://www.postgresql.org/docs/current/sql-insert.html#SQL-ON-CONFLICT). Khoá tự nhiên như mã thiết bị bền hơn id sinh mới, vì cùng một dòng CSV luôn ra cùng khoá. Xem Idempotency.",
       },
     },
     {
@@ -188,20 +188,20 @@ BK.problem({
       good: "Giảm số worker cố định.",
       great: "Trần song song, rate limit ghi theo DB, backpressure khi DB chậm.",
       why: {
-        bad: "Hàng trăm lô cùng ghi làm cạn connection pool và I/O, nên người dùng thường thấy timeout trong lúc có file lớn.",
-        good: "Giảm tải nhưng cố định thì lúc DB rảnh vẫn chậm, lúc DB bận vẫn có thể quá tải.",
-        great: "Giới hạn số lô chạy đồng thời và tốc độ ghi bằng token bucket; worker giãn nhịp hoặc thu hẹp song song khi độ trễ DB vượt ngưỡng. Queue làm bộ đệm nên import chậm lại thay vì làm sập. Nếu consumer là Lambda đọc SQS, đặt maximum concurrency cho event source mapping (https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-scaling.html).",
+        bad: "Hàng trăm lô cùng ghi làm cạn connection pool và I/O của DB chính, nên người dùng thường thấy timeout mỗi khi có file lớn.",
+        good: "Số worker cố định có giảm tải, nhưng không nhìn sức DB: lúc DB rảnh import vẫn chậm, lúc DB bận vẫn có thể quá tải.",
+        great: "Trần 10 lô đồng thời giữ import ở ~5.000 dòng/s, một nửa sức ghi giả định của DB; khi độ trễ DB vượt ngưỡng, worker giãn nhịp hoặc thu hẹp song song, còn queue giữ lô chờ nên import chậm lại thay vì làm sập. Nếu consumer là Lambda đọc SQS, trần này là maximum concurrency của event source mapping (https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-scaling.html). Xem Rate Limiting.",
       },
     },
     {
       q: "Báo cáo từng dòng lưu và trả thế nào?",
       bad: "Giữ danh sách lỗi trong bộ nhớ rồi trả một lần.",
       good: "Ghi file log lỗi cuối cùng.",
-      great: "Ghi RowResult theo lô, phân trang theo cursor, chỉ lưu dòng lỗi chi tiết.",
+      great: "Ghi RowResult theo lô, phân trang theo cursor, lý do chi tiết chỉ lưu cho dòng lỗi.",
       why: {
-        bad: "Worker chết thì mất toàn bộ lỗi đã gom, và trả hàng trăm nghìn dòng một lần làm response khổng lồ.",
-        good: "File chỉ có khi mọi thứ kết thúc và không truy vấn được theo trạng thái; operation lỗi giữa chừng không có báo cáo.",
-        great: "Ghi kết quả cùng lúc với đánh dấu lô DONE nên báo cáo luôn khớp tiến độ. Phân trang bằng cursor (khoá cuối) ổn định hơn offset khi dữ liệu đang ghi. Với dòng thành công chỉ cần đếm, giữ chi tiết cho dòng lỗi để bảng nhỏ; đặt thời hạn xoá kết quả cũ.",
+        bad: "Worker chết thì mất toàn bộ lỗi đã gom, và trả 500.000 dòng trong một response làm cả API lẫn trình duyệt quá tải.",
+        good: "Bền hơn bộ nhớ, nhưng file chỉ có khi mọi lô kết thúc: operation dừng giữa chừng không có báo cáo, và không lọc được theo trạng thái như `status=failed`.",
+        great: "Ghi RowResult trong cùng transaction với đánh dấu lô DONE nên báo cáo luôn khớp tiến độ. Phân trang bằng cursor (khoá dòng cuối đã trả) ổn định hơn offset khi bảng vẫn đang được ghi. Dòng thành công chỉ cần số dòng và trạng thái, lý do chỉ có ở dòng lỗi, nên bảng ở cỡ ~50 MB mỗi lần import.",
       },
     },
   ],
@@ -225,7 +225,7 @@ BK.problem({
       points: [
         {
           t: "Start queue đọc và chia lô; work queue xử lý từng lô song song.",
-          why: "Hai queue tách bước đọc tuần tự khỏi bước ghi song song. Lô cỡ một nghìn dòng đủ nhỏ để thử lại rẻ, đủ lớn để không tốn chi phí message.",
+          why: "Hai queue tách bước đọc file tuần tự khỏi bước ghi song song. Lô 1.000 dòng chạy ~2 s nên thử lại rẻ, mà file 500.000 dòng chỉ thành 500 message.",
         },
         {
           t: "Trần song song và rate limit ghi vào DB chính.",
@@ -259,7 +259,7 @@ BK.problem({
         },
         {
           t: "Coi nội dung CSV là input không tin cậy: giới hạn độ dài, kiểu, chống CSV injection khi xuất báo cáo.",
-          why: "Ô bắt đầu bằng `=` hoặc `+` có thể thành công thức khi mở báo cáo trong bảng tính. OWASP khuyên thêm dấu nháy đơn trước ô bắt đầu bằng ký tự nguy hiểm khi xuất (https://community.owasp.org/attacks/CSV_Injection).",
+          why: "Ô bắt đầu bằng `=`, `+`, `-` hoặc `@` có thể thành công thức khi mở báo cáo trong bảng tính. OWASP gợi ý bọc ô trong nháy kép và thêm dấu nháy đơn phía trước khi xuất, nhưng cảnh báo cách này không chắc chắn với Excel (https://community.owasp.org/attacks/CSV_Injection).",
         },
         "Giới hạn số import đồng thời mỗi tenant để một tenant không chiếm hết worker.",
         "Metric: tuổi lô chờ lâu nhất, tỉ lệ dòng lỗi, số message trong DLQ; audit ai import file nào, lúc nào.",

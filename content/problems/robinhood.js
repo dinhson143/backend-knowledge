@@ -214,8 +214,8 @@ BK.problem({
       great: "Một Price Service gộp tick, Pub/Sub theo mã, gateway subscribe theo nhu cầu và gửi một frame mỗi client.",
       why: {
         bad: "2 triệu request/s chỉ để hỏi giá, phần lớn trả về giá không đổi. Mỗi request tốn header, auth và một lượt DB hoặc cache.",
-        good: "SSE là kết nối một chiều từ server tới client, hợp với dữ liệu giá chỉ cần đẩy một chiều (https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events). Nhưng 40 gateway cùng nghe feed nghĩa là 40 kết nối tới sàn và mỗi gateway xử lý cả 10.000 mã.",
-        great: "Price Service gộp còn 1 cập nhật/mã/giây rồi publish theo mã; gateway chỉ subscribe mã có client xem. Redis Pub/Sub là at-most-once (https://redis.io/docs/latest/develop/pubsub/), chấp nhận được vì tick sau thay tick trước. Xem Realtime Gateway Ở Quy Mô Lớn.",
+        good: "SSE (Server-Sent Events) là kết nối một chiều từ server tới client, hợp với giá chỉ cần đẩy xuống (https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events). Server chỉ gửi khi giá đổi nên hết 2 triệu request/s hỏi lại. Nhưng 40 gateway cùng nghe feed nghĩa là 40 kết nối tới sàn và mỗi gateway xử lý cả 10.000 mã.",
+        great: "Chỉ một kết nối feed tới sàn, Price Service gộp còn 10.000 tin/s rồi publish theo mã; gateway chỉ subscribe mã có client xem và gom 10 mã vào một frame, nên giá tới client trong khoảng 1 giây. Redis Pub/Sub là at-most-once (https://redis.io/docs/latest/develop/pubsub/), chấp nhận được vì tick sau thay tick trước. Xem Realtime Gateway Ở Quy Mô Lớn.",
       },
     },
     {
@@ -226,7 +226,7 @@ BK.problem({
       why: {
         bad: "Response gửi lệnh chỉ nói sàn đã nhận; khớp xảy ra sau đó, có thể từng phần, có thể nhiều giờ sau. Trạng thái thật đến qua execution report.",
         good: "Đúng nguồn, nhưng report có thể lặp sau reconnect hoặc tới lệch thứ tự. Ghi đè mù quáng làm filledQty cộng hai lần hoặc FILLED bị kéo về PARTIAL.",
-        great: "Ví dụ với FIX 4.4: ExecID là duy nhất trong ngày giao dịch hoặc vòng đời lệnh nhiều ngày, nên dùng làm unique key cho fill (https://www.onixs.biz/fix-dictionary/4.4/tagnum_17.html). Chỉ cho chuyển đi tới giữa các giá trị OrdStatus (https://www.onixs.biz/fix-dictionary/4.4/tagnum_39.html). Cuối ngày so số đã khớp với báo cáo của sàn, xem Money, Ledger & Reconciliation.",
+        great: "Ví dụ với FIX 4.4: ExecID là duy nhất trong ngày giao dịch hoặc vòng đời lệnh nhiều ngày, nên dùng làm unique key cho fill (https://www.onixs.biz/fix-dictionary/4.4/tagnum_17.html). Trạng thái lệnh theo các giá trị OrdStatus (https://www.onixs.biz/fix-dictionary/4.4/tagnum_39.html) và chỉ cho chuyển đi tới, nên report lặp hay tới muộn không cộng filledQty hai lần, không kéo FILLED lùi. Cuối ngày so số đã khớp với báo cáo của sàn, xem Money, Ledger & Reconciliation.",
       },
     },
     {
@@ -237,7 +237,7 @@ BK.problem({
       why: {
         bad: "Sàn có thể đã nhận lệnh đầu, chỉ response bị rớt. Lệnh mới với id mới là lệnh thứ hai, và sàn không có cách nào biết đó là lặp.",
         good: "Chặn được trùng từ app tới broker (https://docs.stripe.com/api/idempotent_requests), nhưng không bảo vệ chặng broker tới sàn. Crash sau khi gửi mà chưa ghi id thì vẫn không biết đã gửi gì.",
-        great: "ClOrdID phải duy nhất trong ngày giao dịch (https://www.onixs.biz/fix-dictionary/4.4/tagnum_11.html), nên ghi trước khi gửi rồi mọi retry dùng lại nó. Timeout thì gửi Order Status Request theo ClOrdID (https://www.onixs.biz/fix-dictionary/4.4/msgtype_h_72.html). Ví dụ dùng giao thức FIX 4.4; sàn khác có API riêng nhưng cùng nguyên tắc.",
+        great: "ClOrdID phải duy nhất trong ngày giao dịch (https://www.onixs.biz/fix-dictionary/4.4/tagnum_11.html), nên ghi trước khi gửi rồi mọi retry dùng lại nó. Timeout thì gửi Order Status Request theo ClOrdID (https://www.onixs.biz/fix-dictionary/4.4/msgtype_h_72.html), nên cả chặng broker tới sàn và crash giữa chừng đều không sinh lệnh thứ hai. Ví dụ dùng giao thức FIX 4.4; sàn khác có API riêng nhưng cùng nguyên tắc.",
       },
     },
     {
@@ -248,7 +248,7 @@ BK.problem({
       why: {
         bad: "Sàn có thể đã khớp trước khi nhận yêu cầu huỷ. App báo đã huỷ trong khi user thật ra đã mua.",
         good: "Đúng hướng, nhưng thiếu trạng thái trung gian thì app không biết hiện gì, và fill tới trong lúc chờ dễ bị áp sai.",
-        great: "Trong FIX 4.4, Order Cancel Request có ClOrdID mới, OrigClOrdID trỏ lệnh cần huỷ, và huỷ toàn bộ phần chưa khớp (https://www.onixs.biz/fix-dictionary/4.4/msgtype_f_70.html). Sàn từ chối thì gửi Order Cancel Reject, lệnh giữ trạng thái thật. Xem State machine trong LLD.",
+        great: "Trong FIX 4.4, Order Cancel Request có ClOrdID mới, OrigClOrdID trỏ lệnh cần huỷ, và huỷ toàn bộ phần chưa khớp (https://www.onixs.biz/fix-dictionary/4.4/msgtype_f_70.html). Sàn từ chối thì gửi Order Cancel Reject, lệnh giữ trạng thái thật. PENDING_CANCEL cho app hiện \"đang huỷ\" và vẫn áp đúng fill tới trong lúc chờ, xem State machine trong LLD.",
       },
     },
   ],

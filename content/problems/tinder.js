@@ -27,7 +27,7 @@ BK.problem({
     },
     {
       t: "Người đã quẹt hiếm khi hiện lại, chấp nhận thỉnh thoảng bỏ sót ứng viên mới",
-      why: "Bloom filter có false positive nhưng không có false negative: lỗi của nó là giấu nhầm một hồ sơ chưa quẹt, không bao giờ hiện lại hồ sơ đã quẹt.",
+      why: "Bloom filter có thể báo nhầm \"đã có\" (false positive) nhưng không bao giờ báo nhầm \"chưa có\" (false negative). Vì vậy lỗi của nó chỉ là giấu nhầm một hồ sơ chưa quẹt, không bao giờ hiện lại hồ sơ đã quẹt.",
     },
   ],
   capacity: "Giả định 20 triệu DAU, mỗi người 100 lần quẹt/ngày: 2.000.000.000 / 86.400 s ≈ 23.000 swipe/s, peak buổi tối ×3 ≈ 70.000/s. Mỗi swipe khoảng 50 byte: 100 GB/ngày, khoảng 36 TB/năm trước replication. Giả định 1% swipe tạo match: 20 triệu match/ngày ≈ 230/s, mỗi match 2 push. Feed: 5 lần mở app/ngày = 100 triệu request/ngày ≈ 1.200/s; chồng tính sẵn 200 id × 8 byte = 1,6 KB × 20 triệu ≈ 32 GB cache. Bloom filter 1% cần 9,585 bit mỗi phần tử: người đã quẹt 5.000 hồ sơ cần khoảng 6 KB, 20 triệu người ≈ 120 GB Redis.",
@@ -158,14 +158,14 @@ BK.problem({
             detail: "Nếu tách thành ghi rồi đọc ở hai lệnh, hai request song song có thể cùng thấy chiều kia và cùng tạo match. Script gom cả hai bước thành một thao tác nguyên tử.",
           },
           {
-            note: "Swipe service **ghi match có điều kiện** theo `pairKey`, dòng outbox nằm cùng partition `pairKey`.",
+            note: "Swipe service **ghi match có điều kiện** theo `pairKey`, dòng outbox nằm cùng bảng và cùng partition `pairKey`.",
             msgs: [
               ["swipe", "cass", "INSERT matches (A:B) IF NOT EXISTS"],
               ["cass", "swipe", "applied", "ok"],
               ["swipe", "client", "200 matched=true", "ok"],
             ],
             set: { cass: "match A:B" },
-            detail: "Retry sau timeout hay job đối soát phát hiện lại cùng match chỉ nhận `applied=false`. Lightweight transaction dùng Paxos nên đắt, nhưng chỉ chạy cho khoảng 1% swipe ra match. Batch có điều kiện chỉ được ghi trong một partition (https://cassandra.apache.org/doc/latest/cassandra/developing/cql/dml.html), nên dòng outbox phải nằm cùng partition `pairKey` với match.",
+            detail: "Retry sau timeout hay job đối soát phát hiện lại cùng match chỉ nhận `applied=false`. Lightweight transaction dùng Paxos nên đắt, nhưng chỉ chạy cho khoảng 1% swipe ra match. Batch có điều kiện chỉ chạy trong một partition vì Paxos làm việc theo từng partition (https://docs.datastax.com/en/cql/hcd/reference/cql-commands/batch.html), nên dòng outbox phải nằm cùng bảng, cùng partition `pairKey` với match.",
           },
           {
             note: "Notification đọc sự kiện match và **push cho cả hai**.",
@@ -198,7 +198,7 @@ BK.problem({
       good: "Elasticsearch với `geo_distance` và filter, đồng bộ từ DB qua CDC.",
       great: "Tính sẵn chồng và cache có TTL, bổ sung theo thời gian thực khi chồng sắp hết, tính lại khi vị trí đổi nhiều.",
       why: {
-        bad: "Tính Haversine cho mọi user là full scan, ở 1.200 feed request/s DB không chịu nổi. Không có index không gian thì bộ lọc tuổi cũng không cứu được.",
+        bad: "Tính khoảng cách bằng công thức Haversine (khoảng cách trên mặt cầu) cho mọi user là full scan, ở 1.200 feed request/s DB không chịu nổi. Không có index không gian thì bộ lọc tuổi cũng không cứu được.",
         good: "`geo_distance` lọc theo index trên trường `geo_point`, kết hợp range tuổi và term giới tính trong cùng một query (https://www.elastic.co/docs/reference/query-languages/query-dsl/query-dsl-geo-distance-query). Vẫn là một query nặng mỗi lần mở app. Xem Proximity-Based Services.",
         great: "Job nền tính 200 ứng viên mỗi user và cache khoảng 32 GB; mở app chỉ đọc một khoá. Chồng còn dưới ngưỡng thì gọi Elasticsearch bổ sung song song. Người dùng đi xa hơn vài km hay đổi bộ lọc thì xoá chồng cũ, để không hiện người ngoài bán kính.",
       },

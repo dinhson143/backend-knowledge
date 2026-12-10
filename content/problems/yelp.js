@@ -13,7 +13,7 @@ BK.problem({
   nfr: [
     {
       t: "Search < 500ms",
-      why: "User tìm quán khi đang ngoài đường, chậm là mở app khác. Cần geo index + text index trong một engine, không tính khoảng cách tới mọi business.",
+      why: "User tìm quán khi đang ngoài đường, chậm là mở app khác. Muốn nhanh thì index vị trí và index text phải nằm chung một search engine như Elasticsearch (ES), thay vì tính khoảng cách tới mọi business.",
     },
     {
       t: "100M DAU, 10M business",
@@ -21,7 +21,7 @@ BK.problem({
     },
     {
       t: "Đọc gấp nhiều lần ghi",
-      why: "Business và review ít đổi so với lượng search. Đồng bộ sang ES với latency ngắn là đủ, index ổn định và cache hiệu quả.",
+      why: "Business và review ít đổi so với lượng search. Vì vậy đồng bộ sang ES trễ vài giây là chấp nhận được, đổi lại index ổn định và cache trúng nhiều.",
     },
     {
       t: "Rating trung bình hiển thị đúng",
@@ -38,7 +38,7 @@ BK.problem({
   hldWhy: [
     "**Elasticsearch** với `geo_point` và inverted index kết hợp vị trí, text, filter trong một query, điều Postgres khó làm nhanh.",
     "**Postgres** giữ dữ liệu gốc vì review và rating cần transaction.",
-    "Tách hai đường để scale search độc lập, vì 10M business chỉ vài chục GB nên chưa cần sharding phức tạp.",
+    "Tách đường đọc và đường ghi để scale search độc lập; ES chỉ là bản sao dẫn xuất từ Postgres.",
   ],
   hld: {
     id: "hld-yelp",
@@ -52,7 +52,7 @@ BK.problem({
       { id: "search", x: 460, y: 80, label: "Search Service" },
       { id: "biz", x: 460, y: 260, label: "Business Service", w: 150 },
       { id: "es", x: 680, y: 80, label: "Elasticsearch", s: "geo_point + text" },
-      { id: "pg", x: 680, y: 260, label: "Postgres", s: "b7: 4,31 sao (1.203 review)" },
+      { id: "pg", x: 680, y: 260, label: "Postgres", s: "b7: 4,31 sao (1.204 review)" },
     ],
     links: [["client", "gw"], ["gw", "search"], ["gw", "biz"], ["search", "es"], ["biz", "pg"], ["pg", "es"]],
     variants: [
@@ -67,7 +67,7 @@ BK.problem({
           {
             note: "Elasticsearch kết hợp **geo_distance filter** + full-text + category trong một query.",
             msgs: [["search", "es", "geo_distance 2km + match phở"], ["es", "search", "48 quán", "ok"]],
-            detail: "BKD tree lọc khoảng cách mà không tính tới mọi quán, inverted index lo text, kết quả **48 quán** xếp theo độ khớp, khoảng cách và rating. Postgres với `LIKE '%phở%'` + Haversine phải quét toàn bảng (`pg_trgm` giúp phần text nhưng không xếp hạng độ liên quan).",
+            detail: "`geo_point` được index bằng BKD tree (cây chia không gian theo toạ độ) nên chỉ xét quán trong vùng, inverted index lo phần text. Kết quả **48 quán** xếp theo độ khớp, khoảng cách và rating. Postgres với `LIKE '%phở%'` cộng công thức Haversine phải quét toàn bảng 10M dòng.",
           },
           {
             note: "Trả danh sách kèm rating đã tính sẵn.",
@@ -93,15 +93,15 @@ BK.problem({
           {
             note: "Trong **cùng transaction**: `sum_rating + 5`, `num_reviews + 1`, ra avg mới mà không quét lại review cũ.",
             msgs: [["biz", "pg", "UPDATE sum=sum+5, n=n+1"]],
-            set: { pg: "b7: 4,32 sao (1.204 review)" },
-            detail: "`sum_rating / num_reviews` là O(1) thay vì `AVG()` trên 1.203 review; `= x + 5` atomic theo row lock, rollback thì cả hai cùng không đổi. Một review 5 sao chỉ đẩy trung bình lên ~0,0006, nhảy 4,31 lên 4,32 là do làm tròn (trung bình cũ thực ~4,3145).",
+            set: { pg: "b7: 4,32 sao (1.205 review)" },
+            detail: "`sum_rating / num_reviews` là O(1) thay vì `AVG()` trên 1.204 review. Phép `= x + 5` atomic nhờ row lock, rollback thì cả hai cột cùng không đổi. Một review 5 sao chỉ đẩy trung bình lên ~0,0006; 4,31 thành 4,32 là do làm tròn (5.195 / 1.204 ≈ 4,3148, 5.200 / 1.205 ≈ 4,3154).",
           },
           {
             note: "Đồng bộ sang Elasticsearch qua **CDC** để search thấy rating mới.",
             msgs: [["pg", "es", "CDC", "warn"]],
             set: { es: "b7 rating 4,32" },
             lesson: "Lưu tổng + số lượng để cập nhật avg O(1); unique constraint chặn review trùng.",
-            detail: "Debezium đọc WAL, đẩy qua Kafka vào ES; **dual write** có thể thành công một nửa khi crash. ES trễ vài giây (mũi tên vàng), chấp nhận được với rating.",
+            detail: "Debezium đọc WAL (nhật ký ghi của Postgres) rồi đẩy qua Kafka vào ES. App không tự ghi cả hai nơi (**dual write**), vì crash giữa hai lần ghi làm Postgres và ES lệch nhau vĩnh viễn. ES trễ vài giây (mũi tên vàng), chấp nhận được với rating.",
           },
         ],
       },
@@ -131,9 +131,9 @@ BK.problem({
       good: "PostGIS hoặc geohash index trong Postgres.",
       great: "Elasticsearch `geo_point` kết hợp text và filter trong một query.",
       why: {
-        bad: "Mỗi query tính khoảng cách tới 10M business, mất hàng giây ở 100M DAU.",
-        good: "Chỉ xét business lân cận nên nhanh hơn nhiều. Planner gộp được index bằng bitmap AND/OR (https://www.postgresql.org/docs/current/indexes-bitmap-scans.html), nhưng xếp hạng trộn độ liên quan text với khoảng cách thì không index nào làm sẵn.",
-        great: "`geo_point` và inverted index cùng document nên một query lọc, khớp text và ranking cùng lúc. Dữ liệu ít đổi nên index ổn định, không rebuild liên tục. Quadtree hoặc Geohash là phương án thay thế.",
+        bad: "Candidate quét cả 10M business và tính khoảng cách cho từng quán trong mỗi query. Một query đã đọc toàn bảng, nhân với lượng search của 100M DAU thì không thể giữ dưới 500ms.",
+        good: "Index không gian chỉ trả các business lân cận nên nhanh hơn nhiều. Planner còn gộp được index vị trí với index khác bằng bitmap AND/OR (https://www.postgresql.org/docs/current/indexes-bitmap-scans.html). Nhưng xếp hạng trộn độ liên quan text với khoảng cách thì không index nào làm sẵn, phải sort riêng sau khi lọc.",
+        great: "`geo_point` và inverted index nằm cùng document nên một query lọc vị trí, khớp text và xếp hạng cùng lúc. Dữ liệu ít đổi nên index ổn định, không phải rebuild liên tục; Quadtree hoặc Geohash là phương án thay thế. Xem Proximity-Based Services.",
       },
     },
     {
@@ -142,7 +142,7 @@ BK.problem({
       good: "Cron tính lại định kỳ.",
       great: "Cập nhật `sum` và `count` trong cùng transaction với ghi review.",
       why: {
-        bad: "Mỗi lượt xem đọc toàn bộ review, nặng với quán hàng chục nghìn review.",
+        bad: "Mỗi lượt xem đọc lại toàn bộ review của quán, nặng với quán hàng chục nghìn review và lặp lại trên mọi lượt xem.",
         good: "Lúc xem chỉ đọc một số. Nhưng trễ tới một chu kỳ cron, user vừa review không thấy rating đổi.",
         great: "`UPDATE … SET sum = sum + ?, n = n + 1` chạy cùng transaction với insert nên rating đúng ngay, đọc chỉ là `sum/count`. Cộng dồn atomic nên hai review đồng thời không mất cập nhật.",
       },

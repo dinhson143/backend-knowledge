@@ -209,9 +209,9 @@ BK.problem({
       good: "Tuyến thô nén trong object storage, đọc toàn bộ mỗi lần vẽ.",
       great: "Tuyến thô trong object storage; DB giữ polyline đã rút gọn và mã hoá, feed chỉ trả polyline.",
       why: {
-        bad: "Bảng điểm phình hàng trăm tỷ dòng, feed 20 hoạt động là kéo 72.000 điểm qua mạng.",
+        bad: "20 triệu hoạt động × 3.600 điểm là 72 tỷ dòng mới mỗi ngày, index và vacuum không theo kịp. Feed 20 hoạt động còn kéo 72.000 điểm qua mạng chỉ để vẽ bản đồ nhỏ.",
         good: "Lưu rẻ và bền, nhưng feed phải đọc hàng chục object và gửi dữ liệu thừa cho bản đồ vài trăm pixel.",
-        great: "Douglas-Peucker bỏ điểm nằm trong ngưỡng sai số so với đường rút gọn, như `ST_Simplify` (https://postgis.net/docs/ST_Simplify.html). Encoded polyline lưu độ lệch so với điểm trước ở độ chính xác 1e5 thành một chuỗi ASCII (https://developers.google.com/maps/documentation/utilities/polylinealgorithm).",
+        great: "Feed chỉ đọc một chuỗi vài trăm điểm nằm sẵn trong dòng Activity, không mở object nào. Douglas-Peucker bỏ điểm nằm trong ngưỡng sai số so với đường rút gọn, như `ST_Simplify` (https://postgis.net/docs/ST_Simplify.html). Encoded polyline lưu độ lệch so với điểm trước ở độ chính xác 1e5 thành một chuỗi ASCII (https://developers.google.com/maps/documentation/utilities/polylinealgorithm).",
       },
     },
     {
@@ -221,8 +221,8 @@ BK.problem({
       great: "Ghép segment bất đồng bộ qua spatial index; Redis sorted set mỗi segment với `ZADD LT`, DB giữ effort để dựng lại.",
       why: {
         bad: "Segment nổi tiếng có hàng triệu effort, mỗi lượt xem quét và gom lại từ đầu.",
-        good: "Đọc top N nhanh nhờ index. Nhưng muốn biết hạng của chính mình vẫn phải đếm số dòng nhanh hơn, tốn với segment lớn.",
-        great: "`ZADD` O(log N), `LT` chỉ ghi khi thời gian mới nhỏ hơn (https://redis.io/docs/latest/commands/zadd/). `ZRANK` trả hạng theo điểm tăng dần trong O(log N) (https://redis.io/docs/latest/commands/zrank/). Bảng bạn bè lấy điểm của cả danh sách follow bằng một lệnh `ZMSCORE` (từ 6.2) rồi sắp xếp (https://redis.io/docs/latest/commands/zmscore/).",
+        good: "Đọc top N nhanh nhờ index. Nhưng muốn biết hạng của chính mình phải đếm mọi người có thời gian nhanh hơn, với segment hàng triệu người là quét hàng triệu mục index mỗi lượt xem.",
+        great: "Ghi effort và hỏi hạng đều O(log N) trong RAM, nên lượt xem bảng xếp hạng không quét DB dù segment có hàng triệu người. `ZADD` với `LT` chỉ ghi khi thời gian mới nhỏ hơn (https://redis.io/docs/latest/commands/zadd/), còn `ZRANK` trả hạng theo điểm tăng dần, tính từ 0 (https://redis.io/docs/latest/commands/zrank/). Bảng bạn bè lấy điểm của cả danh sách follow bằng một lệnh `ZMSCORE` (từ 6.2) rồi sắp xếp (https://redis.io/docs/latest/commands/zmscore/).",
       },
     },
   ],
@@ -248,7 +248,7 @@ BK.problem({
       points: [
         {
           t: "Không stream từng điểm; tải lên một lần khi kết thúc.",
-          why: "Peak 10 triệu điểm/s rút còn vài nghìn lần tải lên mỗi giây. Xem Scaling Writes.",
+          why: "Peak 10 triệu điểm/s rút còn ~2.300 lần tải lên mỗi giây vào sáng cuối tuần. Xem Scaling Writes.",
         },
         {
           t: "Chia sẻ trực tiếp gửi chunk 30 giây, chỉ khi người chạy bật.",
