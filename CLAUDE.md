@@ -27,7 +27,7 @@ index.html          one <script>: content/manifest.js
 content/manifest.js BK registry (BK.topic/problem/sim/track/section, throws on duplicate id) + FILES load list
 content/glossary.js, glossary-2.js  GLOSSARY — abbreviations (split at 40 KB), auto-wrapped in tooltips by app.js
 content/tracks.js   BK.track / BK.section
-content/topics/<track>/<id>.js   one topic per file: text + "vì sao" + diagrams
+content/topics/<track>/<id>.js   one topic per file: text + "vì sao" + diagrams (track `ai` = Claude & Agent, D3210)
 content/problems/<id>.js         one problem per file, incl. its inline `hld` sim
 content/sims/<id>.js             simulation scenarios (shared by topics/problems)
 content/svg/<name>.svg           static diagrams, referenced by `diagrams: [{ src, caption, source? }]`
