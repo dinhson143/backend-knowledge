@@ -26,7 +26,7 @@ BK.sim({
       note: "App ghi row từ DB vào cache kèm **TTL** để lần sau khỏi chạm DB.",
       msgs: [["db", "app", "row 42", "ok"], ["app", "cache", "SET user:42 EX 300", "ok"]],
       set: { cache: "user:42 ✓ TTL 300s" },
-      detail: "`SET user:42 <json> EX 300` để Redis tự xoá key sau 5 phút. TTL là lưới an toàn: code quên xoá cache thì dữ liệu cũ cũng chỉ sống tối đa 5 phút.",
+      detail: "`SET user:42 <json> EX 300` để Redis tự xoá key sau 5 phút (https://redis.io/docs/latest/commands/set/). TTL là lưới an toàn: code quên xoá cache thì dữ liệu cũ cũng chỉ sống tối đa 5 phút.",
     },
     {
       note: "Trả về client: request đầu mất ~25ms vì tốn một round-trip DB.",
@@ -42,7 +42,7 @@ BK.sim({
         ["app", "client", "200 · 2ms", "ok"],
       ],
       good: ["cache"],
-      detail: "Hit tổng ~2ms, nhanh hơn ~12 lần, và không chạm PostgreSQL. Profile đọc 1,000 lần trong 5 phút thì DB chỉ chịu 1 query.",
+      detail: "Hit tổng ~2ms, nhanh hơn ~12 lần, và không chạm PostgreSQL. Profile được đọc 1000 lần trong 5 phút thì DB chỉ chịu 1 query.",
     },
     {
       note: "User đổi tên: app **UPDATE DB rồi DEL key**, lần đọc tới miss và nạp bản mới.",

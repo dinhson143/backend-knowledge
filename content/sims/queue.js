@@ -24,7 +24,7 @@ BK.sim({
           note: "Consumer xử lý và gặp lỗi do dữ liệu hỏng.",
           msgs: [["queue", "consumer", "order#7"], ["consumer", "queue", "NACK", "err"]],
           bad: ["consumer"],
-          detail: "Consumer trả NACK (hoặc không xoá để hết visibility timeout). Message **không mất**: queue giữ lại và giao lại sau.",
+          detail: "Consumer trả NACK, hoặc với SQS là không xoá message để **visibility timeout** hết hạn (visibility timeout là khoảng thời gian message bị ẩn khỏi các consumer khác sau khi đã được nhận). Message **không mất**: queue giữ lại và giao lại sau.",
         },
         {
           note: "Consumer đặt visibility timeout theo **exponential backoff**: 1s → 2s → 4s.",
@@ -84,10 +84,10 @@ BK.sim({
           detail: "Scale lên 10 instance (50k msg/s) theo **queue depth** hoặc tuổi message cũ nhất, chính xác hơn CPU. 50k/s chỉ bằng tốc độ producer nên backlog ngừng tăng chứ chưa giảm; autoscale cũng mất vài chục giây tới vài phút và DB phía sau phải chịu tải gấp 10.",
         },
         {
-          note: "Nếu vẫn vượt ngưỡng: giới hạn queue và trả **429** để producer chậm lại.",
+          note: "Nếu vẫn vượt ngưỡng: gateway trước producer đặt trần cho depth và trả **429** để nguồn gửi chậm lại.",
           msgs: [["queue", "producer", "429 (gateway) slow down", "warn"]],
           set: { queue: "depth 20k ✓" },
-          lesson: "Queue hấp thụ burst; backpressure và autoscale giữ hệ thống không sụp.",
+          lesson: "Queue hấp thụ đợt tải đột biến, còn autoscale và backpressure giữ cho backlog không tăng mãi và hệ thống không sập.",
           detail: "Đó là **backpressure**: đẩy tín hiệu quá tải về nguồn; thực tế 429 do API/gateway trước producer trả dựa trên depth, vì SQS/Kafka không tự từ chối. Producer chậm xuống dưới 50k/s thì backlog 450k xả dần về khoảng 20k, đổi lại một phần user phải thử lại.",
         },
       ],

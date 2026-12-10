@@ -84,7 +84,7 @@ BK.sim({
           msgs: [["lb", "B", "{A,B} hay {B,C} → B", "err"], ["B", "lb", "500, 500", "err"]],
           set: { lb: "tỉ lệ lỗi ~2/3", B: "hút traffic · 500" },
           bad: ["B", "lb"],
-          detail: "Ba backend tạo ba cặp {A,B}, {B,C}, {A,C}; B nằm trong hai cặp và luôn thắng, nên khoảng 2/3 request vào B. Google gọi đây là sinkholing: backend lỗi trả lời nhanh nên trông như còn dư sức (https://sre.google/sre-book/load-balancing-datacenter/).",
+          detail: "Nếu mỗi lần bốc 2 host khác nhau thì ba backend tạo ba cặp {A,B}, {B,C}, {A,C}; B nằm trong hai cặp và luôn thắng, nên khoảng 2/3 request vào B. Google gọi đây là sinkholing: backend lỗi trả lời nhanh nên trông như còn dư sức (https://sre.google/sre-book/load-balancing-datacenter/).",
         },
         {
           note: "Bật **outlier detection**: B lỗi 5xx 5 lần liên tiếp nên bị loại khỏi vòng chọn 30s.",

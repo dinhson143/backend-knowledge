@@ -82,14 +82,14 @@ BK.sim({
           detail: "Đang pause, A không gửi keepalive nên lease của nó sẽ hết hạn.",
         },
         {
-          note: "etcd leader **chết**.",
+          note: "etcd leader **chết** ngay sau khi A nhận token 1201.",
           cut: [["leader", "f"]],
           set: { leader: "chết" },
           bad: ["leader"],
           detail: "Khác Redis primary: revision 1201 đã nằm trên đa số node trước khi A nhận OK, nên leader chết không làm mất nó.",
         },
         {
-          note: "Followers bầu **leader mới**; Raft chỉ bầu node có đủ mọi entry đã commit.",
+          note: "Các follower bầu **leader mới**; Raft chỉ bầu node có đủ mọi entry đã commit.",
           set: { f: "leader mới · rev 1205" },
           good: ["f"],
           detail: "Raft từ chối bầu node có log cũ hơn đa số, nên leader mới chắc chắn có revision 1201 và các lệnh ghi sau đó (tới 1205). Revision tăng đơn điệu trong suốt vòng đời cluster (https://etcd.io/docs/v3.5/learning/data_model/).",

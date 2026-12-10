@@ -33,7 +33,7 @@ BK.sim({
           msgs: [["A", "heap", "SELECT"], ["heap", "A", "100 (v1)", "ok"]],
           set: { A: "vẫn thấy 100" },
           good: ["A"],
-          detail: "Với snapshot của A, transaction 101 chưa commit nên v2 vô hình và `xmax=101` trên v1 chưa có hiệu lực. Mỗi câu lệnh thấy dữ liệu như ở thời điểm snapshot, bất kể dữ liệu hiện tại ra sao (https://www.postgresql.org/docs/current/mvcc-intro.html).",
+          detail: "Lúc A lấy snapshot, transaction 101 chưa commit, nên với A thì v2 vô hình và `xmax=101` trên v1 chưa có hiệu lực. Mỗi câu lệnh thấy dữ liệu như ở thời điểm snapshot, bất kể dữ liệu hiện tại ra sao (https://www.postgresql.org/docs/current/mvcc-intro.html).",
         },
         {
           note: "VACUUM chạy nhưng **giữ lại v1**, vì A có thể còn cần nó.",
@@ -52,7 +52,7 @@ BK.sim({
           msgs: [["vac", "heap", "dọn v1"], ["heap", "vac", "xoá 1 bản", "ok"]],
           set: { vac: "đã dọn 1", heap: "v2: 50 · 1 chỗ trống" },
           good: ["vac", "heap"],
-          detail: "VACUUM thường xoá dead tuple trong bảng và index rồi đánh dấu chỗ đó cho dòng mới, không trả đĩa cho hệ điều hành; nó chạy song song với SELECT, INSERT, UPDATE, DELETE (https://www.postgresql.org/docs/current/routine-vacuuming.html).",
+          detail: "VACUUM thường xoá dead tuple trong bảng và index rồi đánh dấu chỗ đó cho dòng mới, không trả đĩa cho hệ điều hành; nó chạy cùng lúc với SELECT, INSERT, UPDATE, DELETE mà không chặn chúng (https://www.postgresql.org/docs/current/routine-vacuuming.html).",
           lesson: "MVCC cho đọc và ghi cùng chạy bằng cách giữ phiên bản cũ; phiên bản đó chỉ được dọn khi không snapshot nào còn cần.",
         },
       ],
@@ -65,7 +65,7 @@ BK.sim({
           msgs: [["A", "heap", "BEGIN RR · SELECT"], ["heap", "A", "100 (v1)", "ok"]],
           set: { A: "idle in transaction" },
           bad: ["A"],
-          detail: "Idle in transaction là session đang mở transaction nhưng không chạy câu lệnh nào, chờ client gửi tiếp. Lỗi hay gặp: code quên `COMMIT` hoặc giữ connection trong lúc gọi dịch vụ ngoài.",
+          detail: "Idle in transaction là session đang mở transaction nhưng không chạy câu lệnh nào, chờ client gửi tiếp. Lỗi hay gặp: code quên `COMMIT`, hoặc mở transaction rồi gọi một API bên ngoài chậm trong lúc vẫn giữ connection.",
         },
         {
           note: "B cập nhật dòng **5 lần**; mỗi lần để lại một phiên bản cũ.",

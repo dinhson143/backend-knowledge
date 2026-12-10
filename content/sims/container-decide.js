@@ -9,7 +9,7 @@ BK.sim({
       id: "k8s",
       q: "Team đã vận hành Kubernetes thành thạo?",
       eks: 2,
-      why: "Team đã quen Kubernetes nên chi phí học EKS gần như bằng 0.",
+      why: "Team đã quen Kubernetes nên chi phí học EKS thấp.",
     },
     {
       id: "multi",

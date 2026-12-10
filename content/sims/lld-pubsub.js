@@ -32,7 +32,7 @@ BK.sim({
           note: "billing poll tối đa 2: nhận o2, o3; offset lên **3 ngay lúc poll**.",
           msgs: [["billing", "log", "poll max 2"], ["log", "billing", "o2 o3", "ok"]],
           set: { billing: "offset 3 · xử lý o2" },
-          detail: "billing đọc độc lập với email: mỗi group chỉ là một khoá trong `offsets`. Nhưng vị trí đã được lưu trước khi xử lý, tức là thứ tự đọc, lưu vị trí, rồi mới xử lý.",
+          detail: "billing đọc độc lập với email: mỗi group chỉ là một key trong dict `offsets`. Nhưng vị trí đã được lưu trước khi xử lý, tức là thứ tự đọc, lưu vị trí, rồi mới xử lý.",
         },
         {
           note: "billing **chết** khi đang xử lý o2; chưa tính tiền o2 và o3.",
@@ -67,10 +67,10 @@ BK.sim({
           detail: "Giống bản trước. Khác biệt duy nhất: `poll` không tự tăng offset của group nữa, group phải gọi `commit(offset)` sau khi xử lý xong.",
         },
         {
-          note: "billing poll tối đa 2: nhận o2, o3; offset đã commit **vẫn là 1**.",
+          note: "billing poll tối đa 2: offset 0 đã bị cắt nên được kẹp lên 1, nhận o2, o3; offset đã lưu **dừng ở 1**, không tăng theo lô.",
           msgs: [["billing", "log", "poll max 2"], ["log", "billing", "o2 o3", "ok"]],
           set: { billing: "commit 1 · xử lý o2" },
-          detail: "Thứ tự giờ là đọc, xử lý, rồi mới lưu vị trí; Kafka gọi đây là at-least-once (https://kafka.apache.org/41/design/design/).",
+          detail: "Việc kẹp offset lên `base` chỉ sửa vị trí bắt đầu, không phải commit kết quả xử lý. Thứ tự giờ là đọc, xử lý, rồi mới lưu vị trí; Kafka gọi đây là at-least-once (https://kafka.apache.org/41/design/design/).",
         },
         {
           note: "billing tính tiền o2, ghi id **o2** vào bảng đã xử lý, rồi **chết** trước khi commit.",

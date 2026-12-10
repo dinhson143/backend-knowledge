@@ -23,7 +23,7 @@ BK.sim({
           cut: [["co", "C"]],
           set: { A: "k1=v2 · k2=v1 · k3=v1", B: "k1=v2 · k2=v1 · k3=v1", C: "chết · k1=v1 · k2=v1 · k3=v1", hs: "hint C: k1=v2" },
           bad: ["C"],
-          detail: "Hint là bản ghi kèm thông tin replica đích, chờ trả lại khi đích sống lại (https://www.allthingsdistributed.com/2007/10/amazons_dynamo.html). Cassandra lưu hint thành file trên đĩa của chính coordinator, trong thư mục `data/hints` (https://cassandra.apache.org/doc/latest/cassandra/managing/operating/hints.html). Đủ A và B trả lời nên lần ghi vẫn thành công với quorum.",
+          detail: "Hint là bản ghi kèm thông tin replica đích, chờ trả lại khi đích sống lại (https://www.allthingsdistributed.com/2007/10/amazons_dynamo.html). Cassandra lưu hint thành file trên đĩa của chính coordinator, trong thư mục `data/hints` (https://cassandra.apache.org/doc/latest/cassandra/managing/operating/hints.html). Client ghi với mức consistency `QUORUM` (2 trên 3 replica), nên A và B trả lời là đủ để lần ghi thành công.",
         },
         {
           note: "Giờ 4: client ghi `k2=v2` và xoá `k3`, nhưng đã quá cửa sổ 3 giờ nên **không có hint** cho C.",
@@ -82,7 +82,7 @@ BK.sim({
           note: "Ngày 2: `nodetool repair` chạy; A và C dựng **Merkle tree** cho key range chung và so **hash gốc**: lệch.",
           msgs: [{ par: [["A", "C", "hash gốc"], ["C", "A", "hash gốc", "warn"]] }],
           set: { A: "Merkle: gốc ≠ C", C: "Merkle: gốc ≠ A", co: "repair đang chạy" },
-          detail: "Lá của Merkle tree là hash giá trị từng key, nút cha là hash các con; gốc bằng nhau thì cả range khớp và dừng ngay (https://www.allthingsdistributed.com/2007/10/amazons_dynamo.html). Repair của Cassandra so dữ liệu của các token range chung bằng Merkle tree (https://cassandra.apache.org/doc/latest/cassandra/managing/operating/repair.html).",
+          detail: "Lá của Merkle tree là hash giá trị từng key, nút cha là hash các con; gốc bằng nhau thì cả range khớp và dừng ngay (https://www.allthingsdistributed.com/2007/10/amazons_dynamo.html). Repair của Cassandra so dữ liệu của các token range chung bằng Merkle tree (https://cassandra.apache.org/doc/latest/cassandra/managing/operating/repair.html). Hình vẽ cách so từng tầng giữa hai replica theo mô tả trong bài Dynamo.",
         },
         {
           note: "Đi xuống **chỉ nhánh lệch** cho tới lá: tìm ra đúng `k2` và `k3`.",

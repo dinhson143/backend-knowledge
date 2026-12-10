@@ -85,10 +85,10 @@ BK.sim({
           msgs: [["sns", "q", "order#43"], ["q", "A", "#43 lần 1", "err"], ["q", "B", "#43 lần 2", "err"], ["q", "A", "#43 lần 3", "err"]],
           set: { q: "#43 · receive=3", A: "crash", B: "crash" },
           bad: ["A", "B"],
-          detail: "Đây là **poison message**: lỗi nằm ở dữ liệu nên retry bao nhiêu cũng hỏng. Mỗi lần nhận không xoá và không gia hạn tính là một lần nhận thất bại (https://docs.aws.amazon.com/AWSSimpleQueueService/latest/APIReference/API_ReceiveMessage.html).",
+          detail: "Đây là **poison message**: lỗi nằm ở dữ liệu nên retry bao nhiêu cũng hỏng. Mỗi lần nhận đều tăng `ApproximateReceiveCount`, dù worker xử lý xong hay crash; message chỉ rời queue khi bị xoá (https://docs.aws.amazon.com/AWSSimpleQueueService/latest/APIReference/API_ReceiveMessage.html).",
         },
         {
-          note: "Redrive policy đặt `maxReceiveCount=3`; số lần nhận vượt 3 nên SQS **chuyển #43 sang DLQ**.",
+          note: "Redrive policy đặt `maxReceiveCount=3`; lần nhận kế tiếp làm `ReceiveCount` vượt 3 nên SQS **chuyển #43 sang DLQ** thay vì giao tiếp.",
           msgs: [["q", "dlq", "move #43", "warn"]],
           set: { q: "trống · #43 đã rời", dlq: "#43 · chờ điều tra", A: "rảnh", B: "rảnh" },
           good: ["q"],

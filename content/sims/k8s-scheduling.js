@@ -3,10 +3,10 @@ BK.sim({
   title: "Preemption: pod ưu tiên cao chen chỗ",
   topics: ["k8s-scheduling"],
   scenario: "Pod P của class `online-critical` (priority 100000) cần chạy nhưng hai node đã đầy; xem scheduler đuổi pod nào và bao lâu sau P mới chạy.",
-  context: "node-a chạy hai pod batch priority 0, node-b chạy một pod online priority 1000. Preemption chỉ chạy khi bước lọc (filtering) không còn node nào khả thi, và nó chỉ xét priority (https://kubernetes.io/docs/concepts/scheduling-eviction/pod-priority-preemption/). Theo dõi dòng trạng thái dưới node: pod nào đang chạy, đang tắt, và `nominatedNodeName` của P.",
+  context: "node-a chạy hai pod batch priority 0, node-b chạy một pod online priority 1000. Preemption (đuổi pod priority thấp hơn để lấy chỗ) chỉ chạy khi bước lọc (filtering) không còn node nào khả thi; khi chọn nạn nhân, nó xét priority chứ không xét QoS class (https://kubernetes.io/docs/concepts/scheduling-eviction/pod-priority-preemption/). Theo dõi dòng trạng thái dưới node: pod nào đang chạy, đang tắt, và `nominatedNodeName` của P.",
   h: 300,
   nodes: [
-    { id: "queue", x: 100, y: 50, label: "Hàng đợi Pending", w: 150 },
+    { id: "queue", x: 100, y: 50, label: "Scheduling queue", w: 150 },
     { id: "sched", x: 100, y: 245, label: "kube-scheduler", w: 150 },
     { id: "api", x: 390, y: 150, label: "API server", w: 140 },
     { id: "na", x: 690, y: 50, label: "node-a", w: 160, s: "2 batch · prio 0" },
@@ -17,16 +17,16 @@ BK.sim({
       name: "Nạn nhân có grace period ngắn",
       steps: [
         {
-          note: "P vào hàng đợi, đứng trước pod priority thấp hơn; bước lọc **không còn node nào** đủ CPU.",
+          note: "P vào scheduling queue, đứng trước các pod priority thấp hơn; bước lọc **không còn node nào** đủ CPU.",
           msgs: [["queue", "sched", "lấy P · prio 100000"]],
           set: { queue: "P: Pending", sched: "0 node khả thi" },
-          detail: "Hàng đợi xếp pod Pending theo priority nên P được xét trước. Bước lọc (filtering) giữ lại các node đủ tài nguyên theo `requests`; danh sách rỗng thì pod chưa xếp được (https://kubernetes.io/docs/concepts/scheduling-eviction/kube-scheduler/). Lúc này scheduler mới thử preemption.",
+          detail: "Scheduling queue xếp pod Pending theo priority nên P được xét trước. Bước lọc (filtering) giữ lại các node đủ tài nguyên theo `requests`; danh sách rỗng thì pod chưa xếp được (https://kubernetes.io/docs/concepts/scheduling-eviction/kube-scheduler/). Lúc này scheduler mới thử preemption.",
         },
         {
           note: "Scheduler thử từng node: bỏ pod priority thấp hơn P thì P **có vừa không**, và đuổi ai thì ít hại nhất.",
           set: { sched: "chọn node-a · 2 nạn nhân" },
           good: ["na"],
-          detail: "Cả hai node đều vừa nếu bỏ pod thấp hơn. Pod batch không có PodDisruptionBudget (PDB: số pod tối thiểu phải còn chạy) nên đuổi không vi phạm gì, còn pod online ở node-b có PDB. Scheduler ưu tiên nạn nhân không làm vỡ PDB, nên chọn node-a (https://kubernetes.io/docs/concepts/scheduling-eviction/pod-priority-preemption/).",
+          detail: "Cả hai node đều vừa nếu bỏ pod thấp hơn. Pod batch không có PodDisruptionBudget (PDB: số pod tối thiểu phải còn chạy) nên đuổi không vi phạm gì, còn pod online ở node-b có PDB. Tiêu chí đầu tiên khi chọn node là ít PDB bị vỡ nhất, nên scheduler chọn node-a (https://kubernetes.io/docs/concepts/scheduling-eviction/pod-priority-preemption/, https://github.com/kubernetes/kubernetes/blob/master/pkg/scheduler/framework/preemption/preemption.go).",
         },
         {
           note: "Scheduler ghi `nominatedNodeName=node-a` vào status của P và xoá hai pod batch.",
@@ -60,7 +60,7 @@ BK.sim({
     {
       name: "PDB không giữ được, pod khác chen",
       nodes: [
-        { id: "queue", x: 100, y: 50, label: "Hàng đợi Pending", w: 150 },
+        { id: "queue", x: 100, y: 50, label: "Scheduling queue", w: 150 },
         { id: "sched", x: 100, y: 245, label: "kube-scheduler", w: 150 },
         { id: "api", x: 390, y: 150, label: "API server", w: 140 },
         { id: "na", x: 690, y: 50, label: "node-a", w: 160, s: "2 batch · prio 0 · PDB" },
@@ -71,20 +71,20 @@ BK.sim({
           note: "P không vừa node nào; nạn nhân ở **cả hai node** đều có PDB sẽ bị vi phạm.",
           msgs: [["queue", "sched", "lấy P · prio 100000"]],
           set: { queue: "P: Pending", sched: "nạn nhân đều vỡ PDB" },
-          detail: "Scheduler tìm nạn nhân mà đuổi không làm vỡ PDB, nhưng ở đây không có. Tôn trọng PDB khi preemption chỉ là **cố gắng** (best effort): không tìm được thì preemption vẫn xảy ra (https://kubernetes.io/docs/concepts/scheduling-eviction/pod-priority-preemption/).",
+          detail: "Scheduler tìm nạn nhân mà đuổi không làm vỡ PDB, nhưng ở đây không có. Ở đây PDB của batch chỉ cho đuổi một pod, nên node-a vỡ PDB ở một pod, node-b cũng một. Tôn trọng PDB khi preemption chỉ là **cố gắng** (best effort): không tìm được thì preemption vẫn xảy ra (https://kubernetes.io/docs/concepts/scheduling-eviction/pod-priority-preemption/).",
         },
         {
           note: "Scheduler chọn node-a vì nạn nhân có **priority thấp nhất**, rồi đuổi dù vỡ PDB.",
           msgs: [["sched", "api", "P.nominatedNodeName=node-a"], ["api", "na", "SIGTERM 2 batch · 30s", "warn"]],
           set: { queue: "P: nominated node-a", na: "2 batch: SIGTERM · 30s" },
           bad: ["na"],
-          detail: "Khi nhiều node đều preempt được, scheduler chọn node có nạn nhân priority thấp nhất. Pod batch dùng grace period mặc định 30 giây (https://kubernetes.io/docs/concepts/workloads/pods/pod-termination/), nên P phải chờ lâu hơn hẳn biến thể trước.",
+          detail: "Hai node hoà ở tiêu chí số PDB bị vỡ, nên scheduler xét tiêu chí kế tiếp: node mà nạn nhân có priority cao nhất vẫn thấp nhất, ở đây là 0 so với 1000 (https://github.com/kubernetes/kubernetes/blob/master/pkg/scheduler/framework/preemption/preemption.go). Pod batch dùng grace period mặc định 30 giây (https://kubernetes.io/docs/concepts/workloads/pods/pod-termination/), nên P phải chờ lâu hơn hẳn biến thể trước.",
         },
         {
-          note: "Giữa grace period, pod Q của `system-cluster-critical` (priority 2000000000) được tạo và cũng cần chỗ ở node-a.",
+          note: "Giữa grace period, pod Q (một addon hệ thống) của `system-cluster-critical` (priority 2000000000) được tạo và cũng cần chỗ ở node-a.",
           msgs: [["api", "queue", "Q mới · prio 2 tỷ", "warn"]],
           set: { queue: "Q > P · cả hai Pending" },
-          detail: "Q đứng trước P trong hàng đợi vì priority cao hơn. `system-cluster-critical` là class có sẵn với giá trị 2000000000 (https://kubernetes.io/docs/concepts/scheduling-eviction/pod-priority-preemption/).",
+          detail: "Q đứng trước P trong scheduling queue vì priority cao hơn. `system-cluster-critical` là class có sẵn với giá trị 2000000000 (https://kubernetes.io/docs/concepts/scheduling-eviction/pod-priority-preemption/).",
         },
         {
           note: "Batch thoát xong, scheduler **trao node-a cho Q** và xoá `nominatedNodeName` của P.",

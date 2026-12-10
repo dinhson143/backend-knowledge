@@ -328,7 +328,7 @@ BK.problem({
         },
         {
           t: "Metadata cluster chạy trên KRaft thay cho ZooKeeper.",
-          why: "Từ Kafka 4.0 cluster luôn chạy không có ZooKeeper (https://kafka.apache.org/blog/2024/11/06/apache-kafka-3.9.0-release-announcement/). Metadata nằm ngay trong các controller của Kafka nên bớt một hệ thống phải vận hành song song.",
+          why: "Từ Kafka 4.0 cluster luôn chạy không có ZooKeeper (https://kafka.apache.org/blog/2025/03/18/apache-kafka-4.0.0-release-announcement/). Metadata nằm ngay trong các controller của Kafka nên bớt một hệ thống phải vận hành song song.",
         },
         {
           t: "Job queue cần ack từng message dùng share group thay vì tạo topic riêng.",

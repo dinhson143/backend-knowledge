@@ -33,7 +33,7 @@ BK.sim({
         {
           note: "Consumer đẩy event vào **thread pool**: `Paid` sang Thread A, `Shipped` sang Thread B.",
           msgs: [{ par: [["cons", "ta", "Paid v1"], ["cons", "tb", "Shipped v2"]] }],
-          set: { ta: "Paid v1 · chậm", tb: "Shipped v2 · nhanh", cons: "chia vòng tròn" },
+          set: { ta: "Paid v1 · chậm", tb: "Shipped v2 · nhanh", cons: "chia theo thread rảnh" },
           bad: ["cons"],
           detail: "Pool chia việc theo thread rảnh, không theo key. Thread A gặp truy vấn chậm hoặc GC pause, Thread B chạy ngay. Hai event cùng đơn giờ chạy song song.",
         },
@@ -78,11 +78,11 @@ BK.sim({
           detail: "Producer gắn version tăng dần cho từng đơn hàng. Version là thứ bên nhận dùng để nhận ra bản cũ khi event bị giao lại.",
         },
         {
-          note: "Consumer nhận hai event **đúng thứ tự** và đưa cả hai vào hàng đợi của Thread A.",
+          note: "Consumer nhận hai event **đúng thứ tự** và đưa cả hai vào queue nội bộ của Thread A.",
           msgs: [["p1", "cons", "Paid v1, Shipped v2", "ok"], ["cons", "ta", "Paid v1 → Shipped v2"]],
-          set: { cons: "hash(key) → thread", ta: "hàng đợi: v1, v2" },
+          set: { cons: "hash(key) → thread", ta: "queue: v1, v2" },
           good: ["cons"],
-          detail: "Consumer chọn thread bằng hash của key, giống cách producer chọn partition. Cùng key luôn vào cùng hàng đợi nội bộ, khác key (như `order-77` ở Thread B) mới chạy song song.",
+          detail: "Consumer chọn thread bằng hash của key, giống cách producer chọn partition. Cùng key luôn vào cùng queue nội bộ, khác key (như `order-77` ở Thread B) mới chạy song song.",
         },
         {
           note: "Thread A ghi `Paid v1` xong mới ghi `Shipped v2`; bảng dừng ở **SHIPPED v2**.",
@@ -106,11 +106,11 @@ BK.sim({
           detail: "Event cũ tới sau event mới là chuyện bình thường khi có redelivery, replay hay DLQ. Thứ tự ở broker không chặn được việc này.",
         },
         {
-          note: "`UPDATE … WHERE version < 1` khớp **0 dòng**, Thread A bỏ qua và ack; `Shipped v2` cũng vậy.",
+          note: "`UPDATE … WHERE version < 1` khớp **0 dòng**, Thread A bỏ qua event; `Shipped v2` cũng vậy, rồi consumer commit offset.",
           msgs: [["ta", "db", "PAID, version<1", "warn"], ["db", "ta", "0 dòng", "ok"]],
-          set: { db: "SHIPPED · v2 (giữ)", ta: "ack v1, v2" },
+          set: { db: "SHIPPED · v2 (giữ)", ta: "bỏ qua v1, v2" },
           good: ["db"],
-          detail: "Bảng đang ở version 2 nên `version < 1` và `version < 2` đều sai, hai lệnh không đổi gì. 0 dòng nghĩa là đã có bản mới hơn, nên ack để event không bị giao lại mãi.",
+          detail: "Bảng đang ở version 2 nên `version < 1` và `version < 2` đều sai, hai lệnh không đổi gì. 0 dòng nghĩa là đã có bản mới hơn, nên coi event là đã xử lý và commit offset để nó không bị giao lại mãi.",
           lesson: "Giữ thứ tự theo key ở mọi khúc, kể cả thread trong consumer, và để bên ghi bỏ bản cũ bằng version vì redelivery luôn có thể đưa event cũ tới muộn.",
         },
       ],

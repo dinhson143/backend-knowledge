@@ -47,7 +47,7 @@ BK.sim({
           msgs: [["cur", "stack", "76 > 72: pop 5"], ["stack", "ans", "ans[5] = 6 − 5", "ok"], ["cur", "stack", "76 > 75: pop 2"], ["stack", "ans", "ans[2] = 6 − 2", "ok"], ["cur", "stack", "push 6"]],
           set: { arr: "73 74 75 71 69 72 [76] 73", cur: "i=6 · t=76 · pop 2", stack: "6(76)", ans: "1 1 4 2 1 1 0 0" },
           good: ["ans"],
-          detail: "Ngày 2 phải chờ 4 ngày: nó nằm trong stack từ i=2 tới i=6, qua cả lúc ngày 3 và ngày 4 vào rồi ra. Đây đúng là chỗ cách hai vòng lặp phải dò lại từng ngày.",
+          detail: "Ngày 2 phải chờ 4 ngày: nó nằm trong stack từ i=2 tới i=6, qua cả lúc ngày 3 và ngày 4 vào rồi ra. Cách vét cạn bằng hai vòng lặp lồng nhau sẽ phải dò lại từng ngày ở đoạn này.",
         },
         {
           note: "Ngày 7 (73) lạnh hơn 76 nên chỉ push; hết mảng, ngày 6 và 7 giữ `ans = 0`.",
@@ -86,7 +86,7 @@ BK.sim({
           msgs: [["cur", "stack", "6 ≥ 2: pop 3"], ["stack", "best", "6 × 1 = 6", "ok"]],
           set: { arr: "2 1 5 6 [2] 3 | 0", cur: "i=4 · h=2", stack: "1(1) 2(5)", best: "best = 6" },
           good: ["best"],
-          detail: "Hình cao 6 không thể kéo sang phải vì cột 4 chỉ cao 2, cũng không kéo sang trái vì cột 2 chỉ cao 5. Template dùng `>=` nên cột cao bằng cột mới cũng bị pop; diện tích của nó vẫn được tính đủ khi cột cuối cùng cùng chiều cao bị pop.",
+          detail: "Hình cao 6 không thể kéo sang phải vì cột 4 chỉ cao 2, cũng không kéo sang trái vì cột 2 chỉ cao 5. Template dùng `>=` nên cột cao bằng cột mới cũng bị pop. Diện tích tính cho cột đó lúc này có thể thiếu, nhưng cột cùng chiều cao nằm sau cùng sẽ được tính đủ khi tới lượt nó bị pop.",
         },
         {
           note: "Vẫn ở cột 4: pop tiếp cột 2, cao 5, rộng 4 − 1 − 1 = 2, diện tích **10**, rồi push 4.",
@@ -103,7 +103,7 @@ BK.sim({
         },
         {
           note: "Cột canh cao 0 pop hết ba cột còn lại: diện tích 3, 8 và 6, không cái nào vượt 10.",
-          msgs: [["cur", "stack", "3 ≥ 0: pop 5"], ["stack", "best", "3 × 1 = 3", "ok"], ["cur", "stack", "2 ≥ 0: pop 4"], ["stack", "best", "2 × 4 = 8", "ok"], ["cur", "stack", "1 ≥ 0: pop 1"], ["stack", "best", "1 × 6 = 6", "ok"]],
+          msgs: [["cur", "stack", "3 ≥ 0: pop 5"], ["stack", "best", "3 × 1 = 3", "ok"], ["cur", "stack", "2 ≥ 0: pop 4"], ["stack", "best", "2 × 4 = 8", "ok"], ["cur", "stack", "1 ≥ 0: pop 1"], ["stack", "best", "1 × 6 = 6", "ok"], ["cur", "stack", "push 6"]],
           set: { arr: "2 1 5 6 2 3 | [0]", cur: "i=6 · cột canh 0", stack: "6(0)", best: "best = 10" },
           good: ["best"],
           detail: "Cột cao 0 thấp hơn mọi cột nên làm biên phải cho tất cả, khỏi phải viết thêm vòng dọn stack sau cùng. Với 7 cột kể cả cột canh, có 7 lần push và 6 lần pop, tức 13 thao tác, không quá 2 × 7 = 14.",

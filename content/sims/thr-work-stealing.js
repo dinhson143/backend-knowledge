@@ -36,13 +36,13 @@ BK.sim({
         {
           note: "G0 chặn khi nhận trên channel; P0 chạy **G8 trong runnext** trước mọi G trong queue.",
           set: { p0: "chạy G8 · runq G5–G7" },
-          detail: "`runqget` luôn xem `runnext` trước, rồi mới lấy từ đầu queue. P1 không lấy trộm G8 vì `runnext` của P khác chỉ bị đụng tới ở vòng thử cuối cùng, như cách cuối cùng (https://go.dev/src/runtime/proc.go).",
+          detail: "`runqget` luôn xem `runnext` trước, rồi mới lấy từ đầu queue. P1 không lấy trộm G8 vì `runnext` của P khác chỉ bị lấy trộm ở vòng thử cuối cùng và chỉ khi run queue của P đó đã rỗng; ở đây P0 vẫn còn G5–G7 (https://go.dev/src/runtime/proc.go).",
         },
         {
           note: "G8 gửi vào channel, đánh thức G0: G0 vào **runnext** của P0, chạy ngay sau G8.",
           set: { p0: "chạy G8 · runnext G0" },
           good: ["p0"],
-          detail: "`goready` gọi `runqput` với `next=true`. G0 dùng tiếp phần time slice còn lại của G8, nên cặp goroutine gửi rồi chờ nhau chạy liền như một khối, không phải xếp cuối queue (https://go.dev/src/runtime/runtime2.go).",
+          detail: "`goready` gọi `ready`, và `ready` gọi `runqput` với `next=true`. G0 dùng tiếp phần time slice còn lại của G8, nên cặp goroutine gửi rồi chờ nhau chạy liền như một khối, không phải xếp cuối queue (https://go.dev/src/runtime/runtime2.go).",
         },
         {
           note: "Hai P cùng có việc; P nào hết việc lại lặp: queue riêng, global queue, lấy trộm, rồi ngủ.",

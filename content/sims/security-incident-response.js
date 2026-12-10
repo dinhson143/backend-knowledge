@@ -74,7 +74,7 @@ BK.sim({
           msgs: [["resp", "api", "tắt key + deny TokenIssueTime"], ["api", "resp", "policy đã gắn", "ok"]],
           set: { resp: "đã chặn key và phiên", api: "deny phiên cũ" },
           good: ["resp"],
-          detail: "Policy deny `*` với điều kiện `aws:TokenIssueTime` trước mốc phát hiện chặn mọi phiên tạm cấp trước đó, còn key mới cấp sau vẫn chạy (https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_revoke-sessions.html). Điều kiện này không áp cho key dài hạn, nên vẫn phải tắt key. Deny theo `aws:userid` của user cũng chặn cả phiên, nhưng chặn luôn app hợp lệ dùng user đó.",
+          detail: "Policy deny `*` với điều kiện `aws:TokenIssueTime` trước mốc phát hiện chặn mọi phiên tạm cấp trước đó, còn phiên cấp sau vẫn chạy; AWS dùng đúng điều kiện này khi revoke phiên của role, với IAM user thì tự gắn policy đó lên user (https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_revoke-sessions.html). Điều kiện này không áp cho key dài hạn, nên vẫn phải tắt key. Deny theo `aws:userid` của user cũng chặn cả phiên, nhưng chặn luôn app hợp lệ dùng user đó.",
         },
         {
           note: "Kẻ tấn công dùng phiên tạm đọc S3, lần này nhận **AccessDenied**.",

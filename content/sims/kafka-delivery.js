@@ -30,7 +30,7 @@ BK.sim({
           note: "Crash khi đang xử lý.",
           set: { consumer: "💥 crash" },
           bad: ["consumer"],
-          detail: "Charge $5 chưa tới Database, nhưng với Kafka message 100 đã xong. Sau `session.timeout.ms` (mặc định 45s ở Kafka 3.x), coordinator rebalance và giao partition cho consumer khác.",
+          detail: "Charge $5 chưa tới Database, nhưng với Kafka message 100 đã xong. Sau `session.timeout.ms` (mặc định 45 giây; với `group.protocol=consumer` thì broker dùng `group.consumer.session.timeout.ms`), coordinator rebalance và giao partition cho consumer khác (https://kafka.apache.org/41/configuration/consumer-configs/).",
         },
         {
           note: "Consumer mới đọc từ 101, message 100 **mất**.",
@@ -54,7 +54,7 @@ BK.sim({
           note: "Xử lý xong: ghi DB.",
           msgs: [["consumer", "db", "INSERT charge $5"]],
           set: { db: "charge $5 (1 lần)" },
-          detail: "Charge $5 đã tồn tại nhưng `__consumer_offsets` vẫn ghi `committed = 100`. Ghi vào hai hệ thống (DB và Kafka) luôn để lại một khe hở không transaction nào bao được.",
+          detail: "Charge $5 đã tồn tại nhưng `__consumer_offsets` vẫn ghi `committed = 100`. Ghi vào hai hệ thống (DB và Kafka) để lại một khe hở giữa hai lần ghi, trừ khi lưu offset ngay trong DB cùng transaction với dữ liệu.",
         },
         {
           note: "Crash **trước khi commit** offset.",
@@ -81,10 +81,10 @@ BK.sim({
           detail: "Vẫn xử lý trước, commit sau, nhưng bước ghi DB phải **idempotent**: chạy 1 lần hay 10 lần đều cho cùng kết quả.",
         },
         {
-          note: "Ghi DB kèm **message id** làm khoá duy nhất.",
+          note: "Ghi DB kèm **message id** làm unique key.",
           msgs: [["consumer", "db", "INSERT … ON CONFLICT DO NOTHING"]],
           set: { db: "msg 100 ✓" },
-          detail: "`INSERT … ON CONFLICT DO NOTHING` với unique key là id nghiệp vụ hoặc `topic-partition-offset`. Unique constraint dedupe atomic, không cần lock hay check-then-insert dễ race.",
+          detail: "`INSERT … ON CONFLICT DO NOTHING` với unique key là id nghiệp vụ hoặc `topic-partition-offset`. Unique constraint chặn bản trùng một cách atomic, không cần lock và tránh được race của kiểu đọc kiểm tra rồi mới INSERT.",
         },
         {
           note: "Crash **trước khi commit** offset.",

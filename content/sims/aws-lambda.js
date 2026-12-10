@@ -73,7 +73,7 @@ BK.sim({
           msgs: [["poller", "sqs", "xoá m1, m2, m4, m5", "ok"]],
           set: { sqs: "m3 ẩn · chờ hiện lại", poller: "không backoff" },
           good: ["db"],
-          detail: "AWS chỉ nói partial batch response làm **chỉ message lỗi** hiện lại, và khuyên theo dõi metric `NumberOfMessagesDeleted` (tụt về 0 là dấu hiệu trả `batchItemFailures` sai), nên ta suy ra các message còn lại được Lambda xoá như khi cả batch thành công (https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-errorhandling.html). Function trả về một response (dù có báo lỗi trong `batchItemFailures`) thì Lambda không backoff, nên message lỗi không làm chậm cả queue. Ném lỗi hoặc timeout thì vẫn bị backoff (https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-errorhandling.html).",
+          detail: "AWS ghi rằng partial batch response chỉ làm **message lỗi** hiện lại, và khuyên theo dõi metric `NumberOfMessagesDeleted`: metric này tụt về 0 là dấu hiệu code trả `batchItemFailures` sai. Nghĩa là các message thành công được xoá khỏi queue như khi cả batch thành công. Khi function trả về một response, dù có báo lỗi trong `batchItemFailures`, Lambda không backoff, nên message lỗi không làm chậm cả queue; ném lỗi hoặc timeout thì vẫn bị backoff (https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-errorhandling.html).",
         },
         {
           note: "m3 hiện lại và được nhận lại, nhưng `qty=0` nên lần nào cũng lỗi.",

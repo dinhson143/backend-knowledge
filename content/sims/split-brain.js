@@ -31,7 +31,7 @@ BK.sim({
           note: "Hết timeout, Standby tự promote; Primary cũ không biết và vẫn nhận ghi.",
           set: { s: "PRIMARY (tự lên)", p: "vẫn là PRIMARY" },
           bad: ["p", "s"],
-          detail: "Không ai báo cho Primary cũ rằng nó đã mất vai trò. PostgreSQL gọi cơ chế tước quyền đó là **STONITH**, thiếu nó thì cả hai cùng nghĩ mình là primary (https://www.postgresql.org/docs/current/warm-standby-failover.html).",
+          detail: "Không ai báo cho Primary cũ rằng nó đã mất vai trò. Docs PostgreSQL gọi cơ chế tước quyền đó là **STONITH** (Shoot The Other Node In The Head: tắt hẳn node kia), thiếu nó thì cả hai cùng nghĩ mình là primary (https://www.postgresql.org/docs/current/warm-standby-failover.html).",
         },
         {
           note: "Hai khách mua cùng lúc, mỗi bên ghi vào primary của mình.",
@@ -85,7 +85,7 @@ BK.sim({
           msgs: [["ca", "n1", "mua 1"], ["n1", "n2", "append"], ["n2", "n1", "ack", "ok"], ["n1", "ca", "timeout, chưa commit", "err"]],
           set: { n1: "term 3: 2/5, không commit" },
           bad: ["n1"],
-          detail: "Leader ở phía thiểu số không gom được đa số nên entry nằm chờ, client không nhận OK. Đây là cái giá: phía thiểu số **ngừng nhận ghi** (chọn C hơn A).",
+          detail: "Leader ở phía thiểu số không gom được đa số nên entry nằm chờ, client không nhận OK. Đây là cái giá: phía thiểu số **ngừng nhận ghi**, tức chọn nhất quán (C) hơn sẵn sàng (A) theo CAP. etcd còn cho leader ở phía thiểu số tự step down (https://etcd.io/docs/v3.5/op-guide/failures/).",
         },
         {
           note: "Client DC2 ghi vào n3: n4, n5 xác nhận, 3 trên 5 nên commit.",

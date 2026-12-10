@@ -88,7 +88,7 @@ BK.sim({
           msgs: [["fn", "os", "open f(N+1)"], ["os", "fn", "EMFILE", "err"]],
           set: { fn: "lỗi: too many open files" },
           bad: ["fn", "dq"],
-          detail: "Linux trả `EMFILE` khi process đã chạm giới hạn file descriptor mở (https://man7.org/linux/man-pages/man2/open.2.html). Mọi code khác trong cùng process cũng không mở được file hay socket mới, dù N lời gọi `Close` đang nằm sẵn trong hàng đợi defer.",
+          detail: "Linux trả `EMFILE` khi process đã chạm giới hạn file descriptor mở (https://man7.org/linux/man-pages/man2/open.2.html). Mọi code khác trong cùng process cũng không mở được file hay socket mới, dù N lời gọi `Close` đang nằm sẵn trong danh sách defer của `processAll()`.",
         },
         {
           note: "Sửa: tách thân vòng lặp thành `processOne(path)`, `defer` nằm trong hàm đó.",

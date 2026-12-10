@@ -72,7 +72,7 @@ BK.sim({
           note: "**Service Auto Scaling** (target tracking) tăng desired 2 → 3; Fargate cấp compute mà không phải lo máy.",
           msgs: [["cw", "ecs", "alarm → desired 3"], ["ecs", "t3", "start task"]],
           set: { ecs: "service web · desired 3", t3: "v1 · RUNNING" },
-          detail: "Alarm thường cần vài datapoint liên tiếp (vài phút) mới kích. Fargate cấp task mới trong khoảng 30–60 giây kể cả pull image; image càng nhỏ càng nhanh.",
+          detail: "Alarm thường cần vài datapoint liên tiếp (vài phút) mới kích. Task Fargate mới cần thời gian cấp compute, pull image và qua health check, thường tính bằng chục giây trở lên; image càng nhỏ càng nhanh.",
         },
         {
           note: "Task mới vào target group, tải chia đều.",

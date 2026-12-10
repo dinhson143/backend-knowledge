@@ -23,7 +23,7 @@ BK.sim({
           note: "T1 đọc được giá trị chưa commit: **dirty read**.",
           msgs: [["T1", "db", "SELECT balance"], ["db", "T1", "0", "warn"]],
           set: { T1: "thấy 0" },
-          detail: "Ở Read Uncommitted, DB trả thẳng giá trị đang nằm trên row thay vì bản đã commit. T1 có thể dựa vào số 0 để từ chối giao dịch hoặc ghi sang bảng khác.",
+          detail: "Ở Read Uncommitted, DB trả thẳng giá trị đang nằm trên row thay vì bản đã commit. T1 có thể dựa vào số 0 để từ chối lệnh rút tiền hoặc ghi số đó sang bảng khác.",
         },
         {
           note: "T2 lỗi và **ROLLBACK**.",
@@ -34,7 +34,7 @@ BK.sim({
         {
           note: "T1 đã ra quyết định dựa trên số 0 **chưa từng tồn tại**.",
           bad: ["T1"],
-          lesson: "Dirty read chỉ xảy ra ở Read Uncommitted.",
+          lesson: "Dirty read chỉ xảy ra ở Read Uncommitted: transaction quyết định theo một giá trị chưa commit và có thể bị rollback.",
           detail: "Không cơ chế nào báo cho T1 rằng dữ liệu đã bị huỷ, nên lỗi **im lặng** và lan sang dữ liệu khác. PostgreSQL không hỗ trợ RU (chạy như Read Committed); dirty read chỉ gặp ở MySQL/SQL Server khi chủ động hạ level.",
         },
       ],

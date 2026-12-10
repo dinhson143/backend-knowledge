@@ -40,7 +40,7 @@ BK.sim({
           msgs: [{ par: [["w1", "api", "retry", "warn"], ["w2", "api", "retry", "warn"]] }, { par: [["api", "w1", "429", "err"], ["api", "w2", "429", "err"]] }],
           set: { w1: "lại 429 · dừng tiếp", w2: "backoff riêng · 429" },
           bad: ["w1", "w2"],
-          detail: "Mỗi worker có lịch backoff riêng, nên luôn có worker nào đó đang gửi. Key không có khoảng nghỉ trọn vẹn nào để quota hồi lại, và mỗi lần retry lại dời thời điểm được gửi ra xa hơn.",
+          detail: "Mỗi worker có lịch backoff riêng, nên luôn có worker nào đó đang gửi. Key không có khoảng nghỉ trọn vẹn nào để quota hồi lại, và mỗi lần nhận thêm 429 thì backoff của worker đó dài thêm, nên việc thật càng bị dời xa.",
         },
         {
           note: "Provider thấy key **gửi tiếp dù đang bị rate limit**, và có thể cấm integration.",

@@ -3,7 +3,7 @@ BK.sim({
   title: "Bản cũ khi hết hạn: must-revalidate vs stale-*",
   topics: ["net-http-caching"],
   scenario: "CDN giữ response `/prices` có `max-age=600`; bản lưu hết hạn đúng lúc origin sập, xem client nhận bản cũ hay nhận lỗi.",
-  context: "Response còn **tươi** (fresh) khi tuổi `Age` chưa vượt `max-age`; quá mốc đó nó thành **cũ** (stale) và cache mặc định không được trả nếu không hỏi lại origin (https://www.rfc-editor.org/rfc/rfc9111#section-4.2.4). Hai biến thể chỉ khác directive trong `Cache-Control`, nên khác hẳn nhau khi origin lỗi.",
+  context: "Response còn **tươi** (fresh) khi tuổi `Age` chưa vượt `max-age`; quá mốc đó nó thành **cũ** (stale). Cache không được trả bản cũ trừ khi mất kết nối tới origin hoặc directive cho phép (https://www.rfc-editor.org/rfc/rfc9111#section-4.2.4). Hai biến thể chỉ khác directive trong `Cache-Control`, nên khác hẳn nhau khi origin lỗi.",
   h: 230,
   variants: [
     {
@@ -39,7 +39,7 @@ BK.sim({
           msgs: [["C", "cdn", "GET /prices"], ["cdn", "o", "If-None-Match: v1", "warn"]],
           set: { cdn: "v1 cũ · chờ origin", C: "đang chờ" },
           bad: ["cdn"],
-          detail: "`must-revalidate` cấm dùng lại bản cũ cho tới khi origin xác nhận thành công (https://www.rfc-editor.org/rfc/rfc9111#section-5.2.2.2). Client phải chờ trọn thời gian CDN thử kết nối tới origin.",
+          detail: "`must-revalidate` cấm dùng lại bản cũ cho tới khi origin xác nhận thành công, kể cả khi mất kết nối (https://www.rfc-editor.org/rfc/rfc9111#section-5.2.2.2). Client phải chờ trọn thời gian CDN thử kết nối tới origin.",
         },
         {
           note: "CDN trả **504** dù đang giữ bản v1 chỉ cũ 50 giây.",
@@ -67,7 +67,7 @@ BK.sim({
         },
         {
           note: "t=610: bản v1 cũ 10 giây, trong cửa sổ 30 giây nên CDN **trả ngay** rồi revalidate ở nền.",
-          msgs: [["cdn", "C", "200 v1 · Age 610", "ok"], ["cdn", "o", "If-None-Match: v1"], ["o", "cdn", "200 · ETag v2", "ok"]],
+          msgs: [["C", "cdn", "GET /prices"], ["cdn", "C", "200 v1 · Age 610", "ok"], ["cdn", "o", "If-None-Match: v1"], ["o", "cdn", "200 · ETag v2", "ok"]],
           set: { cdn: "v2 · age 0 · tươi", C: "có v1, không chờ" },
           good: ["cdn"],
           detail: "Cache nên revalidate trong khi vẫn trả bản cũ, không bắt client chờ (https://www.rfc-editor.org/rfc/rfc5861#section-3). Origin có nội dung mới nên trả 200 với `ETag: \"v2\"`; nếu chưa đổi thì nó trả 304 không body. Client này nhận v1, request sau nhận v2.",
@@ -97,7 +97,7 @@ BK.sim({
           msgs: [["C", "cdn", "GET /prices"], ["cdn", "o", "If-None-Match: v2", "warn"], ["cdn", "C", "504", "err"]],
           set: { cdn: "v2 · age 1890 · hết hạn", C: "nhận 504" },
           bad: ["C"],
-          detail: "Ví dụ RFC 5861: với `max-age=600, stale-if-error=1200`, sau 1800 giây cache không được thay bản lưu cho lỗi nữa và phải trả lỗi cho client (https://www.rfc-editor.org/rfc/rfc5861#section-4.1). N đặt bằng thời gian lâu nhất bạn chấp nhận user thấy dữ liệu cũ.",
+          detail: "Ví dụ RFC 5861: với `max-age=600, stale-if-error=1200`, sau 1800 giây cache không được thay bản lưu cho lỗi nữa và phải trả lỗi cho client (https://www.rfc-editor.org/rfc/rfc5861#section-4.1). Giá trị `stale-if-error` nên bằng thời gian lâu nhất bạn chấp nhận user thấy dữ liệu cũ.",
           lesson: "`stale-while-revalidate` bỏ thời gian chờ revalidate, `stale-if-error` che lỗi origin bằng bản cũ; cả hai đều có hạn tính bằng giây sau `max-age`.",
         },
       ],

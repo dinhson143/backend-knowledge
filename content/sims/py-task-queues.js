@@ -20,7 +20,7 @@ BK.sim({
           note: "Web gửi task sau khi transaction của đơn 42 commit.",
           msgs: [["web", "broker", "send_receipt(42)"]],
           set: { web: "đơn 42 đã commit", broker: "ready: [42]" },
-          detail: "`delay_on_commit()` chỉ gửi message khi transaction commit, nên worker không đọc phải dòng chưa tồn tại (https://docs.celeryq.dev/en/stable/userguide/tasks.html). Message nằm trong queue, chờ worker lấy.",
+          detail: "`delay_on_commit()` (Celery 5.4+, dùng với Django) chỉ gửi message khi transaction commit, nên worker không đọc phải dòng chưa tồn tại (https://docs.celeryq.dev/en/stable/userguide/tasks.html). Message nằm trong queue, chờ worker lấy.",
         },
         {
           note: "Worker cũ nhận message và **ack ngay**, trước khi chạy task.",

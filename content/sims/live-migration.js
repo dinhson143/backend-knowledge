@@ -19,7 +19,7 @@ BK.sim({
           note: "Mở luồng **CDC trước**, ghi lại vị trí bắt đầu trong log của nguồn.",
           msgs: [["cdc", "src", "đọc log từ vị trí 1000"]],
           set: { cdc: "từ vị trí 1000" },
-          detail: "Mọi thay đổi sau vị trí 1000 đều nằm trong luồng, kể cả thay đổi xảy ra trong lúc copy. DMS chỉ bắt transaction bắt đầu sau điểm CDC đã chọn.",
+          detail: "Mọi thay đổi sau vị trí 1000 đều nằm trong luồng, kể cả thay đổi xảy ra trong lúc copy. DMS chỉ bắt transaction bắt đầu sau điểm CDC đã chọn, nên transaction mở trước điểm đó mà commit sau có thể bị bỏ sót; chọn điểm bắt đầu cẩn thận (https://docs.aws.amazon.com/dms/latest/userguide/CHAP_Task.CDC.html).",
         },
         {
           note: "**Backfill** copy 3 dòng có sẵn sang đích theo lô; app vẫn đọc ghi ở nguồn.",
@@ -53,17 +53,17 @@ BK.sim({
       name: "Copy xong mới mở CDC",
       steps: [
         {
-          note: "**Backfill** chạy trước, chưa có CDC; đích nhận 3 dòng.",
+          note: "**Backfill** chạy trước khi có CDC; #1, #2, #3 lần lượt được chép sang đích.",
           msgs: [["src", "dst", "copy #1, #2, #3"]],
           set: { dst: "orders: 3 dòng" },
           detail: "Trông giống hệt variant đúng, nhưng không có gì ghi lại thay đổi xảy ra từ lúc này.",
         },
         {
-          note: "Trong lúc copy, app sửa đơn #2 (đã copy qua) thành `PAID`.",
+          note: "Copy chưa xong thì app sửa đơn #2 (đã được chép qua) thành `PAID`.",
           msgs: [["app", "src", "UPDATE #2 = PAID"]],
-          set: { src: "#2 = PAID" },
+          set: { src: "#2 = PAID", dst: "#2 = PENDING (cũ)" },
           bad: ["dst"],
-          detail: "Dòng #2 ở đích vẫn là bản cũ `PENDING`. Thay đổi này không nằm ở đâu cả: đã qua lúc copy và trước điểm CDC.",
+          detail: "Dòng #2 ở đích vẫn là bản cũ `PENDING`. Không cơ chế nào mang thay đổi này sang đích: dòng #2 đã được chép rồi, còn CDC chưa mở.",
         },
         {
           note: "Copy xong mới mở CDC; luồng chỉ thấy thay đổi **từ giờ**, không thấy UPDATE #2.",

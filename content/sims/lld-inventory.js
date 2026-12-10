@@ -79,7 +79,7 @@ BK.sim({
           msgs: [["svc", "pen", "reserve 1", "ok"], ["svc", "o1", "Reservation HELD", "ok"]],
           set: { pen: "oh=1 · rs=1 · khả dụng 0", o1: "HELD", svc: "nhả lock · 1 cảnh báo" },
           good: ["o1"],
-          detail: "Khả dụng đi từ 1 (bằng ngưỡng) xuống 0 (dưới ngưỡng), nên `reserve` trả về **vừa vượt ngưỡng** và service ghi lại một cảnh báo. Cảnh báo chỉ bắn ở lần vượt này, đơn sau không báo lặp.",
+          detail: "Khả dụng đi từ 1 (bằng ngưỡng) xuống 0 (dưới ngưỡng), nên `reserve` trả về **vừa vượt ngưỡng** và service ghi lại một cảnh báo. Cảnh báo chỉ bắn ở lần vượt này, đơn sau không báo lặp; lần o2 giữ rồi nhả ở bước trước không tính, vì cả đơn o2 đã bị từ chối.",
         },
         {
           note: "Service báo Listener **sau khi nhả lock**.",

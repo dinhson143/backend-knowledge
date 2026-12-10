@@ -24,7 +24,7 @@ BK.sim({
           detail: "Cập nhật chỉ thành công khi `LockedBy` còn null và trạng thái là `Pending`, nên hai scheduler cùng thấy đơn này thì chỉ một bên chiếm được. Lần chạy đặt `CompleteBy` là hạn nó phải xong.",
         },
         {
-          note: "Agent run-1 gọi dịch vụ với khoá idempotency **ngẫu nhiên**, được trừ tiền, rồi **treo** trước khi ghi kết quả.",
+          note: "Agent run-1 gọi dịch vụ với **idempotency key** (mã giúp dịch vụ nhận ra lần gọi trùng) **ngẫu nhiên**, được trừ tiền, rồi **treo** trước khi ghi kết quả.",
           msgs: [["a1", "svc", "charge · key=rand-1"], ["svc", "a1", "OK · biên lai A", "ok"]],
           set: { svc: "đã trừ tiền 1 lần", a1: "treo (GC pause)" },
           bad: ["a1"],
@@ -43,11 +43,11 @@ BK.sim({
           detail: "Mỗi lần chạy có id riêng theo số lần thử, nên state store biết run-2 là chủ hiện tại. run-1 vẫn đang sống và không ai báo cho nó.",
         },
         {
-          note: "Agent run-2 gọi dịch vụ với khoá **mới**, dịch vụ coi là đơn mới và **trừ tiền lần hai**.",
+          note: "Agent run-2 gọi dịch vụ với key **mới**, dịch vụ coi là yêu cầu mới và **trừ tiền lần hai**.",
           msgs: [["a2", "svc", "charge · key=rand-2"], ["svc", "a2", "OK · biên lai B", "warn"], ["a2", "store", "SET Processed, biên lai B", "ok"]],
           set: { svc: "đã trừ tiền 2 lần", store: "Processed · biên lai B", a2: "xong" },
           bad: ["svc"],
-          detail: "Dịch vụ chỉ khử trùng được khi hai lần gọi mang cùng một khoá. Khoá sinh ngẫu nhiên mỗi lần chạy thì lần chạy lại trông như một yêu cầu hoàn toàn mới.",
+          detail: "Dịch vụ chỉ khử trùng được khi hai lần gọi mang cùng một idempotency key. Key sinh ngẫu nhiên mỗi lần chạy thì lần chạy lại trông như một yêu cầu hoàn toàn mới.",
         },
         {
           note: "run-1 tỉnh dậy, ghi kết quả **không kiểm `LockedBy`** và đè lên kết quả của run-2.",
@@ -55,12 +55,12 @@ BK.sim({
           set: { store: "Processed · biên lai A", a1: "tưởng mình là chủ" },
           bad: ["store", "a1"],
           detail: "Bản ghi giờ trỏ tới biên lai A, còn biên lai B mất dấu, trong khi khách bị trừ tiền hai lần. Chạy lại an toàn chỉ khi bước là idempotent và lần chạy cũ không ghi đè được lần mới.",
-          lesson: "Supervisor cho chạy lại nghĩa là một bước có thể chạy hai lần chồng nhau; thiếu khoá idempotency ổn định và lệnh ghi có điều kiện thì dữ liệu sai im lặng.",
+          lesson: "Supervisor cho chạy lại nghĩa là một bước có thể chạy hai lần chồng nhau; thiếu idempotency key ổn định và lệnh ghi có điều kiện thì dữ liệu sai im lặng.",
         },
       ],
     },
     {
-      name: "Ghi có điều kiện + khoá ổn định",
+      name: "Ghi có điều kiện + key ổn định",
       steps: [
         {
           note: "Scheduler **chiếm** order-42 bằng một cập nhật có điều kiện, đặt `LockedBy=run-1`, rồi giao việc cho agent.",
@@ -69,11 +69,11 @@ BK.sim({
           detail: "Giống nhánh trước: chỉ một scheduler chiếm được đơn. `LockedBy` là id của **riêng lần chạy này**, không phải id của máy.",
         },
         {
-          note: "Agent run-1 gọi dịch vụ với khoá idempotency **theo mã đơn**, được trừ tiền, rồi **treo**.",
+          note: "Agent run-1 gọi dịch vụ với idempotency key **theo mã đơn**, được trừ tiền, rồi **treo**.",
           msgs: [["a1", "svc", "charge · key=order-42"], ["svc", "a1", "OK · biên lai A", "ok"]],
           set: { svc: "order-42: biên lai A", a1: "treo (GC pause)" },
           bad: ["a1"],
-          detail: "Khoá lấy từ mã đơn nên mọi lần thử của cùng đơn đều mang cùng khoá. Pattern khuyên agent truyền một định danh ổn định qua các lần retry để dịch vụ phía sau khử trùng (https://learn.microsoft.com/en-us/azure/architecture/patterns/scheduler-agent-supervisor).",
+          detail: "Key lấy từ mã đơn nên mọi lần thử của cùng đơn đều mang cùng key. Pattern khuyên agent truyền một định danh ổn định qua các lần retry để dịch vụ phía sau khử trùng (https://learn.microsoft.com/en-us/azure/architecture/patterns/scheduler-agent-supervisor).",
         },
         {
           note: "Quá 10:01, supervisor thấy đơn vẫn `Processing` mà đã quá `CompleteBy`, nên **trả đơn về `Pending`**.",
@@ -88,11 +88,11 @@ BK.sim({
           detail: "Từ đây mọi lệnh ghi trạng thái phải kèm điều kiện `LockedBy` khớp với lần chạy của mình.",
         },
         {
-          note: "Agent run-2 gọi với **cùng khoá** order-42; dịch vụ trả lại biên lai A, **không trừ tiền lần hai**.",
+          note: "Agent run-2 gọi với **cùng key** order-42; dịch vụ trả lại biên lai A, **không trừ tiền lần hai**.",
           msgs: [["a2", "svc", "charge · key=order-42"], ["svc", "a2", "đã có · biên lai A", "ok"], ["a2", "store", "SET Processed WHERE run-2", "ok"]],
           set: { svc: "vẫn chỉ trừ 1 lần", store: "Processed · biên lai A", a2: "xong" },
           good: ["svc"],
-          detail: "Dịch vụ nhận ra khoá đã xử lý nên trả kết quả cũ thay vì làm lại. Lệnh ghi của run-2 thành công vì `LockedBy` đúng là run-2.",
+          detail: "Dịch vụ nhận ra key đã xử lý nên trả kết quả cũ thay vì làm lại. Lệnh ghi của run-2 thành công vì `LockedBy` đúng là run-2.",
         },
         {
           note: "run-1 tỉnh dậy, ghi kèm `WHERE LockedBy=run-1`; **0 dòng** khớp nên lệnh ghi bị từ chối.",
@@ -100,7 +100,7 @@ BK.sim({
           set: { store: "Processed · run-2 giữ", a1: "biết mình đã mất đơn" },
           good: ["store"],
           detail: "Pattern yêu cầu mỗi cập nhật kiểm `LockedBy` vẫn khớp, để lần chạy quá hạn không đổi được trạng thái của lần thay thế. Scheduler cũng phải bỏ qua phản hồi đến muộn (https://learn.microsoft.com/en-us/azure/architecture/patterns/scheduler-agent-supervisor).",
-          lesson: "Không scheduler nào loại hẳn chạy trùng, kể cả K8s CronJob (https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/): cần khoá idempotency ổn định cho tác dụng ngoài và lệnh ghi có điều kiện `LockedBy` cho trạng thái.",
+          lesson: "Không scheduler nào loại hẳn chạy trùng, kể cả K8s CronJob (https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/): cần idempotency key ổn định cho tác dụng ra ngoài (side effect) và lệnh ghi có điều kiện `LockedBy` cho trạng thái.",
         },
       ],
     },

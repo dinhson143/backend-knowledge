@@ -80,7 +80,7 @@ BK.sim({
           note: "Relay chạy riêng, đọc event chưa gửi trong outbox, publish lên broker rồi đánh dấu đã gửi.",
           msgs: [["relay", "db", "đọc outbox"], ["db", "relay", "#42", "ok"], ["relay", "broker", "publish"], ["relay", "db", "đã gửi", "ok"]],
           set: { relay: "đã publish #42", broker: "1 message", db: "#42 đã lưu · outbox: đã gửi" },
-          detail: "Hướng dẫn .NET gọi đây là dùng bảng như hàng đợi: một thread hoặc process riêng đọc bảng, publish, rồi dùng transaction cục bộ đánh dấu đã gửi. Publish lỗi thì event vẫn ở trạng thái chờ và được gửi lại sau.",
+          detail: "Hướng dẫn .NET gọi đây là dùng bảng làm queue: một thread hoặc process riêng đọc bảng, publish, rồi dùng transaction cục bộ đánh dấu đã gửi. Publish lỗi thì event vẫn ở trạng thái chờ và được gửi lại sau.",
         },
         {
           note: "Broker giao event cho handler kho; handler **sập giữa chừng**, chưa kịp ack.",
@@ -94,7 +94,7 @@ BK.sim({
           msgs: [["broker", "inv", "giao lại #42", "warn"], ["inv", "broker", "ack", "ok"]],
           set: { inv: "đã trừ kho", broker: "đã ack" },
           good: ["inv"],
-          detail: "RabbitMQ đặt cờ `redelivered` cho message được đưa lại hàng đợi vì consumer chưa ack trước khi mất kết nối. Relay cũng có thể publish trùng, nên handler phải idempotent hoặc lọc trùng theo id event (https://learn.microsoft.com/en-us/dotnet/architecture/microservices/multi-container-microservice-net-applications/subscribe-events).",
+          detail: "RabbitMQ đặt cờ `redelivered` cho message được đưa lại vào queue vì consumer chưa ack trước khi mất kết nối. Relay cũng có thể publish trùng, nên handler phải idempotent hoặc lọc trùng theo id event (https://learn.microsoft.com/en-us/dotnet/architecture/microservices/multi-container-microservice-net-applications/subscribe-events).",
           lesson: "Dispatch sau commit qua outbox giữ được đơn khi handler lỗi và không mất event, đổi lại kho chỉ khớp với đơn sau một lúc, handler phải chịu được event trùng, và lỗi nghiệp vụ ở kho cần bước bù.",
         },
       ],

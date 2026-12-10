@@ -19,12 +19,12 @@ BK.sim({
           note: "Client gọi A bằng token có `aud` là A; A kiểm chữ ký, `iss` và `aud` như mọi resource server.",
           msgs: [["client", "a", "Bearer token aud=A"]],
           set: { a: "token user hợp lệ" },
-          detail: "A chỉ nhận token phát cho chính nó; token phát cho service khác thì từ chối, không đem đi đổi.",
+          detail: "A chỉ nhận token phát cho chính nó; token phát cho service khác thì từ chối, không đem đi đổi. Microsoft ghi cùng quy tắc cho luồng On-Behalf-Of: app không được đổi token có `aud` của app khác mà phải từ chối nó (https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-on-behalf-of-flow).",
         },
         {
           note: "A gửi token user làm `subject_token` tới STS, xin token cho đích B, và tự xác thực bằng `private_key_jwt`.",
           msgs: [["a", "sts", "subject_token, resource=B"], ["a", "sts", "client_assertion (private_key_jwt)"]],
-          detail: "RFC 8693 để STS tự chọn có bắt client xác thực không, nhưng cảnh báo bỏ bước này thì ai cầm token bị lộ cũng đổi được. `actor_token` là tuỳ chọn.",
+          detail: "RFC 8693 để STS tự chọn có bắt client xác thực không, nhưng cảnh báo bỏ bước này thì ai cầm token bị lộ cũng đổi được qua STS (https://www.rfc-editor.org/rfc/rfc8693#section-2.1). Tham số `actor_token` (token chứng minh danh tính bên đang hành động) là tuỳ chọn.",
         },
         {
           note: "STS áp chính sách rồi cấp token mới: `aud` là B, `sub` là user, `act` là A, scope hẹp hơn.",
@@ -61,7 +61,7 @@ BK.sim({
           msgs: [["a", "b", "Bearer token aud=A"], ["b", "a", "gọi A bằng token user", "err"]],
           set: { b: "nhận mọi token (sai)", a: "nhận token B gửi lại" },
           bad: ["b", "a"],
-          detail: "Token đi qua nhiều service thì chiếm một service là có chìa khoá cho các service kia. Token nhiều `aud` cũng cho kết quả tương tự (https://www.rfc-editor.org/rfc/rfc9068).",
+          detail: "Token đi qua nhiều service thì chiếm một service là có chìa khoá cho các service kia. Token có nhiều `aud` cũng vậy: RFC 8707 cảnh báo mỗi service trong danh sách audience đều dùng được token đó để gọi các service còn lại (https://www.rfc-editor.org/rfc/rfc8707#section-3).",
           lesson: "Chuyển nguyên token user hoặc bị từ chối khi B kiểm đúng `aud`, hoặc biến mỗi service thành chìa khoá vạn năng khi B không kiểm.",
         },
       ],

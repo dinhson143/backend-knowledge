@@ -61,7 +61,7 @@ BK.sim({
           msgs: [["w", "k8s", "exit 0", "ok"]],
           set: { w: "đã thoát · exit 0", k8s: "dừng gọn · không KILL" },
           good: ["w", "k8s"],
-          detail: "Con số 7 giây suy ra từ ví dụ: khoảng 5 giây cho m1 cộng vài lệnh gọi mạng. Tổng thời gian bằng một message cộng vài lệnh gọi mạng, không phụ thuộc kích thước batch, nên luôn nằm trong grace. Không message nào mất, không message nào bị ẩn vô ích, không span nào thiếu.",
+          detail: "Con số 7 giây suy ra từ ví dụ: khoảng 5 giây cho m1 cộng vài lệnh gọi mạng. Tổng thời gian bằng một message cộng vài lệnh gọi mạng, không phụ thuộc kích thước batch, nên nằm trong grace miễn là một message xử lý xong dưới 30 giây. Không message nào mất, không message nào bị ẩn vô ích, không span nào thiếu.",
           lesson: "Dừng worker theo thứ tự: ngừng lấy việc, làm xong việc dở, trả lại phần chưa làm, flush buffer, đóng pool cuối cùng; thời gian dừng khi đó chỉ bằng một việc, không bằng cả batch.",
         },
       ],

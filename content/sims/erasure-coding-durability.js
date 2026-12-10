@@ -76,7 +76,7 @@ BK.sim({
           note: "Repair worker đọc 6 mảnh còn lại và bắt đầu **dựng lại 3 mảnh**; việc này tốn nhiều ngày.",
           msgs: [{ par: [["h1", "rep", "d1", "ok"], ["h2", "rep", "d2", "ok"], ["h3", "rep", "d3", "ok"], ["h5", "rep", "d5", "ok"], ["h6", "rep", "d6", "ok"], ["h7", "rep", "p1", "ok"]] }],
           set: { rep: "đang dựng · nhiều ngày" },
-          detail: "Backblaze ước lượng mỗi 1 TB cần dựng lại thì tính một ngày, và thời gian rebuild trung bình cho một ổ hỏng là 6,5 ngày (https://www.backblaze.com/blog/cloud-storage-durability/). Trong suốt khoảng đó object không còn mảnh dư nào.",
+          detail: "Backblaze dùng quy tắc ước lượng: mỗi 1 TB cần dựng lại thì tính một ngày; khi tính durability họ giả định rebuild một ổ hỏng mất trung bình 6,5 ngày (https://www.backblaze.com/blog/cloud-storage-durability/). Trong suốt khoảng đó object không còn mảnh dư nào.",
         },
         {
           note: "Host H2 **chết** khi rebuild chưa xong; chỉ còn 5 mảnh, dưới k = 6.",

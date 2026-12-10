@@ -33,14 +33,14 @@ BK.sim({
           note: "Ô 240–260 được đưa vào `DelayQueue` với hạn **240**: queue giữ ô, không giữ từng timer.",
           msgs: [["t2", "dq", "offer ô@240"]],
           set: { dq: "ô@240" },
-          detail: "Ô chỉ được offer khi hạn của nó đổi, nên thêm 1.000 timer vào cùng ô vẫn chỉ có một phần tử trong queue. Mỗi timer chỉ được nối vào danh sách của ô với O(1).",
+          detail: "Ô chỉ được offer khi hạn của nó đổi, nên thêm 1 000 timer vào cùng ô vẫn chỉ có một phần tử trong queue. Mỗi timer chỉ được nối vào danh sách của ô với O(1).",
         },
         {
-          note: "Thread đồng hồ ngủ **thẳng tới 240 ms**, không thức dậy cho 239 tick rỗng.",
+          note: "Thread đồng hồ chờ trên `DelayQueue` tới khi **ô@240** tới hạn, không thức dậy cho từng tick 1 ms rỗng.",
           msgs: [["dq", "timer", "poll: ô@240 tới hạn", "ok"]],
           set: { timer: "now=240", dq: "rỗng" },
           good: ["timer"],
-          detail: "`advanceClock` chờ `delayQueue.poll(timeout)` trả ô tới hạn rồi mới tiến đồng hồ tới hạn của ô đó. Wheel đơn giản phải thức dậy ở mọi tick dù không có timer nào.",
+          detail: "`advanceClock` chờ `delayQueue.poll(timeout)` trả ô tới hạn rồi mới tiến đồng hồ tới hạn của ô đó. `poll` cũng trả về khi hết thời gian chờ (reaper của purgatory gọi `advanceClock(200L)`, nên thread thức ít nhất 200 ms một lần), nhưng đó là vài lần mỗi giây, còn wheel đơn giản phải thức dậy ở mọi tick dù không có timer nào (https://github.com/apache/kafka/blob/trunk/server-common/src/main/java/org/apache/kafka/server/purgatory/DelayedOperationPurgatory.java).",
         },
         {
           note: "Ô 240 bị **flush**: timer được thêm lại và rơi xuống tầng 1, ô 250 ms.",
@@ -53,7 +53,7 @@ BK.sim({
           msgs: [["dq", "timer", "poll: ô@250", "ok"], ["timer", "ex", "submit(task)", "ok"]],
           set: { timer: "now=250", dq: "rỗng", t1: "ô 250: rỗng", ex: "chạy timeout @250" },
           good: ["ex"],
-          detail: "Lần thêm lại này thấy hạn không còn ở tương lai nên wheel từ chối, và `SystemTimer` submit task cho executor nếu chưa bị huỷ. Thread đồng hồ chỉ thức dậy hai lần cho cả hành trình.",
+          detail: "Lần thêm lại này thấy hạn không còn ở tương lai nên wheel từ chối, và `SystemTimer` submit task cho executor nếu chưa bị huỷ. Ngoài các lần `poll` hết thời gian chờ, thread đồng hồ chỉ thức dậy hai lần cho timer này: ở 240 ms và 250 ms.",
           lesson: "Tầng trên giữ timer xa với độ phân giải thô, rồi chèn lại xuống tầng mịn khi gần hạn; `DelayQueue` chứa ô nên đồng hồ chỉ thức dậy khi có ô tới hạn.",
         },
       ],
@@ -73,7 +73,7 @@ BK.sim({
           note: "Purgatory thêm timer **timeout 30 s** cho một request produce đang chờ follower.",
           msgs: [["req", "timer", "add(delay=30 000 ms)"]],
           set: { timer: "now=0 · hạn 30 000", req: "chờ ack hoặc 30 s" },
-          detail: "Purgatory là nơi Kafka giữ request chưa trả lời được ngay, ví dụ produce với `acks=all` chờ follower; nó dùng `SystemTimer` làm timer timeout (https://github.com/apache/kafka/blob/trunk/server-common/src/main/java/org/apache/kafka/server/purgatory/DelayedOperationPurgatory.java).",
+          detail: "Purgatory là nơi Kafka giữ request chưa trả lời được ngay, ví dụ produce với `acks=all` chờ follower; nó dùng `SystemTimer` làm timer timeout (https://github.com/apache/kafka/blob/trunk/server-common/src/main/java/org/apache/kafka/server/purgatory/DelayedOperationPurgatory.java). Hạn 30 s ở đây là timeout producer gửi kèm request, mặc định lấy từ `request.timeout.ms` = 30 000 ms (https://kafka.apache.org/documentation/#producerconfigs_request.timeout.ms).",
         },
         {
           note: "30 s vượt ba tầng đầu nên timer vào **tầng 4**, ô 24–32 s; ô này vào `DelayQueue`.",
@@ -82,7 +82,7 @@ BK.sim({
           detail: "Với tick 1 ms và 20 ô, các tầng phủ 20 ms, 400 ms, 8 s rồi 160 s. Ô của tầng 4 rộng 8 s, nên hạn 30 s rơi vào ô bắt đầu ở 24 s.",
         },
         {
-          note: "Follower ack ở **5 ms**: request xong, purgatory gọi `cancel()` trên timer.",
+          note: "Ở **5 ms**, mọi follower trong ISR đã fetch tới offset của request: request xong, nên `cancel()` được gọi trên timer.",
           msgs: [["req", "timer", "xong @5 ms · cancel()", "ok"]],
           set: { req: "đã trả lời @5 ms", timer: "now=5" },
           detail: "Request xong trước hạn thì timer không còn cần nữa và phải huỷ. Javadoc của `TimingWheel` ghi rằng cấu trúc này đặc biệt hợp khi phần lớn thao tác xong trước khi hết hạn.",
@@ -97,7 +97,7 @@ BK.sim({
         {
           note: "`DelayQueue` **không bị đụng tới**: nó vẫn giữ ô@24 s, giờ đã rỗng.",
           set: { dq: "ô@24 s (rỗng)" },
-          detail: "Huỷ chỉ sửa danh sách của ô, không xoá ô khỏi queue. Đổi lại, đồng hồ sẽ thức dậy một lần vô ích ở 24 s.",
+          detail: "Huỷ chỉ sửa danh sách của ô, không xoá ô khỏi queue. Đổi lại, tới 24 s đồng hồ vẫn phải poll và flush ô rỗng này một lần.",
         },
         {
           note: "Tới 24 s, ô được poll và flush **rỗng**: không có gì chạy.",

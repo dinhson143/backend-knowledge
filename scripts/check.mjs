@@ -45,14 +45,16 @@ const index = (list) => Object.fromEntries(list.map((x) => [x.id, x]));
 const tracks = index(BK.tracks), sections = index(BK.sections), topics = index(BK.topics), problems = index(BK.problems);
 const sims = {}, whereOf = {};
 BK.topics.forEach((t) => (whereOf[t.id] = fileIn(t)));
-BK.sims.forEach((s) => { sims[s.id] = s; whereOf[s.id] = fileIn(s); });
+// Topic và sim được trùng id (77 cặp): whereOf[id] chỉ giữ file topic/problem; lỗi của sim truyền chính object sim (loc bên dưới)
+BK.sims.forEach((s) => { sims[s.id] = s; if (!whereOf[s.id]) whereOf[s.id] = fileIn(s); });
 BK.problems.forEach((p) => {
   whereOf[p.id] = fileIn(p);
   if (!p.hld) return at(fileIn(p), p.id, "thiếu hld");
   if (sims[p.hld.id]) at(fileIn(p), `${p.id}.hld`, `trùng sim id "${p.hld.id}"`);
   sims[p.hld.id] = p.hld; whereOf[p.hld.id] = fileIn(p);
 });
-const E = (id, path, msg) => at(whereOf[id] || "?", path, msg);
+const loc = (x) => (x && typeof x === "object" ? bkFile.get(x) || whereOf[x.id] : whereOf[x]) || "?";
+const E = (id, path, msg) => at(loc(id), path, msg);
 
 // ── File đúng chỗ, đủ trường, track/section khớp ──
 BK.sections.forEach((s) => { if (!tracks[s.track]) at(fileIn(s), s.id, `track "${s.track}" không tồn tại`); });
@@ -135,7 +137,7 @@ const visit = (id, path) => {
 };
 Object.keys(topics).forEach((id) => visit(id, []));
 Object.values(topics).forEach((t) => (t.related || []).forEach((sid) => ref(sims, sid, t.id, `${t.id}.related`, "sim")));
-BK.sims.forEach((s) => s.topics.forEach((id) => ref(topics, id, s.id, `${s.id}.topics`, "topic")));
+BK.sims.forEach((s) => s.topics.forEach((id) => ref(topics, id, s, `${s.id}.topics`, "topic")));
 Object.values(problems).forEach((p) => {
   p.topics.forEach((id) => ref(topics, id, p.id, `${p.id}.topics`, "topic"));
   (p.sims || []).forEach((sid) => ref(sims, sid, p.id, `${p.id}.sims`, "sim"));
@@ -151,15 +153,15 @@ for (const s of Object.values(sims)) {
     // Node nằm trong khung 800 × h (D1278): engine vẽ node quanh tâm (x, y), rộng w (mặc định 136), cao 48
     (v.nodes || s.nodes || []).forEach((n) => {
       const hw = (n.w || 136) / 2, H = s.h || 300;
-      if (n.x - hw < 0 || n.x + hw > 800 || n.y - 24 < 0 || n.y + 24 > H) E(s.id, `${s.id}.v${vi}.nodes.${n.id}`, `node tràn khung 800×${H} (x ${n.x}±${hw}, y ${n.y}±24)`);
+      if (n.x - hw < 0 || n.x + hw > 800 || n.y - 24 < 0 || n.y + 24 > H) E(s, `${s.id}.v${vi}.nodes.${n.id}`, `node tràn khung 800×${H} (x ${n.x}±${hw}, y ${n.y}±24)`);
     });
-    const node = (id, path) => { if (!ids.has(id)) E(s.id, `${s.id}.v${vi}.${path}`, `node "${id}" không tồn tại`); };
+    const node = (id, path) => { if (!ids.has(id)) E(s, `${s.id}.v${vi}.${path}`, `node "${id}" không tồn tại`); };
     (v.links || s.links || []).forEach(([a, b], k) => { node(a, `links[${k}]`); node(b, `links[${k}]`); });
     (v.steps || []).forEach((st, k) => {
       const msg = (m) => {
         if (m.par) return m.par.forEach(msg);
         node(m[0], `steps[${k}].msgs`); node(m[1], `steps[${k}].msgs`);
-        if (m[3] && !KINDS.has(m[3])) E(s.id, `${s.id}.v${vi}.steps[${k}].msgs`, `kind "${m[3]}" không hợp lệ`);
+        if (m[3] && !KINDS.has(m[3])) E(s, `${s.id}.v${vi}.steps[${k}].msgs`, `kind "${m[3]}" không hợp lệ`);
       };
       (st.msgs || []).forEach(msg);
       Object.keys(st.set || {}).forEach((id) => node(id, `steps[${k}].set`));
@@ -257,7 +259,7 @@ BK.tracks.forEach((x) => label(fileIn(x), `${x.id}.title`, x.title));
 BK.sections.forEach((x) => label(fileIn(x), `${x.id}.title`, x.title));
 BK.topics.forEach((x) => label(fileIn(x), `${x.id}.title`, x.title));
 BK.problems.forEach((x) => label(fileIn(x), `${x.id}.title`, x.title));
-Object.values(sims).forEach((s) => label(whereOf[s.id], `${s.id}.title`, s.title));
+Object.values(sims).forEach((s) => label(loc(s), `${s.id}.title`, s.title));
 
 // ── Glossary: mỗi viết tắt một lần (mục sau ghi đè mục trước mà không báo) ──
 const glSeen = new Set();
@@ -345,7 +347,7 @@ if (loaded.at(-1) !== "app.js") at("content/manifest.js", "FILES", "app.js phả
 
 // ── Viết gọn (docs/writing-slim.md, D420, D590): số mục là lỗi; số từ / số câu chỉ cảnh báo, ngưỡng là trần chứ không phải mục tiêu ──
 const warns = [];
-const W_ = (id, path, msg) => warns.push([whereOf[id] || "?", `${path} → ${msg}`]);
+const W_ = (id, path, msg) => warns.push([loc(id), `${path} → ${msg}`]);
 const plain = (s) => (s || "").replace(/https?:\/\/[^\s)]+/g, "").replace(/\(\s*\)/g, "").replace(/`[^`]*`/g, "x").replace(/\*\*/g, "");
 const words = (s) => plain(s).split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length;
 const sentences = (s) => plain(s).split(/[.!?](?:\s+|$)/).filter((x) => /[\p{L}\p{N}]/u.test(x)).length;
@@ -409,11 +411,11 @@ Object.values(topics).forEach((t) => {
 [...BK.topics, ...BK.problems].forEach((x) => (x.diagrams || []).forEach((d, i) => maxS(x.id, `diagrams[${i}].caption`, d.caption, 1)));
 // Sim: context ≤ 2 câu; scenario, note, lesson 1 câu; detail ≤ 2 câu (cả hld trong problem)
 Object.values(sims).forEach((s) => {
-  maxS(s.id, "context", typeof s.context === "string" ? s.context : null, 3);
-  maxS(s.id, "scenario", typeof s.scenario === "string" ? s.scenario : null, 1);
+  maxS(s, "context", typeof s.context === "string" ? s.context : null, 3);
+  maxS(s, "scenario", typeof s.scenario === "string" ? s.scenario : null, 1);
   variantsOf(s).forEach((v, vi) => (v.steps || []).forEach((st, k) => {
-    ["note", "lesson"].forEach((f) => typeof st[f] === "string" && maxS(s.id, `v${vi}.steps[${k}].${f}`, st[f], 1));
-    if (typeof st.detail === "string") maxS(s.id, `v${vi}.steps[${k}].detail`, st.detail, 3);
+    ["note", "lesson"].forEach((f) => typeof st[f] === "string" && maxS(s, `v${vi}.steps[${k}].${f}`, st[f], 1));
+    if (typeof st.detail === "string") maxS(s, `v${vi}.steps[${k}].detail`, st.detail, 3);
   }));
 });
 Object.values(problems).forEach((p) => {
@@ -443,7 +445,7 @@ Object.values(problems).forEach((p) => {
     } else if (Array.isArray(v)) v.forEach((x, i) => scan(id, `${path}[${i}]`, x));
     else if (v && typeof v === "object") for (const [k, x] of Object.entries(v)) if (k !== "code") scan(id, path ? `${path}.${k}` : k, x);
   };
-  [...BK.topics, ...BK.problems, ...BK.sims].forEach((x) => scan(x.id, "", x));
+  [...BK.topics, ...BK.problems, ...BK.sims].forEach((x) => scan(x, "", x));
 }
 
 // ── Hình (D3020): topic trong lộ trình phải có diagrams hoặc một sim trỏ tới, trừ topic ghi lý do trong scripts/visual-none.mjs ──

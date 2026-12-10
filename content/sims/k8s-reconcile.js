@@ -40,7 +40,7 @@ BK.sim({
         {
           note: "Scheduler thấy pod chưa có node nên chọn Node 2 (đủ CPU/RAM theo `requests`) và ghi `nodeName`.",
           msgs: [["api", "sch", "pod Pending"], ["sch", "api", "bind web-d → Node 2", "ok"]],
-          detail: "Scheduler lọc node theo `requests`, nodeSelector, taint (https://kubernetes.io/docs/concepts/overview/components/). Không node nào hợp thì pod nằm `Pending`.",
+          detail: "Scheduler lọc node theo `requests`, nodeSelector, taint rồi chấm điểm các node còn lại (https://kubernetes.io/docs/concepts/scheduling-eviction/kube-scheduler/). Không node nào hợp thì pod nằm `Pending`.",
         },
         {
           note: "Kubelet trên Node 2 thấy pod được gán cho mình, kéo image qua CRI, chạy container, readiness probe pass.",
@@ -77,9 +77,9 @@ BK.sim({
         {
           note: "Service cũng rút `web-c`; pod mới được xếp lịch và chạy.",
           msgs: [{ par: [["api", "svc", "bỏ c, thêm d", "warn"], ["api", "n1", "web-d gán cho bạn"]] }],
-          set: { svc: "endpoint: a, b, d", n1: "web-a, web-b, web-d" },
-          lesson: "Giờ có 4 pod chạy, chỉ 3 nhận traffic và `web-c` thành pod mồ côi: cách cô lập pod để debug mà không giảm công suất, nhớ xoá sau.",
-          detail: "ReplicaSet và EndpointSlice cùng dùng label nên cùng phản ứng. Vì vậy đừng tạo pod khác có label trùng selector của Deployment: ReplicaSet sẽ đếm nó và xoá bớt pod của bạn (https://kubernetes.io/docs/concepts/workloads/controllers/deployment/).",
+          set: { svc: "endpoint: a, b, d", n1: "web-a, web-b, web-d", api: "web: muốn 3 · có 3 khớp selector" },
+          lesson: "Đổi label là cách tách một pod khỏi ReplicaSet và Service để debug mà không giảm công suất: ReplicaSet tạo pod thay thế, còn pod cũ thành mồ côi và bạn phải tự xoá sau.",
+          detail: "Giờ có 4 pod chạy nhưng chỉ 3 nhận traffic. ReplicaSet và EndpointSlice cùng dùng label nên cùng phản ứng; tài liệu Kubernetes ghi đúng cách này để tách pod ra debug (https://kubernetes.io/docs/concepts/workloads/controllers/replicaset/#isolating-pods-from-a-replicaset). Chiều ngược lại thì nguy hiểm: tạo pod khác có label trùng selector thì ReplicaSet nhận nó làm của mình và xoá ngay vì vượt số `replicas` (https://kubernetes.io/docs/concepts/workloads/controllers/replicaset/#non-template-pod-acquisitions).",
         },
       ],
     },

@@ -32,7 +32,7 @@ BK.sim({
       detail: "Watch được đặt trên server mà client đang nối (ở đây là một follower). Nếu ai cũng watch `n_0001`, lúc A nhả lock cả đàn cùng dậy, cùng `getChildren` rồi chỉ một người thắng: đó là herd effect.",
     },
     {
-      note: "A **chết**; session hết hạn nên `n_0001` bị xoá tự động.",
+      note: "A **chết**; hết session timeout thì session hết hạn và `n_0001` bị xoá tự động.",
       msgs: [["leader", "f", "delete n_0001 (session hết)", "warn"]],
       set: { a: "💥 chết", leader: "/lock: n_0002 n_0003" },
       bad: ["a"],
@@ -43,8 +43,8 @@ BK.sim({
       msgs: [["f", "b", "NodeDeleted n_0001", "ok"]],
       set: { b: "🔒 giữ lock", c: "vẫn watch n_0002" },
       good: ["b"],
-      detail: "Watch thường bị gỡ sau khi kích hoạt, nên client phải đặt lại nếu muốn theo dõi tiếp. A chết chỉ đánh thức đúng một client.",
-      lesson: "Ephemeral để lock tự nhả khi chủ chết, sequential để có hàng đợi công bằng, watch node ngay trước để mỗi lần nhả chỉ đánh thức một người.",
+      detail: "Watch đặt qua `exists` chỉ kích hoạt một lần rồi bị gỡ, nên client phải đặt lại nếu muốn theo dõi tiếp. Nhận event xong, B vẫn phải `getChildren` để chắc mình nhỏ nhất, vì node trước có thể chết khi còn đang chờ. A chết chỉ đánh thức đúng một client.",
+      lesson: "Ephemeral để lock tự nhả khi chủ chết, sequential để ai tạo node trước thì giữ lock trước, watch node ngay trước để mỗi lần nhả chỉ đánh thức một người.",
     },
   ],
 });

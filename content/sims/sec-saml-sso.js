@@ -40,7 +40,7 @@ BK.sim({
           detail: "Bước này đúng nhưng chưa đủ. Chữ ký trả lời câu hỏi \"ai phát\", còn câu hỏi \"phát cho ai, cho request nào\" nằm ở `Audience`, `Destination` và `InResponseTo`.",
         },
         {
-          note: "ACS bỏ qua `Audience` và `Destination`, tạo session Alice cho **App B**.",
+          note: "ACS bỏ qua `Audience` và `Destination`, trao cho **App B** một session đăng nhập App dưới tên Alice.",
           msgs: [["sp", "evil", "Set-Cookie session Alice", "err"]],
           set: { sp: "session Alice cho B", evil: "đóng vai Alice" },
           bad: ["sp"],
@@ -72,7 +72,7 @@ BK.sim({
           detail: "IdP dùng session sẵn có hoặc hỏi mật khẩu và MFA theo chính sách của nó. Assertion ghi `Audience` là entity ID của App và có `NotOnOrAfter`; IdP trả `RelayState` nguyên vẹn.",
         },
         {
-          note: "ACS kiểm chữ ký bằng key cố định, `Destination`, `Audience`, `InResponseTo`, thời hạn.",
+          note: "Trình duyệt POST Response tới ACS; ACS kiểm chữ ký bằng key IdP đã lưu sẵn, rồi `Destination`, `Audience`, `InResponseTo` và thời hạn.",
           msgs: [["br", "sp", "POST SAMLResponse", "ok"]],
           set: { sp: "kiểm đủ 5 điều kiện" },
           good: ["sp"],
@@ -81,7 +81,7 @@ BK.sim({
         {
           note: "ACS ghi ID Response vào **replay cache**, tạo session riêng của App, redirect theo `RelayState`.",
           msgs: [["sp", "br", "Set-Cookie · 302 /reports", "ok"]],
-          set: { sp: "session · _r42 đã dùng", br: "vào /reports" },
+          set: { sp: "session · ID Response đã lưu", br: "vào /reports" },
           good: ["sp"],
           detail: "Từ đây request dùng cookie của App, không gửi lại assertion. Đặc tả SAML Profiles (§4.1.4.5, POST binding) yêu cầu SP giữ tập ID đã dùng trong suốt thời gian assertion còn hiệu lực theo `NotOnOrAfter` của `SubjectConfirmationData`; quá mốc đó thì kiểm `NotOnOrAfter` đã tự chặn, nên cache không cần giữ lâu hơn (https://docs.oasis-open.org/security/saml/v2.0/saml-profiles-2.0-os.pdf).",
         },
@@ -93,9 +93,9 @@ BK.sim({
           detail: "`Audience` là App B, không khớp entity ID của App; `Destination` là ACS của App B, không khớp URL ACS của App. `InResponseTo` cũng không trỏ tới request nào App đã gửi.",
         },
         {
-          note: "App B lấy được Response cũ của App và POST lại; `_r42` đã dùng nên ACS **từ chối**.",
+          note: "App B lấy được Response cũ của App và POST lại; ID của Response đã nằm trong replay cache nên ACS **từ chối**.",
           msgs: [["evil", "sp", "POST Response cũ", "warn"], ["sp", "evil", "403 replay", "err"]],
-          set: { sp: "chặn replay _r42" },
+          set: { sp: "chặn replay" },
           good: ["sp"],
           detail: "OWASP khuyên phát hiện replay ở mức Response hoặc assertion và cho Response dùng một lần. Quá `NotOnOrAfter` thì Response bị từ chối kể cả khi cache đã xoá ID.",
           lesson: "ACS tin assertion chỉ khi chữ ký đúng, assertion dành cho chính SP này (Audience, Destination), trả lời đúng request đã gửi (InResponseTo), còn hạn và chưa từng dùng.",

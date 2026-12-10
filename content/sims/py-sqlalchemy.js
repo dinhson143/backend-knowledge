@@ -50,7 +50,7 @@ BK.sim({
           detail: "Pool gọi `rollback()` trên connection vừa trả để nhả lock và trạng thái transaction còn sót. Connection tràn khi trả về thì bị ngắt và bỏ đi, chỉ 5 connection của `pool_size` được giữ lại (https://docs.sqlalchemy.org/en/20/core/pooling.html).",
         },
         {
-          note: "Request mới tới thì lấy ngay một trong 5 connection rảnh, không phải mở mới.",
+          note: "Request 16 thử lại (hoặc một request mới tới) thì lấy ngay một trong 5 connection rảnh, không phải mở mới.",
           msgs: [["r16", "pool", "checkout (thử lại)"], ["pool", "r16", "connection rảnh", "ok"]],
           set: { r16: "chạy bình thường", pool: "pool 1/5 · tràn 0/10" },
           good: ["r16"],

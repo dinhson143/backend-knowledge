@@ -40,7 +40,7 @@ BK.sim({
         {
           note: "Server đẩy event bất cứ lúc nào.",
           msgs: [["server", "client", "data: 1-0", "ok"], ["server", "client", "data: 2-0", "ok"]],
-          detail: "Mỗi event là các dòng `data: …` kết thúc bằng dòng trống; đứt kết nối thì `EventSource` **tự reconnect** kèm `Last-Event-ID`. Proxy phải tắt buffering và cần heartbeat để không bị timeout đóng.",
+          detail: "Mỗi event là các dòng `data: …` kết thúc bằng dòng trống; đứt kết nối thì `EventSource` **tự reconnect**, và nếu event có trường `id:` thì gửi kèm header `Last-Event-ID` để server gửi tiếp từ đó (https://html.spec.whatwg.org/multipage/server-sent-events.html). Proxy phải tắt buffering và cần heartbeat để không bị timeout đóng.",
         },
         {
           note: "Client muốn gửi lên phải dùng **request riêng** (SSE chỉ một chiều).",
@@ -71,7 +71,7 @@ BK.sim({
           note: "Khi scale nhiều server, dùng **Pub/Sub** (Redis) để chuyển tin giữa các server đang giữ kết nối.",
           set: { server: "N server + Redis Pub/Sub" },
           lesson: "WebSocket hai chiều và stateful: LB phải hỗ trợ Upgrade, cần pub/sub khi scale.",
-          detail: "User X nối vào server 1 nhưng bàn thắng xử lý ở server 3, nên server 3 publish lên kênh để server 1 đẩy xuống socket. Deploy hay scale down làm hàng nghìn client reconnect dồn dập (cần jitter), và Redis Pub/Sub là fire-and-forget nên server mất kết nối Redis sẽ lỡ tin.",
+          detail: "User X nối vào server 1 nhưng bàn thắng xử lý ở server 3, nên server 3 publish lên kênh để server 1 đẩy xuống socket. Deploy hay scale down làm hàng nghìn client reconnect dồn dập (cần jitter), và Redis Pub/Sub giao tin at-most-once, nên server mất kết nối Redis sẽ lỡ tin (https://redis.io/docs/latest/develop/pubsub/).",
         },
       ],
     },

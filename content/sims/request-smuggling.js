@@ -33,7 +33,7 @@ BK.sim({
           msgs: [["be", "fe", "200 cho POST /", "ok"], ["fe", "atk", "200", "ok"]],
           set: { be: "buffer: GET /admin, X:" },
           bad: ["be"],
-          detail: "RFC 9112 cho `Transfer-Encoding` thắng `Content-Length`, nên back-end làm đúng chuẩn vẫn tách khác front-end (https://www.rfc-editor.org/rfc/rfc9112#section-6.3).",
+          detail: "Back-end cho `Transfer-Encoding` thắng `Content-Length` như RFC 9112 §6.3 (https://www.rfc-editor.org/rfc/rfc9112#section-6.3), nhưng không đóng kết nối sau khi trả lời như §6.1 bắt buộc, nên phần thừa còn nằm lại trong buffer. Front-end đọc theo `Content-Length` cũng sai chuẩn.",
         },
         {
           note: "B gửi `GET /home` qua cùng kết nối, back-end ghép nó sau phần giấu và chạy `GET /admin` với cookie của B.",
@@ -58,7 +58,7 @@ BK.sim({
           msgs: [["fe", "atk", "400 Bad Request, đóng", "err"]],
           set: { fe: "CL + TE: 400, đóng" },
           good: ["fe"],
-          detail: "Cách khác là chuẩn hoá: intermediary xoá `Content-Length`, xử lý `Transfer-Encoding` rồi mới chuyển tiếp với một độ dài duy nhất (https://www.rfc-editor.org/rfc/rfc9112#section-6.3). ALB có `routing.http.desync_mitigation_mode`, mặc định `defensive` (https://docs.aws.amazon.com/elasticloadbalancing/latest/application/edit-load-balancer-attributes.html#desync-mitigation-mode).",
+          detail: "Cách khác là chuẩn hoá: intermediary xoá `Content-Length`, xử lý `Transfer-Encoding` rồi mới chuyển tiếp với một độ dài duy nhất (https://www.rfc-editor.org/rfc/rfc9112#section-6.3). ALB có `routing.http.desync_mitigation_mode`, mặc định `defensive`; chế độ `strictest` chặn mọi request không theo RFC 7230 (https://docs.aws.amazon.com/elasticloadbalancing/latest/application/edit-load-balancer-attributes.html#desync-mitigation-mode).",
         },
         {
           note: "B gửi `GET /home` và nhận đúng trang của mình vì buffer kết nối tới back-end sạch.",

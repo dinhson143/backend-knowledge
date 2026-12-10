@@ -23,7 +23,7 @@ BK.sim({
       detail: "Mỗi observer gọi `subject.subscribe(this)`, Subject chỉ giữ một `List<Observer>` và không import class cụ thể nào. Thêm Slack bot chỉ cần implement `Observer` rồi subscribe.",
     },
     {
-      note: "Giá đổi, Subject gọi `notify()` cho mọi observer.",
+      note: "Giá đổi, Subject gọi `notify()`, hàm này gọi `update()` của từng observer.",
       msgs: [
         {
           par: [
@@ -42,7 +42,7 @@ BK.sim({
       detail: "Cùng dữ liệu, Mobile App đẩy notification, Email Alert gửi email, Dashboard vẽ lại chart. Observer nên đẩy việc nặng sang queue hoặc thread khác để không chặn Subject.",
     },
     {
-      note: "Email Alert **unsubscribe** — lần sau chỉ 2 observer nhận.",
+      note: "Email Alert **unsubscribe**, nên lần giá đổi sau chỉ còn 2 observer nhận.",
       msgs: [
         ["o2", "subject", "unsubscribe", "warn"],
         { par: [["subject", "o1", "update(198)", "ok"], ["subject", "o3", "update(198)", "ok"]] },

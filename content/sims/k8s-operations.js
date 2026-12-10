@@ -49,7 +49,7 @@ BK.sim({
           msgs: [{ par: [["p1", "db", "mở pool mới", "warn"], ["p2", "db", "mở pool mới", "warn"], ["p3", "db", "mở pool mới", "warn"]] }],
           set: { db: "quá tải nặng hơn", p1: "CrashLoopBackOff", p2: "CrashLoopBackOff", p3: "CrashLoopBackOff" },
           bad: ["db", "p1", "p2", "p3"],
-          detail: "Ba pod cùng mở lại connection pool và làm nóng cache, đổ thêm tải lên đúng database đang chậm. Restart lặp lại thì kubelet chờ theo backoff 10s, 20s, 40s… tối đa 300 giây, và chỉ reset khi container chạy ổn 10 phút (https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/).",
+          detail: "Ba pod cùng mở lại connection pool và làm nóng cache, đổ thêm tải lên đúng database đang chậm. Restart lặp lại thì kubelet chờ theo backoff mặc định 10s, 20s, 40s… tối đa 300 giây, và chỉ reset khi container chạy ổn 10 phút (https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/).",
         },
         {
           note: "DB hồi phục, nhưng pod còn **chờ backoff**; Service vẫn 0 endpoint thêm vài phút.",
@@ -83,7 +83,7 @@ BK.sim({
           msgs: [{ par: [["kubelet", "p1", "/ready timeout", "warn"], ["kubelet", "p2", "/ready timeout", "warn"], ["kubelet", "p3", "/ready timeout", "warn"]] }],
           set: { p1: "Ready=false", p2: "Ready=false", p3: "Ready=false", svc: "endpoints: 0/3 · 503" },
           bad: ["svc"],
-          detail: "Readiness thất bại thì kubelet vẫn để container chạy và tiếp tục probe, chỉ đặt condition `Ready` thành false; EndpointSlice controller rút IP của pod khỏi mọi Service khớp (https://kubernetes.io/docs/concepts/workloads/pods/probes/). Cả ba pod dùng chung một DB nên cùng ra, Service tạm trả lỗi nhanh thay vì treo 2 giây.",
+          detail: "Readiness thất bại thì kubelet vẫn để container chạy và tiếp tục probe, chỉ đặt condition `Ready` thành false; EndpointSlice controller rút IP của pod khỏi mọi Service khớp (https://kubernetes.io/docs/concepts/workloads/pods/probes/). Cả ba pod dùng chung một DB nên cùng bị rút; request tới Service bị từ chối ngay (Ingress đứng trước thường trả 503) thay vì treo 2 giây.",
         },
         {
           note: "Liveness `/healthz` vẫn 200 nên kubelet **không restart** pod nào.",

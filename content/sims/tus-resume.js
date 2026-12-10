@@ -3,7 +3,7 @@ BK.sim({
   title: "Resumable upload (tus): rớt mạng, hỏi offset, gửi tiếp",
   topics: ["upload-resumable"],
   scenario: "Client upload video 100 MB theo giao thức tus thì rớt mạng giữa chừng; xem client biết gửi tiếp từ đâu mà không gửi lại từ đầu.",
-  context: "tus chạy trên HTTP: `POST` tạo upload, `PATCH` gửi byte từ offset, `HEAD` hỏi offset thật mà server đã lưu (https://tus.io/protocols/resumable-upload). Tiến độ do **server** giữ vì client không biết byte nào đã thật sự được ghi.",
+  context: "tus chạy trên HTTP: `POST` tạo upload (extension Creation), `PATCH` gửi byte từ offset, `HEAD` hỏi offset thật mà server đã lưu; mọi request đều kèm header `Tus-Resumable` (https://tus.io/protocols/resumable-upload). Tiến độ do **server** giữ vì client không biết byte nào đã thật sự được ghi.",
   nodes: [
     { id: "client", x: 80, y: 150, label: "Client", s: "video 100 MB" },
     { id: "tus", x: 440, y: 150, label: "tus server", s: "offset: —" },
@@ -32,14 +32,14 @@ BK.sim({
           cut: [["client", "tus"]],
           set: { client: "đã gửi tới ~70 MB?", tus: "a1 · offset 62 MB", store: "62 MB" },
           bad: ["client"],
-          detail: "Byte đã rời client có thể chưa tới hoặc chưa được ghi: server chỉ kịp lưu tới 62 MB. Nếu client tự đoán \"gửi tiếp từ 70 MB\" thì file sẽ thủng 8 MB.",
+          detail: "Byte đã rời client có thể chưa tới hoặc chưa được ghi: server cố lưu nhiều nhất có thể nhưng chỉ kịp tới 62 MB. Nếu client tự đoán \"gửi tiếp từ 70 MB\" thì file sẽ thủng 8 MB.",
         },
         {
           note: "Mạng có lại, client gọi `HEAD` và nhận `Upload-Offset: 62MB`.",
           msgs: [["client", "tus", "HEAD /files/a1"], ["tus", "client", "200 · Upload-Offset: 62MB", "ok"]],
           uncut: [["client", "tus"]],
           set: { client: "gửi tiếp từ 62 MB" },
-          detail: "Server luôn trả `Upload-Offset` trong response `HEAD`, kể cả khi bằng 0.",
+          detail: "Server luôn trả `Upload-Offset` trong response `HEAD`, kể cả khi bằng 0, và kèm `Cache-Control: no-store` để không proxy nào trả offset cũ.",
         },
         {
           note: "Client `PATCH` từ 62 MB tới hết; offset bằng `Upload-Length` là upload xong.",

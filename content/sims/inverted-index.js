@@ -2,7 +2,7 @@ BK.sim({
   id: "inverted-index",
   title: "Xây inverted index",
   topics: ["search"],
-  scenario: "Hai document qua tokenizer và stemmer để thành index tra cứu được.",
+  scenario: "Đưa hai document qua tokenizer và stemmer để xây một inverted index, rồi tìm thử một từ bằng index đó.",
   context: "**Inverted index** map mỗi term tới danh sách document chứa nó (posting list), sau khi văn bản qua Tokenizer và Stemmer. Theo dõi posting list dưới Inverted Index lớn dần, và bước cuối chỉ cần một lần tra.",
   nodes: [
     { id: "d1", x: 80, y: 45, label: "doc1", s: "\"Running fast\"" },
@@ -22,7 +22,7 @@ BK.sim({
       note: "**Stem**: đưa về gốc — running, runs → `run`; bỏ stop word `he`.",
       msgs: [["tok", "stem", "tokens"]],
       set: { stem: "run · fast · run · daily" },
-      detail: "`running` và `runs` thành cùng term `run`, còn `he` bị bỏ vì là **stop word** (Lucene dùng stop filter riêng, sim gộp vào Stemmer). Stemmer thật như Porter có thể ra gốc không phải từ thật (`daily` → `daili`), không sao vì query cũng qua đúng stemmer đó.",
+      detail: "`running` và `runs` thành cùng term `run`, còn `he` bị bỏ vì là **stop word** (Lucene dùng stop filter riêng, sim gộp vào Stemmer). Stemmer thật như Porter có thể ra gốc không phải từ thật (`daily` → `daili`), không sao, vì query cũng qua đúng stemmer đó (https://www.elastic.co/docs/manage-data/data-store/text-analysis/index-search-analysis).",
     },
     {
       note: "Ghi vào index: từ → danh sách document.",

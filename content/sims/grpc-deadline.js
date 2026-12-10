@@ -27,7 +27,7 @@ BK.sim({
           note: "B xử lý 100 ms rồi gọi C `GetStock`, gRPC gửi kèm **200 ms còn lại**.",
           msgs: [["b", "c", "GetStock, còn 200 ms"]],
           set: { b: "t=100 · còn 200 ms", c: "deadline còn 200 ms" },
-          detail: "gRPC đổi deadline thành timeout đã trừ thời gian trôi qua, nên đồng hồ lệch giữa các máy không làm sai hạn.",
+          detail: "gRPC đổi deadline thành timeout đã trừ thời gian trôi qua, nên đồng hồ lệch giữa các máy không làm sai hạn (https://grpc.io/docs/guides/deadlines/).",
         },
         {
           note: "C truy vấn DB thì DB treo, không trả lời.",

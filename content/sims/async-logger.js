@@ -3,7 +3,7 @@ BK.sim({
   title: "AsyncAppender khi queue đầy: chặn caller hay bỏ record",
   topics: ["lld-logging-service"],
   scenario: "Thread gọi ghi dồn 5 dòng `order N paid` qua `AsyncAppender` có queue 2 chỗ trong khi appender đích ghi chậm; so `block=False` với `block=True`.",
-  context: "`AsyncAppender.append` chỉ `put` record vào `queue.Queue(maxsize)`; `put(block=False)` ném `queue.Full` ngay khi hết chỗ (https://docs.python.org/3/library/queue.html). Số liệu lấy từ code mẫu của bài chạy bằng `python -I`, với `maxsize=2` và appender đích ghi 0,1 giây mỗi dòng.",
+  context: "`AsyncAppender.append` chỉ đặt record vào `queue.Queue(maxsize)` bằng `put_nowait`, lệnh này ném `queue.Full` ngay khi hết chỗ (https://docs.python.org/3/library/queue.html); tham số `block` của appender quyết định khi đó bỏ record hay chờ rồi thử lại. Số liệu lấy từ code mẫu của bài chạy bằng `python -I`, với `maxsize=2` và appender đích ghi 0,1 giây mỗi dòng.",
   nodes: [
     { id: "caller", x: 110, y: 70, label: "Thread gọi", s: "log.info × 5" },
     { id: "logger", x: 110, y: 230, label: "Logger orders", s: "level INFO" },
@@ -28,7 +28,7 @@ BK.sim({
           set: { q: "đầy: 2/2" },
         },
         {
-          note: "Record 3 tới 5 gặp queue đầy: `put(block=False)` ném `queue.Full`, `dropped` tăng lên 3.",
+          note: "Record 3 tới 5 gặp queue đầy: `put_nowait` ném `queue.Full`, và vì `block=False` nên appender bỏ record, `dropped` tăng lên 3.",
           msgs: [["async", "q", "put(r3..r5)", "err"], ["q", "async", "queue.Full × 3", "err"]],
           set: { async: "dropped = 3", caller: "xong sau ~0s" },
           bad: ["async"],
@@ -46,26 +46,26 @@ BK.sim({
       name: "block=True: caller chờ",
       steps: [
         {
-          note: "Record 1 và 2 vào queue, worker bắt đầu ghi order 1.",
-          msgs: [["caller", "logger", "info × 5"], ["logger", "async", "LogRecord 1..5"], ["async", "q", "put(r1), put(r2)"], ["q", "worker", "get() → r1"]],
+          note: "Worker lấy record 1 và bắt đầu ghi order 1; record 2 và 3 lấp đầy queue.",
+          msgs: [["caller", "logger", "info × 5"], ["logger", "async", "LogRecord 1..5"], ["async", "q", "put(r1), put(r2)"], ["q", "worker", "get() → r1"], ["async", "q", "put(r3)"]],
           set: { q: "đầy: 2/2", out: "đang ghi order 1" },
         },
         {
-          note: "Record 3 gặp queue đầy nên `put(block=True)` **chặn** thread gọi tới khi worker lấy bớt.",
-          msgs: [["async", "q", "put(r3) chờ chỗ", "warn"]],
+          note: "Record 4 gặp queue đầy; vì `block=True` nên `append` ngủ 1 ms rồi thử lại, thread gọi bị **chặn** tới khi worker lấy bớt.",
+          msgs: [["async", "q", "put(r4) chờ chỗ", "warn"]],
           set: { caller: "đang chờ queue" },
           bad: ["caller"],
-          detail: "`append` gọi `put` trong lock của `AsyncAppender`, nên thread gọi khác cũng xếp hàng sau nó. Latency của request giờ phụ thuộc tốc độ đĩa.",
+          detail: "`append` nhả lock của `AsyncAppender` trước khi ngủ, nên `close()` và thread gọi khác không bị kẹt sau caller này. Nhưng chính caller vẫn đứng chờ, nên latency của request giờ phụ thuộc tốc độ đĩa.",
         },
         {
           note: "Worker ghi xong từng dòng, mỗi lần lấy ra một record là caller đẩy thêm được một record.",
-          msgs: [["worker", "out", "order 1, 2, 3"], ["async", "q", "put(r3), put(r4), put(r5)", "ok"]],
-          set: { caller: "xong sau ~0,2s", out: "order 1, 2, 3", async: "dropped = 0" },
-          detail: "Lần chạy thử: caller mất khoảng 0,2 giây cho 5 lời gọi `info`, thay vì gần như 0 ở chế độ bỏ.",
+          msgs: [["worker", "out", "order 1, 2"], ["async", "q", "put(r4), put(r5)", "ok"]],
+          set: { caller: "xong sau ~0,2s", out: "order 1, 2", async: "dropped = 0" },
+          detail: "Record 4 chờ worker ghi xong order 1, record 5 chờ thêm order 2, mỗi dòng 0,1 giây. Lần chạy thử: caller mất khoảng 0,2 giây cho 5 lời gọi `info`, thay vì gần như 0 ở chế độ bỏ.",
         },
         {
           note: "`close()` đặt `_STOP` sau record 5; worker ghi nốt rồi dừng.",
-          msgs: [["async", "q", "put(_STOP)"], ["worker", "out", "order 4, 5"], ["q", "worker", "_STOP: dừng", "ok"]],
+          msgs: [["async", "q", "put(_STOP)"], ["worker", "out", "order 3, 4, 5"], ["q", "worker", "_STOP: dừng", "ok"]],
           set: { q: "rỗng", out: "order 1..5 đủ", worker: "đã dừng" },
           good: ["out", "async"],
           detail: "Không gọi `close()` thì worker daemon bị dừng đột ngột khi interpreter tắt và mất phần còn trong queue (https://docs.python.org/3/library/threading.html).",

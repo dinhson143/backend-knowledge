@@ -2,7 +2,7 @@ BK.sim({
   id: "asyncio-taskgroup",
   title: "asyncio: gather để task anh em chạy tiếp, TaskGroup huỷ cả nhóm",
   topics: ["py-asyncio", "async-cancellation-timeout"],
-  scenario: "Handler gọi song song `slow()` (giữ một DB connection 1 s) và `bad()` (lỗi ở 0,1 s); so `gather` với `TaskGroup`.",
+  scenario: "Handler chạy đồng thời hai coroutine `slow()` (giữ một DB connection 1 s) và `bad()` (lỗi ở 0,1 s); so `gather` với `TaskGroup`.",
   context: "`gather` ném lỗi đầu tiên ngay nhưng các awaitable khác **không bị huỷ** và chạy tiếp; `TaskGroup` (3.11+) huỷ các task còn lại khi một task lỗi, chờ chúng dừng rồi ném `ExceptionGroup` (https://docs.python.org/3/library/asyncio-task.html).",
   nodes: [
     { id: "handler", x: 110, y: 150, label: "Handler", s: "await …" },
@@ -47,6 +47,7 @@ BK.sim({
           note: "0,1 s: `bad()` lỗi; TaskGroup **huỷ** `slow()`.",
           msgs: [["bad", "loop", "ValueError", "err"], ["loop", "slow", "cancel()", "warn"]],
           set: { bad: "lỗi", slow: "CancelledError → trả conn" },
+          bad: ["bad"],
           detail: "`slow()` nhận `CancelledError` tại `await` đang chờ; khối `finally` hoặc `async with` của nó trả connection về pool.",
         },
         {

@@ -23,7 +23,7 @@ BK.sim({
           note: "App ghi vào cache, cache ghi **đồng bộ** xuống DB.",
           msgs: [["app", "cache", "SET price=99"], ["cache", "db", "write price=99"]],
           set: { cache: "price=99", db: "price=99" },
-          detail: "Lớp cache ghi DB trước rồi mới cập nhật bản của nó, nên DB lỗi thì cache không giữ giá trị chưa lưu; DAX làm theo thứ tự này (https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/transaction-apis.html). Với Redis thường, chính app ghi DB rồi ghi cache liên tiếp.",
+          detail: "Lớp cache ghi DB trước rồi mới cập nhật bản của nó, nên DB lỗi thì cache không giữ giá trị chưa lưu; DAX làm theo thứ tự này (https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.consistency.html). Với Redis thường, chính app ghi DB rồi ghi cache liên tiếp.",
         },
         {
           note: "App chỉ trả lời khi DB đã xác nhận: dữ liệu nhất quán, đổi lại ghi chậm hơn.",

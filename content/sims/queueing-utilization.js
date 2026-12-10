@@ -85,9 +85,9 @@ BK.sim({
         {
           note: "Tải 220 req/s vượt công suất: queue chạm **giới hạn 10**, phần dư bị **từ chối 503** ngay.",
           msgs: [["c", "q", "220 req/s", "warn"], ["q", "c", "503 khi queue đầy", "err"]],
-          set: { c: "≥ 20 req/s bị 503", q: "đầy 10/10 · từ chối sớm", w1: "ρ ≈ 1 · bận liên tục", w2: "ρ ≈ 1 · bận liên tục" },
+          set: { c: "≥ 20 req/s bị 503", q: "đầy 10/10 · từ chối sớm", w1: "ρ ≈ 0,96 · gần như luôn bận", w2: "ρ ≈ 0,96 · gần như luôn bận" },
           good: ["q"],
-          detail: "SRE book khuyên queue ngắn so với thread pool, ví dụ 50% hoặc ít hơn, để server từ chối sớm khi không theo kịp (https://sre.google/sre-book/addressing-cascading-failures/). Giới hạn 10 (gấp 5 lần số worker) là con số tự chọn để minh hoạ; ước lượng thô: phần vượt công suất là 220 − 200 = 20 req/s nên ít nhất chừng đó bị 503; vì request đến ngẫu nhiên nên thực tế còn nhiều hơn (tự tính theo mô hình M/M/2 có giới hạn hàng: khoảng 29 req/s). Queue không dài thêm, nên request vào cuối hàng đầy chỉ chờ cỡ 10 / 200 req/s = 50 ms.",
+          detail: "SRE book khuyên queue ngắn so với thread pool, ví dụ 50% hoặc ít hơn, để server từ chối sớm khi không theo kịp (https://sre.google/sre-book/addressing-cascading-failures/). Giới hạn 10 (gấp 5 lần số worker) là con số tự chọn để minh hoạ; ước lượng thô: phần vượt công suất là 220 − 200 = 20 req/s nên ít nhất chừng đó bị 503; vì request đến ngẫu nhiên nên thực tế còn nhiều hơn (tự tính theo mô hình M/M/2 có giới hạn hàng: khoảng 29 req/s). Phần còn lại (khoảng 191 req/s) giữ mỗi worker bận khoảng 96% thời gian, còn queue không dài thêm, nên request vào cuối hàng đầy chỉ chờ cỡ 10 / 200 req/s = 50 ms.",
         },
         {
           note: "Đo **thời gian chờ trong queue** và bỏ request đã chờ quá lâu trước khi xử lý.",

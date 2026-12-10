@@ -3,7 +3,7 @@ BK.sim({
   title: "Flink checkpoint: barrier, chụp state, commit sink, khôi phục khi lỗi",
   topics: ["apache-flink"],
   scenario: "Job đếm click theo user đọc Kafka và ghi kết quả ra Kafka; TaskManager chết giữa hai checkpoint, xem kết quả có bị đếm trùng không.",
-  context: "JobManager kích hoạt checkpoint, source chèn **barrier** vào luồng kèm offset hiện tại. Barrier không vượt record, nên operator chụp state khi barrier tới thì bản chụp khớp đúng một vị trí đọc. Sink ghi trong giao dịch Kafka và chỉ commit khi checkpoint xong (https://nightlies.apache.org/flink/flink-docs-stable/docs/concepts/stateful-stream-processing/).",
+  context: "JobManager kích hoạt checkpoint, source chèn **barrier** vào luồng kèm offset hiện tại. Ở chế độ aligned (mặc định), barrier không vượt record, nên operator chụp state khi barrier tới thì bản chụp khớp đúng một vị trí đọc. Sink ghi trong một transaction Kafka và chỉ commit khi checkpoint xong (https://nightlies.apache.org/flink/flink-docs-stable/docs/concepts/stateful-stream-processing/).",
   nodes: [
     { id: "jm", x: 400, y: 50, label: "JobManager", w: 150, s: "checkpoint: —" },
     { id: "src", x: 120, y: 170, label: "Source", s: "Kafka offset 100" },
@@ -15,9 +15,9 @@ BK.sim({
   steps: [
     {
       note: "JobManager kích hoạt **checkpoint 7**; source chèn barrier vào luồng ngay sau offset 100.",
-      msgs: [["jm", "src", "trigger cp7"], ["src", "op", "… record · barrier cp7"]],
-      set: { jm: "cp7 đang chạy", src: "cp7 @ offset 100" },
-      detail: "Mọi record trước barrier thuộc checkpoint 7, mọi record sau thuộc checkpoint sau.",
+      msgs: [["jm", "src", "trigger cp7"], ["src", "store", "offset 100"], ["src", "op", "… record · barrier cp7"]],
+      set: { jm: "cp7 đang chạy", src: "cp7 @ offset 100", store: "cp7: offset 100" },
+      detail: "Source lưu offset của mình vào checkpoint rồi mới phát barrier. Mọi record trước barrier thuộc checkpoint 7, mọi record sau thuộc checkpoint sau.",
     },
     {
       note: "Count nhận barrier, ghi state `u1: 5` sang checkpoint storage rồi chuyển barrier tiếp.",
@@ -26,24 +26,24 @@ BK.sim({
       detail: "Aligned checkpoint chờ barrier từ mọi input rồi mới chụp; unaligned cho barrier vượt record đang bay và lưu cả chúng vào checkpoint.",
     },
     {
-      note: "Mọi operator báo xong, checkpoint 7 hoàn tất; sink **commit** giao dịch Kafka đang mở.",
+      note: "Mọi operator báo xong, checkpoint 7 hoàn tất; sink **commit** transaction Kafka đang mở.",
       msgs: [["sink", "jm", "ack cp7"], ["jm", "sink", "cp7 complete", "ok"]],
       set: { jm: "cp7 ✓", sink: "txn cp7 committed" },
       good: ["store", "sink"],
-      detail: "Consumer `read_committed` phía sau chỉ thấy kết quả tới checkpoint 7.",
+      detail: "Consumer phía sau phải đặt `isolation.level=read_committed` (mặc định là `read_uncommitted`) thì mới chỉ thấy kết quả đã commit, tức tới checkpoint 7 (https://kafka.apache.org/documentation/#consumerconfigs_isolation.level).",
     },
     {
-      note: "Đọc tiếp tới offset 103, `u1` thành 8 và sink ghi vào giao dịch mới; rồi TaskManager **chết**.",
+      note: "Đọc tiếp tới offset 103, `u1` thành 8 và sink ghi vào transaction mới; rồi TaskManager **chết**.",
       msgs: [["src", "op", "3 click của u1"], ["op", "sink", "u1=8 (txn mở)"]],
       set: { src: "offset 103", op: "💥 u1: 8 (mất)", sink: "txn cp8 mở" },
       bad: ["op"],
-      detail: "Ba click sau checkpoint chỉ nằm trong RAM và trong giao dịch Kafka chưa commit.",
+      detail: "Ba click sau checkpoint chỉ nằm trong RAM và trong transaction Kafka chưa commit.",
     },
     {
-      note: "Khôi phục: nạp `u1=5` từ checkpoint 7, source tua về **offset 100**, giao dịch dở bị huỷ.",
-      msgs: [["store", "op", "restore u1=5", "ok"], ["store", "src", "seek offset 100", "ok"], ["jm", "sink", "abort txn cp8", "warn"]],
+      note: "Khôi phục: nạp `u1=5` từ checkpoint 7, source tua về **offset 100**, transaction dở bị huỷ.",
+      msgs: [["store", "op", "restore u1=5", "ok"], ["store", "src", "seek offset 100", "ok"], ["jm", "sink", "khởi động lại: abort txn cp8", "warn"]],
       set: { op: "u1: 5", src: "offset 100", sink: "txn cp8 aborted" },
-      detail: "State và vị trí đọc được chụp cùng nhau, nên tua về đúng offset đó không đếm trùng. Nguồn phải tua lại được, như Kafka.",
+      detail: "State và vị trí đọc được chụp cùng nhau, nên tua về đúng offset đó không đếm trùng. Nguồn phải tua lại được, như Kafka. Sink khi khởi động lại tự huỷ transaction còn treo từ lần chạy trước.",
     },
     {
       note: "Đọc lại 3 click, `u1` lại thành 8 và lần này checkpoint 8 commit: consumer chỉ thấy **8**, không phải 11.",

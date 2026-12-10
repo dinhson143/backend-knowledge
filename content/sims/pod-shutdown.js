@@ -33,7 +33,7 @@ BK.sim({
           note: "LB chưa cập nhật kịp, vẫn gửi request mới tới api-1 — và pod vẫn trả lời được.",
           msgs: [["client", "lb", "GET /orders"], ["lb", "pod", "GET /orders"], ["pod", "client", "200", "ok"]],
           good: ["pod"],
-          detail: "Độ trễ cập nhật tuỳ tải của API server và API của load balancer. `preStop` sleep giữ app mở trong khoảng này.",
+          detail: "Độ trễ cập nhật tuỳ tải của API server và API của load balancer; AWS khuyên dùng `preStop` như `sleep 10` để hoãn `SIGTERM` tới khi các rule đã cập nhật (https://docs.aws.amazon.com/eks/latest/best-practices/load-balancing.html). Sleep giữ app mở trong khoảng này.",
         },
         {
           note: "LB nhận thay đổi và **ngừng gửi** tới api-1.",
@@ -68,7 +68,7 @@ BK.sim({
           note: "LB chưa cập nhật, vẫn gửi request tới api-1: kết nối bị từ chối, client nhận **502**.",
           msgs: [["client", "lb", "GET /orders"], ["lb", "pod", "GET /orders", "err"], ["lb", "client", "502", "err"]],
           bad: ["client", "pod"],
-          detail: "AWS gọi đây là race condition giữa deregistration và shutdown. Lỗi chỉ xuất hiện lúc deploy nên hay bị bỏ qua như \"lỗi ngẫu nhiên\".",
+          detail: "AWS gọi đây là race condition: kube-proxy và LB cập nhật chậm hơn lúc container nhận tín hiệu tắt (https://docs.aws.amazon.com/eks/latest/best-practices/load-balancing.html). Lỗi chỉ xuất hiện lúc deploy nên hay bị bỏ qua như \"lỗi ngẫu nhiên\".",
         },
         {
           note: "Vài giây sau LB mới bỏ api-1 khỏi pool, khi lỗi đã xảy ra.",

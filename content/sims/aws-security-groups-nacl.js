@@ -55,7 +55,7 @@ BK.sim({
           msgs: [["cl", "igw", "SYN lại", "warn"], ["igw", "nacl", "SYN", "warn"]],
           set: { cl: "timeout", ins: "SYN-ACK lại rơi" },
           bad: ["cl"],
-          detail: "Mỗi SYN gửi lại vẫn vào được, nhưng mỗi SYN-ACK lại rơi ở cùng chỗ. Log phía instance thấy request tới, còn client thấy treo, nên lỗi này dễ bị đổ cho ứng dụng. Reachability Analyzer chỉ ra được rule NACL thiếu hoặc sai trên đường đi (https://docs.aws.amazon.com/vpc/latest/userguide/custom-network-acl.html).",
+          detail: "Mỗi SYN gửi lại vẫn vào được, nhưng mỗi SYN-ACK lại rơi ở cùng chỗ. Log phía instance thấy request tới, còn client thấy treo, nên lỗi này dễ bị đổ cho ứng dụng. Reachability Analyzer chỉ ra được rule NACL thiếu hoặc sai trên đường đi (https://docs.aws.amazon.com/vpc/latest/reachability/what-is-reachability-analyzer.html).",
           lesson: "NACL stateless nên mỗi rule inbound cần một rule outbound cho chiều về, mở theo ephemeral port của client chứ không phải port của dịch vụ.",
         },
       ],
@@ -95,7 +95,7 @@ BK.sim({
           msgs: [["cl", "igw", "SYN mới"], ["igw", "nacl", "SYN mới"], ["nacl", "sg", "SYN mới", "err"]],
           set: { sg: "SYN mới bị chặn" },
           bad: ["sg"],
-          detail: "Bảng track chỉ giữ kết nối 50123↔443 đã có, còn SYN từ port 50124 là kết nối mới. SG chỉ có rule allow, không khớp rule nào thì gói bị từ chối (https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html).",
+          detail: "Bảng track chỉ giữ kết nối 50123↔443 đã có, còn SYN từ port 50124 là kết nối mới. SG chỉ có rule allow, không khớp rule nào thì gói bị từ chối (https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html).",
         },
         {
           note: "Thêm NACL inbound **rule 90** deny `198.51.100.7/32`; kết nối cũ đứt ngay ở gói kế tiếp.",
