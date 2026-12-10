@@ -71,6 +71,20 @@ BK.topic({
         ],
       },
     },
+    {
+      title: "Chặn chi phí trước khi phát sinh",
+      intro: "Anomaly alert chỉ báo sau khi tiền đã tiêu. Hai kiểm soát dưới đây tác động trước: chặn khi sắp vượt ngưỡng, tắt tài nguyên lúc không ai dùng.",
+      points: [
+        {
+          t: "**AWS Budgets kèm budget action** — alert theo cả chi phí dự báo; khi vượt ngưỡng thì áp policy chặn tạo tài nguyên mới hoặc dừng instance.",
+          why: "Budget gửi alert cho chi tiêu thực tế (đã phát sinh) và chi tiêu dự báo (chưa phát sinh) (https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html). Budget action chạy tự động hoặc chờ người duyệt. Nó có thể áp một IAM policy hay SCP dạng deny, hoặc dừng một số instance EC2 hay RDS được chỉ định. SCP (service control policy) là policy giới hạn quyền cho cả account trong AWS Organizations (https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-controls.html). Đây không phải giới hạn cứng theo thời gian thực: dữ liệu Budgets chỉ cập nhật tối đa ba lần mỗi ngày, nên chi phí có thể vượt ngưỡng trước khi alert tới (https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html).",
+        },
+        {
+          t: "**Tắt non-prod ngoài giờ** — dev, staging chỉ chạy khi có người dùng.",
+          why: "Instance Scheduler on AWS dùng tag và Lambda để dừng rồi bật lại instance EC2 và RDS theo lịch, trên nhiều Region và account. Với instance chỉ cần trong giờ hành chính, số giờ chạy mỗi tuần giảm từ 168 xuống 50 (https://docs.aws.amazon.com/solutions/latest/instance-scheduler-on-aws/solution-overview.html). Đây là cách chủ động cho trường hợp \"môi trường test quên tắt\" ở mục tài nguyên mồ côi.",
+        },
+      ],
+    },
   ],
   points: [
     {
@@ -92,7 +106,7 @@ BK.topic({
   ],
   tips: [
     "Bàn trade-off thiết kế thì nói chi phí bằng đơn vị: chi phí mỗi request, mỗi GB lưu, không đọc giá từ trí nhớ.",
-    "Hỏi \"giảm chi phí cloud thế nào\": tag và showback trước, rồi unit cost, anomaly alert, rightsizing, dọn tài nguyên mồ côi.",
+    "Hỏi \"giảm chi phí cloud thế nào\": tag, showback, unit cost, budget, anomaly alert, tắt non-prod ngoài giờ, rightsizing, dọn tài nguyên mồ côi.",
   ],
   cards: [
     [

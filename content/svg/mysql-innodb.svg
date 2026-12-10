@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 470" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Đường đi của một UPDATE trong MySQL InnoDB: tìm trang trong buffer pool, khoá bản ghi, ghi undo, sửa trang và ghi redo log buffer, prepare fsync redo, ghi và fsync binlog rồi gửi cho replica, cuối cùng InnoDB commit và trả OK; trang đã sửa được flush nền qua doublewrite vào data file</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .mem { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="818" height="468" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="26">Commit chỉ xong khi redo và binlog đều đã xuống đĩa. Trang dữ liệu được ghi xuống sau, ở chế độ nền.</text>
+
+  <!-- Client -->
+  <rect class="app" x="16" y="76" width="120" height="48" rx="8"/>
+  <text class="hc" x="76" y="96">Client</text>
+  <text class="sc" x="76" y="114">UPDATE … id=42</text>
+
+  <!-- MySQL server -->
+  <rect class="grp" x="156" y="40" width="524" height="306" rx="12"/>
+  <text class="hl" x="170" y="58">MySQL server, engine InnoDB (bộ nhớ ở trên, đĩa ở dưới)</text>
+
+  <rect class="mem" x="170" y="70" width="260" height="104" rx="8"/>
+  <text class="hc" x="300" y="90">Buffer pool</text>
+  <rect class="box" x="186" y="100" width="228" height="66" rx="6"/>
+  <text class="c" x="300" y="120">Trang lá clustered index</text>
+  <text class="sc" x="300" y="138">dòng id=42 · DB_TRX_ID · DB_ROLL_PTR</text>
+  <text class="sc" x="310" y="156">record lock trên bản ghi</text>
+  <circle class="n" cx="206" cy="152" r="9"/><text class="nt" x="206" y="156">2</text>
+
+  <rect class="mem" x="450" y="70" width="216" height="54" rx="8"/>
+  <text class="hc" x="558" y="92">Redo log buffer</text>
+  <text class="sc" x="558" y="112">thay đổi vật lý của trang</text>
+
+  <text class="hl" x="170" y="206">Trên đĩa</text>
+  <rect class="box" x="170" y="216" width="110" height="80" rx="8"/>
+  <text class="hc" x="225" y="238">Undo log</text>
+  <text class="sc" x="225" y="258">bản cũ của dòng</text>
+  <text class="sc" x="225" y="276">purge dọn sau</text>
+
+  <rect class="box" x="292" y="216" width="138" height="80" rx="8"/>
+  <text class="hc" x="361" y="238">Data file .ibd</text>
+  <text class="sc" x="361" y="258">qua doublewrite</text>
+  <text class="sc" x="361" y="276">flush nền, checkpoint</text>
+
+  <rect class="box" x="450" y="216" width="90" height="80" rx="8"/>
+  <text class="hc" x="495" y="238">Redo log</text>
+  <text class="sc" x="495" y="258">#innodb_redo</text>
+  <text class="sc" x="495" y="276">fsync: prepare</text>
+
+  <rect class="box" x="562" y="216" width="104" height="80" rx="8"/>
+  <text class="hc" x="614" y="238">Binlog</text>
+  <text class="sc" x="614" y="258">event ROW</text>
+  <text class="sc" x="614" y="276">kèm GTID</text>
+
+  <!-- Replica -->
+  <rect class="ext" x="700" y="216" width="104" height="80" rx="8"/>
+  <text class="hc" x="752" y="238">Replica</text>
+  <text class="sc" x="752" y="258">relay log, apply</text>
+  <text class="sc" x="752" y="276">semi-sync: ack</text>
+
+  <!-- 1 Client → buffer pool -->
+  <path class="ln" d="M136,100 L168,100" marker-end="url(#a)"/>
+  <circle class="n" cx="152" cy="86" r="9"/><text class="nt" x="152" y="90">1</text>
+  <!-- 3 buffer pool → undo -->
+  <path class="ln" d="M225,174 L225,214" marker-end="url(#a)"/>
+  <circle class="n" cx="240" cy="194" r="9"/><text class="nt" x="240" y="198">3</text>
+  <!-- flush nền buffer pool → data file -->
+  <path class="ln dash" d="M361,174 L361,214" marker-end="url(#a)"/>
+  <!-- 4 buffer pool → redo log buffer -->
+  <path class="ln" d="M430,100 L448,100" marker-end="url(#a)"/>
+  <circle class="n" cx="440" cy="86" r="9"/><text class="nt" x="440" y="90">4</text>
+  <!-- 5 redo log buffer → redo log (fsync) -->
+  <path class="ln" d="M495,124 L495,214" marker-end="url(#a)"/>
+  <circle class="n" cx="510" cy="170" r="9"/><text class="nt" x="510" y="174">5</text>
+  <!-- 6 sau prepare: binlog, rồi replica -->
+  <path class="ln" d="M540,256 L560,256" marker-end="url(#a)"/>
+  <circle class="n" cx="551" cy="242" r="9"/><text class="nt" x="551" y="246">6</text>
+  <path class="ln" d="M666,256 L698,256" marker-end="url(#a)"/>
+  <!-- 7 commit, trả OK -->
+  <path class="ln" d="M614,296 L614,326 L76,326 L76,126" marker-end="url(#a)"/>
+  <circle class="n" cx="380" cy="326" r="9"/><text class="nt" x="380" y="330">7</text>
+
+  <!-- Chú giải từng bước -->
+  <line x1="20" y1="362" x2="800" y2="362" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="380" r="8"/><text class="nt" x="28" y="384">1</text>
+  <text class="lg" x="42" y="384">Tìm dòng theo PK; trang thiếu thì đọc vào buffer pool.</text>
+  <circle class="n" cx="28" cy="402" r="8"/><text class="nt" x="28" y="406">2</text>
+  <text class="lg" x="42" y="406">Khoá bản ghi index (record lock, có thể là next-key lock).</text>
+  <circle class="n" cx="28" cy="424" r="8"/><text class="nt" x="28" y="428">3</text>
+  <text class="lg" x="42" y="428">Ghi bản cũ vào undo log cho rollback và đọc snapshot.</text>
+  <circle class="n" cx="28" cy="446" r="8"/><text class="nt" x="28" y="450">4</text>
+  <text class="lg" x="42" y="450">Sửa trang trong bộ nhớ, ghi thay đổi vào redo log buffer.</text>
+  <circle class="n" cx="420" cy="380" r="8"/><text class="nt" x="420" y="384">5</text>
+  <text class="lg" x="434" y="384">COMMIT: InnoDB prepare, fsync redo log.</text>
+  <circle class="n" cx="420" cy="402" r="8"/><text class="nt" x="420" y="406">6</text>
+  <text class="lg" x="434" y="406">Ghi binlog, fsync; replica nhận event (semi-sync chờ ack).</text>
+  <circle class="n" cx="420" cy="424" r="8"/><text class="nt" x="420" y="428">7</text>
+  <text class="lg" x="434" y="428">InnoDB commit, nhả lock, trả OK cho client.</text>
+  <line class="ln dash" x1="412" y1="446" x2="430" y2="446"/>
+  <text class="lg" x="434" y="450">Dirty page được flush nền qua doublewrite vào data file.</text>
+</svg>

@@ -40,10 +40,6 @@ BK.topic({
       why: "Trung bình và median có thể thấp trong khi 5% request chậm vài giây. Người dùng gặp đuôi chậm khi một trang gọi nhiều request (https://sre.google/sre-book/service-level-objectives/).",
     },
     {
-      t: "**Tìm điểm gãy** bằng cách chạy nhiều mức RPS tuần tự, mỗi mức đủ dài để ổn định.",
-      why: "Điểm gãy là mức RPS mà p95 vượt ngưỡng hoặc lỗi tăng. Ramp từ từ để phân biệt quá tải thật với hiệu ứng khởi động (cache lạnh, JIT, pool chưa đầy).",
-    },
-    {
       t: "**Ngưỡng pass/fail** viết thành `thresholds` để CI tự đánh trượt.",
       why: "Ngưỡng điển hình: tỉ lệ lỗi dưới 1% và p95, p99 dưới mục tiêu. Test không có ngưỡng chỉ cho ra con số, không ai biết có đạt hay không (https://grafana.com/docs/k6/latest/using-k6/thresholds/).",
     },
@@ -75,6 +71,36 @@ BK.topic({
           "    http_req_duration: ['p(95)<300', 'p(99)<800'],",
           "  },",
           "};",
+        ],
+      },
+    },
+    {
+      title: "Các loại load test",
+      intro: "Mỗi loại trả lời một câu hỏi riêng nên hình dạng tải và thời lượng khác nhau. Thứ tự k6 khuyên: smoke đầu tiên, stress sau average-load, breakpoint sau cùng (https://grafana.com/docs/k6/latest/testing-guides/test-types/).",
+      table: {
+        head: ["Loại", "Tải và thời lượng", "Trả lời câu hỏi", "Chạy khi"],
+        rows: [
+          {
+            cells: ["Smoke", "Vài VU, vài giây tới vài phút.", "Script có chạy đúng và hệ thống ổn ở tải tối thiểu không.", "Mỗi lần tạo hoặc sửa script, và khi code liên quan đổi."],
+            why: "k6 đề nghị 2 tới 20 VU và lưu ý quá 5 VU đã có thể coi là một load test nhỏ. Smoke còn cho số đo nền (baseline) để so với các lần chạy sau (https://grafana.com/docs/k6/latest/testing-guides/test-types/smoke-testing/).",
+          },
+          ["Average-load", "Tải trung bình của production, 5 tới 60 phút.", "Hệ thống có giữ mục tiêu độ trễ trong ngày bình thường không.", "Thường xuyên, sau các thay đổi đáng kể."],
+          {
+            cells: ["Stress", "Cao hơn mức trung bình, 5 tới 60 phút.", "Vượt mức thường thì hiệu năng giảm bao nhiêu, hệ thống còn chạy không.", "Khi biết sẽ có giai đoạn tải cao hơn bình thường."],
+            why: "Mức vượt tuỳ hệ thống: có khi chỉ vài phần trăm, có khi cao hơn 50 tới 100%, có khi gấp nhiều lần (https://grafana.com/docs/k6/latest/testing-guides/test-types/stress-testing/).",
+          },
+          {
+            cells: ["Soak", "Tải trung bình, kéo dài nhiều giờ.", "Có lỗi nào chỉ lộ ra sau thời gian dài không.", "Sau các thay đổi, để kiểm tra hệ thống khi chạy liên tục lâu dài."],
+            why: "Soak bắt độ trễ tăng dần, rò rỉ bộ nhớ hoặc tài nguyên khác, dữ liệu phình và đĩa cạn dần, là các lỗi mà bài test 10 phút không thấy. k6 nói thời lượng nên dài hơn hẳn mọi loại khác, thường từ 3 tới 72 giờ (https://grafana.com/docs/k6/latest/testing-guides/test-types/soak-testing/).",
+          },
+          {
+            cells: ["Spike", "Tải rất cao, tăng gần như tức thì, vài phút.", "Hệ thống có sống sót qua đợt tăng vọt ngắn và hồi phục nhanh không.", "Trước sự kiện dồn người dùng như mở bán vé, ra mắt sản phẩm."],
+            why: "Spike thường không có đoạn giữ tải, hoặc rất ngắn, rồi hạ tải nhanh. Ngoài lỗi và độ trễ, cần đo thời gian hồi phục sau đợt tăng và thời gian trở về bình thường (https://grafana.com/docs/k6/latest/testing-guides/test-types/spike-testing/).",
+          },
+          {
+            cells: ["Breakpoint", "Tăng dần không dừng cho tới khi gãy.", "Trần năng lực của hệ thống ở đâu và hệ thống gãy theo cách nào.", "Khi cần biết trần trước khi lập kế hoạch capacity."],
+            why: "Điểm gãy là mức RPS mà p95 vượt ngưỡng hoặc lỗi tăng. Dùng `ramping-arrival-rate` và tăng từ từ để phân biệt quá tải thật với hiệu ứng khởi động (cache lạnh, JIT, pool chưa đầy); muốn threshold tự dừng test thì đặt `abortOnFail: true`. Tắt autoscaling của các thành phần liên quan, nếu không bài test chỉ đo được hệ thống tự mở rộng tới đâu chứ không tìm ra trần. Tải càng sát trần hoặc hạ tầng càng hay đổi thì càng nên chạy lại (https://grafana.com/docs/k6/latest/testing-guides/test-types/breakpoint-testing/).",
+          },
         ],
       },
     },

@@ -75,6 +75,28 @@ BK.topic({
       ],
     },
     {
+      title: "Aurora Serverless v2 hay provisioned",
+      intro: "Storage giữ nguyên; hai lựa chọn chỉ khác ở compute. Provisioned dùng instance class cố định, còn Serverless v2 (`db.serverless`) tự co giãn trong khoảng bạn đặt.",
+      points: [
+        {
+          t: "**Capacity đo bằng ACU**: mỗi writer và reader tự scale trong khoảng min–max của cluster, mỗi bước nhỏ nhất 0,5 ACU và không cắt kết nối.",
+          why: "Tài liệu AWS nay gọi Serverless v2 là Aurora serverless, bỏ chữ v2. ACU (Aurora capacity unit) là khoảng 2 GiB bộ nhớ kèm CPU và mạng tương ứng; khoảng cho phép từ 0 tới 384 ACU tuỳ phiên bản engine. Việc scale diễn ra ngay cả khi transaction đang mở hay bảng đang bị khoá; capacity hiện tại càng lớn thì mỗi bước tăng càng lớn (https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-serverless-v2.how-it-works.html). AWS khuyên đặt min đủ để buffer pool giữ được working set, vì khi scale xuống, bộ nhớ dành cho buffer cache cũng bị thu nhỏ theo.",
+        },
+        {
+          t: "**Min 0 ACU bật auto-pause**: hết kết nối đủ lâu thì instance tự dừng; có kết nối mới thì nó chạy lại sau khoảng 15 giây.",
+          why: "Khoảng chờ trước khi pause đặt được từ 300 giây (cũng là mặc định) tới 86.400 giây (một ngày); nếu instance đã pause quá 24 giờ, lần resume có thể mất 30 giây trở lên. AWS khuyên đặt connect timeout của client trên 15 giây và retry kết nối. Instance không pause nếu còn kết nối mở, nếu cluster gắn RDS Proxy (proxy luôn giữ kết nối), hay nếu là primary của global database. Job của `pg_cron` hoặc MySQL event scheduler có giờ chạy rơi vào lúc pause sẽ bị bỏ qua, Aurora không tự đánh thức instance để chạy chúng (https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-serverless-v2-auto-pause.html). Vì vậy auto-pause hợp với dev/test và app nội bộ, không hợp với workload cần latency ổn định.",
+        },
+        {
+          t: "**Reader tier 0–1 bám theo writer**: min capacity của các reader này bằng capacity hiện tại của writer, nên chúng luôn đủ lớn để thay writer khi failover.",
+          why: "Reader tier 2–15 scale độc lập: có thể co nhỏ hoặc tự pause trong lúc writer bận, nhưng nếu được promote thì phải scale lên mới đủ sức nhận toàn bộ tải ghi (https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-serverless-v2.how-it-works.html). Promotion tier chính là priority đã nói ở bước \"Promote theo priority\" phía trên. Một cluster cũng có thể trộn hai loại: writer provisioned rất lớn với reader serverless, hoặc writer serverless với reader provisioned khi tải đọc đều.",
+        },
+        {
+          t: "**Khi nào chọn**: serverless hợp tải thất thường, dev/test, hệ nhiều tenant hay app mới chưa rõ tải; tải đều thì chọn provisioned.",
+          why: "AWS mô tả serverless dành cho workload biến động mạnh, còn provisioned hợp workload ổn định, nơi bạn đổi instance class trước khi tải đổi và chấp nhận gián đoạn ngắn lúc đổi (https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-serverless-v2.html). Một instance có sẵn có thể chuyển qua lại giữa provisioned và serverless mà không cần tạo cluster mới, nên bạn có thể thêm một reader serverless vào cluster đang chạy để thử trước.",
+        },
+      ],
+    },
+    {
       title: "Bẫy hay gặp",
       points: [
         {

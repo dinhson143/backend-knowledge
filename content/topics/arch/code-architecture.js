@@ -160,6 +160,47 @@ BK.topic({
       },
     },
     {
+      title: "Logic nghiệp vụ nằm đâu: bốn mẫu của Fowler",
+      intro: "Bốn mẫu trong sách Patterns of Enterprise Application Architecture (PoEAA) của Fowler cho biết luật nghiệp vụ đặt ở đâu và object đọc ghi DB ra sao.",
+      table: {
+        head: ["Mẫu", "Ý tưởng", "Hợp khi"],
+        rows: [
+          {
+            cells: [
+              "Transaction Script",
+              "Mỗi request là một thủ tục chạy từ đầu đến cuối.",
+              "CRUD, luật ít, mỗi use case gần như độc lập",
+            ],
+            why: "Fowler định nghĩa đây là cách tổ chức logic theo thủ tục, mỗi thủ tục xử lý một request từ tầng giao diện (https://martinfowler.com/eaaCatalog/transactionScript.html). Một service theo kiến trúc Layered mà mỗi method đọc bảng, kiểm tra điều kiện rồi ghi lại chính là mẫu này. Khi luật bắt đầu lặp giữa nhiều thủ tục, đó là dấu hiệu nên chuyển sang Domain Model.",
+          },
+          {
+            cells: [
+              "Domain Model",
+              "Object vừa giữ dữ liệu vừa giữ luật của khái niệm nghiệp vụ.",
+              "Luật dày, nhiều trường hợp đan xen",
+            ],
+            why: "Fowler định nghĩa đây là mô hình object của domain gồm cả hành vi lẫn dữ liệu (https://martinfowler.com/eaaCatalog/domainModel.html). Nếu entity chỉ có getter/setter còn mọi luật nằm ở service thì đó là anemic domain model: có object domain nhưng object không có hành vi. Cách viết entity tự giữ invariant (điều kiện luôn phải đúng) có ở bài Tactical DDD trong code.",
+          },
+          {
+            cells: [
+              "Active Record",
+              "Object bọc một dòng của bảng, tự đọc ghi chính nó và chứa luật.",
+              "Object khớp gần một-một với bảng",
+            ],
+            why: "Fowler định nghĩa đây là object bọc một dòng trong bảng hoặc view, gói luôn việc truy cập DB và thêm logic nghiệp vụ trên dữ liệu đó (https://martinfowler.com/eaaCatalog/activeRecord.html). Django model theo mẫu này (https://docs.djangoproject.com/en/5.2/misc/design-philosophies/), Rails cũng vậy (https://guides.rubyonrails.org/active_record_basics.html). Vì mỗi object chính là một dòng của bảng, đổi schema là đổi luôn domain. Muốn tách core khỏi DB đúng kiểu Hexagonal thì phải viết thêm một lớp object domain riêng cùng code mapping qua lại.",
+          },
+          {
+            cells: [
+              "Data Mapper",
+              "Một lớp mapper chuyển dữ liệu giữa object và DB; object không biết schema.",
+              "Domain Model phức tạp, cần core độc lập DB",
+            ],
+            why: "Fowler định nghĩa đây là lớp mapper chuyển dữ liệu giữa object và DB mà giữ hai bên độc lập (https://martinfowler.com/eaaCatalog/dataMapper.html). SQLAlchemy ORM xem class, metadata của bảng và mapping là ba thứ tách rời (https://www.sqlalchemy.org/features.html), nên gần mẫu này hơn Django model. Trong Hexagonal, adapter driven nối với DB thường là một Data Mapper đặt sau port repository.",
+          },
+        ],
+      },
+    },
+    {
       title: "Chọn thế nào",
       points: [
         {

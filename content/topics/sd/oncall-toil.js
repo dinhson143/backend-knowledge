@@ -62,8 +62,41 @@ BK.topic({
       why: "Tỉ lệ alert trên sự cố gần 1:1 cho thấy alert gom đúng nhóm (https://sre.google/sre-book/being-on-call/). Số đo cho phép đặt mục tiêu và so sánh qua quý.",
     },
   ],
+  sections: [
+    {
+      title: "Rào chắn cho automation tự khắc phục",
+      intro: "Tự động hoá toil là trao cho máy quyền tác động lên cả fleet (mọi máy). Automation sai thì sai nhanh hơn người, nên cần các rào chắn sau.",
+      points: [
+        {
+          t: "**Coi input rỗng hoặc \"tất cả\" là tín hiệu dừng**, không phải giá trị mặc định.",
+          why: "Ở Google, automation decommission (rút máy của một rack khỏi dịch vụ) bị lỗi giữa chừng nên được chạy lại từ đầu. Lúc đó danh sách máy cần xoá đĩa đúng là rỗng, nhưng code hiểu tập rỗng là \"mọi máy\". Diskerase xoá đĩa gần như mọi máy CDN trong vài phút và việc cài lại mất gần hai ngày (https://sre.google/sre-book/automation-at-google/). Sau đó đội thêm sanity check và làm workflow idempotent (chạy lại nhiều lần cho cùng kết quả).",
+        },
+        {
+          t: "**Trần phạm vi mỗi lần chạy**: số máy hay số link bị tác động vượt trần thì dừng và mở ticket cho người xem.",
+          why: "Trong một case study của SRE workbook, automation sửa mạng kiểm tra hai ngưỡng: một cho số link, một cho số thiết bị bị ảnh hưởng. Vượt ngưỡng nào thì nó tự mở bug để người điều tra thay vì làm tiếp (https://sre.google/workbook/eliminating-toil/). Trần này giữ blast radius (phạm vi bị ảnh hưởng) của một lần chạy sai ở mức sửa được.",
+        },
+        {
+          t: "**Giới hạn tốc độ tác động**, kể cả thao tác chỉ đọc.",
+          why: "Rate limiting là một trong các sửa đổi sau sự cố Diskerase (https://sre.google/sre-book/automation-at-google/). Workbook nhắc rằng ngay cả thao tác chỉ đọc, nếu viết cẩu thả (ví dụ gọi dồn dập không giới hạn), cũng có thể làm thiết bị quá tải và gây sự cố (https://sre.google/workbook/eliminating-toil/). Chạy chậm còn cho người kịp nhận ra lỗi và dừng lại trước khi nó lan rộng.",
+        },
+        {
+          t: "**Giữ mức công suất tối thiểu**: mọi hành động giảm công suất hay dự phòng phải qua kiểm tra an toàn trước khi chạy.",
+          why: "Workbook yêu cầu đánh giá an toàn từng hành động trước khi thực thi, nhất là thay đổi làm giảm công suất phục vụ hoặc độ dư (https://sre.google/workbook/eliminating-toil/). Sau sự cố S3 năm 2017, AWS sửa tool để xoá công suất chậm hơn và chặn mọi lệnh đưa một subsystem xuống dưới mức tối thiểu (https://aws.amazon.com/message/41926/). Diễn biến sự cố này và các sự cố khác do tool thiếu giới hạn xem bài Học từ sự cố công khai.",
+        },
+        {
+          t: "**Gặp điều kiện không an toàn thì dừng và gọi người**, không thử lại mãi.",
+          why: "Automation của Google thường tự dừng và gọi can thiệp khi gặp lỗi; một bản sửa thất bại nhiều lần thì automation coi là hỏng, dừng và báo người (https://sre.google/sre-book/automation-at-google/). Workbook đặt nguyên tắc automation phải trả quyền về người vận hành khi gặp điều kiện không an toàn (https://sre.google/workbook/eliminating-toil/).",
+        },
+        {
+          t: "**Tự sửa hay chỉ page**: tự sửa khi hành động hẹp và đã quen; cần người phán đoán thì page.",
+          why: "Sách SRE khuyên giới hạn mỗi quy trình tự động trong một phạm vi xác định rõ (https://sre.google/sre-book/automation-at-google/). Workbook đề xuất tự động hoá từng phần làm bước đệm: kỹ sư vẫn làm tay một số thao tác, rồi chuyển dần sang máy. Automation cũng không được xoá đi hiểu biết của người về chuyện gì đang hỏng (https://sre.google/workbook/eliminating-toil/). Sách SRE cảnh báo khi automation làm hết việc hằng ngày, người vận hành mất dần khả năng làm tay lúc cần.",
+        },
+      ],
+    },
+  ],
   tips: [
     "Nói về on-call thì nêu cả con người: giới hạn page, bàn giao rõ và quyền sửa gốc, không chỉ công cụ.",
+    "Đề xuất tự động hoá toil thì nêu luôn rào chắn: trần phạm vi, rate limit, công suất tối thiểu, lúc dừng gọi người.",
   ],
   cards: [
     ["Alert nào đáng page?", "Triệu chứng đe doạ SLO, cần người làm ngay và có hành động rõ; còn lại là ticket hoặc dashboard."],

@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 530" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Tầng L4 load balancer: ba máy LB cùng quảng bá VIP qua BGP; router chia gói của client lên các máy LB bằng ECMP; máy LB tra bảng kết nối rồi bảng Maglev để chọn backend, bọc gói bằng GRE hoặc IP-in-IP gửi tới backend; backend trả response thẳng về client với nguồn là VIP (DSR)</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .hot { fill: #e4f5ef; stroke: #0f7a5f; stroke-width: 2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .al { font-size: 11.5px; fill: #475569; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="528" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="26">Router chọn máy LB bằng hash; máy LB chọn backend bằng bảng kết nối và Maglev.</text>
+
+  <!-- Client và router -->
+  <rect class="app" x="20" y="80" width="120" height="60" rx="8"/>
+  <text class="hc" x="80" y="105">Client</text>
+  <text class="sc" x="80" y="123">gửi tới VIP</text>
+
+  <rect class="ext" x="190" y="80" width="130" height="60" rx="8"/>
+  <text class="hc" x="255" y="105">Router</text>
+  <text class="sc" x="255" y="123">ECMP: hash header</text>
+
+  <!-- Fleet LB -->
+  <rect class="grp" x="360" y="44" width="200" height="268" rx="12"/>
+  <text class="hl" x="372" y="62">Fleet L4 LB · cùng VIP</text>
+  <rect class="srv" x="372" y="70" width="176" height="60" rx="8"/>
+  <text class="hc" x="460" y="94">LB 1</text>
+  <text class="sc" x="460" y="114">bảng kết nối · bảng Maglev</text>
+  <rect class="hot" x="372" y="150" width="176" height="60" rx="8"/>
+  <text class="hc" x="460" y="174">LB 2</text>
+  <text class="sc" x="460" y="194">bảng kết nối → Maglev</text>
+  <rect class="srv" x="372" y="230" width="176" height="60" rx="8"/>
+  <text class="hc" x="460" y="254">LB 3</text>
+  <text class="sc" x="460" y="274">bảng kết nối · bảng Maglev</text>
+
+  <!-- Backend -->
+  <rect class="grp" x="596" y="44" width="148" height="268" rx="12"/>
+  <text class="hl" x="608" y="62">Backend</text>
+  <rect class="box" x="608" y="70" width="124" height="60" rx="8"/>
+  <text class="hc" x="670" y="94">Backend A</text>
+  <text class="sc" x="670" y="114">nhận gói tới VIP</text>
+  <rect class="box" x="608" y="150" width="124" height="60" rx="8"/>
+  <text class="hc" x="670" y="174">Backend B</text>
+  <text class="sc" x="670" y="194">bóc header ngoài</text>
+  <rect class="box" x="608" y="230" width="124" height="60" rx="8"/>
+  <text class="hc" x="670" y="254">Backend C</text>
+  <text class="sc" x="670" y="274">nhận gói tới VIP</text>
+
+  <!-- 1 LB quảng bá VIP qua BGP -->
+  <path class="ln dash" d="M460,290 L460,336 L255,336 L255,142" marker-end="url(#a)"/>
+  <text class="al" x="272" y="328">BGP: quảng bá VIP</text>
+  <circle class="n" cx="400" cy="336" r="9"/><text class="nt" x="400" y="340">1</text>
+
+  <!-- 2 Client → Router -->
+  <path class="ln" d="M140,110 L188,110" marker-end="url(#a)"/>
+  <circle class="n" cx="164" cy="96" r="9"/><text class="nt" x="164" y="100">2</text>
+
+  <!-- 3 Router → các máy LB (ECMP) -->
+  <path class="ln" d="M320,100 L370,100" marker-end="url(#a)"/>
+  <path class="ln" d="M340,100 L340,180 L370,180" marker-end="url(#a)"/>
+  <path class="ln" d="M340,180 L340,260 L370,260" marker-end="url(#a)"/>
+  <circle class="n" cx="340" cy="84" r="9"/><text class="nt" x="340" y="88">3</text>
+
+  <!-- 4 Tra bảng trong LB 2 -->
+  <circle class="n" cx="530" cy="166" r="9"/><text class="nt" x="530" y="170">4</text>
+
+  <!-- 5 LB 2 → Backend B (đóng gói) -->
+  <path class="ln" d="M548,180 L606,180" marker-end="url(#a)"/>
+  <circle class="n" cx="577" cy="166" r="9"/><text class="nt" x="577" y="170">5</text>
+
+  <!-- 6 Backend B → Client (DSR, không qua LB) -->
+  <path class="ln dash" d="M732,180 L750,180 L750,380 L80,380 L80,142" marker-end="url(#a)"/>
+  <text class="al" x="300" y="372">response, nguồn là VIP: không đi qua máy LB nào</text>
+  <circle class="n" cx="600" cy="380" r="9"/><text class="nt" x="600" y="384">6</text>
+
+  <!-- Chú giải từng bước -->
+  <line x1="20" y1="408" x2="740" y2="408" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="428" r="8"/><text class="nt" x="28" y="432">1</text>
+  <text class="lg" x="42" y="432">Máy LB khoẻ quảng bá VIP qua BGP, cùng chi phí.</text>
+  <circle class="n" cx="28" cy="448" r="8"/><text class="nt" x="28" y="452">2</text>
+  <text class="lg" x="42" y="452">Client gửi gói tới VIP; gói tới router.</text>
+  <circle class="n" cx="28" cy="468" r="8"/><text class="nt" x="28" y="472">3</text>
+  <text class="lg" x="42" y="472">Router hash header (ECMP) và chọn một máy LB.</text>
+  <circle class="n" cx="388" cy="428" r="8"/><text class="nt" x="388" y="432">4</text>
+  <text class="lg" x="402" y="432">Máy LB tra bảng kết nối; chưa có thì tra Maglev.</text>
+  <circle class="n" cx="388" cy="448" r="8"/><text class="nt" x="388" y="452">5</text>
+  <text class="lg" x="402" y="452">Bọc gói (GRE hoặc IP-in-IP), gửi tới backend đã chọn.</text>
+  <circle class="n" cx="388" cy="468" r="8"/><text class="nt" x="388" y="472">6</text>
+  <text class="lg" x="402" y="472">Backend trả thẳng về client, nguồn là VIP (DSR).</text>
+  <text class="lg" x="20" y="506">Fleet LB đổi giữa chừng: máy mới không có entry nhưng Maglev ra cùng backend (nếu danh sách backend không đổi).</text>
+</svg>

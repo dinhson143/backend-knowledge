@@ -105,6 +105,50 @@ BK.topic({
       ],
     },
     {
+      title: "Overprovisioning: giữ chỗ trước cho đợt tăng tải",
+      intro: "HPA thêm pod trong vài giây, còn node mới cần vài phút. Overprovisioning (cấp dư trước) dùng pod priority thấp giữ sẵn chỗ cho pod thật.",
+      flow: true,
+      points: [
+        {
+          t: "**Chạy pod giữ chỗ** — một Deployment chạy image `pause` với PriorityClass âm, request đúng lượng CPU và memory muốn để dành.",
+          why: "HPA được giải thích ở Chạy ổn định trên Kubernetes, node autoscaler (Cluster Autoscaler, Karpenter) ở EKS chuyên sâu. Image `pause` gần như không làm gì, nên request của nó chỉ chiếm chỗ trên node. Ví dụ trong tài liệu dùng class `value: -1000` và Deployment `capacity-reservation` chạy `registry.k8s.io/pause` (https://kubernetes.io/docs/tasks/administer-cluster/node-overprovisioning/). Priority âm thấp hơn mọi pod không khai class (priority 0), nên pod thật nào cũng đuổi được nó.",
+        },
+        {
+          t: "**Pod thật đuổi pod giữ chỗ** — pod mới của HPA preempt pod giữ chỗ và chạy ngay trên node đã có.",
+          why: "Tài liệu ghi khi thiếu chỗ, control plane chọn một pod giữ chỗ làm ứng viên đầu tiên để preempt (https://kubernetes.io/docs/tasks/administer-cluster/node-overprovisioning/). Pod thật chỉ phải chờ pod `pause` tắt xong (grace period của nó), thay vì chờ cả một node khởi động.",
+        },
+        {
+          t: "**Pod giữ chỗ kéo node mới** — pod giữ chỗ bị đuổi thành `Pending`, node autoscaler thấy vậy và thêm node ở phía sau.",
+          why: "FAQ của Cluster Autoscaler mô tả đúng chuỗi này: pod `pause` bị preempt trở thành unschedulable và buộc Cluster Autoscaler scale up cluster (https://github.com/kubernetes/autoscaler/blob/master/cluster-autoscaler/FAQ.md). Vài phút chờ node giờ do pod giữ chỗ gánh, pod phục vụ người dùng không phải chờ.",
+        },
+        {
+          t: "**Pod giữ chỗ quay lại** — node mới lên, khoảng dư được dựng lại, sẵn sàng cho đợt tăng tiếp theo.",
+          why: "Nếu đợt tăng thứ hai đến trước khi node mới sẵn sàng thì không còn chỗ dư, và pod thật lại phải chờ node. Khoảng dư chỉ che được những đợt tăng không vượt quá lượng đã giữ.",
+        },
+      ],
+    },
+    {
+      title: "Định cỡ và đánh đổi của khoảng dư",
+      points: [
+        {
+          t: "**Khoảng dư = tổng request**: chỉnh bằng số replica và request của từng pod giữ chỗ.",
+          why: "Tài liệu lấy ví dụ 5 pod, mỗi pod 100m CPU và 200Mi, tức tổng cộng 500m CPU và 1000Mi memory (https://kubernetes.io/docs/tasks/administer-cluster/node-overprovisioning/). Nên chọn con số bằng lượng pod mà HPA có thể thêm trong vài phút chờ node khởi động; cách tính headroom xem Capacity Planning & Headroom. FAQ của Cluster Autoscaler còn gợi ý chỉnh khoảng dư theo kích thước cluster bằng Horizontal Cluster Proportional Autoscaler.",
+        },
+        {
+          t: "**Đánh đổi là node chạy không**: phần giữ chỗ được tính tiền như tải thật nhưng không phục vụ request nào.",
+          why: "Khoảng dư càng lớn thì che được đợt tăng càng lớn, nhưng càng tốn tiền. Pod priority `-10` không bị coi là expendable, nên khi scale down Cluster Autoscaler không bỏ qua nó như pod có thể xoá tuỳ ý (https://github.com/kubernetes/autoscaler/blob/master/cluster-autoscaler/FAQ.md). Vì vậy phần dư được giữ cả lúc tải thấp và vẫn phải trả tiền.",
+        },
+        {
+          t: "**Cluster Autoscaler cần priority ≥ `-10`**: pod thấp hơn bị coi là expendable, bị đuổi xong không kéo node mới.",
+          why: "Expendable là pod có thể bỏ: Cluster Autoscaler coi pod có priority thấp hơn `--expendable-pods-priority-cutoff` (mặc định `-10`) là expendable, nên chúng không gây scale up và không chặn scale down. Vì thế FAQ dùng class `value: -10`, mức thấp nhất vẫn kéo được node mới (https://github.com/kubernetes/autoscaler/blob/master/cluster-autoscaler/FAQ.md). Nếu dùng Cluster Autoscaler mà đặt `-1000` như ví dụ của Kubernetes, pod giữ chỗ bị đuổi sẽ không kéo node mới: khoảng dư mất sau đợt tăng đầu tiên và không được dựng lại.",
+        },
+        {
+          t: "**Karpenter coi `preferred` là bắt buộc**: luật affinity mềm của pod giữ chỗ được tính như luật cứng khi thêm node.",
+          why: "Pod giữ chỗ trong ví dụ có anti-affinity `preferred` theo hostname để rải ra nhiều node. Tài liệu cảnh báo rằng với Karpenter, số replica của pod giữ chỗ cũng trở thành số node tối thiểu của cluster (https://kubernetes.io/docs/tasks/administer-cluster/node-overprovisioning/).",
+        },
+      ],
+    },
+    {
       title: "Trường của PriorityClass",
       table: {
         head: ["Trường", "Giá trị", "Cần nhớ"],

@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 530" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Nâng major version PostgreSQL bằng blue/green: dựng cụm mới, chép schema, đồng bộ dữ liệu qua logical replication, kiểm tra, dừng ghi vào cụm cũ, đặt lại sequence, trỏ endpoint sang cụm mới và giữ cụm cũ chỉ đọc làm đường lui</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .blue { fill: #eaf1fb; stroke: #5b8bd6; stroke-width: 1.4; }
+      .green { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.4; }
+      .ops { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #475569; text-anchor: middle; }
+      .al { font-size: 11.5px; fill: #475569; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="528" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="28">Cụm mới đồng bộ qua logical replication; app chỉ dừng ghi trong vài giây lúc cutover.</text>
+
+  <!-- Ứng dụng -->
+  <rect class="app" x="24" y="56" width="150" height="56" rx="8"/>
+  <text class="hc" x="99" y="80">Ứng dụng</text>
+  <text class="sc" x="99" y="99">pool kết nối</text>
+  <path class="ln" d="M99,112 L99,198" marker-end="url(#a)"/>
+
+  <!-- Endpoint -->
+  <rect class="box" x="24" y="200" width="150" height="76" rx="8"/>
+  <text class="hc" x="99" y="224">Endpoint</text>
+  <text class="sc" x="99" y="244">DNS · proxy · PgBouncer</text>
+  <text class="sc" x="99" y="262">app chỉ biết một tên</text>
+
+  <!-- Cụm cũ (blue) -->
+  <rect class="blue" x="300" y="56" width="230" height="112" rx="10"/>
+  <text class="hc" x="415" y="80">Cụm cũ (blue)</text>
+  <text class="sc" x="415" y="100">PostgreSQL 18 · đang nhận ghi</text>
+  <text class="sc" x="415" y="120">PUBLICATION các bảng</text>
+  <text class="sc" x="415" y="152">sau cutover: chỉ đọc, giữ lại</text>
+  <circle class="n" cx="516" cy="72" r="9"/><text class="nt" x="516" y="76">7</text>
+
+  <!-- Cụm mới (green) -->
+  <rect class="green" x="300" y="268" width="230" height="112" rx="10"/>
+  <text class="hc" x="415" y="292">Cụm mới (green)</text>
+  <text class="sc" x="415" y="312">PostgreSQL 19</text>
+  <text class="sc" x="415" y="332">SUBSCRIPTION · chưa nhận ghi</text>
+  <text class="sc" x="415" y="364">sau bước 6: nhận ghi</text>
+
+  <!-- Người vận hành -->
+  <rect class="ops" x="590" y="268" width="150" height="112" rx="8"/>
+  <text class="hc" x="665" y="292">Script cutover</text>
+  <text class="sc" x="665" y="312">kiểm lag · ANALYZE</text>
+  <text class="sc" x="665" y="362">setval cho sequence</text>
+
+  <!-- 1 chép schema -->
+  <path class="ln" d="M340,168 L340,266" marker-end="url(#a)"/>
+  <circle class="n" cx="340" cy="196" r="9"/><text class="nt" x="340" y="200">1</text>
+  <text class="al" x="352" y="232">chép schema</text>
+  <!-- 2 dữ liệu + thay đổi -->
+  <path class="ln" d="M470,168 L470,266" marker-end="url(#a)"/>
+  <circle class="n" cx="470" cy="196" r="9"/><text class="nt" x="470" y="200">2</text>
+  <text class="al" x="482" y="226">dữ liệu ban đầu</text>
+  <text class="al" x="482" y="242">+ thay đổi liên tục</text>
+
+  <!-- 4 Endpoint → cụm cũ (dừng ghi) -->
+  <path class="ln" d="M174,222 L230,222 L230,112 L298,112" marker-end="url(#a)"/>
+  <circle class="n" cx="230" cy="160" r="9"/><text class="nt" x="230" y="164">4</text>
+  <!-- 6 Endpoint → cụm mới -->
+  <path class="ln dash" d="M174,256 L260,256 L260,324 L298,324" marker-end="url(#a)"/>
+  <circle class="n" cx="260" cy="290" r="9"/><text class="nt" x="260" y="294">6</text>
+
+  <!-- 3 kiểm tra cụm mới -->
+  <path class="ln" d="M588,312 L532,312" marker-end="url(#a)"/>
+  <circle class="n" cx="560" cy="298" r="9"/><text class="nt" x="560" y="302">3</text>
+  <!-- 5 đặt lại sequence -->
+  <path class="ln" d="M588,358 L532,358" marker-end="url(#a)"/>
+  <circle class="n" cx="560" cy="344" r="9"/><text class="nt" x="560" y="348">5</text>
+
+  <!-- Chú giải từng bước -->
+  <line x1="20" y1="404" x2="740" y2="404" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="424" r="8"/><text class="nt" x="28" y="428">1</text>
+  <text class="lg" x="42" y="428">Dựng cụm bản mới, chép schema bằng pg_dump.</text>
+  <circle class="n" cx="28" cy="446" r="8"/><text class="nt" x="28" y="450">2</text>
+  <text class="lg" x="42" y="450">Subscription chép dữ liệu rồi nhận thay đổi.</text>
+  <circle class="n" cx="28" cy="468" r="8"/><text class="nt" x="28" y="472">3</text>
+  <text class="lg" x="42" y="472">Chờ lag gần 0, chạy ANALYZE, thử truy vấn.</text>
+  <circle class="n" cx="28" cy="490" r="8"/><text class="nt" x="28" y="494">4</text>
+  <text class="lg" x="42" y="494">Dừng ghi vào cụm cũ, chờ lag về 0.</text>
+  <circle class="n" cx="388" cy="424" r="8"/><text class="nt" x="388" y="428">5</text>
+  <text class="lg" x="402" y="428">Đặt sequence trên cụm mới cao hơn cụm cũ.</text>
+  <circle class="n" cx="388" cy="446" r="8"/><text class="nt" x="388" y="450">6</text>
+  <text class="lg" x="402" y="450">Trỏ endpoint sang cụm mới và mở ghi.</text>
+  <circle class="n" cx="388" cy="468" r="8"/><text class="nt" x="388" y="472">7</text>
+  <text class="lg" x="402" y="472">Giữ cụm cũ chỉ đọc làm đường lui.</text>
+  <text class="lg" x="388" y="500">Nét đứt: đường ghi mới sau cutover.</text>
+</svg>

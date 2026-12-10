@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 490" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Service Quotas và throttling trên AWS: SDK gọi RunInstances tới endpoint của region; request bị trừ token tốc độ API rồi được so với quota vCPU của account; lỗi throttling được SDK retry có backoff; CloudWatch so usage với quota để báo động và người vận hành xin tăng quota qua Service Quotas</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .er { font-size: 11.5px; fill: #b42318; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="488" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="26">Quota tính theo account và region: tốc độ gọi API và số tài nguyên là hai trần riêng.</text>
+
+  <!-- Ứng dụng của bạn -->
+  <rect class="grp" x="16" y="40" width="176" height="330" rx="12"/>
+  <text class="hl" x="28" y="60">Ứng dụng của bạn</text>
+  <rect class="app" x="28" y="76" width="152" height="64" rx="8"/>
+  <text class="hc" x="104" y="102">Auto Scaling</text>
+  <text class="sc" x="104" y="122">cần thêm 40 instance</text>
+  <rect class="app" x="28" y="200" width="152" height="120" rx="8"/>
+  <text class="hc" x="104" y="226">AWS SDK</text>
+  <text class="sc" x="104" y="248">retry_mode = standard</text>
+  <text class="sc" x="104" y="268">backoff + jitter</text>
+  <text class="sc" x="104" y="288">retry quota phía client</text>
+  <path class="ln" d="M104,140 L104,198" marker-end="url(#a)"/>
+
+  <!-- AWS: một account, một region -->
+  <rect class="grp" x="208" y="40" width="320" height="330" rx="12"/>
+  <text class="hl" x="222" y="60">AWS · một account · một region</text>
+  <rect class="srv" x="222" y="76" width="292" height="56" rx="8"/>
+  <text class="hc" x="368" y="98">Endpoint EC2 của region</text>
+  <text class="sc" x="368" y="118">nhận request RunInstances</text>
+  <rect class="srv" x="222" y="156" width="292" height="72" rx="8"/>
+  <text class="hc" x="368" y="176">Token bucket tốc độ API</text>
+  <text class="sc" x="368" y="196">RunInstances: 5 token, nạp 2 mỗi giây</text>
+  <text class="er" x="368" y="216">bucket rỗng → RequestLimitExceeded</text>
+  <rect class="srv" x="222" y="252" width="292" height="72" rx="8"/>
+  <text class="hc" x="368" y="272">Quota vCPU On-Demand Standard</text>
+  <text class="sc" x="368" y="292">vCPU đang chạy + vCPU mới ≤ quota</text>
+  <text class="er" x="368" y="312">vượt quota → VcpuLimitExceeded</text>
+
+  <!-- Theo dõi và xin tăng -->
+  <rect class="grp" x="544" y="40" width="200" height="330" rx="12"/>
+  <text class="hl" x="556" y="60">Theo dõi và xin tăng</text>
+  <rect class="box" x="556" y="76" width="176" height="96" rx="8"/>
+  <text class="hc" x="644" y="98">CloudWatch</text>
+  <text class="sc" x="644" y="118">namespace AWS/Usage</text>
+  <text class="sc" x="644" y="138">m1/SERVICE_QUOTA(m1)*100</text>
+  <text class="sc" x="644" y="158">lớn hơn 80 → alarm</text>
+  <rect class="ext" x="556" y="236" width="176" height="96" rx="8"/>
+  <text class="hc" x="644" y="258">Service Quotas</text>
+  <text class="sc" x="644" y="278">yêu cầu tăng quota</text>
+  <text class="sc" x="644" y="298">tăng nhỏ: thường tự duyệt</text>
+  <text class="sc" x="644" y="318">tăng lớn: Support duyệt</text>
+  <!-- alarm báo người vận hành (không đánh số) -->
+  <path class="ln dash" d="M644,172 L644,234" marker-end="url(#a)"/>
+
+  <!-- ① SDK → endpoint -->
+  <path class="ln" d="M180,230 L200,230 L200,104 L220,104" marker-end="url(#a)"/>
+  <circle class="n" cx="200" cy="160" r="9"/><text class="nt" x="200" y="164">1</text>
+  <!-- ② endpoint → token bucket -->
+  <path class="ln" d="M300,132 L300,154" marker-end="url(#a)"/>
+  <circle class="n" cx="318" cy="143" r="9"/><text class="nt" x="318" y="147">2</text>
+  <!-- ③ token bucket → quota vCPU -->
+  <path class="ln" d="M300,228 L300,250" marker-end="url(#a)"/>
+  <circle class="n" cx="318" cy="239" r="9"/><text class="nt" x="318" y="243">3</text>
+  <!-- ④ lỗi throttling quay về SDK -->
+  <path class="ln dash" d="M222,200 L212,200 L212,296 L182,296" marker-end="url(#a)"/>
+  <circle class="n" cx="198" cy="280" r="9"/><text class="nt" x="198" y="284">4</text>
+  <!-- ⑤ usage → CloudWatch -->
+  <path class="ln" d="M514,270 L536,270 L536,124 L554,124" marker-end="url(#a)"/>
+  <circle class="n" cx="536" cy="196" r="9"/><text class="nt" x="536" y="200">5</text>
+  <!-- ⑥ applied quota mới -->
+  <path class="ln" d="M556,304 L516,304" marker-end="url(#a)"/>
+  <circle class="n" cx="536" cy="304" r="9"/><text class="nt" x="536" y="308">6</text>
+
+  <!-- Chú giải từng bước -->
+  <line x1="20" y1="392" x2="740" y2="392" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="416" r="8"/><text class="nt" x="28" y="420">1</text>
+  <text class="lg" x="42" y="420">SDK gọi RunInstances tới endpoint của region.</text>
+  <circle class="n" cx="28" cy="440" r="8"/><text class="nt" x="28" y="444">2</text>
+  <text class="lg" x="42" y="444">Trừ một token; bucket rỗng thì RequestLimitExceeded.</text>
+  <circle class="n" cx="28" cy="464" r="8"/><text class="nt" x="28" y="468">3</text>
+  <text class="lg" x="42" y="468">Cộng vCPU mới; vượt quota thì VcpuLimitExceeded.</text>
+  <circle class="n" cx="388" cy="416" r="8"/><text class="nt" x="388" y="420">4</text>
+  <text class="lg" x="402" y="420">Lỗi throttling: SDK chờ backoff có jitter rồi retry.</text>
+  <circle class="n" cx="388" cy="440" r="8"/><text class="nt" x="388" y="444">5</text>
+  <text class="lg" x="402" y="444">Usage vào AWS/Usage; alarm khi vượt 80% quota.</text>
+  <circle class="n" cx="388" cy="464" r="8"/><text class="nt" x="388" y="468">6</text>
+  <text class="lg" x="402" y="468">Xin tăng qua Service Quotas, applied quota đổi.</text>
+</svg>

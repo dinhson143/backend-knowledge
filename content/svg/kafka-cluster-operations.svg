@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 500" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Thêm Broker 4 vào cluster Kafka: broker mới rỗng đăng ký với controller; admin tạo plan reassign và lưu assignment cũ; chạy plan có throttle; Broker 4 kéo partition P0 từ leader, bắt kịp và vào ISR; verify gỡ throttle; preferred leader election cân lại leader</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="498" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="26">Broker mới không tự nhận partition: phải reassign, rồi mới cân lại leader.</text>
+
+  <!-- Người vận hành -->
+  <rect class="grp" x="16" y="40" width="188" height="344" rx="12"/>
+  <text class="hl" x="28" y="60">Người vận hành</text>
+  <rect class="app" x="28" y="72" width="164" height="74" rx="8"/>
+  <text class="hc" x="110" y="94">Admin CLI</text>
+  <text class="sc" x="110" y="114">kafka-reassign-</text>
+  <text class="sc" x="110" y="130">partitions.sh</text>
+  <rect class="box" x="28" y="236" width="164" height="92" rx="8"/>
+  <text class="hc" x="110" y="258">plan.json</text>
+  <text class="sc" x="110" y="278">assignment mới</text>
+  <text class="sc" x="110" y="296">+ assignment cũ</text>
+  <text class="sc" x="110" y="314">để rollback</text>
+
+  <!-- Cluster Kafka -->
+  <rect class="grp" x="220" y="40" width="524" height="344" rx="12"/>
+  <text class="hl" x="234" y="60">Cluster Kafka</text>
+  <rect class="srv" x="236" y="72" width="492" height="64" rx="8"/>
+  <text class="hc" x="482" y="96">KRaft controller quorum</text>
+  <text class="sc" x="482" y="116">metadata: assignment, leader, ISR, throttle</text>
+
+  <!-- Broker 1 -->
+  <rect class="box" x="236" y="196" width="112" height="134" rx="8"/>
+  <text class="hc" x="292" y="216">Broker 1</text>
+  <rect class="srv" x="246" y="228" width="92" height="28" rx="6"/>
+  <text class="c" x="292" y="247">P0 leader</text>
+  <rect class="app" x="246" y="264" width="92" height="28" rx="6"/>
+  <text class="c" x="292" y="283">P1</text>
+  <!-- Broker 2 -->
+  <rect class="box" x="360" y="196" width="112" height="134" rx="8"/>
+  <text class="hc" x="416" y="216">Broker 2</text>
+  <rect class="srv" x="370" y="228" width="92" height="28" rx="6"/>
+  <text class="c" x="416" y="247">P1 leader</text>
+  <rect class="app" x="370" y="264" width="92" height="28" rx="6"/>
+  <text class="c" x="416" y="283">P2</text>
+  <!-- Broker 3 -->
+  <rect class="box" x="484" y="196" width="112" height="134" rx="8"/>
+  <text class="hc" x="540" y="216">Broker 3</text>
+  <rect class="srv" x="494" y="228" width="92" height="28" rx="6"/>
+  <text class="c" x="540" y="247">P2 leader</text>
+  <rect class="app" x="494" y="264" width="92" height="28" rx="6"/>
+  <text class="c" x="540" y="283">P0</text>
+  <text class="sc" x="540" y="314">P0 sẽ rời đi</text>
+  <!-- Broker 4 (mới) -->
+  <rect class="box dash" x="608" y="196" width="120" height="134" rx="8"/>
+  <text class="hc" x="668" y="216">Broker 4 (mới)</text>
+  <rect class="ext dash" x="618" y="228" width="100" height="28" rx="6"/>
+  <text class="c" x="668" y="247">P0 (copy)</text>
+  <text class="sc" x="668" y="280">lúc đầu rỗng</text>
+  <text class="sc" x="668" y="298">bắt kịp thì</text>
+  <text class="sc" x="668" y="314">vào ISR</text>
+
+  <!-- 1 Broker 4 đăng ký với controller -->
+  <path class="ln" d="M700,196 L700,138" marker-end="url(#a)"/>
+  <circle class="n" cx="714" cy="166" r="9"/><text class="nt" x="714" y="170">1</text>
+  <!-- 2 generate plan -->
+  <path class="ln" d="M110,146 L110,234" marker-end="url(#a)"/>
+  <circle class="n" cx="124" cy="190" r="9"/><text class="nt" x="124" y="194">2</text>
+  <!-- 3 execute + throttle -->
+  <path class="ln" d="M192,90 L234,90" marker-end="url(#a)"/>
+  <circle class="n" cx="213" cy="78" r="9"/><text class="nt" x="213" y="82">3</text>
+  <!-- 4 Broker 4 kéo P0 từ leader trên Broker 1 -->
+  <path class="ln" d="M668,332 L668,358 L292,358 L292,332" marker-end="url(#a)"/>
+  <circle class="n" cx="480" cy="358" r="9"/><text class="nt" x="480" y="362">4</text>
+  <text class="sc" x="580" y="374">fetch P0, tốc độ ≤ throttle</text>
+  <!-- 5 verify -->
+  <path class="ln dash" d="M192,124 L234,124" marker-end="url(#a)"/>
+  <circle class="n" cx="213" cy="136" r="9"/><text class="nt" x="213" y="140">5</text>
+  <!-- 6 preferred leader election -->
+  <path class="ln" d="M416,138 L416,194" marker-end="url(#a)"/>
+  <circle class="n" cx="430" cy="166" r="9"/><text class="nt" x="430" y="170">6</text>
+
+  <!-- Chú giải từng bước -->
+  <line x1="20" y1="404" x2="740" y2="404" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="424" r="8"/><text class="nt" x="28" y="428">1</text>
+  <text class="lg" x="42" y="428">Broker 4 mới đăng ký, chưa có partition nào.</text>
+  <circle class="n" cx="28" cy="448" r="8"/><text class="nt" x="28" y="452">2</text>
+  <text class="lg" x="42" y="452">--generate tạo plan; lưu assignment cũ.</text>
+  <circle class="n" cx="28" cy="472" r="8"/><text class="nt" x="28" y="476">3</text>
+  <text class="lg" x="42" y="476">--execute --throttle: controller ghi plan.</text>
+  <circle class="n" cx="388" cy="424" r="8"/><text class="nt" x="388" y="428">4</text>
+  <text class="lg" x="402" y="428">Broker 4 kéo P0 từ leader, bắt kịp rồi vào ISR.</text>
+  <circle class="n" cx="388" cy="448" r="8"/><text class="nt" x="388" y="452">5</text>
+  <text class="lg" x="402" y="452">--verify báo xong và gỡ throttle.</text>
+  <circle class="n" cx="388" cy="472" r="8"/><text class="nt" x="388" y="476">6</text>
+  <text class="lg" x="402" y="476">Preferred leader election cân lại leader.</text>
+</svg>

@@ -99,6 +99,71 @@ BK.topic({
         },
       ],
     },
+    {
+      title: "Nhiều version trong một codebase: version ghim theo tài khoản",
+      intro: "Public API có nhiều client bên ngoài, mỗi client đứng ở một version khác. Stripe giữ tương thích với mọi version từ năm 2011 bằng một codebase, theo bốn bước (https://stripe.com/blog/api-versioning).",
+      flow: true,
+      points: [
+        {
+          t: "**Đặt tên version theo ngày** — mỗi version chỉ gom một nhóm nhỏ thay đổi không tương thích, ví dụ `2026-11-18.endive`.",
+          why: "Nhóm thay đổi nhỏ thì mỗi lần nâng cấp, client chỉ phải sửa ít chỗ. Major version kiểu `/v2` gom nhiều thay đổi một lúc, nên nâng lên gần như tích hợp lại từ đầu (https://stripe.com/blog/api-versioning). Từ bản `2024-09-30.acacia`, Stripe ra version hằng tháng không có thay đổi phá hợp đồng và mỗi năm hai bản major có thay đổi phá hợp đồng (https://docs.stripe.com/api/versioning).",
+        },
+        {
+          t: "**Ghim version cho tài khoản** — request đầu tiên ghim tài khoản vào version mới nhất; request sau không ghi version thì dùng bản này.",
+          why: "Nhờ ghim, client không bao giờ nhận thay đổi phá hợp đồng ngoài ý muốn (https://stripe.com/blog/api-versioning). Webhook dùng version của endpoint nếu đặt lúc tạo, không thì dùng version mặc định của tài khoản (https://docs.stripe.com/api/versioning); cách gửi webhook có version xem Webhook Delivery.",
+        },
+        {
+          t: "**Cho ghi đè theo từng request** bằng header (`Stripe-Version`), để client thử version mới trước khi đổi mặc định của cả tài khoản.",
+          why: "Server chọn version theo thứ tự: header của request, rồi version của OAuth app được uỷ quyền, rồi version ghim của tài khoản (https://stripe.com/blog/api-versioning). Stripe khuyên khai báo version ngay trong code, bằng header hoặc bằng SDK đã ghim version, để shape của response do code quyết định, không phụ thuộc cấu hình trên dashboard (https://docs.stripe.com/upgrades).",
+        },
+        {
+          t: "**Chuyển đổi ngược từ bản mới** — code chỉ viết cho bản mới nhất; mỗi thay đổi phá hợp đồng là một module đưa response về shape cũ.",
+          why: "Stripe gọi các module này là \"version change\". Response được dựng theo version hiện tại, rồi hệ thống lùi qua từng module cho tới version đích. Mỗi module giả định các module mới hơn đã chạy trước nó (https://stripe.com/blog/api-versioning). Thêm version mới chỉ là thêm một module, không phải tách thêm một nhánh code; đổi lại, chuỗi module dài dần và mỗi module phải được test với các module chạy trước nó.",
+        },
+      ],
+    },
+    {
+      title: "Chọn cách version",
+      table: {
+        head: ["Cách", "Server phải giữ", "Client nâng cấp thế nào", "Chọn khi"],
+        rows: [
+          {
+            cells: ["Major version trong URL (`/v1`, `/v2`)", "Hai bản handler chạy song song tới khi gỡ bản cũ.", "Sửa nhiều chỗ một lần khi chuyển sang bản mới.", "Thay đổi lớn, hiếm, và số client ít hoặc nội bộ."],
+            why: "Kiểu này dễ làm client không thể hoặc không muốn nâng cấp bị kẹt ở bản cũ, buộc bên cung cấp chọn giữa tắt bản cũ và duy trì nó mãi (https://stripe.com/blog/api-versioning). Cách đặt version trong URL, header hay media type: xem API Design; kiểm breaking change bằng công cụ: xem API Schema Governance.",
+          },
+          {
+            cells: ["Version theo ngày, ghim theo tài khoản", "Một codebase mới nhất và một chuỗi module chuyển đổi ngược.", "Nâng từng bước nhỏ, thử trước bằng header.", "Public API nhiều client bên ngoài, thay đổi nhỏ và thường xuyên."],
+            why: "Stripe vẫn giữ tiền tố `/v1` trong URL và cho biết có thể dùng major version sau này, nhưng chưa sớm (https://stripe.com/blog/api-versioning). Hai cách có thể dùng chung: major trong URL cho lần làm lại lớn, version theo ngày cho thay đổi nhỏ bên trong.",
+          },
+        ],
+      },
+    },
+    {
+      title: "Lọc và sắp xếp cho endpoint list",
+      intro: "Cursor pagination chỉ đúng khi bộ lọc và thứ tự cố định giữa các trang. Google AIP đặt quy ước cho `filter`, `order_by` và `page_token`.",
+      points: [
+        {
+          t: "**`filter` là một chuỗi có ngữ pháp rõ**, ví dụ `state = \"ACTIVE\" AND create_time > \"2026-01-01T00:00:00Z\"`, thay vì mỗi field một query param riêng.",
+          why: "AIP-160 định nghĩa ngữ pháp chung: `AND`, `OR`, `NOT`, so sánh `=`, `!=`, `<`, `>`, `<=`, `>=`, và `:` (has) để kiểm tra field có chứa một giá trị. Filter sai cú pháp hoặc trỏ tới field không có nên trả `INVALID_ARGUMENT`, tương ứng HTTP `400` (https://google.aip.dev/160).",
+        },
+        {
+          t: "**`order_by` là danh sách field cách nhau bởi dấu phẩy**, mặc định tăng dần, thêm ` desc` để giảm dần: `create_time desc, id`.",
+          why: "Field con viết bằng dấu chấm, ví dụ `address.street` (https://google.aip.dev/132). Luôn thêm `id` ở cuối làm tie-breaker, cùng lý do như cursor ở trên.",
+        },
+        {
+          t: "**Chỉ cho lọc và sắp xếp trên danh sách field được phép**, là những field có index phù hợp; field khác trả `400`.",
+          why: "AIP-160 cho phép service chỉ hỗ trợ một phần field và giới hạn số toán tử logic để tránh \"queries of death\", miễn là ghi rõ trong tài liệu (https://google.aip.dev/160). Nếu cho sắp xếp theo field bất kỳ, một request có thể bắt database quét và sort cả bảng; chọn index cho từng cặp filter và thứ tự: xem EXPLAIN & Query Tuning.",
+        },
+        {
+          t: "**Gắn `page_token` với truy vấn**: client đổi `filter` hoặc `order_by` giữa các trang thì trả `400`.",
+          why: "AIP-158 yêu cầu các tham số khác giữ nguyên giữa các trang, nếu khác thì trả `INVALID_ARGUMENT`; riêng `page_size` được đổi. Token phải là chuỗi opaque, tức client không đọc được nội dung bên trong; chỉ base64 một chuỗi đọc được là chưa đủ, và token không mang quyền nên mỗi request vẫn kiểm tra quyền (https://google.aip.dev/158). Cách làm phổ biến là đưa filter và thứ tự vào token (đã mã hoá) rồi so lại khi nhận request trang sau.",
+        },
+        {
+          t: "**`total_size` là tuỳ chọn** và được phép là số ước lượng, miễn tài liệu nói rõ.",
+          why: "Đếm chính xác bằng `COUNT(*)` trên bảng lớn phải đọc mọi dòng khớp filter, nên có thể chậm hơn chính trang dữ liệu. Có filter thì `total_size` phải là số sau khi lọc (https://google.aip.dev/132).",
+        },
+      ],
+    },
   ],
   cards: [
     ["Vì sao `type` ổn định hơn `title`?", "`title` là chữ cho người đọc có thể đổi; `type` là URI định danh loại lỗi mà client dựa vào."],

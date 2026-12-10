@@ -85,12 +85,34 @@ BK.topic({
           why: "Client phải hỗ trợ ít nhất một trong hai cách, và xác thực với authorization server bằng mTLS hoặc `private_key_jwt` (https://openid.net/specs/fapi-security-profile-2_0-final.html). Client secret dùng chung không được chấp nhận.",
         },
         {
+          t: "**FAPI 2.0 còn bắt buộc PAR và PKCE** ở phía authorization request, tức nửa đầu của luồng trước khi có token.",
+          why: "Authorization server phải hỗ trợ PAR có xác thực client, từ chối authorization request không đi qua PAR và chỉ nhận `response_type=code`. Server cũng phải đòi PKCE (Proof Key for Code Exchange, chống dùng lại authorization code bị đánh cắp) với `S256` (https://openid.net/specs/fapi-security-profile-2_0-final.html). PAR được giải thích ở phần kế tiếp; PKCE chi tiết hơn ở bài Authentication & Authorization.",
+        },
+        {
           t: "**Dùng nonce của server** để proof tạo sẵn không dùng được lâu.",
           why: "Server gửi `DPoP-Nonce`; request thiếu nonce hợp lệ nhận lỗi `use_dpop_nonce` và client thử lại với nonce mới. Không có nonce thì kẻ chiếm client một lúc có thể tạo sẵn proof cho tương lai.",
         },
         {
           t: "**DPoP không chống XSS**: mã độc chạy trong client vẫn ký được proof bằng khoá của app.",
           why: "RFC 9449 coi trường hợp này nằm ngoài phạm vi. DPoP cũng không bảo vệ body request, nên vẫn phải chạy trên HTTPS.",
+        },
+      ],
+    },
+    {
+      title: "Bảo vệ authorization request: PAR, RAR, JAR",
+      intro: "Token gắn với khoá bảo vệ nửa sau của luồng OAuth. Nửa đầu là authorization request đi qua trình duyệt dưới dạng query string, nên dễ bị sửa hoặc lộ.",
+      points: [
+        {
+          t: "**PAR (Pushed Authorization Request)** — client gửi thẳng tham số lên authorization server, trình duyệt chỉ mang `client_id` và `request_uri`.",
+          why: "Client POST tham số lên `pushed_authorization_request_endpoint` và xác thực như ở token endpoint, nên server biết client là ai trước khi user tương tác. Server trả `201` kèm `request_uri` và `expires_in` ngắn; client dùng mỗi `request_uri` một lần. Tham số không còn nằm trên URL nên không bị sửa giữa đường, không lộ ra trình duyệt hay log, và không vướng giới hạn độ dài URL. Metadata `require_pushed_authorization_requests` cho biết server bắt buộc PAR (https://www.rfc-editor.org/rfc/rfc9126).",
+        },
+        {
+          t: "**RAR (Rich Authorization Requests)** — `authorization_details` mô tả đúng quyền cần cấp khi `scope` quá chung chung.",
+          why: "Đây là mảng JSON, mỗi phần tử có `type`; ví dụ trong RFC là `payment_initiation` chuyển 123,50 EUR tới một IBAN cụ thể, thứ mà một chuỗi scope như `payments` không diễn đạt được. Authorization server hiển thị chi tiết này để user đồng ý và trả lại phần được cấp trong token response. Resource server nhận nó qua claim JWT hoặc introspection và phải kiểm tra lại khi thực thi (https://www.rfc-editor.org/rfc/rfc9396). FAPI 2.0 khuyên dùng RAR khi `scope` không đủ diễn đạt.",
+        },
+        {
+          t: "**JAR (JWT-Secured Authorization Request)** — đóng gói tham số thành request object là JWT do client ký.",
+          why: "Chữ ký cho server biết tham số không bị sửa và đúng là do client gửi. Mã hoá thêm bằng JWE thì tham số vẫn được giữ bí mật khi đi qua một bên trung gian giải mã TLS (TLS termination), ví dụ proxy. Server chỉ dùng giá trị trong request object, bỏ qua tham số trùng trên query string (https://www.rfc-editor.org/rfc/rfc9101). Bảng so sánh với FAPI 1.0 trong đặc tả FAPI 2.0 ghi JAR đã được thay bằng PAR.",
         },
       ],
     },

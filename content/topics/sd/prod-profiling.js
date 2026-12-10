@@ -44,6 +44,14 @@ BK.topic({
         cells: ["Số thread hay goroutine tăng mãi", "Dump stack mọi thread", "Go `goroutine`, `py-spy dump`"],
         why: "Stack của mọi goroutine cho thấy chúng kẹt ở cùng một chỗ nào (https://go.dev/doc/diagnostics). `py-spy dump` in stack hiện tại của từng thread (https://github.com/benfred/py-spy).",
       },
+      {
+        cells: ["Sự cố Java đã qua, cần dữ liệu lúc đó", "Recording JFR chạy liên tục rồi dump", "`-XX:StartFlightRecording`, `jcmd <pid> JFR.dump`"],
+        why: "JDK Flight Recorder (JFR) nằm sẵn trong JVM với overhead rất nhỏ, nên bật thường trực trong production được. Recording liên tục ghi event vào buffer, đầy thì bỏ dữ liệu cũ nhất, và chỉ ghi ra file khi có lệnh dump (https://docs.oracle.com/en/java/javase/25/troubleshoot/diagnostic-tools.html). Chưa bật lúc khởi động thì `jcmd <pid> JFR.start` bật ngay trên process đang chạy. `JFR.dump` nhận `begin=-15m` để chỉ lấy mười lăm phút gần nhất (https://docs.oracle.com/en/java/javase/25/docs/specs/man/jcmd.html). File `.jfr` mở bằng JDK Mission Control (JMC), công cụ phải tải riêng vì không đi kèm bản cài JDK.",
+      },
+      {
+        cells: ["Service Node.js CPU cao hoặc heap tăng", "On-CPU hoặc heap profile của V8", "`node --cpu-prof`, `--heap-prof`; inspector qua `SIGUSR1`"],
+        why: "Hai cờ này bật profiler của V8 từ lúc khởi động và chỉ ghi file `.cpuprofile`, `.heapprofile` khi process thoát, nên hợp với lần chạy tái hiện lỗi (https://nodejs.org/api/cli.html). Với process đang chạy, gửi `SIGUSR1` để bật inspector rồi attach Chrome DevTools và lấy profile (https://nodejs.org/en/learn/getting-started/debugging). Inspector cho phép chạy code tuỳ ý, nên chỉ bind `127.0.0.1` và đi qua SSH tunnel, không mở ra IP public.",
+      },
     ],
   },
   sections: [
@@ -95,6 +103,10 @@ BK.topic({
     {
       t: "**Container cần quyền `SYS_PTRACE`** để py-spy attach vào process đang chạy.",
       why: "Kubernetes bỏ capability này mặc định: thêm vào `securityContext` hoặc dùng ephemeral debug container có quyền đó. py-spy chạy ngoài process, không cần sửa code hay restart (https://github.com/benfred/py-spy).",
+    },
+    {
+      t: "**Safepoint bias**: profiler chỉ lấy mẫu khi thread Java dừng ở safepoint sẽ gán thời gian CPU cho sai frame.",
+      why: "Safepoint là điểm JVM đọc được stack của thread một cách an toàn, nhưng đoạn code chạy nhiều có thể nằm xa mọi safepoint nên ít khi hiện trong mẫu. Vì vậy JFR lấy mẫu bất đồng bộ; từ JDK 25 nó ghi program counter ngay lúc dừng thread, rồi dựng stack ở safepoint kế tiếp và hiệu chỉnh phần lớn bias (https://openjdk.org/jeps/518). async-profiler ghi rõ không mắc lỗi này (https://github.com/async-profiler/async-profiler). Safepoint hoạt động thế nào: xem Bên trong JVM.",
     },
   ],
   tips: [

@@ -106,6 +106,32 @@ BK.topic({
       ],
     },
     {
+      title: "Chạy tay thì nhanh, từ app thì chậm: plan cache",
+      intro: "Driver và ORM thường dùng prepared statement, nên plan mà app đang chạy có thể khác plan bạn thấy khi tự chạy câu đó trong psql.",
+      points: [
+        {
+          t: "**Custom plan và generic plan** — custom plan lập theo giá trị tham số của lần gọi; generic plan dùng chung cho mọi giá trị.",
+          why: "Prepared statement được parse một lần rồi chạy nhiều lần với các tham số khác nhau. Với `plan_cache_mode = auto` (mặc định), 5 lần chạy đầu dùng custom plan. Sau đó PostgreSQL lập generic plan và dùng nó nếu chi phí ước lượng không cao hơn nhiều so với trung bình của các custom plan (https://www.postgresql.org/docs/current/sql-prepare.html). Generic plan tiết kiệm thời gian lập plan, đổi lại planner không biết giá trị tham số.",
+        },
+        {
+          t: "**Dữ liệu lệch** — khách hàng lớn cần seq scan, khách hàng nhỏ cần index scan; generic plan chỉ chọn được một.",
+          why: "Ở ví dụ đầu bài, một khách hàng chiếm 30% số đơn nên cần plan khác hẳn khách hàng nhỏ. Khi plan tốt nhất phụ thuộc nhiều vào giá trị tham số, generic plan có thể kém hiệu quả (https://www.postgresql.org/docs/current/runtime-config-query.html#GUC-PLAN-CACHE-MODE). Vì PostgreSQL chỉ cân nhắc chuyển sang generic plan sau lần chạy thứ năm, cùng một câu có thể chạy nhanh vài lần đầu rồi đột ngột chậm trên cùng một kết nối. SQL Server gọi hiện tượng gần giống này là parameter sniffing.",
+        },
+        {
+          t: "**Xem đúng plan app đang dùng** — `PREPARE q(int) AS …` rồi chạy `EXPLAIN EXECUTE q(42)` từ sáu lần trở lên.",
+          why: "Plan còn ký hiệu `$1` là generic plan; plan đã thay giá trị thật là custom plan (https://www.postgresql.org/docs/current/sql-prepare.html). Còn `EXPLAIN` một câu đã điền sẵn giá trị thì luôn ra custom plan, nên không tái hiện được lỗi của app.",
+        },
+        {
+          t: "**Cách sửa** — đặt `force_custom_plan` cho session hoặc role cần, tăng thống kê cột lệch, hoặc tách câu cho nhóm giá trị lớn.",
+          why: "Đặt `plan_cache_mode = force_custom_plan` thì PostgreSQL bỏ quy tắc tự chọn và lập plan mới ở mỗi lần chạy. Cách này tốn thêm thời gian lập plan, nên chỉ đặt cho phạm vi thật sự cần (https://www.postgresql.org/docs/current/runtime-config-query.html#GUC-PLAN-CACHE-MODE). Tăng mức thống kê của cột lệch bằng `ALTER TABLE … ALTER COLUMN … SET STATISTICS` giúp planner ước lượng số dòng sát hơn, nhờ đó cả custom plan lẫn phép so sánh chi phí với generic plan đều chính xác hơn.",
+        },
+        {
+          t: "**Qua PgBouncer transaction pooling** — cần `max_prepared_statements` khác 0 (bản hiện tại mặc định 200); chi tiết xem bài Connection Pool.",
+          why: "Khi tính năng này bật, PgBouncer theo dõi prepared statement mức protocol và chuẩn bị lại nó trên kết nối server mà client nhận được. Ngược lại, `PREPARE` viết bằng SQL được chuyển thẳng xuống PostgreSQL và không được theo dõi (https://www.pgbouncer.org/config.html#max_prepared_statements).",
+        },
+      ],
+    },
+    {
       title: "Mẫu viết lại hay gặp",
       intro: "Bảy lỗi viết truy vấn làm planner đọc hoặc sắp xếp dư. Luôn so plan trước và sau khi sửa.",
       table: {

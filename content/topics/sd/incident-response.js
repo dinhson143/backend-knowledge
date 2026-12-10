@@ -48,6 +48,50 @@ BK.topic({
         },
       ],
     },
+    {
+      title: "Phân mức sự cố (SEV)",
+      intro: "Mức nghiêm trọng (severity, viết tắt SEV) đo **tác động** lên khách; số càng nhỏ càng nặng. Định nghĩa sẵn giúp đội khỏi tranh cãi lúc đầu.",
+      table: {
+        head: ["Mức", "Tiêu chí", "Phản ứng"],
+        rows: [
+          {
+            cells: ["SEV-1", "Nhiều khách bị ảnh hưởng, vi phạm SLA, hoặc lộ dữ liệu khách", "Page IC, báo nội bộ, thông báo công khai"],
+            why: "PagerDuty dùng năm mức; SEV-1 gồm cả sự cố kéo dài đến mức vi phạm SLA và lỗ hổng bảo mật làm lộ dữ liệu khách. SEV-1 và SEV-2 là sự cố lớn (major incident), luôn page IC và chạy đủ quy trình (https://docs.pagerduty.com/ops-guides/incident-response-guide/severity-levels). Atlassian dùng ba mức và cũng xếp mất dữ liệu khách vào SEV 1 (https://www.atlassian.com/incident-management/kpis/severity-levels).",
+          },
+          {
+            cells: ["SEV-2", "Lỗi nặng khiến nhiều khách gần như không dùng được sản phẩm", "Page IC, chạy đủ quy trình"],
+            why: "Ví dụ của PagerDuty: web app sập hoặc chậm nặng với phần lớn người dùng, hay hệ giám sát dùng để phát hiện sự cố lớn bị hỏng (https://docs.pagerduty.com/ops-guides/incident-response-guide/severity-levels). Không có giám sát thì đội không thấy sự cố khác, nên giám sát hỏng cũng được xếp cao.",
+          },
+          {
+            cells: ["SEV-3", "Mất một phần chức năng hoặc mất dự phòng", "Page khẩn cho đội sở hữu service; rollback nếu do lần deploy gần đây"],
+            why: "Service không còn bản dự phòng chưa làm khách thấy lỗi, nhưng lần hỏng tiếp theo sẽ làm khách thấy. Đội theo dõi sát để nâng lên SEV-2 khi tình hình xấu đi, và page IC khi cần phối hợp nhiều người (https://docs.pagerduty.com/ops-guides/incident-response-guide/severity-levels).",
+          },
+          {
+            cells: ["SEV-4", "Cần xử lý nhưng khách vẫn dùng được", "Page mức thấp cho đội sở hữu; xử lý trước việc thường ngày"],
+            why: "Ví dụ của PagerDuty: hiệu năng chậm đi, một host trong cluster hỏng, job hoặc cron bị trễ hay lỗi nhưng không ảnh hưởng pipeline gửi thông báo (cùng nguồn).",
+          },
+          ["SEV-5", "Lỗi giao diện, bug không chặn việc dùng", "Mở ticket, không page"],
+        ],
+      },
+      points: [
+        {
+          t: "**Chưa chắc thì xếp mức cao hơn**, và không tranh cãi mức giữa lúc đang xử lý.",
+          why: "Xếp cao mà sau đó thấy nhẹ hơn thì chỉ tốn thêm vài người; xếp thấp thì sự cố lớn có thể kéo dài mà không có IC điều phối. PagerDuty dặn: đang xử lý thì cứ coi là mức cao nhất, việc xem lại mức để dành cho postmortem (https://docs.pagerduty.com/ops-guides/incident-response-guide/severity-levels).",
+        },
+        {
+          t: "**Severity khác priority** — severity đo tác động, priority đo độ khẩn, tức việc nào cần sửa trước.",
+          why: "Hai thước đo thường khớp nhưng có thể lệch. Lỗi chính tả trên tiêu đề trang chủ có severity thấp nhưng priority cao vì ảnh hưởng thương hiệu. App crash có severity cao vì người dùng không làm được việc, nhưng nếu chỉ 0,05% người dùng gặp thì priority có thể xếp sau một sự cố ảnh hưởng rộng hơn (https://www.atlassian.com/incident-management/kpis/severity-levels).",
+        },
+        {
+          t: "**Label `severity` trên alert khác SEV** — label chỉ quyết định gửi page hay mở ticket, còn SEV đo tác động lên khách.",
+          why: "Trong Prometheus, `severity` chỉ là một label tự do mà đội tự gắn vào alerting rule (https://prometheus.io/docs/prometheus/latest/configuration/alerting_rules/); Alertmanager dựa vào label này để route alert (xem Alertmanager: route, gom và leo thang). Một host hỏng có thể kích hoạt alert gửi page nhưng theo bảng trên chỉ là SEV-4; ngược lại, SEV-1 có thể bắt đầu từ báo cáo của khách khi chưa có alert nào báo.",
+        },
+        {
+          t: "**Mức quyết định postmortem bắt buộc** — Atlassian bắt buộc postmortem cho SEV 1 và SEV 2, các mức dưới thì tuỳ chọn.",
+          why: "Ở Atlassian, đội sở hữu service bị hỏng chịu trách nhiệm viết postmortem và chọn người phụ trách (https://www.atlassian.com/incident-management/handbook/postmortems). Google SRE không dựa vào mức mà dựa vào dấu hiệu cụ thể (mất dữ liệu, on-call phải can thiệp, xử lý quá lâu), xem bước Postmortem ở trên. Nhịp cập nhật cho khách theo từng mức: xem Incident communication & status page.",
+        },
+      ],
+    },
   ],
   table: {
     head: ["Vai trò", "Việc chính", "Ràng buộc"],

@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 560" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Failover Kafka từ cluster A sang cluster B bằng MirrorMaker 2: MirrorSourceConnector chép topic orders sang A.orders; MirrorCheckpointConnector dịch offset của consumer group; khi A chết, producer ghi orders ở B; consumer ở B đọc A.orders từ offset đã dịch rồi chuyển sang orders</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .hc { font-size: 13.5px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="558" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="26">Active-passive A → B: MirrorMaker 2 chạy gần cluster đích, đọc từ xa và ghi gần.</text>
+
+  <!-- Cluster A -->
+  <rect class="grp" x="16" y="40" width="210" height="380" rx="12"/>
+  <text class="hl" x="28" y="60">Cluster A (region chính)</text>
+  <rect class="app" x="28" y="70" width="186" height="46" rx="8"/>
+  <text class="hc" x="121" y="90">Producer</text>
+  <text class="sc" x="121" y="107">ghi vào orders</text>
+  <rect class="box" x="28" y="140" width="186" height="56" rx="8"/>
+  <text class="hc" x="121" y="162">orders</text>
+  <text class="sc" x="121" y="182">topic gốc</text>
+  <rect class="box" x="28" y="220" width="186" height="56" rx="8"/>
+  <text class="hc" x="121" y="242">__consumer_offsets</text>
+  <text class="sc" x="121" y="262">group g đã commit tới đâu</text>
+  <rect class="app" x="28" y="300" width="186" height="46" rx="8"/>
+  <text class="hc" x="121" y="320">Consumer group g</text>
+  <text class="sc" x="121" y="337">đọc orders, commit offset</text>
+  <text class="sc" x="121" y="378">Region A có thể chết bất cứ lúc nào;</text>
+  <text class="sc" x="121" y="394">dữ liệu chưa chép sang B bị kẹt ở đây.</text>
+  <path class="ln dash" d="M121,116 L121,138" marker-end="url(#a)"/>
+  <path class="ln dash" d="M121,300 L121,278" marker-end="url(#a)"/>
+
+  <!-- MirrorMaker 2 -->
+  <rect class="grp" x="240" y="40" width="260" height="380" rx="12"/>
+  <text class="hl" x="252" y="60">MirrorMaker 2 (trên Kafka Connect)</text>
+  <rect class="srv" x="254" y="140" width="232" height="56" rx="8"/>
+  <text class="hc" x="370" y="162">MirrorSourceConnector</text>
+  <text class="sc" x="370" y="182">đọc A, ghi B · giữ số partition</text>
+  <rect class="srv" x="254" y="220" width="232" height="56" rx="8"/>
+  <text class="hc" x="370" y="242">MirrorCheckpointConnector</text>
+  <text class="sc" x="370" y="262">dịch offset group · mặc định 60 s</text>
+  <rect class="box" x="254" y="300" width="232" height="46" rx="8"/>
+  <text class="hc" x="370" y="320">topic offset-sync</text>
+  <text class="sc" x="370" y="337">cặp offset A ↔ B · mặc định ở A</text>
+  <path class="ln dash" d="M440,298 L440,278" marker-end="url(#a)"/>
+
+  <!-- Cluster B -->
+  <rect class="grp" x="514" y="40" width="230" height="380" rx="12"/>
+  <text class="hl" x="526" y="60">Cluster B (region dự phòng)</text>
+  <rect class="app" x="526" y="70" width="186" height="46" rx="8"/>
+  <text class="hc" x="619" y="90">App ở region B</text>
+  <text class="sc" x="619" y="107">producer · consumer group g</text>
+  <rect class="box" x="526" y="140" width="186" height="56" rx="8"/>
+  <text class="hc" x="619" y="162">A.orders</text>
+  <text class="sc" x="619" y="182">bản chép của orders từ A</text>
+  <rect class="box" x="526" y="220" width="186" height="56" rx="8"/>
+  <text class="hc" x="619" y="242">A.checkpoints.internal</text>
+  <text class="sc" x="619" y="262">offset group g đã dịch</text>
+  <rect class="box" x="526" y="300" width="186" height="46" rx="8"/>
+  <text class="hc" x="619" y="320">orders (local)</text>
+  <text class="sc" x="619" y="337">producer ghi sau failover</text>
+
+  <!-- 1 Chép dữ liệu -->
+  <path class="ln" d="M214,168 L252,168" marker-end="url(#a)"/>
+  <path class="ln" d="M486,168 L524,168" marker-end="url(#a)"/>
+  <circle class="n" cx="233" cy="152" r="9"/><text class="nt" x="233" y="156">1</text>
+  <!-- 2 Dịch offset -->
+  <path class="ln" d="M214,248 L252,248" marker-end="url(#a)"/>
+  <path class="ln" d="M486,248 L524,248" marker-end="url(#a)"/>
+  <circle class="n" cx="233" cy="232" r="9"/><text class="nt" x="233" y="236">2</text>
+  <!-- 3 Producer chuyển sang B -->
+  <path class="ln" d="M712,93 L730,93 L730,323 L714,323" marker-end="url(#a)"/>
+  <circle class="n" cx="730" cy="210" r="9"/><text class="nt" x="730" y="214">3</text>
+  <!-- 4 Consumer đọc A.orders từ offset đã dịch -->
+  <path class="ln" d="M560,116 L560,138" marker-end="url(#a)"/>
+  <circle class="n" cx="545" cy="127" r="9"/><text class="nt" x="545" y="131">4</text>
+
+  <!-- Chú giải từng bước -->
+  <line x1="20" y1="440" x2="740" y2="440" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="462" r="8"/><text class="nt" x="28" y="466">1</text>
+  <text class="lg" x="42" y="466">MirrorSourceConnector chép orders sang A.orders,</text>
+  <text class="lg" x="42" y="482">bất đồng bộ, nên RPO lớn hơn 0.</text>
+  <circle class="n" cx="28" cy="508" r="8"/><text class="nt" x="28" y="512">2</text>
+  <text class="lg" x="42" y="512">MirrorCheckpointConnector dịch offset của group g</text>
+  <text class="lg" x="42" y="528">nhờ offset-sync rồi ghi checkpoint sang B.</text>
+  <circle class="n" cx="388" cy="462" r="8"/><text class="nt" x="388" y="466">3</text>
+  <text class="lg" x="402" y="466">A chết: dừng client ở A nếu còn được,</text>
+  <text class="lg" x="402" y="482">producer chuyển sang ghi orders ở B.</text>
+  <circle class="n" cx="388" cy="508" r="8"/><text class="nt" x="388" y="512">4</text>
+  <text class="lg" x="402" y="512">Consumer g ở B đọc A.orders từ offset đã dịch,</text>
+  <text class="lg" x="402" y="528">hết lag thì chuyển sang orders (local).</text>
+</svg>

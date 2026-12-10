@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 490" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">NATS JetStream: publisher gửi message kèm Nats-Msg-Id tới leader của stream ORDERS; leader lọc trùng, gán sequence, chép sang hai follower theo Raft và trả PubAck khi đa số đã lưu; các worker dùng chung consumer bền shipping kéo message, mỗi message tới đúng một worker, không ack kịp AckWait thì được giao lại</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="488" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="26">JetStream lưu message vào stream rồi giao qua consumer. Core NATS không lưu gì.</text>
+
+  <!-- Publisher -->
+  <rect class="grp" x="16" y="40" width="152" height="344" rx="12"/>
+  <text class="hl" x="28" y="60">Ứng dụng</text>
+  <rect class="app" x="26" y="112" width="132" height="84" rx="8"/>
+  <text class="hc" x="92" y="136">order-svc</text>
+  <text class="sc" x="92" y="156">publisher</text>
+  <text class="sc" x="92" y="176">orders.eu.placed</text>
+
+  <!-- Cluster -->
+  <rect class="grp" x="184" y="40" width="336" height="344" rx="12"/>
+  <text class="hl" x="196" y="60">Cluster: stream ORDERS, R=3</text>
+  <rect class="srv" x="200" y="76" width="160" height="136" rx="8"/>
+  <text class="hc" x="280" y="98">Leader n1</text>
+  <text class="sc" x="280" y="120">subjects: orders.&gt;</text>
+  <text class="sc" x="280" y="140">gán seq 41, 42, 43</text>
+  <text class="sc" x="280" y="160">lọc trùng theo</text>
+  <text class="sc" x="280" y="176">Nats-Msg-Id</text>
+  <text class="sc" x="280" y="196">cửa sổ 2 phút</text>
+
+  <rect class="srv" x="200" y="256" width="74" height="60" rx="8"/>
+  <text class="hc" x="237" y="280">n2</text>
+  <text class="sc" x="237" y="300">follower</text>
+  <rect class="srv" x="286" y="256" width="74" height="60" rx="8"/>
+  <text class="hc" x="323" y="280">n3</text>
+  <text class="sc" x="323" y="300">follower</text>
+  <text class="sc" x="280" y="342">Raft: đa số đồng ý</text>
+  <text class="sc" x="280" y="358">thứ tự message</text>
+
+  <rect class="srv" x="380" y="76" width="126" height="240" rx="8"/>
+  <text class="hc" x="443" y="98">Consumer</text>
+  <text class="hc" x="443" y="116">shipping</text>
+  <text class="sc" x="443" y="140">durable, pull</text>
+  <text class="sc" x="443" y="160">ack explicit</text>
+  <text class="sc" x="443" y="190">AckWait 30s</text>
+  <text class="sc" x="443" y="210">MaxDeliver -1</text>
+  <text class="sc" x="443" y="230">MaxAckPending</text>
+  <text class="sc" x="443" y="246">1000</text>
+  <text class="sc" x="443" y="276">một vị trí</text>
+  <text class="sc" x="443" y="292">cho cả pool</text>
+
+  <!-- Workers -->
+  <rect class="grp" x="536" y="40" width="208" height="344" rx="12"/>
+  <text class="hl" x="548" y="60">Worker pool</text>
+  <rect class="app" x="556" y="76" width="176" height="84" rx="8"/>
+  <text class="hc" x="644" y="112">Worker 1</text>
+  <text class="sc" x="644" y="132">fetch, xử lý, ack</text>
+  <rect class="app" x="556" y="176" width="176" height="44" rx="8"/>
+  <text class="hc" x="644" y="203">Worker 2</text>
+  <rect class="app" x="556" y="232" width="176" height="44" rx="8"/>
+  <text class="hc" x="644" y="259">Worker 3</text>
+  <rect class="ext" x="556" y="292" width="176" height="80" rx="8"/>
+  <text class="hc" x="644" y="312">Advisory</text>
+  <text class="sc" x="644" y="330">hết MaxDeliver:</text>
+  <text class="sc" x="644" y="346">$JS.EVENT.ADVISORY.</text>
+  <text class="sc" x="644" y="362">CONSUMER.MAX_DELIVERIES</text>
+
+  <!-- 1 publish -->
+  <path class="ln" d="M158,134 L198,134" marker-end="url(#a)"/>
+  <circle class="n" cx="176" cy="120" r="9"/><text class="nt" x="176" y="124">1</text>
+  <!-- 3 PubAck -->
+  <path class="ln dash" d="M200,180 L160,180" marker-end="url(#a)"/>
+  <circle class="n" cx="176" cy="194" r="9"/><text class="nt" x="176" y="198">3</text>
+  <!-- 2 replicate -->
+  <path class="ln" d="M237,212 L237,254" marker-end="url(#a)"/>
+  <path class="ln" d="M323,212 L323,254" marker-end="url(#a)"/>
+  <circle class="n" cx="280" cy="234" r="9"/><text class="nt" x="280" y="238">2</text>
+  <!-- stream feeds consumer -->
+  <path class="ln" d="M360,144 L378,144" marker-end="url(#a)"/>
+  <!-- 4 pull -->
+  <path class="ln" d="M556,90 L508,90" marker-end="url(#a)"/>
+  <circle class="n" cx="530" cy="80" r="8"/><text class="nt" x="530" y="84">4</text>
+  <!-- 5 deliver -->
+  <path class="ln" d="M506,118 L554,118" marker-end="url(#a)"/>
+  <circle class="n" cx="530" cy="106" r="8"/><text class="nt" x="530" y="110">5</text>
+  <!-- 6 ack -->
+  <path class="ln dash" d="M556,146 L508,146" marker-end="url(#a)"/>
+  <circle class="n" cx="530" cy="134" r="8"/><text class="nt" x="530" y="138">6</text>
+  <!-- pool khác -->
+  <path class="ln" d="M506,198 L554,198" marker-end="url(#a)"/>
+  <path class="ln" d="M506,254 L554,254" marker-end="url(#a)"/>
+  <path class="ln dash" d="M506,300 L528,300 L528,332 L554,332" marker-end="url(#a)"/>
+
+  <!-- Chú giải -->
+  <line x1="20" y1="400" x2="740" y2="400" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="420" r="8"/><text class="nt" x="28" y="424">1</text>
+  <text class="lg" x="42" y="424">Publish orders.eu.placed kèm header Nats-Msg-Id.</text>
+  <circle class="n" cx="28" cy="444" r="8"/><text class="nt" x="28" y="448">2</text>
+  <text class="lg" x="42" y="448">Leader bỏ bản trùng, gán sequence, chép sang follower.</text>
+  <circle class="n" cx="28" cy="468" r="8"/><text class="nt" x="28" y="472">3</text>
+  <text class="lg" x="42" y="472">Đa số replica đã lưu thì leader trả PubAck.</text>
+  <circle class="n" cx="388" cy="420" r="8"/><text class="nt" x="388" y="424">4</text>
+  <text class="lg" x="402" y="424">Worker pull: hỏi consumer xin message khi rảnh.</text>
+  <circle class="n" cx="388" cy="444" r="8"/><text class="nt" x="388" y="448">5</text>
+  <text class="lg" x="402" y="448">Consumer giao mỗi message cho đúng một worker.</text>
+  <circle class="n" cx="388" cy="468" r="8"/><text class="nt" x="388" y="472">6</text>
+  <text class="lg" x="402" y="472">Worker ack; không ack kịp AckWait thì giao lại.</text>
+</svg>

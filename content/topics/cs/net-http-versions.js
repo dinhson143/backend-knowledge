@@ -73,6 +73,10 @@ BK.topic({
       t: "**Flow control hai tầng**: theo stream và theo kết nối bằng `WINDOW_UPDATE` (https://www.rfc-editor.org/rfc/rfc9113#section-5.2).",
       why: "Thiếu flow control theo stream, một download đọc chậm chiếm hết window và chặn stream khác. Số stream song song do `SETTINGS_MAX_CONCURRENT_STREAMS` giới hạn, RFC khuyên không dưới 100 (https://www.rfc-editor.org/rfc/rfc9113#section-6.5.2).",
     },
+    {
+      t: "**Rapid Reset (CVE-2023-44487)**: client mở stream rồi huỷ ngay bằng `RST_STREAM`, lặp liên tục, nên giới hạn `SETTINGS_MAX_CONCURRENT_STREAMS` không chặn được (https://www.cve.org/CVERecord?id=CVE-2023-44487).",
+      why: "Stream bị reset chuyển ngay sang trạng thái closed (https://www.rfc-editor.org/rfc/rfc9113#section-6.4), mà chỉ stream open hoặc half-closed mới tính vào giới hạn (https://www.rfc-editor.org/rfc/rfc9113#section-5.1.2), nên client lập tức được mở stream mới. Trong khi đó server và proxy vẫn phải nhận và chuyển tiếp từng request đã bị huỷ. Ở Cloudflare, kết nối giữa proxy giải mã TLS và proxy xử lý logic phía sau bị bão hoà, nên một phần client nhận lỗi 502 (https://blog.cloudflare.com/technical-breakdown-http2-rapid-reset-ddos-attack/). Cách giảm thiểu là vá server và proxy, đếm số `RST_STREAM` client gửi trên mỗi kết nối và đóng kết nối có dấu hiệu lạm dụng. Phần chặn tấn công ở edge được trình bày trong bài DDoS và WAF ở edge.",
+    },
   ],
   sections: [
     {

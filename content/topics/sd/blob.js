@@ -30,7 +30,7 @@ BK.topic({
           },
           {
             cells: ["Security", "TLS in transit, SSE-S3 hoặc SSE-KMS at rest, object mặc định private."],
-            why: "IAM và bucket policy quyết định ai được đọc hay ghi object.",
+            why: "IAM và bucket policy quyết định ai được đọc hay ghi object. Chọn kiểu mã hoá nào và các lỗi hay gặp với SSE-KMS nằm ở mục \"Mã hoá at rest\" ngay dưới.",
           },
           {
             cells: ["Consistency", "Strong read-after-write: đọc ngay sau PUT hoặc DELETE thấy bản mới."],
@@ -42,6 +42,45 @@ BK.topic({
           },
         ],
       },
+    },
+    {
+      title: "Mã hoá at rest: SSE-S3, SSE-KMS, DSSE-KMS",
+      intro: "Mã hoá at rest là mã hoá dữ liệu nằm trên đĩa; S3 tự làm việc này. Ba kiểu khác nhau ở chỗ ai giữ khoá.",
+      table: {
+        head: ["Kiểu", "Khoá nằm ở đâu", "Chọn khi"],
+        rows: [
+          {
+            cells: ["SSE-S3", "S3 tự quản lý khoá, không gọi KMS.", "Mặc định cho mọi bucket, đủ khi không cần kiểm soát riêng quyền dùng khoá."],
+            why: "Từ ngày 5/1/2023, mọi object mới upload lên S3 đều được mã hoá SSE-S3 mà không cần cấu hình (https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-encryption.html).",
+          },
+          {
+            cells: ["SSE-KMS", "Khoá KMS do AWS quản lý (`aws/s3`) hoặc do bạn tạo (customer managed key).", "Cần tách quyền dùng khoá khỏi quyền đọc bucket, hoặc audit từng lần giải mã."],
+            why: "AWS KMS là dịch vụ quản lý khoá; với khoá do bạn tạo, bạn tự xoay, vô hiệu hoặc đặt policy cho khoá. S3 dùng envelope encryption: KMS sinh một data key cho object, S3 mã hoá dữ liệu bằng data key và lưu bản đã mã hoá của data key cạnh object. Lúc đọc, S3 gửi data key đó cho KMS `Decrypt` (https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingKMSEncryption.html). Object mã hoá bằng AWS managed key không chia sẻ được sang account khác, muốn cross-account phải dùng customer managed key. Khoá KMS phải cùng region với bucket.",
+          },
+          {
+            cells: ["DSSE-KMS", "Hai lớp AES-256: một data key do KMS sinh và một khoá riêng của S3.", "Quy định tuân thủ (compliance) bắt buộc mã hoá nhiều lớp."],
+            why: "Hai lớp độc lập nên một lớp bị lộ thì dữ liệu vẫn còn lớp kia bảo vệ, đổi lại latency cao hơn một chút và nhiều lời gọi KMS hơn SSE-KMS. DSSE-KMS không hỗ trợ S3 Bucket Key (https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingDSSEncryption.html).",
+          },
+        ],
+      },
+      points: [
+        {
+          t: "**Thiếu quyền trên khoá KMS** — đọc object SSE-KMS cần `kms:Decrypt`, ghi cần `kms:GenerateDataKey`; thiếu thì bị từ chối dù bucket policy đã cho phép.",
+          why: "S3 gọi KMS thay cho người gửi request, nên quyền trên khoá được kiểm riêng với quyền trên bucket; multipart upload cần cả hai quyền (https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingKMSEncryption.html). Với customer managed key, IAM policy chỉ có tác dụng khi key policy (resource policy gắn trên khoá) cho phép; không có dòng đó thì IAM policy cho phép cũng vô hiệu (https://docs.aws.amazon.com/kms/latest/developerguide/key-policies.html).",
+        },
+        {
+          t: "**KMS throttle khi đọc nhiều** — không có Bucket Key, mỗi request tới object SSE-KMS là một lời gọi KMS, trừ vào quota request mỗi giây của KMS.",
+          why: "Quota này tính chung cho mọi request trong account và region, kể cả request S3 gửi thay bạn, nên workload đọc hàng triệu object nhỏ bị KMS throttle trước khi chạm giới hạn của S3 (https://docs.aws.amazon.com/kms/latest/developerguide/requests-per-second.html). Cách quota được tính và cách tăng nằm ở bài Service Quotas và throttling trên AWS.",
+        },
+        {
+          t: "**Bật S3 Bucket Key** — S3 giữ tạm một khoá cấp bucket để tạo data key, nên chi phí request KMS giảm tới 99%.",
+          why: "Khoá cấp bucket lấy từ KMS và chỉ dùng trong thời gian ngắn. Nó được lấy ít nhất một lần cho mỗi requester (role hoặc account khác nhau) để CloudTrail vẫn ghi ai dùng khoá. Encryption context là cặp key-value S3 gửi kèm mỗi lần gọi KMS và phải khớp khi giải mã. Khi bật Bucket Key, nó đổi từ ARN của object sang ARN của bucket, nên key policy hay IAM policy đang lọc theo ARN object phải sửa trước khi bật. Object có sẵn không tự dùng Bucket Key (https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-key.html).",
+        },
+        {
+          t: "**Đổi mã hoá mặc định** — cấu hình mới chỉ áp cho object upload sau đó; object cũ giữ nguyên kiểu mã hoá đến khi được copy lại.",
+          why: "Muốn mã hoá lại object có sẵn thì gọi `CopyObject` ghi đè lên chính key đó, hoặc dùng S3 Batch Operations để copy hàng tỷ object trong một job (https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-encryption.html). Mã hoá ở tầng ứng dụng cho từng field nằm ở bài Field-Level Encryption & Tokenization.",
+        },
+      ],
     },
     {
       title: "Block, file hay object: chọn khi nào",

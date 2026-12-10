@@ -96,6 +96,46 @@ BK.topic({
         },
       ],
     },
+    {
+      title: "Tải tiếp bằng Range request",
+      intro: "Range request xin một đoạn byte thay vì cả file, nên tải tiếp được sau khi rớt mạng. Tải lên tiếp thì xem bài Resumable upload và presigned URL.",
+      flow: true,
+      points: [
+        {
+          t: "**Server báo hỗ trợ** — response đầu tiên có `Accept-Ranges: bytes` và một ETag mạnh (strong ETag, không có tiền tố `W/`).",
+          why: "`Accept-Ranges` chỉ là gợi ý: client vẫn được gửi range khi không thấy nó, và không được coi nó là lời hứa cho lần sau, vì request sau có thể qua một proxy khác. Server không hỗ trợ thì có thể gửi `Accept-Ranges: none` (https://www.rfc-editor.org/rfc/rfc9110#section-14.3).",
+        },
+        {
+          t: "**Client xin phần còn thiếu** — đã có 1000 byte đầu thì gửi `Range: bytes=1000-` kèm `If-Range: \"<ETag đã nhận>\"`.",
+          why: "Byte đánh số từ 0 và hai đầu đều tính, nên `bytes=0-499` là 500 byte đầu; bỏ số cuối nghĩa là tới hết file, `bytes=-500` là 500 byte cuối (https://www.rfc-editor.org/rfc/rfc9110#section-14.1.2). Range chỉ có nghĩa với GET; method khác thì server phải bỏ qua header này (https://www.rfc-editor.org/rfc/rfc9110#section-14.2).",
+        },
+        {
+          t: "**Server so `If-Range`** — ETag còn khớp thì gửi đoạn được xin; file đã đổi thì bỏ qua `Range` và trả cả file mới với **200**.",
+          why: "Thiếu `If-Range`, client có thể ghép 1000 byte của bản cũ với phần đuôi của bản mới thành một file hỏng mà không hay biết. Phép so ở đây là so khớp mạnh (strong comparison): client không được đặt ETag yếu vào `If-Range`, và chỉ dùng ngày `Last-Modified` khi không có ETag (https://www.rfc-editor.org/rfc/rfc9110#section-13.1.5).",
+        },
+        {
+          t: "**Client nhận 206 và đọc `Content-Range`** — ví dụ `Content-Range: bytes 1000-4999/5000` cho biết đoạn nào tới và file dài bao nhiêu.",
+          why: "206 Partial Content nghĩa là body chỉ chứa một phần. Server được phép gửi ít hơn phần xin, nên client phải đọc `Content-Range` để biết còn thiếu gì (https://www.rfc-editor.org/rfc/rfc9110#section-15.3.7). Server cũng được bỏ qua `Range` hoàn toàn và trả 200, nên client phải xử lý được cả trường hợp đó.",
+        },
+      ],
+    },
+    {
+      title: "Range: các trường hợp ngoài đường chính",
+      points: [
+        {
+          t: "**Range vượt kích thước file** thì server nên trả **416 Range Not Satisfiable**, kèm `Content-Range: bytes */<độ dài>` để client biết độ dài thật.",
+          why: "Nhiều server trả luôn 200 với cả file thay vì 416, nên client không được dựa vào việc sẽ nhận 416 (https://www.rfc-editor.org/rfc/rfc9110#section-15.5.17).",
+        },
+        {
+          t: "**Xin nhiều đoạn một lúc** (`bytes=0-99,500-599`) thì 206 có body `multipart/byteranges`, mỗi phần mang `Content-Range` riêng.",
+          why: "Phần header chung của response không có `Content-Range` (mỗi phần đã mang riêng) để khỏi nhầm với response một đoạn (https://www.rfc-editor.org/rfc/rfc9110#section-15.3.7.2). Server được từ chối hoặc bỏ qua danh sách nhiều đoạn nhỏ, chồng lấn, vì đó là dấu hiệu tấn công từ chối dịch vụ (DoS) (https://www.rfc-editor.org/rfc/rfc9110#section-14.2).",
+        },
+        {
+          t: "**Tải song song từng đoạn**: client mở nhiều kết nối, mỗi kết nối GET một range của cùng một object S3.",
+          why: "Tổng throughput (lượng byte tải được mỗi giây) cao hơn so với một request tải cả object, và rớt mạng chỉ phải tải lại đoạn hỏng. Object tải lên bằng multipart upload thì nên GET theo đúng ranh giới part (https://docs.aws.amazon.com/AmazonS3/latest/userguide/optimizing-performance-guidelines.html). CDN cache file lớn theo range thế nào xem bài CDN: push vs pull & dynamic content.",
+        },
+      ],
+    },
   ],
   tips: [
     "Hỏi \"PUT vs PATCH vs POST\": trả lời bằng idempotent hay không và ai được retry.",

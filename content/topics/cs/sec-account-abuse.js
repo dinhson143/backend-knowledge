@@ -59,6 +59,10 @@ BK.topic({
       t: "**Token reset**: CSPRNG, đủ dài, gắn một user, dùng một lần, có hạn, giới hạn số yêu cầu mỗi tài khoản.",
       why: "Đây là danh sách yêu cầu của OWASP; cheat sheet không ghi con số cụ thể cho độ dài hay hạn (https://cheatsheetseries.owasp.org/cheatsheets/Forgot_Password_Cheat_Sheet.html). Đừng đổi trạng thái tài khoản trước khi có token hợp lệ.",
     },
+    {
+      t: "**Link trong email (reset, xác minh, magic link) dựng từ base URL HTTPS cố định**, không từ header `Host` hay `X-Forwarded-Host`.",
+      why: "Nếu code dựng link từ header, kẻ tấn công gửi yêu cầu reset cho email nạn nhân kèm `Host` trỏ về domain của mình. Email thật từ hệ thống khi đó chứa token hợp lệ nhưng link trỏ sang domain kẻ tấn công. Nạn nhân chỉ cần bấm vào link là token bị gửi tới server của kẻ tấn công, và hắn dùng token đó để đặt lại mật khẩu trên site thật; đây là password reset poisoning (https://portswigger.net/web-security/host-header/exploiting/password-reset-poisoning). OWASP yêu cầu URL reset được ghi cứng hoặc kiểm tra theo danh sách domain tin cậy, và phải dùng HTTPS (https://cheatsheetseries.owasp.org/cheatsheets/Forgot_Password_Cheat_Sheet.html). Trong Django, `ALLOWED_HOSTS` khiến `get_host()` từ chối host không nằm trong danh sách (kể cả `X-Forwarded-Host` khi bật `USE_X_FORWARDED_HOST`), nhưng code đọc thẳng header từ `request.META` thì bỏ qua lớp kiểm tra này (https://docs.djangoproject.com/en/stable/ref/settings/#allowed-hosts).",
+    },
     "**Báo người dùng** khi đăng nhập đáng ngờ và cho xem lịch sử đăng nhập gần đây.",
   ],
   sections: [

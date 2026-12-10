@@ -22,6 +22,10 @@ BK.topic({
         why: "Thêm phần tử là bật k bit. Phần tử khác có thể tình cờ bật đủ k bit đó; tắt bit để xoá sẽ hỏng phần tử dùng chung bit. Bloom filter chỉ nhận ra phần tử y hệt. Xem Near-Duplicate: MinHash, LSH, SimHash.",
       },
       {
+        cells: ["Counting Bloom, cuckoo filter", "Như Bloom filter, nhưng cần **xoá** phần tử?", "Xoá được, đổi lại tốn bộ nhớ hơn hoặc có lúc không thêm được", "Coupon đã dùng, tập phải gỡ phần tử (Redis `CF.DEL`)"],
+        why: "Counting Bloom filter thay mỗi bit bằng một bộ đếm (counter) từ 4 bit trở lên, xoá bằng cách giảm các bộ đếm đó, nên tốn khoảng 4 lần bộ nhớ Bloom filter thường. Cuckoo filter lưu fingerprint (chuỗi bit ngắn rút từ hash) vào một trong hai bucket, khi tỉ lệ false positive mục tiêu dưới 3% thì tốn ít bit hơn Bloom filter tối ưu (https://www.cs.cmu.edu/~dga/papers/cuckoo-conext2014.pdf). Khi filter gần đầy, Redis tạo thêm sub-filter (filter con), mỗi sub-filter làm thao tác chậm đi và cộng thêm sai số của nó vào tổng. Xoá phần tử chưa từng thêm có thể gỡ nhầm fingerprint trùng của phần tử khác, nên chỉ xoá sau khi database xác nhận phần tử đó có thật. Theo Redis, Bloom filter thêm nhanh hơn, còn cuckoo filter kiểm tra nhanh hơn và cho phép xoá (https://redis.io/docs/latest/develop/data-types/probabilistic/cuckoo-filter/).",
+      },
+      {
         cells: ["Count-Min Sketch", "Xuất hiện **khoảng** bao nhiêu lần?", "Chỉ đếm dư; bộ nhớ cố định", "YouTube Top K, heavy hitters"],
         why: "Mỗi phần tử tăng một ô ở mỗi hàng. Va chạm chỉ cộng thêm, nên min các ô luôn ≥ số thật.",
       },

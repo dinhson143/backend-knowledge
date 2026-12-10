@@ -108,6 +108,28 @@ BK.topic({
         ],
       },
     },
+    {
+      title: "Khi broker quá tải",
+      intro: "Khi consumer chậm hơn producer, message dồn lại trong broker. Alarm (cảnh báo tài nguyên) dừng publish trên cả cluster, còn giới hạn độ dài đặt trần cho từng queue.",
+      points: [
+        {
+          t: "**Memory alarm và disk alarm** — RAM vượt ngưỡng hoặc đĩa còn quá ít chỗ thì broker chặn mọi connection đang publish, consumer vẫn nhận message bình thường.",
+          why: "Ngưỡng RAM `vm_memory_high_watermark` mặc định là 0,6, tức 60% lượng RAM mà RabbitMQ phát hiện được trên máy (https://www.rabbitmq.com/docs/memory). Ngưỡng đĩa `disk_free_limit` mặc định chỉ 50 MB, và docs khuyên đặt bằng dung lượng RAM của máy cho an toàn hơn (https://www.rabbitmq.com/docs/disk-alarms). Broker chặn bằng cách ngừng đọc từ socket, nên lời gọi publish treo chứ không báo lỗi; các client mới nhận thông báo `connection.blocked` để biết mình đang bị chặn. Alarm áp cho cả cluster: một node vượt ngưỡng thì mọi node chặn publish (https://www.rabbitmq.com/docs/alarms).",
+        },
+        {
+          t: "**Tách connection publish và consume** — dùng chung một connection thì khi alarm bật, phần consume cũng bị treo theo.",
+          why: "Alarm chặn theo connection: connection chỉ consume không bị chặn, nhưng với connection vừa publish vừa consume, broker ngừng đọc toàn bộ, nên consumer không gửi được ack để giải phóng bộ nhớ. Docs khuyên dùng connection riêng cho producer và consumer (https://www.rabbitmq.com/docs/alarms).",
+        },
+        {
+          t: "**Giới hạn độ dài queue** — `max-length` (số message) hoặc `max-length-bytes` (số byte) đặt trần cho một queue; chạm trần thì `overflow` quyết định message nào bị bỏ.",
+          why: "`drop-head` (mặc định) bỏ hoặc dead-letter message cũ nhất ở đầu queue; `reject-publish` từ chối message mới, producer bật confirm nhận `basic.nack`; `reject-publish-dlx` từ chối và dead-letter message mới. Nên đặt giới hạn bằng policy; nếu cả policy và x-argument lúc khai báo queue cùng đặt thì RabbitMQ dùng giá trị nhỏ hơn (https://www.rabbitmq.com/docs/maxlength). Chọn `reject-publish` khi không được mất message cũ: producer biết để làm chậm lại hoặc báo lỗi, thay vì message cũ biến mất lặng lẽ.",
+        },
+        {
+          t: "**Stream queue để đọc lại** — queue khai báo `x-queue-type: stream` là log nhân bản; consumer đọc mà không xoá message, nên đọc lại được từ một offset.",
+          why: "Consumer chọn điểm bắt đầu bằng `x-stream-offset`: `first`, `last`, `next`, một offset cụ thể hoặc một mốc thời gian; message chỉ mất khi hết hạn giữ theo `x-max-age` hoặc `x-max-length-bytes`. Consumer bắt buộc đặt prefetch, vì với stream, ack đóng vai trò credit: broker chỉ gửi tiếp message khi consumer đã ack bớt. Super stream (từ 3.11) gộp nhiều stream thành các partition để mở rộng publish và consume (https://www.rabbitmq.com/docs/streams). Mô hình log và offset này giống Kafka; xem thêm bài Kafka.",
+        },
+      ],
+    },
   ],
   points: [
     {

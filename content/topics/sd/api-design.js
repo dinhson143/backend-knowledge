@@ -61,6 +61,43 @@ BK.topic({
       why: "Timeout thì client không biết đơn đã tạo chưa. Server lưu key kèm kết quả lần đầu, request trùng key nhận lại kết quả cũ.",
     },
   ],
+  sections: [
+    {
+      title: "Ràng buộc REST và Richardson Maturity Model",
+      intro: "Hỏi \"API có RESTful thật không?\" thì có hai thước đo: định nghĩa gốc của Roy Fielding và bốn mức của Richardson Maturity Model (RMM).",
+      table: {
+        head: ["Mức RMM", "Thêm gì", "Ví dụ"],
+        rows: [
+          {
+            cells: ["0: một endpoint", "HTTP chỉ là đường ống chở lời gọi hàm từ xa (RPC)", "Mọi việc đều `POST /api` với tên hành động trong body"],
+            why: "Fowler gọi đây là dùng HTTP làm cơ chế tunnel cho lời gọi từ xa của riêng mình (https://martinfowler.com/articles/richardsonMaturityModel.html).",
+          },
+          {
+            cells: ["1: resource", "Mỗi đối tượng có URL riêng", "`/doctors/42/slots/1234`"],
+            why: "Client gửi request tới từng resource thay vì một endpoint chung, nhưng vẫn có thể dùng POST cho mọi việc.",
+          },
+          {
+            cells: ["2: method + status code", "Dùng GET, POST, PUT, DELETE và status code đúng nghĩa HTTP", "`GET` đọc; tạo xong trả `201`; xung đột trả `409`"],
+            why: "GET là method safe (không đổi dữ liệu trên server) nên cache được; lỗi trả status code ngoài 2xx để client và proxy nhận ra là lỗi mà không cần đọc body. Đây là phần mà mục \"Resource + method\" và \"Status code\" ở trên đã dạy.",
+          },
+          {
+            cells: ["3: hypermedia (HATEOAS)", "Response mang link tới hành động tiếp theo", "Slot trống kèm link `book`; đơn đã đặt kèm link `cancel`"],
+            why: "HATEOAS (Hypermedia As The Engine Of Application State) nghĩa là client đi theo link server trả về thay vì tự ghép URL. Nhờ đó server đổi cấu trúc URL mà không làm hỏng client, và thêm link mới để báo khả năng mới (https://martinfowler.com/articles/richardsonMaturityModel.html).",
+          },
+        ],
+      },
+      points: [
+        {
+          t: "**Sáu ràng buộc của Fielding** — client-server, stateless, cacheable, uniform interface, layered system, và code-on-demand (tuỳ chọn).",
+          why: "Stateless nghĩa là mỗi request tự mang đủ thông tin, server không giữ session giữa hai request. Uniform interface gồm bốn ràng buộc con. Đó là định danh resource, thao tác resource qua representation (bản biểu diễn của resource, ví dụ JSON), message tự mô tả, và hypermedia là động cơ của trạng thái ứng dụng (https://ics.uci.edu/~fielding/pubs/dissertation/rest_arch_style.htm). Theo Fowler, Fielding coi mức 3 là điều kiện bắt buộc để gọi là REST, nên RMM chỉ là công cụ học, không phải thang chấm REST.",
+        },
+        {
+          t: "**API \"REST\" ngoài thực tế thường dừng ở mức 2**, nhưng link trong response vẫn có ích cho **pagination** và chuyển trạng thái.",
+          why: "Client thường viết cứng URL theo tài liệu API và bỏ qua link trong response, nên mức 3 ít mang lại lợi ích. Chỗ có ích thứ nhất là trả trang sau qua header `Link: <...>; rel=\"next\"` (header `Link` theo https://www.rfc-editor.org/rfc/rfc8288; `next`, `prev` là relation đã đăng ký tại https://www.iana.org/assignments/link-relations/), để client không tự ghép cursor. Chỗ thứ hai là chỉ trả link `cancel` khi đơn còn huỷ được, để client không phải chép lại luật nghiệp vụ.",
+        },
+      ],
+    },
+  ],
   tips: [
     {
       t: "Lấy `userId` từ token, đừng lấy từ body/path cho hành động của chính user.",

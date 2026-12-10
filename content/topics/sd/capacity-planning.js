@@ -66,6 +66,24 @@ BK.topic({
         ],
       },
     },
+    {
+      title: "Quota và địa chỉ IP cũng là capacity",
+      intro: "Trên cloud, số instance đã tính ra chỉ dựng được khi quota của account còn đủ và subnet còn đủ IP trống.",
+      points: [
+        {
+          t: "**Quota phải phủ cả lúc failover**, không chỉ mức dùng hiện tại.",
+          why: "Khi một AZ hay subnet không truy cập được, instance cũ vẫn chạy và vẫn bị tính vào quota cho tới khi bị terminate, trong khi instance thay thế cũng cần quota. AWS khuyên tính cả phần chồng lên nhau này, chừa khoảng trống (ví dụ 15%) giữa quota và mức dùng tối đa, và tính trước thời gian chờ duyệt khi xin tăng (https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_manage_service_limits_suff_buffer_limits.html).",
+        },
+        {
+          t: "**Đếm IP trong subnet** — autoscaling, load balancer và pod Kubernetes đều lấy IP từ dải CIDR của VPC.",
+          why: "Trên Amazon EKS, mặc định mỗi pod nhận một IP định tuyến được từ VPC. AWS giữ lại 4 IP đầu và 1 IP cuối của mỗi subnet, và dải IPv4 của subnet không đổi được sau khi tạo. AWS xếp việc bật autoscaling mà không theo dõi lượng IP đã dùng vào danh sách anti-pattern, tức cách làm sai hay gặp (https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_planning_network_topology_ip_subnet_allocation.html).",
+        },
+        {
+          t: "**Theo dõi quota như tài nguyên** — đặt alarm theo phần trăm đã dùng, xin tăng trước peak và kiểm tra cả region dự phòng (DR).",
+          why: "Cách đặt alarm, xin tăng và chuẩn bị quota cho region dự phòng nằm ở bài Service Quotas và throttling trên AWS. Ở đây chỉ cần nhớ: thời gian chờ được duyệt tăng quota cũng là một phần lead time của dự báo.",
+        },
+      ],
+    },
   ],
   table: {
     head: ["Bẫy autoscaling", "Hậu quả", "Cách phòng"],

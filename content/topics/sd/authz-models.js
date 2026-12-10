@@ -97,6 +97,49 @@ BK.topic({
       ],
     },
     {
+      title: "Tách quyết định quyền ra khỏi code: PEP và PDP",
+      intro: "Mục này nói về quyền trong code của service. PEP, PDP ở mức truy cập mạng: xem Zero Trust Architecture; OPA trên cluster: xem Admission Policy trên Kubernetes.",
+      points: [
+        {
+          t: "**PEP hỏi, PDP quyết định**: chỗ chặn trong service (PEP) gửi subject, action, resource, context cho PDP và nhận lại allow hoặc deny.",
+          why: "Luật nằm một chỗ nên đổi luật không phải sửa và deploy lại từng service. OpenID AuthZEN chuẩn hoá lời gọi này trong Authorization API 1.0 (bản Final duyệt tháng 1/2026): `POST /access/v1/evaluation` trả `decision` kiểu boolean, kèm các API search để hỏi ngược \"subject nào\" hay \"resource nào\" (https://openid.net/specs/authorization-api-1_0.html, https://openid.net/wg/authzen/).",
+        },
+        {
+          t: "**Chọn engine theo mô hình**: OPA (luật viết bằng Rego) và Cedar hợp RBAC, ABAC; OpenFGA và SpiceDB là kho quan hệ ReBAC theo kiểu Zanzibar.",
+          why: "Cedar mặc định từ chối khi không có `permit` nào khớp, và một `forbid` khớp luôn thắng `permit` (https://docs.cedarpolicy.com/auth/authorization.html); Amazon Verified Permissions là dịch vụ do AWS vận hành (managed) dùng Cedar (https://docs.cedarpolicy.com/). OPA nhận dữ liệu của request qua `input` và giữ dữ liệu phụ trong bộ nhớ (https://www.openpolicyagent.org/docs/philosophy).",
+        },
+        {
+          t: "**PDP gần service, fail closed**: PDP chạy như thư viện, sidecar hay service chung; gọi không được thì coi là deny.",
+          why: "OPA tích hợp được dạng sidecar, daemon trên host hoặc thư viện (https://www.openpolicyagent.org/docs/philosophy). Chạy dạng thư viện hay sidecar thì lần check không phải đi qua mạng xa, nhưng phải đẩy luật và dữ liệu tới mọi instance. Service chung giữ dữ liệu một chỗ, đổi lại mỗi lần check tốn thêm một lượt gọi mạng (hop) và PDP thành một phụ thuộc phải luôn chạy. Nếu cho qua khi PDP lỗi, một sự cố hạ tầng sẽ biến thành lỗ hổng phân quyền.",
+        },
+      ],
+    },
+    {
+      title: "Lọc danh sách theo quyền",
+      intro: "Lấy danh sách tài liệu user được xem khó hơn check một tài liệu: check từng dòng tốn N+1 lời gọi, lọc sau khi cắt trang thì trang thiếu dòng.",
+      table: {
+        head: ["Cách", "Làm gì", "Hợp khi"],
+        rows: [
+          {
+            cells: ["Query rồi check theo lô", "Truy vấn DB, gửi các ID cho batch check, bỏ dòng bị từ chối.", "Kết quả truy vấn nhỏ, hoặc user xem được phần lớn đối tượng."],
+            why: "Tài liệu OpenFGA mô tả cách này: lọc trước bằng truy vấn DB (pre-filter) rồi gọi Batch Check; SpiceDB gợi ý post-filter bằng CheckBulk khi tập kết quả quá lớn cho LookupResources (https://openfga.dev/docs/interacting/search-with-permissions, https://authzed.com/docs/spicedb/concepts/querying-data).",
+          },
+          {
+            cells: ["Hỏi kho quyền danh sách ID", "Gọi ListObjects (OpenFGA) hay LookupResources (SpiceDB) rồi truy vấn `WHERE id IN (...)`.", "User xem được ít đối tượng, cỡ vài nghìn trở xuống."],
+            why: "ListObjects của OpenFGA chỉ trả những gì tìm được trong hạn mặc định 3 giây và tối đa 1000 kết quả (https://openfga.dev/docs/interacting/relationship-queries). LookupResources của SpiceDB có cursor nhưng là request nặng, gây vấn đề hiệu năng khi vượt khoảng 10 nghìn kết quả (https://authzed.com/docs/spicedb/concepts/querying-data).",
+          },
+          {
+            cells: ["Dịch luật thành điều kiện SQL", "Partial evaluation của OPA biến luật thành điều kiện `WHERE` cho DB.", "Quyền theo thuộc tính (ABAC) mà các thuộc tính đó là cột trong bảng."],
+            why: "OPA điền các giá trị đã biết của request (như phòng ban của user) và để các cột DB là ẩn số (unknowns). Ví dụ trong tài liệu OPA: luật \"giám đốc xem lương phòng mình\" thành `WHERE employees.department = 'engineering'`, DB lọc và phân trang như truy vấn thường (https://www.openpolicyagent.org/docs/filtering).",
+          },
+          {
+            cells: ["Đưa quyền vào index tìm kiếm", "Ghi danh sách người được xem vào index, lọc ngay khi search.", "User xem được nhiều đối tượng nhưng chỉ là phần nhỏ của tổng."],
+            why: "Index được cập nhật từ luồng thay đổi quan hệ: OpenFGA khuyên đọc `GET /changes` để dựng index cục bộ cho trường hợp này (https://openfga.dev/docs/interacting/search-with-permissions). Index cập nhật trễ nên user vừa bị thu hồi quyền vẫn có thể thấy tên tài liệu trong kết quả tìm kiếm; vì vậy phải check lại quyền khi mở tài liệu.",
+          },
+        ],
+      },
+    },
+    {
       title: "Xác thực thiết bị bằng chữ ký",
       points: [
         {

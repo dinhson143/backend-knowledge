@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 556" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Backend làm OAuth client: chuyển user tới trang cấp quyền với state và PKCE, nhận code ở callback, đổi code lấy token, mã hoá refresh token vào token vault, worker refresh dưới lock rồi ghi bằng compare-and-set, gọi API của provider, và khi gặp invalid_grant thì báo user kết nối lại</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="778" height="554" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="26">Backend giữ refresh token thay mặt user; token sống trong vault, không trong DB nghiệp vụ.</text>
+
+  <!-- Hàng 1 -->
+  <rect class="box" x="20" y="66" width="150" height="90" rx="8"/>
+  <text class="hc" x="95" y="96">Trình duyệt</text>
+  <text class="sc" x="95" y="116">user bấm</text>
+  <text class="sc" x="95" y="132">"Kết nối Google"</text>
+
+  <rect class="app" x="230" y="66" width="240" height="90" rx="8"/>
+  <text class="hc" x="350" y="88">Backend: connect handler</text>
+  <text class="sc" x="350" y="108">sinh state, code_verifier</text>
+  <text class="sc" x="350" y="124">gắn chúng vào session</text>
+  <text class="sc" x="350" y="140">nhận callback, đổi code</text>
+
+  <rect class="ext" x="560" y="66" width="200" height="90" rx="8"/>
+  <text class="hc" x="660" y="88">Authorization server</text>
+  <text class="sc" x="660" y="108">/authorize: trang đồng ý</text>
+  <text class="sc" x="660" y="124">/token: cấp và refresh token</text>
+  <text class="sc" x="660" y="140">/revoke: thu hồi</text>
+
+  <!-- Hàng 2: token vault -->
+  <rect class="srv" x="230" y="196" width="240" height="110" rx="8"/>
+  <text class="hc" x="350" y="218">Token vault</text>
+  <text class="sc" x="350" y="236">key: tenant, user, provider</text>
+  <text class="sc" x="350" y="252">refresh token mã hoá, version</text>
+  <text class="sc" x="350" y="268">trạng thái: active hay needs_reauth</text>
+  <rect class="box" x="290" y="276" width="120" height="22" rx="6"/>
+  <text class="sc" x="350" y="291">KMS: KEK bọc DEK</text>
+
+  <!-- Hàng 3 -->
+  <rect class="app" x="230" y="346" width="240" height="70" rx="8"/>
+  <text class="hc" x="350" y="370">Worker đồng bộ</text>
+  <text class="sc" x="350" y="390">một refresh mỗi kết nối</text>
+  <text class="sc" x="350" y="406">tại một thời điểm</text>
+
+  <rect class="ext" x="560" y="346" width="200" height="70" rx="8"/>
+  <text class="hc" x="660" y="370">Provider API</text>
+  <text class="sc" x="660" y="390">Calendar, Slack, GitHub</text>
+  <text class="sc" x="660" y="406">backend giới hạn theo kết nối</text>
+
+  <!-- 1 Browser → /authorize -->
+  <path class="ln" d="M95,66 L95,46 L660,46 L660,64" marker-end="url(#a)"/>
+  <circle class="n" cx="380" cy="46" r="9"/><text class="nt" x="380" y="50">1</text>
+  <!-- 2 callback → handler -->
+  <path class="ln" d="M170,100 L228,100" marker-end="url(#a)"/>
+  <circle class="n" cx="199" cy="86" r="9"/><text class="nt" x="199" y="90">2</text>
+  <!-- 3 handler → /token, token trả về -->
+  <path class="ln" d="M470,96 L558,96" marker-end="url(#a)"/>
+  <circle class="n" cx="514" cy="82" r="9"/><text class="nt" x="514" y="86">3</text>
+  <path class="ln dash" d="M558,122 L472,122" marker-end="url(#a)"/>
+  <!-- 4 handler → vault -->
+  <path class="ln" d="M350,156 L350,194" marker-end="url(#a)"/>
+  <circle class="n" cx="366" cy="175" r="9"/><text class="nt" x="366" y="179">4</text>
+  <!-- vault ↔ worker: lock, đọc, CAS -->
+  <path class="ln dash" d="M350,308 L350,344" marker-start="url(#a)" marker-end="url(#a)"/>
+  <text class="sc" x="398" y="330">lock, CAS</text>
+  <!-- 5 worker → /token (refresh) -->
+  <path class="ln" d="M470,360 L515,360 L515,146 L558,146" marker-end="url(#a)"/>
+  <circle class="n" cx="515" cy="250" r="9"/><text class="nt" x="515" y="254">5</text>
+  <!-- 6 worker → API -->
+  <path class="ln" d="M470,396 L558,396" marker-end="url(#a)"/>
+  <circle class="n" cx="530" cy="382" r="9"/><text class="nt" x="530" y="386">6</text>
+  <!-- 7 worker → user: kết nối lại -->
+  <path class="ln dash" d="M230,400 L95,400 L95,158" marker-end="url(#a)"/>
+  <circle class="n" cx="95" cy="280" r="9"/><text class="nt" x="95" y="284">7</text>
+
+  <!-- Chú giải từng bước -->
+  <line x1="20" y1="440" x2="760" y2="440" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="462" r="8"/><text class="nt" x="28" y="466">1</text>
+  <text class="lg" x="42" y="466">Redirect tới /authorize: state, scope tối thiểu, PKCE.</text>
+  <circle class="n" cx="28" cy="484" r="8"/><text class="nt" x="28" y="488">2</text>
+  <text class="lg" x="42" y="488">Callback mang code; backend so state với session.</text>
+  <circle class="n" cx="28" cy="506" r="8"/><text class="nt" x="28" y="510">3</text>
+  <text class="lg" x="42" y="510">Đổi code và code_verifier lấy access token, refresh token.</text>
+  <circle class="n" cx="28" cy="528" r="8"/><text class="nt" x="28" y="532">4</text>
+  <text class="lg" x="42" y="532">Mã hoá refresh token (envelope), lưu vault.</text>
+  <circle class="n" cx="420" cy="462" r="8"/><text class="nt" x="420" y="466">5</text>
+  <text class="lg" x="434" y="466">Giữ lock, refresh, ghi token mới bằng compare-and-set.</text>
+  <circle class="n" cx="420" cy="484" r="8"/><text class="nt" x="420" y="488">6</text>
+  <text class="lg" x="434" y="488">Gọi API; backend giới hạn tần suất theo kết nối.</text>
+  <circle class="n" cx="420" cy="506" r="8"/><text class="nt" x="420" y="510">7</text>
+  <text class="lg" x="434" y="510">Gặp invalid_grant: đánh dấu needs_reauth, báo user.</text>
+  <text class="sc" x="434" y="532" text-anchor="start">Nét đứt: token trả về, đọc/ghi vault, thông báo.</text>
+</svg>
