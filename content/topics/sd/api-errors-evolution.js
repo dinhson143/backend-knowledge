@@ -71,6 +71,10 @@ BK.topic({
       t: "**Báo trước khi bỏ**: `Deprecation: @<unix>` khi bắt đầu lỗi thời, `Sunset: <HTTP-date>` khi ngừng, kèm `Link rel=\"deprecation\"` tới hướng dẫn.",
       why: "`Deprecation` theo RFC 9745, `Sunset` theo RFC 8594; trình tự dùng chúng ở mục đổi tên field bên dưới. Gỡ cả một service: xem Service Decommission.",
     },
+    {
+      t: "**Buộc phiên bản app tối thiểu**: app mobile cũ hơn `min_version` hiện màn hình buộc cập nhật, thay vì gọi API rồi gặp lỗi.",
+      why: "App mobile chỉ đổi khi người dùng cài bản mới từ store, nên bản cũ có thể còn chạy rất lâu. Chặn theo `min_version` (mức do server cấu hình) là biện pháp cuối cùng sau Deprecation và Sunset, không thay thế chúng. Firebase Remote Config nêu đúng trường hợp này: nhắc hoặc buộc cập nhật khi bản cũ lỗi thời hoặc không tương thích (https://firebase.google.com/docs/remote-config/use-cases). Trên Android, luồng immediate update của Play Core hiện màn hình toàn phần, người dùng phải cập nhật và khởi động lại app mới dùng tiếp (https://developer.android.com/guide/playcore/in-app-updates). Server cũng nên trả lỗi problem details có `type` riêng nghĩa là \"cần cập nhật\"; app phải xử lý `type` này từ bản đầu tiên, vì nó chỉ hiểu các `type` có sẵn lúc build.",
+    },
   ],
   sections: [
     {

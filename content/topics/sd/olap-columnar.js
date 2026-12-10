@@ -72,6 +72,14 @@ BK.topic({
           t: "**Read replica không phải warehouse** — replica vẫn là row store, query nặng vẫn quét chậm và làm tăng replication lag.",
           why: "Replica chỉ dời tải đọc khỏi primary, không đổi cách lưu.",
         },
+        {
+          t: "**HTAP** — một database giữ row store cho transaction kèm bản sao dạng cột cho analytics; optimizer chọn đọc bản nào cho từng query.",
+          why: "HTAP (hybrid transactional/analytical processing) bỏ được job ETL và warehouse riêng. TiDB chép dữ liệu bất đồng bộ sang TiFlash (engine lưu dạng cột của TiDB) theo vai Raft learner, tức thành viên nhận log nhưng không bỏ phiếu. Dù chép bất đồng bộ, mỗi lần đọc TiFlash đều chờ bản sao bắt kịp nên vẫn đọc được dữ liệu mới nhất (https://docs.pingcap.com/tidb/stable/tiflash-overview). SQL Server thêm một nonclustered columnstore index (index phụ lưu bản sao dữ liệu dạng cột) lên bảng row store, và engine tự cập nhật index này mỗi khi OLTP ghi (https://learn.microsoft.com/en-us/sql/relational-databases/indexes/get-started-with-columnstore-for-real-time-operational-analytics). AlloyDB giữ các cột được chọn ở dạng cột trong bộ nhớ, mặc định dùng 30% RAM của instance (https://docs.cloud.google.com/alloydb/docs/columnar-engine/about).",
+        },
+        {
+          t: "**Giới hạn của HTAP** — chỉ hợp với một nguồn dữ liệu; mỗi lần ghi tốn thêm, và query phân tích vẫn tranh tài nguyên với OLTP.",
+          why: "Microsoft ghi rõ cách này không thay được warehouse khi cần gộp dữ liệu từ nhiều nguồn, hay khi cần cube (dữ liệu tổng hợp sẵn) để query thật nhanh (https://learn.microsoft.com/en-us/sql/relational-databases/indexes/get-started-with-columnstore-for-real-time-operational-analytics). Mỗi lần OLTP ghi phải cập nhật thêm columnstore; sửa hay xoá dòng đã nén chỉ đánh dấu xoá, phải `REORGANIZE` hoặc rebuild index mới gỡ thật. Query phân tích nặng vẫn tốn CPU, I/O và bộ nhớ của chính máy chạy OLTP, nên Microsoft khuyên đẩy chúng sang readable secondary (bản sao chỉ đọc trong cụm Always On). Ở AlloyDB, sửa dòng thường xuyên làm dữ liệu cột của các dòng đó mất hiệu lực cho tới lần refresh kế tiếp. Mỗi phần của query (như scan hay join) chỉ chạy trên bản cột khi mọi cột phần đó dùng đã nằm trong column store (https://docs.cloud.google.com/alloydb/docs/columnar-engine/about).",
+        },
         "**Ad click aggregator**: event vào Kafka, stream processor đếm theo phút, kết quả và event thô vào column store để dashboard query.",
       ],
     },

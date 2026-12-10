@@ -40,6 +40,13 @@ BK.topic({
             cells: ["Hot key", "Ring chia đều số key, không chia đều traffic."],
             why: "Key nhận 1M request/s vẫn chỉ có một chủ. Ghi nóng thì tách key thành `hotkey#0..N` nằm ở nhiều vị trí trên ring, đọc phải gộp lại; đọc nóng thì dùng local cache. Xem Hot Key & Data Skew.",
           },
+          {
+            cells: [
+              "Rendezvous hashing (HRW)",
+              "Không cần ring: key thuộc server có `hash(key, server)` cao nhất.",
+            ],
+            why: "HRW (Highest Random Weight) cũng chỉ dời khoảng 1/N key khi thêm hay bớt một server, nhưng mỗi lần tra phải tính hash cho cả N server, nên tốn xấp xỉ N lần phép `hash % N` (https://www.rfc-editor.org/rfc/rfc2991.html). Bù lại, HRW không cần vnode hay cấu trúc ring, và muốn có RF bản sao thì chỉ cần lấy RF server có điểm cao nhất. HRW hợp khi có ít server, hoặc khi key đã được gom vào một số partition cố định nên chỉ phải tính cho từng partition. Còn khi có hàng nghìn server và phải tra cho từng key, ring rẻ hơn vì chỉ cần binary search O(log N). Apache Ignite mặc định chia 1024 partition và gán chúng cho node bằng rendezvous hashing, nên khi một node vào hay rời cluster, chỉ node đó nhận thêm hoặc trả lại partition (https://ignite.apache.org/docs/latest/data-modeling/data-partitioning).",
+          },
         ],
       },
     },

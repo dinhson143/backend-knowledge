@@ -131,7 +131,15 @@ BK.topic({
         },
         {
           t: "**Rate limit và log** — giới hạn số lần gọi tool ghi mỗi phút, lưu input, output, người duyệt.",
-          why: "OWASP xếp rate limit và giám sát vào nhóm giảm thiệt hại chứ không ngăn được lỗi (https://genai.owasp.org/llmrisk/llm062025-excessive-agency/): chúng giới hạn số hành động sai trước khi có người phát hiện. Log còn để audit khi cần giải thích agent đã làm gì.",
+          why: "OWASP xếp rate limit và giám sát vào nhóm giảm thiệt hại chứ không ngăn được lỗi (https://genai.owasp.org/llmrisk/llm062025-excessive-agency/): chúng giới hạn số hành động sai trước khi có người phát hiện. Log còn để audit khi cần giải thích agent đã làm gì, và rate limit còn chặn rủi ro unbounded consumption (tiêu thụ không giới hạn). Theo OWASP, đó là khi kẻ tấn công cố tình bắt ứng dụng LLM chạy thật nhiều lượt suy luận để vắt kiệt tài nguyên. Một biến thể là denial of wallet: dịch vụ AI tính tiền theo lượt dùng, nên kẻ tấn công đẩy hoá đơn lên cao. OWASP khuyên giới hạn kích thước input, đặt quota theo user, đặt timeout và throttle (giới hạn tốc độ) các tác vụ tốn tài nguyên (https://genai.owasp.org/llmrisk/llm102025-unbounded-consumption/); quota theo tenant xem bài LLM Gateway: routing, fallback, quota.",
+        },
+        {
+          t: "**Không tin output của model** — coi nó như input của user: dùng parameterized query, không `eval`, encode theo nơi hiển thị.",
+          why: "OWASP gọi lỗi bỏ qua bước này là improper output handling (xử lý output không an toàn) và khuyên coi model như mọi user khác, theo zero trust (https://genai.owasp.org/llmrisk/llm052025-improper-output-handling/). Ví dụ: SQL do model sinh chạy thẳng thì thành SQL injection, Markdown hay JavaScript render thẳng thì thành XSS, output đưa vào `exec` thì thành remote code execution (chạy mã từ xa). Cách chặn từng loại xem bài Secure Coding căn bản và OWASP Top 10: XSS, SSRF, IDOR.",
+        },
+        {
+          t: "**System prompt không giữ bí mật** — không đặt credential hay quy tắc phân quyền vào đó, vì nó có thể bị lộ.",
+          why: "OWASP gọi rủi ro này là system prompt leakage. Theo OWASP, system prompt không nên được coi là bí mật, cũng không được dùng làm cơ chế bảo mật (https://genai.owasp.org/llmrisk/llm072025-system-prompt-leakage/). Credential và connection string phải nằm ở hệ thống mà model không đọc trực tiếp. Câu \"đừng làm X\" trong prompt có thể bị prompt injection gỡ, nên phân quyền phải kiểm bằng code ngoài model, như ý kiểm quyền ở hệ thống đích bên trên.",
         },
       ],
     },

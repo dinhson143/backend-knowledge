@@ -121,23 +121,31 @@ BK.topic({
       ],
     },
     {
-      title: "Giữa các service: saga thay 2PC",
+      title: "Giữa các service: saga, TCC thay 2PC",
+      intro: "**TCC (Try-Confirm-Cancel)** nằm giữa 2PC và saga. Try giữ chỗ tài nguyên, Confirm dùng phần đã giữ, Cancel nhả nó ra; mỗi service tự viết cả ba thao tác.",
       table: {
-        head: ["", "2PC / XA", "Saga"],
+        head: ["", "2PC / XA", "TCC", "Saga"],
         rows: [
-          ["Atomic", "Có, all-or-nothing", "Không; bù bằng compensation"],
-          ["Lock", "Giữ suốt hai pha", "Mỗi bước commit cục bộ ngay"],
+          ["Atomic", "Có, all-or-nothing", "Không ở mức database; code app tự gọi Confirm hoặc Cancel", "Không; bù bằng compensation"],
           {
-            cells: ["Một bên chết", "Mọi bên chờ", "Bước khác vẫn chạy, retry sau"],
+            cells: ["Lock", "Giữ suốt hai pha", "Không giữ lock database; Try giữ chỗ bằng dữ liệu nghiệp vụ", "Mỗi bước commit cục bộ ngay"],
+            why: "Trong TCC, Try là pha một, kiểm tra và giữ chỗ tài nguyên; Cancel là pha hai, huỷ phần đã giữ (https://seata.apache.org/docs/user/mode/tcc/). Ví dụ: Try chuyển 100 từ số dư khả dụng sang cột tạm giữ rồi commit cục bộ ngay, nên không có lock nào kéo dài qua hai pha.",
+          },
+          {
+            cells: ["Một bên chết", "Mọi bên chờ", "Phần đã giữ chỗ nằm yên tới khi Confirm hoặc Cancel chạy lại", "Bước khác vẫn chạy, retry sau"],
             why: "Service khác team, khác database thường không hỗ trợ XA, và không chịu giữ lock vì service khác.",
           },
-          ["Thấy trạng thái dở", "Không", "Có; cần thiết kế trạng thái trung gian"],
-          ["Hợp với", "Nhiều shard một database", "Nhiều service, nhiều database"],
+          ["Thấy trạng thái dở", "Không", "Có, nhưng chỉ thấy phần đang bị giữ chỗ, chưa thấy kết quả cuối", "Có; cần thiết kế trạng thái trung gian"],
+          ["Hợp với", "Nhiều shard một database", "Tài nguyên đếm được (tiền, tồn kho), service tự viết được ba API", "Quy trình dài, service cũ hoặc bên ngoài"],
         ],
       },
       points: [
         "**XA** là chuẩn giao diện để một transaction manager điều phối 2PC trên nhiều database hoặc broker.",
-        "Saga, orchestration và compensation chi tiết ở bài Multi-step Processes; ghi event cùng transaction cục bộ thì dùng outbox.",
+        {
+          t: "**Chọn TCC** khi tiền hay hàng phải giữ chắc tới lúc chốt; **chọn saga** khi quy trình dài hoặc service không viết được ba API.",
+          why: "Saga commit thật từng bước rồi mới bù, nên không bảo đảm isolation: tiền đã cộng có thể bị tiêu trước khi bước bù chạy, lúc đó không bù được nữa. Docs Seata ghi saga hợp với quy trình dài, nhiều bước và với service cũ hay của công ty khác không cung cấp được ba API mà TCC cần (https://seata.apache.org/docs/user/mode/saga/). TCC tránh được chuyện đó vì Try chỉ giữ chỗ, chưa ai dùng được phần đó, nhưng đổi lại mỗi service phải viết và vận hành ba thao tác.",
+        },
+        "Saga, orchestration và compensation chi tiết ở bài Bản đồ Multi-step Processes; ghi event cùng transaction cục bộ thì dùng outbox.",
       ],
     },
   ],

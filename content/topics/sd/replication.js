@@ -112,33 +112,55 @@ BK.topic({
       ],
     },
     {
-      title: "Replica lag làm đọc sai",
+      title: "Replica lag và session guarantees",
+      intro: "Session guarantee là bảo đảm cho từng phiên đọc ghi của một client, không cho cả hệ thống. Replica lag làm vỡ mỗi bảo đảm theo một kiểu riêng.",
       points: [
-        {
-          t: "**Read-your-writes bị vi phạm** — user sửa xong, reload vẫn thấy bản cũ.",
-          why: "Mỗi replica áp log tới một vị trí khác nhau tại cùng thời điểm, nên đọc ở đâu thì thấy trạng thái tại vị trí đó. Lỗi chỉ xuất hiện khi đọc ngay sau ghi hoặc khi lag tăng lúc tải cao, nên rất khó tái hiện khi test.",
-        },
-        {
-          t: "**Monotonic reads bị vi phạm** — hai lần đọc liên tiếp, lần sau thấy bản cũ hơn lần trước.",
-          why: "Hai lần đọc rơi vào hai replica trễ khác nhau làm dữ liệu \"quay ngược\". Monotonic reads đòi đọc sau không được thấy trạng thái cũ hơn đọc trước (https://jepsen.io/consistency/models/monotonic-reads).",
-        },
-        {
-          t: "**Consistent prefix bị vi phạm** — người đọc thấy câu trả lời trước câu hỏi mà nó trả lời.",
-          why: "Consistent prefix đòi người đọc thấy một đoạn đầu liên tục của chuỗi ghi theo đúng thứ tự (https://www.microsoft.com/en-us/research/publication/replicated-data-consistency-explained-through-baseball/). Lỗi hay gặp khi câu hỏi và câu trả lời nằm ở hai partition, mỗi partition sao chép độc lập và trễ khác nhau. Cách chữa là ghi các bản ghi có quan hệ nhân quả vào cùng một partition, vì trong một partition log được áp đúng thứ tự.",
-        },
-        {
-          t: "**Chữa read-your-writes đơn giản** — đọc từ leader trong vài giây sau khi user ghi.",
-          why: "Route về leader theo thời gian là đoán: lag vượt ngưỡng thì lỗi quay lại. Cách chắc chắn hơn là so vị trí log, như ở mục LSN bên dưới.",
-        },
-        {
-          t: "**Chữa monotonic reads** — gắn mỗi user vào một replica cố định.",
-          why: "Một replica chỉ áp log tiến lên, không lùi, nên các lần đọc của cùng một user trên replica đó không bao giờ đi lùi.",
-        },
         {
           t: "**Chỉ luồng chịu được lag mới đọc replica**; luồng ghi và đọc-trước-khi-ghi luôn ở leader.",
           why: "Cách tách writer pool và reader pool ở tầng ứng dụng, và chặn ghi nhầm bằng read-only transaction: xem Scaling Reads.",
         },
       ],
+      table: {
+        head: ["Bảo đảm", "Đòi gì", "Lag làm vỡ thế nào", "Cách giữ khi đọc replica"],
+        rows: [
+          {
+            cells: [
+              "Read-your-writes",
+              "Phiên đọc thấy mọi lần ghi trước đó của chính nó.",
+              "User sửa profile xong, reload rơi vào replica chưa áp nên thấy bản cũ.",
+              "Đọc leader vài giây sau khi ghi, hoặc chờ replica áp tới LSN lần ghi.",
+            ],
+            why: "Mỗi replica áp log tới một vị trí khác nhau tại cùng thời điểm, nên đọc ở đâu thì thấy trạng thái tại vị trí đó. Lỗi chỉ xuất hiện khi đọc ngay sau ghi hoặc khi lag tăng lúc tải cao, nên rất khó tái hiện khi test. Route về leader theo thời gian là đoán: lag vượt ngưỡng thì lỗi quay lại. So vị trí log (LSN, vị trí trong WAL) chắc hơn, như ở mục Chữa read-your-writes bằng LSN.",
+          },
+          {
+            cells: [
+              "Monotonic reads",
+              "Lần đọc sau không thấy trạng thái cũ hơn lần đọc trước.",
+              "Hai lần đọc rơi vào hai replica trễ khác nhau, dữ liệu như quay ngược.",
+              "Gắn mỗi user vào một replica cố định, chọn theo hash của user id.",
+            ],
+            why: "Monotonic reads đòi đọc sau không được thấy trạng thái cũ hơn đọc trước (https://jepsen.io/consistency/models/monotonic-reads). Một replica chỉ áp log tiến lên, không lùi, nên các lần đọc của cùng một user trên replica đó không đi lùi. Replica đó chết thì user chuyển sang replica khác và có thể lùi một lần.",
+          },
+          {
+            cells: [
+              "Consistent prefix",
+              "Người đọc thấy chuỗi ghi theo đúng thứ tự đã xảy ra, không nhảy cóc.",
+              "Câu trả lời hiện trước câu hỏi do hai partition trễ khác nhau.",
+              "Ghi các bản ghi có quan hệ nhân quả vào cùng một partition.",
+            ],
+            why: "Consistent prefix đòi người đọc thấy một đoạn đầu liên tục của chuỗi ghi theo đúng thứ tự (https://www.microsoft.com/en-us/research/publication/replicated-data-consistency-explained-through-baseball/). Lỗi hay gặp khi câu hỏi và câu trả lời nằm ở hai partition, mỗi partition sao chép độc lập và trễ khác nhau. Trong một partition log được áp đúng thứ tự, nên gom về một partition là đủ.",
+          },
+          {
+            cells: [
+              "Writes-follow-reads",
+              "Lần ghi dựa trên dữ liệu đã đọc phải hiện ra sau dữ liệu đó.",
+              "Câu trả lời ghi ở leader khác, có nơi thấy nó trước bài gốc.",
+              "Single-leader tự có; multi-leader phải gửi kèm phụ thuộc theo lần ghi.",
+            ],
+            why: "Terry và cộng sự đặt ra bảo đảm này trong dự án Bayou: lần ghi phải được lan truyền sau các lần đọc mà nó phụ thuộc (https://www.cs.utexas.edu/users/dahlin/Classes/GradOS/papers/SessionGuaranteesPDIS.pdf), và Jepsen gọi nó là session causality (https://jepsen.io/consistency/models/writes-follow-reads). Khác consistent prefix ở chỗ phụ thuộc đến từ những gì phiên đã đọc, không phải từ thứ tự hai lần ghi. Single-leader tự có vì replica chỉ nhận dữ liệu từ leader, nên leader đã có mọi thứ replica có và log xếp lần ghi mới sau chúng. Với multi-leader hay leaderless, nơi nhận lần ghi có thể chưa có bài gốc. Khi đó lần ghi mang theo phụ thuộc (ví dụ version vector, mỗi leader một bộ đếm), nơi nhận chờ đủ rồi mới áp.",
+          },
+        ],
+      },
     },
     {
       title: "Chữa read-your-writes bằng LSN (PostgreSQL 19)",
@@ -210,7 +232,7 @@ BK.topic({
         },
         {
           t: "**Gia hạn lỗi thì tự demote** — primary mất kết nối DCS tự chuyển Postgres về read-only trước khi key hết hạn.",
-          why: "Patroni chỉ cho node chạy Postgres làm primary khi nó cập nhật được leader key. Hạ cấp trước lúc key hết hạn bảo đảm leader cũ ngừng ghi trước khi ai đó nhận key, nên không có hai primary (https://patroni.readthedocs.io/en/latest/dcs_failsafe_mode.html). Lỗi DCS ngắn hơn `retry_timeout` không gây demote.",
+          why: "Patroni chỉ cho node chạy Postgres làm primary khi nó cập nhật được leader key. Hạ cấp trước lúc key hết hạn bảo đảm leader cũ ngừng ghi trước khi ai đó nhận key, nên không có hai primary (https://patroni.readthedocs.io/en/latest/dcs_failsafe_mode.html). Nếu chính Patroni treo vì lỗi, hết bộ nhớ hay máy quá tải thì không ai demote Postgres. Watchdog của Linux là lớp fencing cuối: Patroni ngừng gửi keepalive thì watchdog reset cả máy. Mặc định Patroni đặt watchdog hết hạn sớm hơn leader key 5 giây, nên máy bị reset trước khi replica khác kịp giành key (https://patroni.readthedocs.io/en/latest/watchdog.html).",
         },
         {
           t: "**Key hết hạn sau `ttl`** — các replica khoẻ tranh nhau giành leader key trong DCS.",
@@ -218,7 +240,11 @@ BK.topic({
         },
         {
           t: "**Node giành được key promote** — replica đó thành primary, các replica còn lại chuyển sang replicate từ nó.",
-          why: "Patroni yêu cầu giữ `loop_wait + 2 * retry_timeout <= ttl` để primary kịp tự demote trước khi key hết hạn.",
+          why: "Patroni yêu cầu giữ `loop_wait + 2 * retry_timeout <= ttl` để primary kịp tự demote trước khi key hết hạn. Lỗi DCS ngắn hơn `retry_timeout` không gây demote.",
+        },
+        {
+          t: "**Primary cũ quay lại làm replica** — Patroni chạy `pg_rewind` để bỏ phần lịch sử lệch rồi cho nó theo primary mới.",
+          why: "Với các file dữ liệu sẵn có, `pg_rewind` chỉ chép những block đã đổi kể từ chỗ lịch sử WAL của hai node tách nhau, nên nhanh hơn dựng replica từ base backup mới (https://www.postgresql.org/docs/current/app-pgrewind.html). Nó cần cluster bật data checksums hoặc `wal_log_hints = on`. Rewind lỗi thì `remove_data_directory_on_rewind_failure` cho Patroni xoá data directory và dựng lại replica (https://patroni.readthedocs.io/en/latest/yaml_configuration.html). Các commit chỉ primary cũ có bị bỏ đi: đó chính là dữ liệu mất của failover bất đồng bộ.",
         },
       ],
     },
