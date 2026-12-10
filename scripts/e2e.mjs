@@ -6,7 +6,7 @@
 // sim flow: ở mọi bước, chữ không đè nhau (nhãn mũi tên, khung node, chữ dưới node).
 // node scripts/e2e.mjs <sim-id>... chỉ chạy các sim đó.
 import { createServer } from "node:http";
-import { readFile, mkdtemp, rm } from "node:fs/promises";
+import { readFile, readdir, mkdtemp, rm } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import { spawn } from "node:child_process";
 import { tmpdir } from "node:os";
@@ -48,7 +48,7 @@ listeners.push((m) => {
   if (m.sessionId !== sessionId) return;
   if (m.method === "Runtime.exceptionThrown") errors.push(`${where} → JS: ${m.params.exceptionDetails.exception?.description || m.params.exceptionDetails.text}`);
   if (m.method === "Runtime.consoleAPICalled" && m.params.type === "error") errors.push(`${where} → console.error: ${m.params.args.map((a) => a.value ?? a.description).join(" ")}`);
-  if (m.method === "Log.entryAdded" && m.params.entry.level === "error") errors.push(`${where} → ${m.params.entry.source}: ${m.params.entry.text} ${m.params.entry.url || ""}`);
+  if (m.method === "Log.entryAdded" && m.params.entry.level === "error" && !/favicon\.ico$/.test(m.params.entry.url || "")) errors.push(`${where} → ${m.params.entry.source}: ${m.params.entry.text} ${m.params.entry.url || ""}`);
 });
 await S("Runtime.enable"); await S("Log.enable"); await S("Page.enable");
 // Giảm chuyển động: sim vẽ mũi tên và nhãn ngay, không đợi gói tin bay, để kiểm chữ đè ở từng bước
@@ -148,7 +148,31 @@ for (const id of ids.s) {
   if (!res.skip) { stepped += res.v; res.out.forEach((o) => errors.push(`#/sim/${id} → ${o}`)); }
 }
 
-console.log(`e2e: ${5 + ids.t.length + ids.p.length + ids.s.length} trang, ${stepped} variant sim, ${((Date.now() - t0) / 1000).toFixed(0)} giây`);
+// Sơ đồ SVG tĩnh: mở từng file, chữ không đè chữ (lệch > 3px cả hai chiều) và không tràn khỏi khung viewBox.
+// node scripts/e2e.mjs ten-file.svg ... chỉ kiểm các file đó.
+const allSvg = (await readdir(join(root, "content/svg"))).filter((f) => f.endsWith(".svg"));
+const svgList = only.length ? allSvg.filter((f) => only.includes(f)) : allSvg;
+for (const f of svgList) {
+  where = `content/svg/${f}`;
+  await S("Page.navigate", { url: base.replace("index.html", `content/svg/${f}`) });
+  for (let k = 0; k < 50 && (await ev("document.readyState").catch(() => "")) !== "complete"; k++) await sleep(50);
+  const found = await ev(`(() => {
+    const svg = document.documentElement, box = svg.getBoundingClientRect();
+    const T = [...document.querySelectorAll("text")].filter((t) => t.textContent.trim() && t.getAttribute("visibility") !== "hidden")
+      .map((t) => ({ s: t.textContent.trim().slice(0, 40), r: t.getBoundingClientRect(), col: t.getAttribute("x") + "|" + getComputedStyle(t).textAnchor + "|" + getComputedStyle(t).fontSize })).filter((x) => x.r.width && x.r.height);
+    const out = [];
+    // Hộp chữ gồm cả khoảng trên/dưới dòng: hai dòng của cùng một khối (cùng x, cùng căn lề, cùng cỡ chữ) chồng vài px là bình thường,
+    // chỉ báo khi chồng > 35% chiều cao. Chữ khác khối (vd số bước đè nhãn) báo ngay khi chồng > 3px.
+    const hit = (a, b) => Math.min(a.r.right, b.r.right) - Math.max(a.r.left, b.r.left) > 3 &&
+      Math.min(a.r.bottom, b.r.bottom) - Math.max(a.r.top, b.r.top) > (a.col === b.col ? Math.max(3, 0.35 * Math.min(a.r.height, b.r.height)) : 3);
+    for (let i = 0; i < T.length; i++) for (let j = i + 1; j < T.length; j++) if (hit(T[i], T[j])) out.push("chữ “" + T[i].s + "” đè chữ “" + T[j].s + "”");
+    T.forEach((x) => { if (x.r.left < box.left - 2 || x.r.right > box.right + 2 || x.r.top < box.top - 2 || x.r.bottom > box.bottom + 2) out.push("chữ “" + x.s + "” tràn khỏi khung"); });
+    return out;
+  })()`).catch((e) => ["không đọc được: " + e.message]);
+  found.forEach((m) => errors.push(`${where} → ${m}`));
+}
+
+console.log(`e2e: ${5 + ids.t.length + ids.p.length + ids.s.length} trang, ${stepped} variant sim, ${svgList.length} SVG, ${((Date.now() - t0) / 1000).toFixed(0)} giây`);
 ws.close(); chrome.kill(); server.close(); await sleep(300); await rm(prof, { recursive: true, force: true }).catch(() => {});
 if (errors.length) { console.error(errors.join("\n") + `\n\n✗ ${errors.length} lỗi`); process.exit(1); }
 console.log("✓ không có lỗi");
