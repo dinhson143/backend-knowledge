@@ -71,7 +71,7 @@ BK.topic({
               "Log nhỏ: một câu có thể sửa hàng nghìn dòng.",
               "Câu không tất định cho kết quả khác nhau trên mỗi replica.",
             ],
-            why: "Không tất định nghĩa là kết quả phụ thuộc lúc chạy hay máy chạy: `RAND()`, `UUID()`, hoặc `UPDATE … LIMIT` không có thứ tự dòng rõ ràng. MySQL gắn cờ \"unsafe\" cho các câu này; ở chế độ `MIXED` nó tự ghi chúng theo dòng, còn mặc định hiện nay là row-based (https://dev.mysql.com/doc/refman/8.4/en/replication-rbr-safe-unsafe.html, https://dev.mysql.com/doc/refman/8.4/en/replication-formats.html).",
+            why: "Không tất định nghĩa là kết quả phụ thuộc lúc chạy hay máy chạy: `RAND()`, `UUID()`, hoặc `UPDATE … LIMIT` không có thứ tự dòng rõ ràng. MySQL gắn cờ \"unsafe\" cho các câu này; ở chế độ `MIXED` nó tự ghi chúng theo dòng, còn mặc định là row-based (https://dev.mysql.com/doc/refman/8.4/en/replication-rbr-safe-unsafe.html, https://dev.mysql.com/doc/refman/8.4/en/replication-formats.html).",
           },
           {
             cells: [

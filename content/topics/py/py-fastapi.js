@@ -42,7 +42,7 @@ BK.topic({
       points: [
         {
           t: "**Lifespan mở resource** — pool DB, httpx client tạo trước khi nhận request; phần sau `yield` đóng chúng khi app tắt.",
-          why: "Mở một lần thì mọi request dùng chung pool và client (xem HTTP Client: httpx, Pool & Timeout). Lifespan chỉ chạy cho app chính; `@app.on_event` đã deprecated và không chạy khi có `lifespan` (https://fastapi.tiangolo.com/advanced/events/).",
+          why: "Mở một lần thì mọi request dùng chung pool và client (xem HTTP Client: httpx, Pool & Timeout). Lifespan chỉ chạy cho app chính; `@app.on_event` đã deprecated và không chạy khi có `lifespan` (https://fastapi.tiangolo.com/advanced/lifespan/).",
         },
         {
           t: "**Giải `Depends`** — mỗi dependency chạy một lần trong request, kết quả dùng chung cho mọi chỗ xin nó.",

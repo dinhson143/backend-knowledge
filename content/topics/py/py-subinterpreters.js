@@ -50,7 +50,7 @@ BK.topic({
       t: "**`InterpreterPoolExecutor`** (3.14) là `ThreadPoolExecutor` mà mỗi thread chạy trong interpreter riêng; callable, đối số và kết quả được pickle.",
       why: "Dùng giống `ProcessPoolExecutor` nhưng không tạo process; `chunksize` của `map` không có tác dụng (https://docs.python.org/3/library/concurrent.futures.html).",
     },
-    "**Giới hạn hiện tại**: khởi tạo chưa tối ưu, tốn bộ nhớ, ít cách chia sẻ, nhiều extension PyPI chưa tương thích (stdlib tương thích) (https://docs.python.org/3/whatsnew/3.14.html).",
+    "**Giới hạn ghi ở bản 3.14**: khởi tạo chưa tối ưu, tốn bộ nhớ, ít cách chia sẻ, nhiều extension PyPI chưa tương thích (stdlib tương thích) (https://docs.python.org/3/whatsnew/3.14.html).",
     "**Không có trên WASI hoặc WebAssembly** (https://docs.python.org/3/library/concurrent.interpreters.html); `sys.implementation.supports_isolated_interpreters` báo implementation Python có hỗ trợ không (https://peps.python.org/pep-0734/).",
   ],
   sections: [

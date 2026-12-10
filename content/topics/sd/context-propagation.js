@@ -38,7 +38,7 @@ BK.topic({
       },
       {
         cells: ["Java 25 `ScopedValue`", "Giá trị bất biến, sống trong `ScopedValue.where(...).run(...)`", "Thread con tạo bằng `StructuredTaskScope`", "Executor và `ForkJoinPool` cũ không kế thừa"],
-        why: "Scoped value chính thức từ JDK 25 (https://openjdk.org/jeps/506). Thread con của `StructuredTaskScope` đọc binding của cha mà không copy, nhưng API này vẫn là preview: lần thứ sáu ở JDK 26 (https://openjdk.org/jeps/525), lần thứ bảy ở JDK 27 (https://openjdk.org/jeps/533). JEP 506 nói các lớp quản lý thread cũ như `ForkJoinPool` không kế thừa vì không bảo đảm thread con kết thúc trước scope cha.",
+        why: "Scoped value chính thức từ JDK 25 (https://openjdk.org/jeps/506). Thread con của `StructuredTaskScope` đọc binding của cha mà không copy, nhưng tới JDK 27 API này vẫn là preview, lần thứ bảy (https://openjdk.org/jeps/533); JEP 543 đưa nó thành API chính thức từ JDK 28 (https://openjdk.org/jeps/543). JEP 506 nói các lớp quản lý thread cũ như `ForkJoinPool` không kế thừa vì không bảo đảm thread con kết thúc trước scope cha.",
       },
       {
         cells: ["Giữa các service", "Header `traceparent`, `tracestate`, `baggage`", "Khi client và server có instrumentation OpenTelemetry", "Queue, cron, outbox: inject vào message"],

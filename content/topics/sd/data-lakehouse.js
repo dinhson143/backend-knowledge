@@ -33,11 +33,11 @@ BK.topic({
         },
         {
           t: "**Ghi manifest** — liệt kê data file mới kèm partition và thống kê cột.",
-          why: "Manifest giữ đường dẫn từng data file cùng metrics mỗi cột, gồm cận dưới và cận trên (`lower_bounds`, `upper_bounds`; v4 gom vào `content_stats`). Nhờ đó planner bỏ được file không khớp điều kiện mà không mở file (https://iceberg.apache.org/spec/).",
+          why: "Manifest giữ đường dẫn từng data file cùng metrics mỗi cột, gồm cận dưới và cận trên (`lower_bounds`, `upper_bounds`; bản nháp v4, chưa được cộng đồng thông qua, gom vào `content_stats`). Nhờ đó planner bỏ được file không khớp điều kiện mà không mở file (https://iceberg.apache.org/spec/).",
         },
         {
           t: "**Ghi snapshot** — manifest list gom mọi manifest tạo thành trạng thái bảng tại một thời điểm.",
-          why: "Spec v1 tới v3 lưu các manifest của một snapshot trong manifest list; v4 thay bằng một root manifest. Đọc một snapshot cần O(1) lời gọi thay vì liệt kê O(n) thư mục (https://iceberg.apache.org/spec/, https://iceberg.apache.org/docs/latest/reliability/).",
+          why: "Spec v1 tới v3 lưu các manifest của một snapshot trong manifest list; v4, còn đang soạn và chưa được thông qua, thay bằng một root manifest. Đọc một snapshot cần O(1) lời gọi thay vì liệt kê O(n) thư mục (https://iceberg.apache.org/spec/, https://iceberg.apache.org/docs/latest/reliability/).",
         },
         {
           t: "**Ghi metadata file mới** — chứa schema, partition spec và danh sách snapshot, trỏ tới snapshot mới.",

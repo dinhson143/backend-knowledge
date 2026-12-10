@@ -50,7 +50,7 @@ BK.topic({
     },
     {
       t: "**Free-threading theo phiên bản** — 3.13 thử nghiệm; 3.14 chính thức (PEP 779, phase II), xong phần PEP 703. Chưa bản nào mặc định.",
-      why: "Installer macOS/Windows có tuỳ chọn cài từ 3.13 (https://docs.python.org/3/howto/free-threading-python.html). 3.14 bật lại specializing interpreter (https://docs.python.org/3/whatsnew/3.14.html).",
+      why: "Installer macOS/Windows có tuỳ chọn cài từ 3.13 (https://docs.python.org/3/howto/free-threading-python.html). Từ 3.15, installer macOS chính thức cài sẵn phần free-threading, nhưng bản dựng chuẩn vẫn có GIL (https://docs.python.org/3/whatsnew/3.15.html). 3.14 bật lại specializing interpreter (https://docs.python.org/3/whatsnew/3.14.html).",
     },
     {
       t: "**Cái giá khác nhau theo nguồn** — chậm tối đa 15% (PEP 779), 5–10% (What's New 3.14), 1–8% (HOWTO docs 3.15).",

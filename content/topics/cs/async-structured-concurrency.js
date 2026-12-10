@@ -33,8 +33,8 @@ BK.topic({
         why: "Coroutine tạo thành cây cha con; cha chờ con, cha lỗi hay bị huỷ thì con bị huỷ đệ quy (https://kotlinlang.org/docs/coroutines-basics.html).",
       },
       {
-        cells: ["Java", "`StructuredTaskScope.open()` + `fork` + `join`", "Huỷ phần còn lại, `join` ném lỗi", "Vẫn là preview (JEP 533, JDK 27)"],
-        why: "Preview từ JDK 21; JEP 533 là lần preview thứ bảy (https://openjdk.org/jeps/533). Thread mở scope là chủ, và `join` phải do chính thread đó gọi.",
+        cells: ["Java", "`StructuredTaskScope.open()` + `fork` + `join`", "Huỷ phần còn lại, `join` ném lỗi", "Preview từ JDK 21 tới JDK 27; chính thức từ JDK 28 (JEP 543)"],
+        why: "JEP 533 (JDK 27) là lần preview thứ bảy; JEP 543 đưa API vào chính thức ở JDK 28 mà không đổi gì thêm (https://openjdk.org/jeps/543). Thread mở scope là chủ, và `join` phải do chính thread đó gọi.",
       },
       {
         cells: ["Go", "`errgroup.WithContext(ctx)`", "Huỷ context chung; `Wait` trả lỗi đầu tiên", "Gói `golang.org/x/sync`, không phải stdlib"],

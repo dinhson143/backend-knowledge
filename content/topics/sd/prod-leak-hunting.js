@@ -120,8 +120,8 @@ BK.topic({
       why: "Emitter sống lâu trỏ tới listener, listener trỏ tới biến nó bắt, nên GC thấy chuỗi này còn với tới. Gỡ bằng `off` hoặc `removeListener` khi request kết thúc (https://nodejs.org/api/events.html).",
     },
     {
-      t: "**Go 1.26 có profile `goroutineleak`** thử nghiệm, bật bằng `GOEXPERIMENT=goroutineleakprofile` khi build.",
-      why: "Runtime dùng GC tìm goroutine chặn trên primitive mà không goroutine chạy được nào với tới. Nó có thể bỏ sót primitive với tới qua biến global hoặc biến cục bộ của goroutine đang chạy được. Bật rồi thì có endpoint `/debug/pprof/goroutineleak` (https://go.dev/doc/go1.26).",
+      t: "**Từ Go 1.27, profile `goroutineleak` có sẵn** trong `runtime/pprof`, không cần cờ build; Go 1.26 chỉ có dạng thử nghiệm qua `GOEXPERIMENT=goroutineleakprofile`.",
+      why: "Runtime dùng GC tìm goroutine chặn trên primitive mà không goroutine chạy được nào với tới. Nó có thể bỏ sót primitive với tới qua biến global hoặc biến cục bộ của goroutine đang chạy được. `net/http/pprof` phục vụ profile này ở endpoint `/debug/pprof/goroutineleak` (https://go.dev/doc/go1.27).",
     },
   ],
   tips: [
