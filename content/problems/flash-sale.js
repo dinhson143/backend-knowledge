@@ -196,7 +196,7 @@ BK.problem({
       why: {
         bad: "Đỉnh tới trong vài giây, server mới chưa kịp sẵn sàng. Thêm server còn đẩy thêm tải xuống một bộ đếm tồn kho duy nhất.",
         good: "Origin sống, nhưng người bị 429 bấm lại liên tục nên tải không giảm, và ai bấm nhanh hơn thì thắng. Người dùng không biết mình còn cơ hội hay không.",
-        great: "Edge trả trang tĩnh và vị trí, origin chỉ nhận người có token (Cloudflare Waiting Room có chế độ FIFO và Random: https://developers.cloudflare.com/waiting-room/reference/queueing-methods/). Xếp ngẫu nhiên những ai tới trước giờ mở bán để F5 sớm không lợi, và chuyển sang trang hết hàng khi kho hết. Xem Ticket Booking (Ticketmaster).",
+        great: "Edge trả trang tĩnh và vị trí, origin chỉ nhận người có token đã ký, nên tải origin bằng tốc độ cho vào (~3.000 request/s) chứ không theo 10 triệu người chờ. Người tới trước giờ mở bán được xếp ngẫu nhiên lúc mở (Cloudflare Waiting Room có tuỳ chọn Shuffle at event start: https://developers.cloudflare.com/waiting-room/additional-options/create-events/), nên F5 sớm hay bot không lợi hơn; kho hết thì edge chuyển sang trang hết hàng. Xem Ticket Booking (Ticketmaster).",
       },
     },
     {
@@ -205,8 +205,8 @@ BK.problem({
       good: "Cron mỗi phút quét giữ hàng quá hạn rồi trả về kho.",
       great: "`expires_at` trong DB, worker quét bằng `SKIP LOCKED`, đổi trạng thái và cộng kho chung transaction, chốt đơn chỉ khi còn HELD.",
       why: {
-        bad: "Redis phát `expired` lúc thực sự xoá key, có thể trễ xa sau khi TTL về 0; Pub/Sub lại là fire-and-forget nên subscriber rớt là mất sự kiện (https://redis.io/docs/latest/develop/pubsub/keyspace-notifications/). Món bị kẹt vĩnh viễn.",
-        good: "Không mất sự kiện, nhưng trả kho và đổi trạng thái tách rời thì crash giữa chừng làm cộng kho hai lần. Webhook thanh toán tới sau khi trả kho vẫn có thể chốt đơn.",
+        bad: "Redis phát `expired` lúc thực sự xoá key, có thể trễ xa sau khi TTL về 0; Pub/Sub lại là fire-and-forget nên subscriber rớt kết nối là mất sự kiện (https://redis.io/docs/latest/develop/pubsub/keyspace-notifications/). Mất một sự kiện là món đó không bao giờ về kho.",
+        good: "Cron đọc trạng thái từ DB nên không mất sự kiện như Pub/Sub. Nhưng nếu cộng kho và đổi trạng thái là hai lệnh rời, crash giữa hai lệnh làm lần quét sau cộng kho thêm lần nữa. Webhook tới sau khi món đã về kho vẫn chốt được đơn, nên một món có thể bán cho hai người.",
         great: "Trạng thái `HELD → EXPIRED` và `available + 1` cùng commit nên mỗi món về kho đúng một lần. Webhook chốt bằng `UPDATE ... WHERE status = 'HELD'`; 0 dòng thì hoàn tiền. `SKIP LOCKED` cho nhiều worker chạy song song (https://www.postgresql.org/docs/current/sql-select.html#SQL-FOR-UPDATE-SHARE).",
       },
     },
@@ -284,7 +284,7 @@ BK.problem({
       points: [
         {
           t: "Điều kiện tài khoản của đợt sale công bố trước, không đổi giữa chừng.",
-          why: "Điều kiện như tuổi tài khoản hay xác minh số điện thoại phải công bố trước giờ mở bán, nếu không người thật bị chặn oan mà không biết vì sao. Xem Bot management và chống scraping.",
+          why: "Điều kiện như tuổi tài khoản hay xác minh số điện thoại loại bớt tài khoản bot tạo hàng loạt ngay trước giờ mở bán. Công bố trước để người thật kịp đáp ứng; đổi giữa chừng thì họ bị chặn oan mà không biết vì sao. Xem Bot management và chống scraping.",
         },
         {
           t: "Cảnh báo theo bất biến `available + HELD + PAID = total` cho từng sale.",

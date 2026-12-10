@@ -18,7 +18,7 @@ BK.problem({
     },
     {
       t: "Egress phục vụ phần lớn từ CDN, origin chỉ thấy cache miss",
-      why: "Hàng triệu người xem đồng thời tạo băng thông cỡ Tbps, origin một region không gánh nổi. Segment đã transcode không đổi nên cache được rất lâu.",
+      why: "Egress là băng thông đi ra tới người xem. Hàng triệu người xem đồng thời tạo egress cỡ Tbps, origin một region không gánh nổi. Segment đã transcode không đổi nên cache được rất lâu.",
     },
     {
       t: "Upload resumable, không mất video đã upload xong",
@@ -45,7 +45,7 @@ BK.problem({
   hldWhy: [
     "**Upload API** chỉ cấp presigned URL cho từng part nên byte video đi thẳng lên blob storage, không qua server ứng dụng.",
     "**Queue** tách upload khỏi transcode để job dài chạy async, worker chết thì job hiện lại cho worker khác.",
-    "**Transcode workers** chia video theo chunk và rendition để chạy song song, rồi packager ghi segment và playlist HLS/DASH.",
+    "**Transcode workers** chia video theo chunk và rendition (một bản ở một độ phân giải và bitrate) để chạy song song, rồi packager ghi segment và playlist HLS/DASH.",
     "**CDN** cache segment bất biến gần người xem nên origin chỉ thấy cache miss.",
     "**View counter** gom sự kiện xem qua stream rồi ghi DB theo lô, không ghi từng lượt.",
   ],
@@ -221,7 +221,7 @@ BK.problem({
       why: {
         bad: "Mọi lượt xem của video viral tranh cùng một row lock, DB nghẽn ở chính dòng đó. Không có chỗ để lọc lượt xem giả.",
         good: "Redis chịu tải ghi tốt hơn nhiều, nhưng một key nóng vẫn dồn vào một shard. Mất Redis trước lần đồng bộ là mất số đếm.",
-        great: "Stream giữ sự kiện bền để tính lại khi có lỗi, và là chỗ lọc lượt xem không hợp lệ. Counter con `views:v42#0..N` rải tải, đọc thì cộng lại. Số người xem duy nhất dùng HyperLogLog, sai số chuẩn 0,81% với tối đa 12 KB (https://redis.io/docs/latest/develop/data-types/probabilistic/hyperloglogs/).",
+        great: "Stream giữ sự kiện bền để tính lại khi có lỗi, và là chỗ lọc lượt xem không hợp lệ. Counter con `views:v42#0..N` rải tải, đọc thì cộng lại. Số người xem duy nhất đếm bằng HyperLogLog, cấu trúc ước lượng số phần tử khác nhau với bộ nhớ cố định: sai số chuẩn 0,81%, tối đa 12 KB mỗi key (https://redis.io/docs/latest/develop/data-types/probabilistic/hyperloglogs/).",
       },
     },
   ],
@@ -251,7 +251,7 @@ BK.problem({
       points: [
         {
           t: "CDN cache segment và playlist VOD với TTL dài vì nội dung không đổi.",
-          why: "Segment đã transcode là bất biến nên không cần purge. Cache hit cao là điều kiện để origin sống được. Xem CDN: cache key, purge, poisoning.",
+          why: "Segment đã transcode là bất biến nên không cần purge. Với ~580.000 request segment/s, chỉ 1% miss đã là ~5.800 request/s dội về origin, nên cache hit cao là điều kiện để origin sống được. Xem CDN: cache key, purge, poisoning.",
         },
         {
           t: "Thêm tầng cache giữa CDN và origin để gom miss của nhiều edge.",
@@ -263,7 +263,7 @@ BK.problem({
         },
         {
           t: "Lượt xem gom theo lô và chia key nóng thành nhiều counter con.",
-          why: "Biến hàng nghìn lần ghi một dòng thành một lần cộng mỗi cửa sổ. Xem Scaling Writes.",
+          why: "Ở peak 35.000 lượt/s, video viral có thể nhận hàng nghìn lượt mỗi giây vào cùng một dòng. Gom theo cửa sổ biến chúng thành một lần cộng, counter con rải phần còn lại ra nhiều shard. Xem Scaling Writes.",
         },
       ],
     },

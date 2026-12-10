@@ -85,7 +85,7 @@ BK.problem({
           {
             note: "Agent đẩy lên **gateway**; gateway gom đủ span của trace rồi mới quyết định giữ.",
             msgs: [["agent", "gw", "span A,B"]],
-            detail: "Tail sampling cần thấy cả trace, nên mọi span cùng trace id phải tới cùng một gateway, nhờ load-balancing exporter định tuyến theo trace id (https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/main/exporter/loadbalancingexporter/README.md). Chờ đủ span tốn bộ nhớ nên gateway có giới hạn thời gian chờ (https://opentelemetry.io/docs/concepts/sampling/).",
+            detail: "Tail sampling cần thấy cả trace, nên mọi span cùng trace id phải tới cùng một gateway, nhờ load-balancing exporter định tuyến theo trace id (https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/main/exporter/loadbalancingexporter/README.md). Gateway giữ span trong bộ nhớ và chỉ chờ trong một khoảng `decision_wait` (mặc định 30 giây) rồi quyết định, kể cả khi span đến muộn chưa tới (https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/main/processor/tailsamplingprocessor/README.md).",
           },
           {
             note: "Trace có lỗi hoặc chậm thì **giữ**; trace bình thường chỉ giữ một tỉ lệ nhỏ.",
@@ -130,7 +130,7 @@ BK.problem({
       good: "Chỉ dùng label ít giá trị: service, route template, method, nhóm status.",
       great: "Có danh sách label cho phép và kiểm tự động; chi tiết cardinality cao đi vào log và trace.",
       why: {
-        bad: "Mỗi giá trị mới sinh một time series, nên số series bằng tích số giá trị của các label và bùng nổ khi có user id hay raw path (https://prometheus.io/docs/practices/naming/#labels). RAM và thời gian query của backend tăng theo.",
+        bad: "Mỗi giá trị mới sinh một time series, nên số series bằng tích số giá trị của các label và bùng nổ khi có user id hay raw path (https://prometheus.io/docs/practices/naming/#labels). Chỉ thêm label tenant 500 giá trị đã đẩy khoảng 230 nghìn series lên khoảng 115 triệu, kéo RAM và thời gian query của backend tăng theo.",
         good: "Số series bị chặn bởi tập giá trị nhỏ và biết trước. Còn thiếu cơ chế ngăn một service mới vô tình thêm label xấu.",
         great: "Kiểm danh sách label ở CI hoặc giới hạn series tại collector để lỗi lộ sớm. Câu hỏi theo tenant trả lời bằng log và trace, nơi mỗi bản ghi độc lập. Loki cũng khuyến nghị label ít giá trị (https://grafana.com/docs/loki/latest/get-started/labels/).",
       },
@@ -139,11 +139,11 @@ BK.problem({
       q: "Lấy mẫu trace thế nào?",
       bad: "Giữ 100% mọi trace.",
       good: "Head sampling 5% ở app.",
-      great: "Head giữ mọi trace theo parent, tail sampling ở gateway giữ lỗi, request chậm và một tỉ lệ nhỏ phần còn lại.",
+      great: "App gửi mọi span tới collector; gateway tail sampling giữ mọi lỗi, mọi request chậm và khoảng 5% phần còn lại.",
       why: {
-        bad: "Chi phí tỉ lệ thuận với lưu lượng, và phần lớn trace bình thường không ai đọc. Chi phí lưu trữ sẽ vượt giá trị thu được.",
-        good: "Rẻ và đơn giản, nhưng quyết định lúc đầu trace khi chưa biết nó có lỗi hay chậm, nên có thể bỏ đúng trace cần điều tra.",
-        great: "Quyết định sau khi có đủ span nên giữ được mọi lỗi và request chậm. Đổi lại gateway phải giữ span trong bộ nhớ và định tuyến cùng trace id tới cùng một instance (https://opentelemetry.io/docs/concepts/sampling/).",
+        bad: "Ở peak giả định 60 service × 8 pod × 100 request/s, tức khoảng 48 nghìn trace mỗi giây, nên chi phí lưu trữ tăng thẳng theo lưu lượng. Phần lớn là trace bình thường không ai đọc, nên tiền lưu trữ vượt giá trị thu được.",
+        good: "Head sampling quyết định ngay khi trace bắt đầu nên rẻ và đơn giản, nhưng lúc đó chưa biết trace có lỗi hay chậm. Vì vậy nó bỏ 95% trace lỗi cùng với trace bình thường, đúng loại cần điều tra nhất.",
+        great: "Tail sampling quyết định sau khi có đủ span nên giữ được mọi lỗi và request chậm mà lưu trữ vẫn giảm khoảng 20 lần. Đổi lại gateway phải giữ span trong bộ nhớ và mọi span cùng trace id phải tới cùng một instance (https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/main/processor/tailsamplingprocessor/README.md).",
       },
     },
     {
@@ -154,7 +154,7 @@ BK.problem({
       why: {
         bad: "Ngưỡng tuyệt đối không phản ánh trải nghiệm người dùng và dao động theo tải, nên vừa ồn vừa sót.",
         good: "Gắn với triệu chứng người dùng thấy, nhưng ngưỡng vẫn chọn tuỳ ý, không gắn với cam kết.",
-        great: "Burn rate đo tốc độ tiêu ngân sách lỗi, kết hợp cửa sổ dài và ngắn để vừa phát hiện nhanh vừa không báo nhầm khi sự cố đã qua (https://sre.google/workbook/alerting-on-slos/).",
+        great: "Burn rate đo tốc độ tiêu ngân sách lỗi, kết hợp cửa sổ dài và ngắn để vừa phát hiện nhanh vừa không báo nhầm khi sự cố đã qua (https://sre.google/workbook/alerting-on-slos/). Xem SLO & Alerting thực chiến.",
       },
     },
   ],
@@ -214,7 +214,7 @@ BK.problem({
         },
         {
           t: "Alert theo SLO bằng burn rate nhiều cửa sổ, kèm đường dẫn tới runbook.",
-          why: "Page khi ngân sách lỗi cháy đủ nhanh, ticket khi cháy chậm. Giảm báo động nhầm so với ngưỡng cố định (https://sre.google/workbook/alerting-on-slos/).",
+          why: "Ngân sách lỗi cháy nhanh thì gọi người trực (page), cháy chậm thì chỉ mở ticket, nên đêm khuya chỉ bị gọi khi thật sự gấp (https://sre.google/workbook/alerting-on-slos/). Runbook đi kèm giúp người vừa bị gọi dậy biết bước kiểm tra đầu tiên mà không phải đoán.",
         },
         "Phân quyền đọc log theo môi trường; môi trường prod hạn chế người xem.",
         "Môi trường dùng chung cluster tách bằng label `env`, không trộn dữ liệu khi truy vấn.",
@@ -226,7 +226,7 @@ BK.problem({
       points: [
         {
           t: "Retention theo tầng: nóng vài ngày query nhanh, nguội lâu hơn trên object storage, metric hạ độ phân giải.",
-          why: "Phần lớn truy vấn là về sự cố gần đây. Dữ liệu cũ hiếm đọc nên để ở lưu trữ rẻ và chấp nhận query chậm.",
+          why: "Phần lớn truy vấn là về sự cố gần đây. Dữ liệu cũ hiếm đọc nên để ở lưu trữ rẻ và chấp nhận query chậm. Xem Log pipeline và retention theo tầng.",
         },
         "Chi phí tính theo từng service: service nào phát nhiều log nhất thì chủ của nó thấy con số.",
         {

@@ -14,11 +14,11 @@ BK.problem({
   nfr: [
     {
       t: "Điểm mới hiện trên bảng trong vài giây sau khi trận kết thúc",
-      why: "Người chơi mở bảng ngay sau trận để xem mình lên bao nhiêu hạng. Đường ghi đi qua queue nên độ trễ là eventual, đo bằng thời gian từ lúc trận kết thúc tới lúc `ZADD` xong.",
+      why: "Người chơi mở bảng ngay sau trận để xem mình lên bao nhiêu hạng. Đường ghi đi qua queue nên bảng chỉ đúng sau một khoảng trễ ngắn (eventual consistency); đo khoảng đó từ lúc trận kết thúc tới lúc `ZADD` xong.",
     },
     {
       t: "Đọc hạng của một người trong vài chục mili giây, kể cả lúc đông nhất",
-      why: "Đọc nhiều hơn ghi vài lần và dồn vào giờ cao điểm buổi tối. Không được quét hay đếm cả bảng mỗi lần đọc.",
+      why: "Lúc đỉnh buổi tối có khoảng 12.000 lần đọc/s so với 4.600 lần ghi/s. Với tải đó, mỗi lần đọc không được quét hay đếm cả bảng.",
     },
     {
       t: "Không mất và không cộng trùng điểm, kể cả khi worker chết hay event giao lại",
@@ -217,7 +217,7 @@ BK.problem({
       good: "Một Redis sorted set: `ZADD` khi có điểm, `ZREVRANK` khi xem hạng.",
       great: "Sorted set với score ghép điểm và thời điểm, ghi điểm tuyệt đối từ DB, biết giới hạn một key nằm trên một master.",
       why: {
-        bad: "Index B-tree giúp tìm dòng nhanh nhưng đếm số dòng lớn hơn vẫn phải duyệt phần index đó, nên người hạng thấp tốn nhất. 12.000 lần đọc/s lúc đỉnh làm DB chỉ lo đếm.",
+        bad: "Index B-tree giúp tìm dòng nhanh, nhưng `COUNT(*)` vẫn phải duyệt mọi mục index có điểm lớn hơn, nên người hạng 40 triệu phải đếm qua 40 triệu mục. Với 12.000 lần đọc/s lúc đỉnh, DB chỉ còn lo đếm.",
         good: "`ZADD` và `ZRANK` đều O(log N), `ZRANGE … REV` lấy top K trong O(log N + M) (https://redis.io/docs/latest/commands/zrank/, https://redis.io/docs/latest/commands/zrange/). Nhưng bằng điểm thì Redis xếp theo thứ tự byte của member, với `REV` là ngược thứ tự byte, không phải ai đạt trước. Xem Redis chuyên sâu.",
         great: "Score là double nên chỉ biểu diễn chính xác số nguyên tới 2^53 (https://redis.io/docs/latest/commands/zadd/): `points × 10^7 + (10^7 − 1 − giây từ đầu mùa)` vừa với điểm dưới 10^8 và mùa dưới 115 ngày. Ghi điểm tuyệt đối thay vì `ZINCRBY` để event lặp không cộng hai lần. Một key thuộc đúng một hash slot nên một bảng không thể vượt một master (https://redis.io/docs/latest/operate/oss_and_stack/reference/cluster-spec/).",
       },
@@ -241,7 +241,7 @@ BK.problem({
       why: {
         bad: "Ghi lại 50 triệu dòng mỗi phút mà phần lớn không ai xem. Hạng lưu sẵn cũng cũ ngay sau trận kế tiếp.",
         good: "Rẻ và đúng với quy mô này. Nhưng người hạng 31.402.117 nhìn con số đổi liên tục sau mỗi giây mà không có ý nghĩa, và mỗi lần đọc vẫn tốn 16 lệnh.",
-        great: "Đây là suy luận thiết kế, không phải hướng dẫn chính thức. Histogram là một hash, mỗi field là một dải điểm, cập nhật bằng `HINCRBY` O(1) khi người chơi đổi dải (https://redis.io/docs/latest/commands/hincrby/). Hạng xấp xỉ bằng tổng các dải cao hơn, sai số không quá số người trong dải của mình.",
+        great: "Người ở đuôi chỉ đọc một hash nhỏ thay vì 16 lệnh `ZCOUNT`, và con số top 12% không nhảy liên tục như hạng tám chữ số. Histogram (suy luận thiết kế, không phải hướng dẫn chính thức) là một hash, mỗi field là một dải điểm, cập nhật bằng `HINCRBY` O(1) khi người chơi đổi dải (https://redis.io/docs/latest/commands/hincrby/). Hạng xấp xỉ bằng tổng các dải cao hơn, sai số không quá số người trong dải của mình.",
       },
     },
     {

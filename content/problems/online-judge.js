@@ -7,7 +7,7 @@ BK.problem({
   topics: ["container-basics", "queue", "pattern-long-tasks", "redis", "idempotency", "k8s-security"],
   fr: [
     "Xem đề, viết code và nộp bài bằng nhiều ngôn ngữ",
-    "Chấm bài trên bộ test ẩn, trả verdict: AC, WA, TLE, MLE, RE, CE",
+    "Chấm bài trên bộ test ẩn, trả verdict (kết quả chấm): AC đúng, WA sai đáp án, TLE quá thời gian, MLE quá bộ nhớ, RE lỗi khi chạy, CE lỗi biên dịch",
     "Xem trạng thái và lịch sử các lần nộp của mình",
     "Tham gia contest có giờ bắt đầu, giờ kết thúc và bảng xếp hạng",
     "Bảng xếp hạng cập nhật trong vài giây sau mỗi verdict",
@@ -23,7 +23,7 @@ BK.problem({
     },
     {
       t: "Chịu đỉnh nộp bài cuối contest; verdict trong vài giây ở p95",
-      why: "Thí sinh dồn nộp ở những phút cuối nên tải đỉnh gấp nhiều lần trung bình. Hàng đợi hấp thụ đỉnh, worker tự scale theo độ sâu hàng đợi và tuổi job cũ nhất.",
+      why: "Thí sinh dồn nộp ở những phút cuối nên tải đỉnh ước ~1.100 submission/s, gấp ba trung bình. Hàng đợi hấp thụ đỉnh, worker tự scale theo độ sâu hàng đợi và tuổi job cũ nhất.",
     },
     {
       t: "Không mất submission; chấm lại không làm sai bảng xếp hạng",
@@ -185,8 +185,8 @@ BK.problem({
       great: "Sandbox dùng một lần với kernel riêng hoặc user-space kernel, không mạng, chỉ đọc, seccomp, không root.",
       why: {
         bad: "Process thấy filesystem, mạng và các process khác của worker. Code chỉ cần đọc thư mục test hoặc gọi ra ngoài là lộ đáp án.",
-        good: "Container cô lập bằng namespace và cgroup nhưng vẫn chung kernel với host. Lỗ hổng kernel cho phép thoát container, nên với code thù địch đây chưa đủ (xem Container là gì?).",
-        great: "gVisor chặn syscall và đóng vai guest kernel chạy ở userspace, nên syscall của code không đi thẳng tới kernel host (https://gvisor.dev/docs/). Thêm `--network none`, `--read-only`, `--pids-limit` và seccomp profile (https://docs.docker.com/reference/cli/docker/container/run/); seccomp chỉ lọc syscall, tự nó không phải sandbox (https://docs.kernel.org/userspace-api/seccomp_filter.html).",
+        good: "Container cô lập bằng namespace và cgroup nhưng vẫn chung kernel với host. Lỗ hổng kernel cho phép thoát container, nên với code thù địch đây chưa đủ. Xem Container là gì?",
+        great: "gVisor chặn syscall và đóng vai guest kernel chạy ở userspace, nên syscall của code không đi thẳng tới kernel host (https://gvisor.dev/docs/). Thêm `--network none`, `--read-only`, `--pids-limit` và seccomp profile, tức danh sách syscall được phép gọi (https://docs.docker.com/reference/cli/docker/container/run/); seccomp chỉ lọc syscall, tự nó không phải sandbox (https://docs.kernel.org/userspace-api/seccomp_filter.html).",
       },
     },
     {
@@ -231,7 +231,7 @@ BK.problem({
       points: [
         {
           t: "API lưu submission, trả 202 rồi đẩy job vào hàng đợi.",
-          why: "Chấm mất vài giây nên không giữ request mở; client poll theo submissionId. Xem Long-Running Tasks.",
+          why: "Ghi DB trước rồi mới đẩy job, nên hàng đợi hay worker hỏng thì submission vẫn có bản ghi để tra và chấm lại. Client poll theo submissionId. Xem Long-Running Tasks.",
         },
         {
           t: "Worker chạy từng test trong container có giới hạn CPU và bộ nhớ.",
@@ -283,7 +283,7 @@ BK.problem({
       points: [
         {
           t: "Sandbox có kernel tách khỏi host, không mạng, filesystem chỉ đọc, user không phải root.",
-          why: "Container thường chung kernel với host nên lỗ hổng kernel là đường thoát. gVisor hoặc microVM đặt thêm một lớp kernel giữa code và host (https://gvisor.dev/docs/).",
+          why: "Container thường chung kernel với host nên lỗ hổng kernel là đường thoát. gVisor chạy một kernel ở userspace chặn syscall trước khi tới host (https://gvisor.dev/docs/); microVM cho mỗi sandbox một kernel riêng.",
         },
         {
           t: "Test ẩn không bao giờ mount vào sandbox; chỉ input của test đang chạy đi qua stdin.",

@@ -153,7 +153,7 @@ BK.problem({
             detail: "Gossip báo A đã lên lại, coordinator gửi các mutation đã giữ. Hint nằm trên đĩa coordinator, nên coordinator mất hẳn trước khi phát thì hint mất theo.",
           },
           {
-            note: "Hint bị mất ở key khác; repair so **Merkle tree** của cùng token range.",
+            note: "Một key khác lỡ cả hint; repair nền so **Merkle tree** của cùng token range.",
             msgs: [
               { par: [["repair", "a", "root hash?"], ["repair", "b", "root hash?"]] },
               ["a", "repair", "h=7f…", "warn"],
@@ -197,7 +197,7 @@ BK.problem({
       why: {
         bad: "W = N thì một replica chết là mọi ghi vào key đó lỗi. R = W = 1 thì tập đọc và tập ghi có thể không chung node nào, nên đọc thấy bản cũ.",
         good: "R + W > N cho hệ giống quorum, và (3,2,2) là cấu hình phổ biến của Dynamo (https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf). Cassandra gọi đó là `QUORUM`: đa số n/2 + 1 replica (https://cassandra.apache.org/doc/latest/cassandra/architecture/dynamo.html). Nhưng hai trên ba replica chết thì key mất quorum.",
-        great: "Dynamo đọc ghi trên N node khoẻ đầu tiên của preference list; node thay thế giữ bản kèm hint và trả lại khi node gốc sống lại (https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf). Suy luận từ đó: lúc có node thay thế, tập đọc và tập ghi có thể không chung node nào, nên R + W > N không còn bảo đảm đọc bản mới. Cassandra ghi rằng ghi luôn gửi tới mọi replica, và chỉ mức `ANY` mới cho phép một hint đã lưu thay cho replica trả lời (https://cassandra.apache.org/doc/latest/cassandra/architecture/dynamo.html).",
+        great: "Dynamo đọc ghi trên N node khoẻ đầu tiên của preference list, node thay thế giữ bản kèm hint và trả lại khi node gốc sống lại, nên ghi không bị từ chối dù replica gốc chết (https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf). Suy luận từ đó: lúc có node thay thế, tập đọc và tập ghi có thể không chung node nào, nên R + W > N không còn bảo đảm đọc bản mới. Cassandra ghi rằng ghi luôn gửi tới mọi replica, và chỉ mức `ANY` mới cho phép một hint đã lưu thay cho replica trả lời (https://cassandra.apache.org/doc/latest/cassandra/architecture/dynamo.html).",
       },
     },
     {
@@ -218,8 +218,8 @@ BK.problem({
       great: "Bloom filter mỗi SSTable, compaction chọn theo tải, và hiểu `commitlog_sync` để biết ack nghĩa là gì.",
       why: {
         bad: "Ghi ngẫu nhiên lên đĩa chậm, và crash giữa lúc sửa có thể làm hỏng file. RAM cộng snapshot mất mọi ghi sau snapshot cuối.",
-        good: "Cassandra append commit log rồi ghi memtable đã sắp xếp; memtable đầy thì flush thành SSTable bất biến, và commit log phục hồi dữ liệu khi tắt bất ngờ (https://cassandra.apache.org/doc/latest/cassandra/architecture/storage-engine.html). Đổi lại, đọc phải gộp memtable với nhiều SSTable.",
-        great: "Mỗi SSTable có Bloom filter của partition key nên đọc bỏ qua file không chứa key (https://cassandra.apache.org/doc/latest/cassandra/architecture/storage-engine.html). `commitlog_sync` mặc định `periodic` với chu kỳ 10000 ms, ghi có thể được ack ngay trước khi fsync, nên độ bền dựa vào W replica trên máy khác nhau (https://cassandra.apache.org/doc/latest/cassandra/managing/configuration/cass_yaml_file.html). Xem Storage Engine: B-Tree, LSM, WAL.",
+        good: "Cassandra append commit log rồi ghi memtable đã sắp xếp; memtable đầy thì flush thành SSTable bất biến, và commit log phục hồi dữ liệu khi tắt bất ngờ (https://cassandra.apache.org/doc/latest/cassandra/architecture/storage-engine.html). Đổi lại, đọc phải gộp memtable với nhiều SSTable. Xem Storage Engine: B-Tree, LSM, WAL.",
+        great: "Mỗi SSTable có Bloom filter của partition key nên đọc bỏ qua file không chứa key (https://cassandra.apache.org/doc/latest/cassandra/architecture/storage-engine.html). Compaction mặc định là size-tiered, còn leveled hợp tải đọc nhiều hoặc cập nhật, xoá nhiều (https://cassandra.apache.org/doc/latest/cassandra/managing/operating/compaction/overview.html). `commitlog_sync` mặc định `periodic` với chu kỳ 10000 ms, ghi có thể được ack ngay trước khi fsync, nên độ bền dựa vào W replica trên máy khác nhau (https://cassandra.apache.org/doc/latest/cassandra/managing/configuration/cass_yaml_file.html).",
       },
     },
   ],
@@ -257,7 +257,7 @@ BK.problem({
         },
         {
           t: "Bloom filter và compaction giữ số SSTable mỗi lần đọc phải chạm ở mức nhỏ.",
-          why: "Không compaction thì số file tăng mãi. Mặc định là size-tiered (STCS); leveled (LCS) tối ưu cho tải đọc nhiều hoặc cập nhật, xoá nhiều (https://cassandra.apache.org/doc/latest/cassandra/managing/operating/compaction/overview.html).",
+          why: "Mỗi lần flush sinh thêm một SSTable, nên không compaction thì số file tăng mãi và mỗi lần đọc phải gộp ngày càng nhiều file. Bloom filter bỏ qua file không chứa key, còn compaction gộp file lại; chiến lược mặc định là size-tiered (STCS), leveled (LCS) hợp tải đọc nhiều hoặc cập nhật, xoá nhiều (https://cassandra.apache.org/doc/latest/cassandra/managing/operating/compaction/overview.html).",
         },
       ],
     },

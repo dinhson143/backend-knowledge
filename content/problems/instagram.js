@@ -97,7 +97,7 @@ BK.problem({
               ["post", "author", "postId + url", "ok"],
             ],
             set: { db: "post#7 pending" },
-            detail: "Bài có id ngay nên client retry `complete` an toàn. Presigned URL ký sẵn quyền `PUT` vào một key cụ thể và hết hạn sau vài phút (https://docs.aws.amazon.com/AmazonS3/latest/userguide/PresignedUrlUploadObject.html).",
+            detail: "Bài có id ngay nên client retry `complete` an toàn. Presigned URL ký sẵn quyền `PUT` vào đúng một key và hết hạn theo thời gian server đặt, vài phút là đủ cho một ảnh (https://docs.aws.amazon.com/AmazonS3/latest/userguide/PresignedUrlUploadObject.html).",
           },
           {
             note: "Client upload ảnh gốc **thẳng lên Blob Storage**.",
@@ -166,7 +166,7 @@ BK.problem({
       why: {
         bad: "Mỗi upload giữ một kết nối và RAM server hàng chục giây; 4,4 GB/s ingress phải qua tầng ứng dụng. Video 4 GB rớt mạng giữa chừng thì gửi lại từ đầu.",
         good: "Byte đi thẳng lên S3, server chỉ ký URL có hạn (https://docs.aws.amazon.com/AmazonS3/latest/userguide/PresignedUrlUploadObject.html). Nhưng chưa nói ai biết upload đã xong, và bài có thể hiện ra trước khi ảnh sẵn sàng.",
-        great: "Trạng thái bài làm ranh giới: fan-out chỉ chạy khi mọi media `ready`. Event S3 giao at-least-once nên worker idempotent theo `mediaId` (https://docs.aws.amazon.com/AmazonS3/latest/userguide/EventNotifications.html). Upload bỏ dở được lifecycle rule dọn.",
+        great: "Trạng thái bài làm ranh giới giữa đường media và đường feed: fan-out chỉ chạy khi mọi media đã `ready`, nên follower không bao giờ thấy bài có ảnh hỏng. Event S3 giao at-least-once (có thể tới hai lần) nên worker idempotent theo `mediaId` (https://docs.aws.amazon.com/AmazonS3/latest/userguide/EventNotifications.html). Upload bỏ dở được lifecycle rule dọn, nên không chiếm dung lượng mãi.",
       },
     },
     {
@@ -176,7 +176,7 @@ BK.problem({
       great: "Kích cỡ cố định tạo sẵn, key bất biến cache lâu, client chọn kích cỡ, tầng cache gom trước origin.",
       why: {
         bad: "Ô feed rộng vài trăm pixel mà tải ảnh 2–8 MB: chậm trên di động và egress gấp hàng chục lần cần thiết.",
-        good: "Thumbnail, bản feed và bản full nhỏ hơn bản gốc nhiều, CDN gánh phần lớn request. Nhưng ảnh sửa mà giữ key cũ thì edge trả bản cũ tới khi hết TTL.",
+        good: "Thumbnail, bản feed và bản full nhỏ hơn bản gốc nhiều, và CDN gánh phần lớn khoảng 1,16 triệu request ảnh/s. Nhưng ảnh sửa mà giữ key cũ thì edge trả bản cũ tới khi hết TTL.",
         great: "Đổi nội dung là đổi key, nên không cần purge (https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/UpdatingExistingObjects.html). Origin Shield gom request của nhiều regional edge cache thành ít lần về origin (https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/origin-shield.html).",
       },
     },
@@ -187,7 +187,7 @@ BK.problem({
       great: "Ảnh private qua signed URL hoặc signed cookie hạn ngắn; storage chỉ mở cho CDN; xoá bài thì invalidate.",
       why: {
         bad: "Edge vẫn trả bản đã cache tới khi hết hạn dù file gốc đã xoá (https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/UpdatingExistingObjects.html). URL đoán được thì ai cũng tải được ảnh private.",
-        good: "Invalidate rút ảnh khỏi edge sớm. Nhưng URL đã lộ thì vẫn dùng được mãi khi tài khoản chuyển sang private.",
+        good: "Invalidate rút ảnh khỏi edge sớm, không chờ hết TTL. Nhưng key khó đoán chỉ là che giấu: URL đã lộ thì ai cầm cũng tải được, kể cả sau khi tài khoản chuyển sang private.",
         great: "CloudFront kiểm thời điểm hết hạn của signed URL ở mỗi request, nên URL lộ ra ngoài sớm vô dụng (https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-signed-urls.html). Chặn truy cập thẳng vào bucket để không ai vòng qua CDN.",
       },
     },
@@ -237,7 +237,6 @@ BK.problem({
           t: "Lifecycle rule `AbortIncompleteMultipartUpload` dọn các upload bỏ dở.",
           why: "Part đã upload của multipart chưa hoàn tất vẫn chiếm dung lượng tới khi bị huỷ (https://docs.aws.amazon.com/AmazonS3/latest/userguide/mpu-abort-incomplete-mpu-lifecycle-config.html).",
         },
-        "Bản gốc là nguồn sự thật; mất bản resize thì chạy lại worker từ bản gốc.",
       ],
     },
     {
@@ -246,7 +245,7 @@ BK.problem({
       points: [
         {
           t: "Kiểm định dạng bằng byte đầu file và re-encode, không tin `Content-Type` client gửi.",
-          why: "Re-encode tạo file mới từ pixel đã giải mã, nên phần lạ gắn trong file gốc khó đi tiếp tới người xem. Xem Kiểm và phục vụ file không tin cậy.",
+          why: "Byte đầu file (magic number) cho biết định dạng thật, còn `Content-Type` do client tự khai nên giả được. Re-encode tạo file mới từ pixel đã giải mã, nên phần lạ gắn trong file gốc khó đi tiếp tới người xem. Xem Kiểm và phục vụ file không tin cậy.",
         },
         "Xoá metadata EXIF như toạ độ GPS khỏi các bản phục vụ công khai.",
         "Đo thời gian từ upload tới `ready` và tỉ lệ cache hit của CDN, đặt cảnh báo cho cả hai.",

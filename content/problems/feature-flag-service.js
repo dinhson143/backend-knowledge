@@ -194,7 +194,7 @@ BK.problem({
       why: {
         bad: "Mỗi request đánh giá vài flag nên độ trễ mạng nhân lên, và tải của dịch vụ flag bằng tải của cả hệ thống. Dịch vụ flag chậm hay sập là mọi app chậm hay sập theo.",
         good: "Đúng cho server: backend SDK của Unleash đánh giá tại chỗ và giữ dữ liệu user trong SDK (https://docs.getunleash.io/sdks). Nhưng gửi ruleset xuống trình duyệt làm lộ quy tắc targeting, danh sách user và tên tính năng chưa ra mắt.",
-        great: "LaunchDarkly không cho client-side SDK tải ruleset vì lý do bảo mật và khuyên bootstrap SDK JavaScript bằng giá trị đánh giá ở server (https://launchdarkly.com/docs/sdk/concepts/client-side-server-side). OpenFeature gọi hai kiểu này là dynamic context (server, nhiều user) và static context (client, một user, đánh giá lại khi context đổi) (https://openfeature.dev/specification/glossary).",
+        great: "Server không chờ mạng vì đánh giá trong RAM, còn thiết bị chỉ thấy kết quả nên quy tắc targeting không lộ. LaunchDarkly không cho client-side SDK tải ruleset vì lý do bảo mật và khuyên bootstrap SDK JavaScript bằng giá trị đánh giá ở server (https://launchdarkly.com/docs/sdk/concepts/client-side-server-side). OpenFeature gọi hai kiểu này là dynamic context (server, nhiều user) và static context (client, một user, đánh giá lại khi context đổi) (https://openfeature.dev/specification/glossary).",
       },
     },
     {
@@ -205,7 +205,7 @@ BK.problem({
       why: {
         bad: "Với số giả định, 5.000 instance tải 4 MB mỗi 5 giây là khoảng 4 GB/s cho cấu hình gần như không đổi. Muốn nhanh hơn thì rút chu kỳ, và tải tăng tỉ lệ nghịch theo chu kỳ.",
         good: "Backend SDK của Unleash mặc định refresh 15 giây (https://docs.getunleash.io/sdks). Độ trễ lan trung bình nửa chu kỳ, tệ nhất cả chu kỳ: đủ cho rollout nhưng chậm cho kill switch giữa sự cố.",
-        great: "Server SDK của LaunchDarkly mặc định giữ kết nối streaming và tự kết nối lại khi đứt (https://launchdarkly.com/docs/sdk/concepts/client-side-server-side). Relay Proxy cho nhiều server nối vào stream cục bộ thay vì mở nhiều kết nối ra ngoài (https://launchdarkly.com/docs/sdk/relay-proxy). Phát hiện hở version để tải lại snapshot là suy luận thiết kế, không trích từ tài liệu.",
+        great: "Server SDK của LaunchDarkly mặc định giữ kết nối streaming và tự kết nối lại khi đứt (https://launchdarkly.com/docs/sdk/concepts/client-side-server-side). Relay Proxy cho nhiều server nối vào stream cục bộ thay vì mở nhiều kết nối ra ngoài (https://launchdarkly.com/docs/sdk/relay-proxy). Stream đẩy ngay khi đổi nên kill switch tới mọi SDK trong vài giây; tải lại snapshot khi hở version là suy luận thiết kế, không trích từ tài liệu.",
       },
     },
     {
@@ -216,7 +216,7 @@ BK.problem({
       why: {
         bad: "User thấy tính năng lúc có lúc không giữa hai lần tải trang. Số liệu hai nhóm A/B lẫn vào nhau, và bug chỉ tái hiện ngẫu nhiên.",
         good: "Ổn định cho một flag, nhưng mọi flag cùng chọn đúng nhóm 10% đầu: nhóm này gánh mọi tính năng mới và các thí nghiệm song song chồng lên nhau. 100 bucket cũng quá thô khi cần bật 0,1%.",
-        great: "LaunchDarkly lấy 15 ký tự hex đầu của SHA1 trên `flagKey.salt.giá trị thuộc tính`, chia cho `0xFFFFFFFFFFFFFFF` ra bucket từ 0 tới 1 (https://launchdarkly.com/docs/sdk/concepts/flag-evaluation-rules). Unleash băm thuộc tính cùng `groupId` (mặc định là tên flag) bằng MurmurHash ra số 0–100 (https://docs.getunleash.io/concepts/stickiness). GrowthBook thay hash v1 bằng v2 vì v1 gây lệch khi chạy thí nghiệm song song (https://docs.growthbook.io/lib/build-your-own).",
+        great: "Salt là chuỗi riêng của từng flag, nên mỗi flag chọn một nhóm user khác nhau; bucket mịn trong [0, 1) bật được cả 0,1%. LaunchDarkly lấy 15 ký tự hex đầu của SHA1 trên `flagKey.salt.giá trị thuộc tính` rồi chia cho `0xFFFFFFFFFFFFFFF` (https://launchdarkly.com/docs/sdk/concepts/flag-evaluation-rules), còn Unleash băm userId cùng `groupId`, mặc định là tên flag, bằng MurmurHash (https://docs.getunleash.io/concepts/stickiness). GrowthBook ghi rằng hash v1 gây lệch khi chạy thí nghiệm song song và cung cấp thêm hash v2 (https://docs.growthbook.io/lib/build-your-own).",
       },
     },
     {
@@ -227,7 +227,7 @@ BK.problem({
       why: {
         bad: "Dịch vụ sập thì mọi app cùng lỗi hoặc cùng rơi về mặc định, tính năng đã bật 100% đột ngột tắt. Không có lịch sử thì lúc sự cố không trả lời được câu \"vừa có ai đổi gì\".",
         good: "OpenFeature yêu cầu đánh giá không ném lỗi, luôn trả mặc định kèm mã lỗi (https://openfeature.dev/specification/sections/flag-evaluation). Nhưng Unleash nói SDK không hỗ trợ bootstrap phải kết nối được lúc khởi động, nên instance mới trong lúc sập không có snapshot (https://docs.getunleash.io/sdks).",
-        great: "Unleash cho SDK nạp cấu hình từ file hoặc môi trường (https://docs.getunleash.io/sdks); event ghi người đổi, thời điểm, `preData` và `data` (https://docs.getunleash.io/concepts/events); change request đòi tới 10 người duyệt, bật theo môi trường (https://docs.getunleash.io/concepts/change-requests). Đường kill switch bỏ duyệt nhưng vẫn ghi audit là đề xuất thiết kế, không lấy từ tài liệu.",
+        great: "Mỗi lớp che một kiểu hỏng, nên instance mới khởi động giữa lúc sập vẫn có cấu hình: Unleash cho SDK nạp cấu hình từ file hoặc môi trường (https://docs.getunleash.io/sdks). Event của Unleash ghi người đổi, thời điểm, `preData` và `data` (https://docs.getunleash.io/concepts/events); change request đòi tới 10 người duyệt, bật theo môi trường (https://docs.getunleash.io/concepts/change-requests). Kill switch bỏ duyệt để tắt được trong vài giây nhưng vẫn ghi audit; đây là đề xuất thiết kế, không lấy từ tài liệu.",
       },
     },
   ],

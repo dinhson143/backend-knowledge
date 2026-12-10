@@ -185,7 +185,7 @@ BK.problem({
       great: "Một câu `UPDATE` có điều kiện so giá, trạng thái và hạn chót; transaction ngắn gồm bid và outbox.",
       why: {
         bad: "Hai request cùng đọc 100, bid 120 ghi trước, bid 115 ghi sau và đè lên. Đây là lost update kinh điển (xem Dealing with Contention).",
-        good: "Đúng, nhưng lock giữ qua nhiều lượt gọi giữa app và DB. Ở phiên hot, các bid xếp hàng sau lock đó và p99 tăng vọt.",
+        good: "Đúng, nhưng lock giữ qua nhiều lượt gọi giữa app và DB. Phiên hot dồn khoảng 50 bid/s vào một dòng, nên các bid xếp hàng sau lock đó và p99 dễ vượt mức 200 ms.",
         great: "So sánh nằm trong `WHERE` nên không có lượt đọc lên app rồi mới quyết định; lock dòng vẫn giữ tới commit nên transaction phải ngắn. Ở Read Committed, câu `UPDATE` thứ hai chờ rồi đánh giá lại `WHERE` trên bản mới (https://www.postgresql.org/docs/current/transaction-iso.html). Trả 0 dòng nghĩa là đã bị vượt hoặc phiên đã đóng.",
       },
     },
@@ -246,15 +246,15 @@ BK.problem({
       points: [
         {
           t: "Chặn sớm bid thấp bằng max đã cache trong Redis.",
-          why: "Max chỉ tăng nên cache cũ không bao giờ chặn nhầm bid có thể thắng. Dòng nóng chỉ còn nhận số ít bid thật sự cao hơn.",
+          why: "Giây cuối dồn khoảng 50 bid/s vào một phiên, phần lớn đã thua chắc. Max chỉ tăng nên cache cũ không chặn nhầm bid có thể thắng, và dòng nóng chỉ còn nhận số ít bid thật sự cao hơn.",
         },
         {
           t: "Đẩy giá qua SSE và gộp nhiều lần đổi giá thành một tin theo nhịp.",
-          why: "Polling của 100.000 người xem tạo tải đọc cố định kể cả khi giá không đổi. Gộp theo nhịp vài trăm ms giảm số tin nhiều lần (xem Realtime Updates).",
+          why: "Polling của 100.000 người xem tạo tải đọc cố định kể cả khi giá không đổi. Gửi thẳng 20 lần đổi giá/s là 2 triệu tin/s; gộp còn 4 cập nhật/s thì còn 400.000 tin/s. Xem Realtime Updates.",
         },
         {
           t: "Nhiều close worker lấy việc song song bằng `FOR UPDATE SKIP LOCKED`.",
-          why: "Phiên thường dồn kết thúc vào giờ tròn; một worker tuần tự sẽ chốt trễ hàng phút. Dòng đã bị worker khác khoá được bỏ qua thay vì chờ.",
+          why: "Phiên thường dồn kết thúc vào giờ tròn, cỡ 1.200 phiên/s trong phút đó; một worker tuần tự sẽ chốt trễ hàng phút. Dòng đã bị worker khác khoá được bỏ qua thay vì chờ.",
         },
         "Trang danh sách và tìm kiếm đọc từ replica hoặc cache, không chạm dòng đang tranh giá.",
       ],

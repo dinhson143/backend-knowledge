@@ -19,7 +19,7 @@ BK.problem({
     },
     {
       t: "Một team không được làm chậm hay làm hỏng tin của team khác",
-      why: "Dịch vụ dùng chung là bài toán multi-tenant: team là tenant. Hạn mức theo team và queue theo mức ưu tiên ngăn noisy neighbor.",
+      why: "Dịch vụ dùng chung là bài toán multi-tenant, mỗi team là một tenant. Thiếu hạn mức theo team thì một team gửi ồ ạt chiếm hết queue và hạn mức nhà cung cấp, gọi là noisy neighbor. Xem Cô lập multi-tenant.",
     },
     {
       t: "Giao at-least-once, trùng phải hiếm và vô hại",
@@ -42,9 +42,9 @@ BK.problem({
   hldWhy: [
     "**Notify API** xác thực team, dedup theo `Idempotency-Key` và kiểm hạn mức team rồi trả 202 ngay.",
     "**Queue** tách theo kênh và mức ưu tiên để chiến dịch không chặn OTP và một kênh sập không kéo kênh khác.",
-    "**Worker** kiểm lại tuỳ chọn và trần tần suất lúc gửi, rồi gọi nhà cung cấp trong hạn mức đã chia.",
+    "**Worker** kiểm lại tuỳ chọn và trần tần suất (số tin tối đa một người nhận trong một khoảng thời gian) lúc gửi, rồi gọi nhà cung cấp trong hạn mức đã chia.",
     "**Delivery DB** giữ trạng thái từng tin theo kênh và chỉ cho trạng thái đi tới, không lùi.",
-    "**Callback receiver** nhận báo cáo giao từ nhà cung cấp, cập nhật trạng thái và đưa địa chỉ hỏng vào suppression.",
+    "**Callback receiver** nhận báo cáo giao từ nhà cung cấp, cập nhật trạng thái và đưa địa chỉ hỏng vào danh sách chặn gửi (suppression list).",
   ],
   hld: {
     id: "hld-notification-service",
@@ -280,7 +280,7 @@ BK.problem({
       points: [
         {
           t: "Retry có exponential backoff và jitter, tôn trọng `Retry-After` khi có; quá số lần thì vào DLQ.",
-          why: "Retry ngay khi nhà cung cấp trả 429 hay 5xx tạo bão retry; FCM khuyên backoff với độ trễ ban đầu ít nhất 1 phút khi gặp `QUOTA_EXCEEDED` do vượt tốc độ gửi (https://firebase.google.com/docs/reference/fcm/rest/v1/ErrorCode). Tin hết TTL thì bỏ thay vì gửi trễ.",
+          why: "DLQ (dead-letter queue) giữ tin hỏng để xem lại thay vì retry mãi. Retry ngay khi nhà cung cấp trả 429 hay 5xx tạo bão retry; FCM khuyên backoff với độ trễ ban đầu ít nhất 1 phút khi gặp `QUOTA_EXCEEDED` do vượt tốc độ gửi (https://firebase.google.com/docs/reference/fcm/rest/v1/ErrorCode). Tin hết TTL thì bỏ thay vì gửi trễ.",
         },
         {
           t: "Email và SMS có nhà cung cấp dự phòng, chuyển khi tỉ lệ lỗi vượt ngưỡng.",

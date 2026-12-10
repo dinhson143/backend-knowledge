@@ -13,7 +13,7 @@ BK.problem({
     },
     {
       t: "High availability cho xem/tìm kiếm",
-      why: "Đa số traffic là xem/tìm, phần này sập thì không ai vào được luồng mua. Tách sang ES + cache, chấp nhận dữ liệu cũ vài giây.",
+      why: "Đa số traffic là xem/tìm, phần này sập thì không ai vào được luồng mua. Phần đọc chấp nhận dữ liệu cũ vài giây (eventual consistency) để đổi lấy sẵn sàng cao.",
     },
     {
       t: "Chịu được event hot (10M user cùng lúc)",
@@ -130,7 +130,7 @@ BK.problem({
               ["booking", "stripe", "PaymentIntent $250"],
               ["stripe", "booking", "webhook: succeeded", "ok"],
             ],
-            detail: "PaymentIntent kèm idempotency key; kết quả lấy từ **webhook** vì client có thể đóng tab, còn Stripe retry tới 3 ngày (https://docs.stripe.com/webhooks). Kiểm lock còn của mình rồi mới tạo PaymentIntent; quá 10 phút lock vẫn có thể mất, bước sau phát hiện và refund.",
+            detail: "PaymentIntent kèm idempotency key; kết quả lấy từ **webhook** vì client có thể đóng tab, còn Stripe retry tới 3 ngày ở live mode (https://docs.stripe.com/webhooks). Kiểm lock còn của mình rồi mới tạo PaymentIntent; quá 10 phút lock vẫn có thể mất, bước sau phát hiện và refund.",
           },
           {
             note: "Ghi DB bằng **conditional update** trong transaction, rồi xoá lock.",
@@ -203,7 +203,7 @@ BK.problem({
       why: {
         bad: "Mỗi người đang trả tiền giữ row lock và một connection suốt 10 phút. Vài trăm người là cạn pool, cả hệ thống đứng.",
         good: "Giải phóng connection ngay sau khi ghi. Nhưng cron chạy theo chu kỳ nên ghế hết hạn vẫn bị khoá thêm, và thêm một thành phần phải vận hành.",
-        great: "Key Redis có TTL tự xoá nên nhả đúng lúc. `UPDATE ... WHERE status='AVAILABLE'` là chốt chặn cuối: lock mất thì vẫn chỉ một transaction cập nhật được.",
+        great: "Key Redis có TTL tự xoá nên ghế nhả đúng lúc, không cần cron và không giữ connection DB trong lúc user điền thẻ. `UPDATE ... WHERE status='AVAILABLE'` là chốt chặn cuối: lock mất thì vẫn chỉ một transaction cập nhật được.",
       },
     },
     {
@@ -224,7 +224,7 @@ BK.problem({
       great: "Elasticsearch đồng bộ qua CDC, cache kết quả phổ biến.",
       why: {
         bad: "Wildcard đầu làm B-tree vô dụng, mỗi query quét toàn bảng. Lúc mở bán Postgres nghẽn, kéo theo booking dùng chung DB.",
-        good: "GIN index tìm theo từ mà không quét bảng. Nhưng vẫn chung DB với booking, thiếu fuzzy/ranking tốt.",
+        good: "GIN index tìm theo từ mà không quét bảng. Nhưng search vẫn chung Postgres với booking, nên lúc mở bán tải tìm kiếm vẫn đè lên luồng đặt vé; fuzzy và ranking cũng kém linh hoạt hơn Elasticsearch.",
         great: "ES là cluster riêng nên search không chạm Postgres; CDC đồng bộ gần realtime mà không dual-write. Cache (Redis hoặc CDN) cắt tiếp phần lớn query lặp.",
       },
     },
@@ -282,7 +282,7 @@ BK.problem({
       title: "Bot, scalper và vận hành",
       angle: "Từ bền sang an toàn: người dùng xấu tranh vé và cần theo dõi từng đợt bán.",
       points: [
-        "Giới hạn số vé mỗi tài khoản và mỗi thẻ; admit token ký số, gắn user và có hạn.",
+        "Giới hạn số vé mỗi tài khoản và mỗi thẻ; admit token gắn với đúng một user.",
         {
           t: "Phát hiện bot ở waiting room bằng thử thách và tín hiệu thiết bị, trước khi vào luồng giữ ghế.",
           why: "Chặn ở cửa vào rẻ hơn chặn trong Booking. Bot chiếm ghế rồi để hết hạn làm người thật thấy hết vé.",

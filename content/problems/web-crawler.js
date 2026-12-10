@@ -13,19 +13,19 @@ BK.problem({
   nfr: [
     {
       t: "10B trang trong 5 ngày (~23k trang/s)",
-      why: "~23k trang/s thì một máy không làm nổi. Hàng trăm crawler song song lấy việc từ queue chung, scale theo băng thông mạng.",
+      why: "Một máy không kéo nổi ~4,6GB/s HTML, nên hàng trăm crawler chạy song song và lấy URL từ một frontier chung. Số máy tính theo băng thông mạng, không theo CPU.",
     },
     {
       t: "**Politeness**: tôn trọng robots.txt, rate limit theo domain",
-      why: "Crawl dồn dập làm sập website và bị chặn IP. Tuân thủ robots.txt và rate limit theo domain trước khi tải.",
+      why: "Hàng trăm crawler cùng bắn vào một site có thể làm sập site đó và khiến IP của crawler bị chặn. Vì vậy mỗi lần tải phải qua robots.txt và giới hạn tốc độ của domain trước.",
     },
     {
       t: "Fault tolerant: worker chết không mất URL",
-      why: "Hàng trăm worker chạy nhiều ngày thì chắc chắn có máy chết. Frontier bền, chỉ ack URL sau khi xử lý xong, retry + DLQ.",
+      why: "Hàng trăm worker chạy năm ngày thì chắc chắn có máy chết. Frontier phải lưu bền, worker chỉ ack (xác nhận để queue xoá) URL sau khi xử lý xong, URL lỗi được thử lại rồi chuyển sang DLQ (hàng đợi chứa message lỗi mãi).",
     },
     {
       t: "Không crawl trùng URL / trùng nội dung",
-      why: "Nhiều URL trỏ về cùng nội dung (tham số, mirror), crawl trùng là phí băng thông và bẩn index. Bloom filter cho URL, hash nội dung cho trang trùng.",
+      why: "Nhiều URL trỏ về cùng nội dung (khác tham số, trang mirror), crawl trùng tốn băng thông và làm bẩn dữ liệu. Bloom filter lọc URL đã thấy, hash nội dung bắt trang trùng ở URL khác.",
     },
   ],
   capacity: "23k trang/s × ~200KB HTML ≈ 4,6GB/s băng thông → hàng trăm máy crawl; giới hạn là mạng, không phải CPU.",
@@ -71,7 +71,7 @@ BK.problem({
           {
             note: "Crawler lấy URL từ **frontier**.",
             msgs: [["frontier", "crawler", "vnexpress.net/a"]],
-            detail: "SQS không xoá message mà chỉ **ẩn** trong visibility timeout. Crawler ack (delete) sau khi xử lý xong, nên chết giữa chừng không mất URL.",
+            detail: "SQS không xoá message khi giao mà chỉ **ẩn** nó trong visibility timeout (mặc định 30s). Crawler ack bằng `DeleteMessage` sau khi xử lý xong, nên chết giữa chừng thì URL hiện lại chứ không mất (https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html).",
           },
           {
             note: "Kiểm tra **robots.txt** và rate limit của domain (ví dụ 1 req/s).",
@@ -103,7 +103,7 @@ BK.problem({
             ],
             set: { meta: "seen +31", s3: "raw + text" },
             lesson: "Tách fetch và parse thành 2 stage có queue riêng: scale và retry độc lập.",
-            detail: "42 link được **chuẩn hoá** (scheme, host chữ thường, bỏ `.` và `..`) rồi qua **Bloom filter**, còn 31 link mới (https://www.rfc-editor.org/rfc/rfc3986#section-6). False positive (~1%) chỉ làm sót ít URL, còn không bao giờ báo nhầm \"chưa thấy\" nên không crawl trùng.",
+            detail: "42 link được **chuẩn hoá** (scheme, host chữ thường, bỏ `.` và `..`) rồi qua **Bloom filter**, còn 31 link mới (https://www.rfc-editor.org/rfc/rfc3986#section-6). Bloom filter có thể báo nhầm \"đã thấy\" (false positive, ~1%) nên sót một ít URL, nhưng không bao giờ báo nhầm \"chưa thấy\" nên không crawl trùng.",
           },
         ],
       },
@@ -123,7 +123,7 @@ BK.problem({
             note: "Không fetch: **đưa lại vào queue có delay** thay vì để worker ngồi chờ.",
             msgs: [["crawler", "frontier", "re-enqueue · delay 1s", "warn"]],
             lesson: "Politeness là robots.txt + rate limit theo domain (bảng lastCrawl) + delay queue.",
-            detail: "SQS `DelaySeconds` thay vì `sleep`, worker chuyển sang domain khác nên throughput không giảm. Chuẩn hơn là frontier chia queue theo domain, cùng ý: chờ trong queue, không chờ trong worker.",
+            detail: "Message gửi lại kèm `DelaySeconds` (tối đa 15 phút) thay vì worker gọi `sleep`, nên worker chuyển sang domain khác và throughput không giảm (https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-message-timers.html). Thiết kế chuẩn hơn chia frontier thành queue theo domain, cùng ý: URL chờ trong queue, không chờ trong worker.",
           },
         ],
       },
@@ -164,23 +164,23 @@ BK.problem({
     {
       q: "Không mất tiến độ khi worker chết?",
       bad: "Frontier nằm trong RAM của crawler.",
-      good: "Queue bền (Kafka) + commit offset sau khi xử lý.",
-      great: "SQS visibility timeout, retry có backoff và DLQ.",
+      good: "Frontier là Kafka, consumer commit offset sau khi xử lý xong.",
+      great: "Queue ack từng message (SQS visibility timeout), retry có backoff và DLQ.",
       why: {
-        bad: "Crash là mất mọi URL đang chờ, phải bắt đầu lại. Hàng tỷ URL cũng không vừa RAM một máy.",
-        good: "URL chưa xong sẽ được đọc lại. Nhưng commit theo offset nên một URL chậm chặn cả partition, và không có retry có delay cho từng URL.",
-        great: "SQS xử lý theo từng message, chết thì message tự quay lại. Backoff tránh dồn vào site đang lỗi, DLQ gom URL lỗi mãi. Pipeline 2 stage lưu raw HTML ở S3 nên parse lại không phải crawl lại.",
+        bad: "Crawler crash là mất mọi URL đang chờ và phải crawl lại từ đầu. Frontier của 10B URL cũng không vừa RAM một máy.",
+        good: "Kafka lưu URL trên đĩa, nên worker chết thì worker khác đọc lại từ offset chưa commit. Nhưng offset là một con trỏ cho cả partition: một URL chậm hay lỗi chặn mọi URL sau nó. Kafka cũng không có sẵn retry trì hoãn cho từng URL.",
+        great: "Mỗi message có visibility timeout riêng: worker chết thì chỉ URL đó hiện lại, URL khác vẫn chạy tiếp. Retry có backoff (chờ lâu dần giữa các lần thử) tránh dồn vào site đang lỗi. DLQ gom URL lỗi quá 3 lần để người vận hành xem, thay vì xoay vòng mãi.",
       },
     },
     {
       q: "Lịch sự với website?",
-      bad: "Crawl hết tốc độ.",
+      bad: "Crawl hết tốc độ, không đọc robots.txt.",
       good: "Đọc và tuân thủ robots.txt.",
       great: "Cache robots.txt, rate limit theo domain, requeue có delay + jitter.",
       why: {
-        bad: "Hàng trăm crawler cùng gửi tới một domain như DDoS, site chặn IP.",
-        good: "Tránh vùng cấm và đọc `Crawl-delay` (mở rộng không chuẩn, RFC 9309 không có). Nhưng không thực thi tốc độ giữa nhiều crawler, và tải robots.txt mỗi lần là thừa.",
-        great: "Rate limit dùng Redis `lastCrawl` hoặc token bucket; `lastCrawl` nằm ở Redis dùng chung nên tốc độ được giới hạn toàn cục. URL chưa tới lượt quay lại queue có delay + jitter, không chặn worker.",
+        bad: "Hàng trăm crawler cùng gửi tới một domain chẳng khác gì DDoS, site sập hoặc chặn IP. Crawler còn vào cả vùng chủ site đã cấm.",
+        good: "Crawler tránh được vùng cấm và có thể đọc `Crawl-delay` (mở rộng không chuẩn, RFC 9309 không định nghĩa). Nhưng mỗi crawler tự giữ nhịp riêng nên hàng trăm máy cộng lại vẫn vượt giới hạn. Tải lại robots.txt trước mỗi trang cũng tốn một request thừa.",
+        great: "`lastCrawl` hoặc token bucket nằm trong Redis dùng chung, nên mọi crawler cùng tôn trọng một giới hạn cho mỗi domain. URL chưa tới lượt quay lại queue có delay cộng jitter (độ lệch ngẫu nhiên để các lần thử không dồn cùng lúc), worker đi lấy domain khác. Xem Rate Limiting.",
       },
     },
     {
@@ -189,9 +189,9 @@ BK.problem({
       good: "Bảng URL có unique index.",
       great: "Chuẩn hoá URL, Bloom filter, hash nội dung và giới hạn độ sâu.",
       why: {
-        bad: "Cùng URL bị crawl lại qua nhiều link, crawler có thể lặp vô hạn giữa các trang link qua lại.",
-        good: "Chặn URL trùng chính xác. Nhưng ~23k trang/s, mỗi trang hàng chục link, là hàng trăm nghìn lookup DB/s, và không bắt được nội dung trùng ở URL khác.",
-        great: "Chuẩn hoá URL trước khi tra để các biến thể thành một. Bloom filter cho 10B URL tốn ~12GB RAM (~10 bit/URL, 1% false positive), rẻ hơn tra DB. Hash nội dung bắt trang trùng, giới hạn độ sâu chặn trap kiểu calendar vô hạn.",
+        bad: "Cùng một URL bị crawl lại mỗi khi gặp link tới nó, tốn băng thông. Hai trang link qua lại còn khiến crawler lặp vô hạn.",
+        good: "Unique index chặn đúng URL trùng chính xác. Nhưng 23k trang/s, mỗi trang ~40 link, là gần một triệu lookup DB mỗi giây. Nó cũng không bắt được biến thể của cùng URL hay nội dung trùng ở URL khác.",
+        great: "Chuẩn hoá URL trước khi tra để các biến thể thành một. Bloom filter cho 10B URL tốn ~12GB RAM (~9,6 bit/URL với 1% false positive), tra trong RAM thay vì DB. Hash nội dung bắt trang trùng, giới hạn độ sâu chặn trap kiểu calendar vô hạn.",
       },
     },
   ],

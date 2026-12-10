@@ -22,7 +22,7 @@ BK.problem({
     },
     {
       t: "Hàng nghìn tenant, chi phí không tăng tuyến tính",
-      why: "Nhà cung cấp identity có hạn mức số pool, app client, custom domain mỗi vùng (https://docs.aws.amazon.com/cognito/latest/developerguide/limits.html). Dedicated cho mọi tenant sẽ chạm trần trước khi hết khách.",
+      why: "Nhà cung cấp identity giới hạn tài nguyên mỗi vùng: Cognito mặc định 1.000 user pool (nâng được tới 10.000) nhưng chỉ 4 custom domain, không nâng được (https://docs.aws.amazon.com/cognito/latest/developerguide/limits.html). Dedicated cho cả 2.000 tenant sẽ chạm trần trước khi hết khách.",
     },
     {
       t: "Verify token dưới 1ms, không gọi mạng mỗi request",
@@ -166,9 +166,9 @@ BK.problem({
       good: "Mỗi tenant một pool riêng để cô lập tối đa.",
       great: "Hybrid: mặc định shared, tách pool theo yêu cầu cô lập hoặc tuân thủ, kèm fallback.",
       why: {
-        bad: "Một bộ policy mật khẩu, MFA, TTL và một khóa ký cho tất cả. Nếu `tenant_id` là thuộc tính của user thì một email chỉ ở được một tenant, và tenant lớn gây noisy neighbor lên rate limit chung.",
-        good: "Cô lập vật lý và policy riêng, nhưng chạm hạn mức số pool, client, domain, và provisioning cho mọi tenant tốn công (https://docs.aws.amazon.com/cognito/latest/developerguide/limits.html).",
-        great: "Tenant chọn mô hình theo cô lập, tuân thủ, chi phí; registry trả shared khi chưa có cấu hình riêng. Đổi mô hình chỉ là đổi dòng registry, nhưng đường code có hai nhánh cần test.",
+        bad: "Junior chọn cách ít việc nhất nên mọi tenant chịu chung một bộ policy mật khẩu, MFA, TTL và một khóa ký, tenant ngành quản lý đòi chính sách riêng thì không đáp ứng được. Nếu `tenant_id` là thuộc tính của user thì một email chỉ thuộc được một tenant.",
+        good: "Cô lập tối đa, mỗi tenant có policy và khóa ký riêng, nhưng bỏ qua chi phí. Với 2.000 tenant thì vượt mặc định 1.000 user pool mỗi vùng, và chỉ có 4 custom domain mỗi vùng (https://docs.aws.amazon.com/cognito/latest/developerguide/limits.html); provisioning và vận hành 2.000 pool cũng tốn công.",
+        great: "Senior gắn mô hình với nhu cầu: 50 tenant lớn cần cô lập hoặc tuân thủ có pool riêng, 1.950 tenant nhỏ ở shared, nên số pool nằm xa hạn mức. Registry trả shared khi chưa có cấu hình riêng và đổi mô hình chỉ là đổi dòng registry. Cái giá là hai nhánh code cần test.",
       },
     },
     {
@@ -189,7 +189,7 @@ BK.problem({
       great: "Authorization Code + PKCE, cấu hình lấy động theo host từ endpoint config.",
       why: {
         bad: "Thêm hay đổi mô hình tenant phải build và deploy lại frontend. Bundle còn lộ danh sách tenant.",
-        good: "Một client chung buộc mọi tenant vào cùng pool, mất lợi ích tách pool, và callback URL dồn vào một client có giới hạn.",
+        good: "Một app client thuộc về đúng một pool nên client chung buộc mọi tenant vào cùng pool, mất lợi ích tách pool. Callback URL của mọi custom domain cũng dồn vào một client, mà Cognito chỉ cho 100 callback URL mỗi client.",
         great: "SPA là public client nên dùng PKCE thay secret (https://www.rfc-editor.org/rfc/rfc7636). Endpoint config chỉ trả `issuer`, `clientId`, `scopes` công khai, nên đổi backend identity không đụng frontend.",
       },
     },
@@ -201,7 +201,7 @@ BK.problem({
       why: {
         bad: "Crash giữa chừng để lại pool và client mồ côi mà registry không biết. Gọi lại thì tạo bản trùng hoặc lỗi tên đã tồn tại.",
         good: "Retry vô hại với bước idempotent, nhưng không phục hồi khi tiến trình chết, và không dọn khi một bước thất bại hẳn.",
-        great: "Saga có bước bù theo thứ tự ngược (https://learn.microsoft.com/en-us/azure/architecture/patterns/saga). Tên tài nguyên suy từ tenant id nên chạy lại tìm thấy bản cũ, và ghi registry cuối để tenant không bao giờ nửa vời.",
+        great: "Bước thất bại hẳn thì saga chạy các bước bù để hoàn tác những bước đã xong (https://learn.microsoft.com/en-us/azure/architecture/patterns/saga). Tên tài nguyên suy từ tenant id nên chạy lại tìm thấy bản cũ, và ghi registry cuối để tenant không bao giờ nửa vời. Xem Durable Execution.",
       },
     },
   ],
@@ -213,7 +213,7 @@ BK.problem({
       points: [
         {
           t: "Shared pool, token có claim `tenant_id`, tenant suy từ host.",
-          why: "Đơn giản nhất và đủ cho vài tenant đầu. Cô lập là logic ứng dụng nên mọi truy vấn phải lọc theo tenant lấy từ token đã verify, không từ body (https://www.postgresql.org/docs/current/ddl-rowsecurity.html).",
+          why: "Đơn giản nhất và đủ cho vài tenant đầu. Cô lập nằm ở logic ứng dụng nên mọi truy vấn phải lọc theo tenant lấy từ token đã verify, không từ body; Row Level Security của PostgreSQL chặn thêm một lớp ở tầng DB (https://www.postgresql.org/docs/current/ddl-rowsecurity.html). Xem Cô lập multi-tenant.",
         },
         "SPA dùng Authorization Code + PKCE, gọi endpoint config theo host để lấy `issuer` và `clientId`.",
         {
@@ -228,13 +228,16 @@ BK.problem({
       points: [
         {
           t: "Hybrid: tenant lớn có pool riêng, tenant nhỏ ở shared, registry quyết định.",
-          why: "Pool riêng cho khóa ký, policy, TTL riêng và không chung rate limit với tenant khác. Chỉ tách tenant cần, vì hạn mức số pool và domain mỗi vùng là có hạn.",
+          why: "Pool riêng cho khóa ký, policy, TTL riêng. Rate limit API của Cognito tính chung cho mọi pool trong một account mỗi vùng, nên tách pool không tách được hạn mức request. Chỉ tách tenant cần, vì số pool và domain mỗi vùng có hạn.",
         },
         {
           t: "Registry tra `host → issuer, clientId` có cache, và JWKS cache theo issuer.",
           why: "Verify chạy local trên mỗi request. Issuer tạo động lúc runtime nên cache theo issuer với TTL, tải lại có giới hạn khi gặp `kid` lạ.",
         },
-        "Hạn mức domain: dùng domain mặc định của nhà cung cấp, hoặc reverse proxy wildcard với một chứng chỉ wildcard.",
+        {
+          t: "Custom domain của tenant đi qua reverse proxy wildcard, không cấp domain riêng ở IdP.",
+          why: "Cognito chỉ cho 4 custom domain mỗi vùng và không nâng được, nên không thể mỗi tenant một domain ở IdP. Proxy giữ một chứng chỉ wildcard và chuyển tiếp tới domain mặc định của pool.",
+        },
       ],
     },
     {
@@ -273,7 +276,7 @@ BK.problem({
       points: [
         {
           t: "Chuyển tenant shared sang dedicated là migration có kế hoạch.",
-          why: "Tạo pool mới, nhập user, rồi đổi dòng registry. Mật khẩu không xuất được dạng rõ nên thường buộc đặt lại hoặc đăng nhập lại. Token của issuer cũ chỉ còn dùng được trong cửa sổ chuyển, khi cả hai issuer cùng hợp lệ.",
+          why: "Tạo pool mới, nhập user, rồi đổi dòng registry. Mật khẩu không xuất được dạng rõ nên user thường phải đặt lại mật khẩu hoặc đăng nhập lại.",
         },
         "Giữ hai issuer cùng hợp lệ trong cửa sổ chuyển để phiên cũ chết dần, rồi gỡ issuer cũ.",
         {

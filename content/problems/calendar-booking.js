@@ -22,11 +22,11 @@ BK.problem({
     },
     {
       t: "Nhắc đúng giờ trong vài giây, không nhắc trùng, không bỏ sót",
-      why: "Nhắc trễ 5 phút với mốc nhắc 10 phút là mất nửa giá trị. Nhắc tụ ở giờ tròn (8:50, 9:50) nên tải không đều.",
+      why: "Nhắc trễ 5 phút với mốc nhắc 10 phút là mất nửa giá trị. Khó ở chỗ nhắc dồn vào phút trước giờ tròn (8:50, 9:50), nên đỉnh có thể gấp hơn chục lần trung bình.",
     },
     {
       t: "Đọc lịch nhiều hơn ghi hàng chục lần, p99 xem tuần dưới 200 ms",
-      why: "Người dùng mở lịch nhiều lần mỗi ngày nhưng ít khi tạo sự kiện. Đường đọc phải tránh expand quy tắc lặp từ đầu mỗi lần xem.",
+      why: "Người dùng mở lịch nhiều lần mỗi ngày nhưng ít khi tạo sự kiện. Ở đỉnh khoảng 12.000 lượt xem/s, đường đọc không thể expand (tính ra từng lần lặp) quy tắc lặp từ đầu mỗi lần xem.",
     },
   ],
   capacity: "Giả định 100 triệu user, 20 triệu DAU. Đọc: 20 triệu × 10 lần xem/ngày = 200 triệu/ngày ≈ 2.300/s, peak ×5 ≈ 12.000/s. Ghi: 20 triệu × 2 sự kiện/ngày = 40 triệu/ngày ≈ 460/s. Nhắc: 100 triệu × 2 nhắc/ngày = 200 triệu/ngày ≈ 2.300/s trung bình, nhưng nếu 1% dồn vào một phút trước giờ tròn thì 2 triệu / 60 s ≈ 33.000/s. Lưu trữ: 100 triệu × 200 series × 1 KB ≈ 20 TB; một sự kiện hằng tuần expand trước 1 năm thành 52 instance, nên chỉ materialize trong cửa sổ có hạn.",
@@ -89,7 +89,7 @@ BK.problem({
               ["api", "guest", "khung trống, hiển thị theo múi giờ khách", "ok"],
             ],
             lesson: "Mọi phép tính khoảng làm ở UTC; múi giờ chỉ dùng lúc đọc quy tắc và lúc hiển thị.",
-            detail: "Giờ làm việc của host (9:00–17:00 giờ địa phương) đổi sang UTC theo từng ngày vì offset đổi qua DST. Busy và giờ làm việc đều là khoảng nửa mở, nên phép trừ là merge intervals.",
+            detail: "Giờ làm việc của host (9:00–17:00 giờ địa phương) đổi sang UTC theo từng ngày vì offset đổi qua DST. Busy được merge rồi trừ khỏi giờ làm việc; khoảng nửa mở `[)` giữ hai hẹn liền nhau không bị coi là chồng.",
           },
           {
             note: "Khách chọn 10:00: Booking API **INSERT booking + sự kiện + outbox** trong một transaction.",
@@ -116,7 +116,7 @@ BK.problem({
         name: "Hai khách tranh một khung",
         steps: [
           {
-            note: "Khách A và B cùng thấy **10:00 trống** vì index chưa kịp cập nhật.",
+            note: "Khách A và B cùng thấy **10:00 trống** vì cả hai đọc trước khi ai kịp ghi.",
             msgs: [
               ["guest", "api", "A: POST 10:00"],
               ["guest", "api", "B: POST 10:00"],
@@ -191,7 +191,7 @@ BK.problem({
       why: {
         bad: "Sự kiện không có ngày kết thúc thì không tạo hết được. Sửa cả chuỗi phải cập nhật hàng nghìn dòng, và một lần lặp bị sửa riêng dễ bị ghi đè.",
         good: "Lưu gọn và sửa chuỗi chỉ đổi một dòng, nhưng free/busy và nhắc phải expand mọi series của mọi người mỗi lần hỏi. Truy vấn \"ai bận lúc 10:00\" không dùng index được.",
-        great: "RFC 5545 tách RRULE, EXDATE và RECURRENCE-ID: ngoại lệ gắn với thời điểm gốc nên vẫn nhận ra khi bị dời (https://www.rfc-editor.org/rfc/rfc5545); Google Calendar dùng `recurringEventId` và `originalStartTime` cho cùng ý (https://developers.google.com/workspace/calendar/api/guides/recurringevents). Sửa \"từ lần này trở đi\" thì cắt series cũ bằng UNTIL và tạo series mới; RFC 5545 cũng có `RANGE=THISANDFUTURE` trên RECURRENCE-ID cho cùng ý.",
+        great: "Sửa chuỗi vẫn chỉ đổi một dòng series, còn xem lịch, free/busy và nhắc là truy vấn khoảng có index trên instance; cửa sổ có hạn giữ số dòng không phình vô hạn. RFC 5545 tách RRULE, EXDATE và RECURRENCE-ID: ngoại lệ gắn với thời điểm gốc nên vẫn nhận ra khi bị dời (https://www.rfc-editor.org/rfc/rfc5545); Google Calendar dùng `recurringEventId` và `originalStartTime` cho cùng ý (https://developers.google.com/workspace/calendar/api/guides/recurringevents). Sửa \"từ lần này trở đi\" thì cắt series cũ bằng UNTIL rồi tạo series mới, hoặc dùng `RANGE=THISANDFUTURE` trên RECURRENCE-ID.",
       },
     },
     {
@@ -297,7 +297,7 @@ BK.problem({
           why: "Trang đặt hẹn công khai mà trả tiêu đề sự kiện là lộ lịch riêng của host cho bất kỳ ai có link.",
         },
         {
-          t: "Rate limit trang đặt hẹn theo IP và theo host.",
+          t: "Rate limit trang đặt hẹn theo IP và email khách.",
           why: "Bot có thể đặt kín mọi khung của host. Giới hạn số booking chưa xác nhận mỗi email hoặc IP giữ khung cho khách thật.",
         },
         {

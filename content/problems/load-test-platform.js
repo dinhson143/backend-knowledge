@@ -123,7 +123,7 @@ BK.problem({
           {
             note: "Evaluator thấy tải thật lệch tải đặt nên **huỷ kết quả** và yêu cầu thêm generator.",
             msgs: [["metrics", "eval", "thật/đặt = 0.73"], ["eval", "ctrl", "invalid · scale generators", "warn"]],
-            detail: "Quy tắc: run không hợp lệ nếu `dropped_iterations` hoặc CPU generator vượt ngưỡng. Controller chia lại tải qua nhiều generator rồi chạy lại.",
+            detail: "Quy tắc: run không hợp lệ nếu CPU generator vượt ngưỡng hoặc `dropped_iterations` tăng ngay từ bậc thấp. Controller chia lại tải qua nhiều generator rồi chạy lại.",
           },
           {
             note: "Chạy lại với 3 generator, tải thật bằng tải đặt.",
@@ -142,9 +142,9 @@ BK.problem({
       good: "Open model với RPS cố định.",
       great: "Open model theo bậc, kèm kiểm tra tải thật bằng tải đặt.",
       why: {
-        bad: "Closed model giảm tải khi server chậm, che mất điểm gãy (https://grafana.com/docs/k6/latest/using-k6/scenarios/concepts/open-vs-closed/). Số VU cũng không nói được ra bao nhiêu RPS.",
+        bad: "Closed model (mỗi VU chờ request trước xong mới gửi tiếp) tự giảm tải khi server chậm, nên che mất điểm gãy; k6 gọi hiện tượng này là coordinated omission (https://grafana.com/docs/k6/latest/using-k6/scenarios/concepts/open-vs-closed/). Số VU cũng không cho biết hệ thống nhận bao nhiêu RPS, nên không so được với mục tiêu 2.000 RPS.",
         good: "Tốc độ đến độc lập với thời gian phục vụ, giống người dùng thật. Nhưng không biết generator có thực sự đạt tốc độ đó không.",
-        great: "Bậc tăng dần cho thấy điểm gãy và headroom. Đối chiếu `dropped_iterations` và CPU generator để loại run bị generator giới hạn (https://grafana.com/docs/k6/latest/using-k6/scenarios/executors/ramping-arrival-rate/).",
+        great: "Bậc tăng dần (500 → 3.000 RPS) cho thấy điểm gãy và headroom. k6 ghi `dropped_iterations` khi hết VU rảnh để bắt đầu lượt mới, nghĩa là tải thật thấp hơn tải đặt (https://grafana.com/docs/k6/latest/using-k6/scenarios/concepts/dropped-iterations/). Chỉ số này tăng cả khi hệ thống chậm đi, nên phải đọc cùng CPU generator mới biết lỗi nằm ở phía nào.",
       },
     },
     {
@@ -164,7 +164,7 @@ BK.problem({
       good: "Ngưỡng p95 tuyệt đối trong CI.",
       great: "Ngưỡng tuyệt đối cộng so baseline có biên nhiễu, chạy lặp, gộp histogram bucket.",
       why: {
-        bad: "Trung bình che đuôi chậm (https://sre.google/sre-book/service-level-objectives/). Suy luận: một trang gọi nhiều request thì khả năng ít nhất một request rơi vào đuôi tăng theo số request.",
+        bad: "Trung bình che đuôi chậm: phần lớn request nhanh kéo con số xuống, trong khi một nhóm nhỏ chậm gấp nhiều lần vẫn bị bỏ qua (https://sre.google/sre-book/service-level-objectives/). Một trang gọi nhiều request thì khả năng ít nhất một request rơi vào đuôi càng tăng theo số request, nên người dùng gặp đuôi thường hơn con số gợi ý.",
         good: "Ngưỡng trượt làm k6 trả mã thoát khác 0 cho CI, `abortOnFail` dừng test ngay khi trượt (https://grafana.com/docs/k6/latest/using-k6/thresholds/). Nhưng hồi quy chậm dần từng release vẫn lọt dưới ngưỡng tuyệt đối.",
         great: "So với baseline bắt hồi quy nhỏ; chạy nhiều lần để ước lượng nhiễu của chính môi trường. Percentile không trung bình được nên phải gộp bucket histogram rồi tính (https://prometheus.io/docs/practices/histograms/).",
       },
@@ -175,9 +175,9 @@ BK.problem({
       good: "Lấy đỉnh dự kiến chia cho RPS mỗi instance tại điểm gãy.",
       great: "Dùng RPS giữ được SLO của một instance, cộng headroom và N+1, kiểm lại ở thành phần phụ thuộc.",
       why: {
-        bad: "Gấp đôi không dựa trên số đo, có thể thừa tiền hoặc vẫn thiếu khi nút cổ chai là DB chứ không phải app.",
-        good: "Điểm gãy là nơi hệ thống đã hỏng; nên lấy mức còn giữ p95 trong mục tiêu rồi mới chia.",
-        great: "Headroom hấp thụ đỉnh bất ngờ và N+1 chịu mất một instance. Phải xem pool connection DB và downstream, vì scale app mà pool không tăng thì chỉ dời nghẽn (https://github.com/brettwooldridge/HikariCP/wiki/About-Pool-Sizing).",
+        bad: "Gấp đôi không dựa trên số đo nào: có thể thừa máy, hoặc vẫn thiếu khi nút cổ chai là DB chứ không phải app.",
+        good: "Có dựa trên số đo, nhưng điểm gãy là nơi hệ thống đã vi phạm SLO. Chia theo mức đó thì lúc chạy đỉnh mọi instance đều đang ở bờ vực, không còn chỗ cho đỉnh bất ngờ hay một instance chết.",
+        great: "Lấy 250 RPS mỗi instance (còn giữ p95), chia 3.000 RPS đã có headroom 50% được 12, cộng N+1 thành 13 instance. Mỗi instance mở pool kết nối riêng, nên 13 pool cộng lại có thể vượt số kết nối DB xử lý hiệu quả; HikariCP khuyên pool nhỏ vì DB chỉ chạy song song cỡ số lõi (https://github.com/brettwooldridge/HikariCP/wiki/About-Pool-Sizing). Khi DB đã bão hoà, thêm instance app chỉ dời nghẽn xuống DB.",
       },
     },
   ],
@@ -189,11 +189,11 @@ BK.problem({
       points: [
         {
           t: "Open model, tải theo bậc, warmup riêng.",
-          why: "Tốc độ đến cố định để thấy điểm gãy; warmup loại nhiễu cache lạnh và pool chưa nóng (https://grafana.com/docs/k6/latest/using-k6/scenarios/concepts/open-vs-closed/).",
+          why: "Warmup 5 phút ở tải thấp loại nhiễu của cache lạnh, JIT và pool kết nối chưa mở đủ, để p99 đầu run không bị tính là hồi quy. Xem Load testing.",
         },
         {
           t: "Ngưỡng tuyệt đối: tỉ lệ lỗi và p95, p99.",
-          why: "Ngưỡng làm run thành phép thử có kết quả, mã thoát khác 0 để CI chặn release (https://grafana.com/docs/k6/latest/using-k6/thresholds/).",
+          why: "Khi ngưỡng trượt, k6 thoát với mã khác 0 nên CI chặn release mà không cần người đọc biểu đồ (https://grafana.com/docs/k6/latest/using-k6/thresholds/).",
         },
         "Chạy trên môi trường riêng với dữ liệu seed đủ lớn, không chạy vào production.",
       ],
@@ -204,11 +204,11 @@ BK.problem({
       points: [
         {
           t: "Nhiều generator, controller chia đều tải và gộp số đo.",
-          why: "Chia tốc độ đến cho từng generator; gộp bucket histogram thay vì trung bình percentile (https://prometheus.io/docs/practices/histograms/). k6 có operator chạy phân tán trên Kubernetes (https://grafana.com/docs/k6/latest/set-up/set-up-distributed-k6/).",
+          why: "Một generator ổn định khoảng 1.000 RPS, nên 3.000 RPS cần 3 máy cộng 1 dự phòng. Mỗi máy nhận một phần tốc độ đến; khi gộp số đo phải cộng bucket histogram chứ không trung bình percentile. k6 Operator chạy test phân tán trên Kubernetes (https://grafana.com/docs/k6/latest/set-up/set-up-distributed-k6/).",
         },
         {
           t: "Tự kiểm generator: CPU, `dropped_iterations`, tỉ lệ tải thật/đặt.",
-          why: "Run mà generator bão hoà thì không hợp lệ. Evaluator loại run đó thay vì kết luận về hệ thống.",
+          why: "Generator bão hoà thì hệ thống chưa từng nhận đủ tải, nên số đo đẹp là giả. Evaluator đánh dấu run không hợp lệ thay vì kết luận về hệ thống.",
         },
         "Test từ cùng vùng mạng với hệ thống để loại nhiễu đường truyền; kịch bản riêng cho độ trễ qua internet.",
       ],
@@ -223,7 +223,7 @@ BK.problem({
         },
         {
           t: "Ngưỡng an toàn tự dừng: tỉ lệ lỗi hoặc saturation vượt mức thì abort.",
-          why: "Bảo vệ môi trường dùng chung khỏi bị đè sập. `abortOnFail` trong threshold dừng test sớm.",
+          why: "Đi tiếp lên bậc cao khi hệ thống đã gãy chỉ đè sập môi trường dùng chung mà không thêm thông tin. Trong k6, đặt `abortOnFail` cho threshold thì test dừng ngay khi ngưỡng trượt.",
         },
         "Run lặp để ước lượng nhiễu: kết quả nằm trong biên nhiễu thì không coi là hồi quy.",
       ],
@@ -239,7 +239,7 @@ BK.problem({
         "Dữ liệu test gắn nhãn run, có job dọn; không dùng dữ liệu thật của người dùng.",
         {
           t: "Quan sát hai phía và lưu kèm run: phiên bản build, cấu hình, snapshot, kịch bản.",
-          why: "Có đủ bốn thứ này thì mới tái hiện được và audit được ai chạy gì lúc nào. RED của hệ thống và saturation pool đặt cạnh số đo của generator.",
+          why: "Có đủ bốn thứ này thì mới chạy lại đúng run cũ và audit được ai chạy gì lúc nào. Số đo RED của hệ thống (tốc độ request, lỗi, độ trễ) và độ bão hoà pool đặt cạnh số đo generator để biết nghẽn ở phía nào.",
         },
       ],
     },
@@ -249,12 +249,12 @@ BK.problem({
       points: [
         {
           t: "Capacity plan: RPS giữ SLO mỗi instance, cộng headroom và N+1.",
-          why: "Chia đỉnh dự kiến có headroom cho RPS mỗi instance rồi cộng dự phòng lỗi. Kiểm lại ở DB và downstream vì chúng thường là nút cổ chai thật.",
+          why: "Với số trong bài: 3.000 / 250 = 12, cộng 1 thành 13 instance. Kế hoạch chỉ đúng khi DB và downstream chịu được tải đó, vì chúng thường là nút cổ chai thật.",
         },
         "Baseline cập nhật có chủ đích sau mỗi thay đổi lớn; lưu lịch sử để vẽ xu hướng theo release.",
         {
           t: "Chi phí: test đầy đủ trước release lớn, bản nhẹ cho mỗi PR, generator dùng máy tạm.",
-          why: "Chạy 30 phút với nhiều generator tốn tiền; tách smoke (vài phút, một bậc) cho PR khỏi test đầy đủ theo lịch hoặc trước release.",
+          why: "Một run đầy đủ chiếm khoảng 30 phút và 4 generator, quá nặng cho mỗi PR. Smoke test (vài phút, một bậc tải) bắt lỗi lớn sớm; bản đầy đủ chạy theo lịch hoặc trước release.",
         },
         "Cập nhật kịch bản khi API đổi; kịch bản lỗi thời cho kết quả đẹp mà vô nghĩa.",
       ],

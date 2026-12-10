@@ -213,7 +213,7 @@ BK.problem({
       why: {
         bad: "Trạng thái từng message buộc broker ghi thêm cho mỗi lần đọc, và mỗi group thêm vào lại nhân lượng ghi đó. Offset trên đĩa local mất theo máy, consumer thay thế không biết đọc tiếp từ đâu.",
         good: "Vị trí của consumer trong mỗi partition chỉ là một số nguyên, lưu như message trong topic nội bộ (https://kafka.apache.org/44/design/design/). Topic offset mặc định có replication factor 3, và offset đã commit bị xoá 7 ngày sau khi group mất hết consumer hoặc thôi subscribe topic (`offsets.retention.minutes=10080`, https://kafka.apache.org/44/configuration/broker-configs/).",
-        great: "Số consumer làm việc bị chặn bởi số partition, nên scale theo lag phải tính sẵn partition. Share group, production-ready từ Kafka 4.2, cho nhiều consumer xử lý đồng thời cùng partition với ack riêng từng record (https://kafka.apache.org/blog/2026/02/17/apache-kafka-4.2.0-release-announcement/). Xem Consumer Autoscaling theo Lag.",
+        great: "At-least-once nghĩa là sau rebalance consumer mới có thể xử lý lại record chưa commit, nên consumer idempotent mới chịu được bản trùng; scale theo lag thì bị chặn ở số partition, nên phải tính sẵn partition. Share group (production-ready từ Kafka 4.2) cho nhiều consumer cùng xử lý một partition với ack riêng từng record (https://kafka.apache.org/blog/2026/02/17/apache-kafka-4.2.0-release-announcement/). Xem Consumer Autoscaling theo Lag.",
       },
     },
     {
@@ -224,7 +224,7 @@ BK.problem({
       why: {
         bad: "Thứ tự toàn cục nghĩa là một partition, một leader, một consumer, nên throughput dừng ở một máy. Exactly-once không kéo dài tới email hay database bên ngoài.",
         good: "Mỗi partition là một dãy có thứ tự toàn phần, nên chọn key là chọn đơn vị giữ thứ tự (https://kafka.apache.org/44/design/design/). Xem Message Ordering.",
-        great: "Idempotence bật mặc định, cần `acks=all` và `max.in.flight.requests.per.connection` ≤ 5, khi đó retry không đảo thứ tự (https://kafka.apache.org/44/configuration/producer-configs/). Transaction ghi output và offset cùng nhau cho luồng đọc-xử lý-ghi. Xem Kafka Transactions.",
+        great: "Idempotence bật mặc định, cần `acks=all` và `max.in.flight.requests.per.connection` ≤ 5, khi đó retry sau lỗi mạng hay đổi leader không tạo bản trùng và không đảo thứ tự (https://kafka.apache.org/44/configuration/producer-configs/). Transaction ghi output và offset cùng lúc, nên luồng đọc-xử lý-ghi trong Kafka không trùng cũng không mất; ra hệ ngoài thì đích phải tự dedupe. Xem Kafka Transactions.",
       },
     },
     {
@@ -234,8 +234,8 @@ BK.problem({
       great: "Tiered storage: retention local ngắn, retention tổng dài ở remote storage.",
       why: {
         bad: "7 ngày với RF 3 đã cần cỡ 1,8 PB, nên broker được thêm chỉ để chứa đĩa còn CPU nằm không. Thay một broker phải copy lại mọi dữ liệu nó giữ từ replica khác.",
-        good: "Mặc định giữ 168 giờ (`log.retention.hours`) và xoá theo segment tối đa 1 GiB (https://kafka.apache.org/44/configuration/broker-configs/). Compaction giữ bản mới nhất mỗi key nhưng không giúp topic event cần giữ mọi bản ghi. Xem Kafka chuyên sâu.",
-        great: "Tiered storage production-ready từ Kafka 3.9 (https://kafka.apache.org/blog/2024/11/06/apache-kafka-3.9.0-release-announcement/); `local.retention.ms` quy định phần ở đĩa broker, `retention.ms` cho remote, và chưa hỗ trợ compacted topic (https://kafka.apache.org/44/operations/tiered-storage/). KIP-405 nêu lợi ích: scale lưu trữ tách khỏi CPU và RAM, ít dữ liệu phải copy khi khôi phục (https://cwiki.apache.org/confluence/display/KAFKA/KIP-405%3A+Kafka+Tiered+Storage).",
+        good: "Mặc định giữ 168 giờ (`log.retention.hours`) và xoá theo segment tối đa 1 GiB (https://kafka.apache.org/44/configuration/broker-configs/), nhưng giữ 30 ngày thì cả 86 TB × 30 × 3 ≈ 7,8 PB vẫn nằm trên đĩa broker. Compaction giữ bản mới nhất mỗi key nên không giúp topic event cần giữ mọi bản ghi. Xem Kafka chuyên sâu.",
+        great: "Đĩa broker chỉ giữ 1 ngày (≈ 260 TB với RF 3), phần còn lại nằm ở remote storage. Tiered storage production-ready từ Kafka 3.9 (https://kafka.apache.org/blog/2024/11/06/apache-kafka-3.9.0-release-announcement/); `local.retention.ms` quy định phần ở đĩa broker, `retention.ms` là tổng thời gian giữ, và chưa hỗ trợ compacted topic (https://kafka.apache.org/44/operations/tiered-storage/). Theo KIP-405, lưu trữ scale tách khỏi CPU và RAM, và khôi phục broker phải copy ít dữ liệu hơn (https://cwiki.apache.org/confluence/display/KAFKA/KIP-405%3A+Kafka+Tiered+Storage).",
       },
     },
   ],
@@ -288,7 +288,7 @@ BK.problem({
         },
         {
           t: "Controller bầu leader mới chỉ từ ISR; unclean election tắt.",
-          why: "Replica trong ISR có mọi message đã commit. Bầu replica ngoài ISR là đổi mất dữ liệu lấy availability (https://kafka.apache.org/44/design/design/). Xem Consensus & Leader Election.",
+          why: "Replica trong ISR (tập replica in-sync, theo kịp leader) có mọi message đã commit. Bầu replica ngoài ISR là đổi mất dữ liệu lấy availability (https://kafka.apache.org/44/design/design/). Xem Consensus & Leader Election.",
         },
         {
           t: "Idempotent producer chặn bản trùng khi retry sau lỗi mạng.",
@@ -324,15 +324,15 @@ BK.problem({
       points: [
         {
           t: "Tiered storage: đĩa broker giữ phần mới, remote storage giữ phần cũ.",
-          why: "Đĩa broker tỉ lệ với retention local thay vì retention tổng, và thay broker phải copy ít dữ liệu hơn. Chưa dùng được cho compacted topic (https://kafka.apache.org/44/operations/tiered-storage/).",
+          why: "Đĩa broker tỉ lệ với retention local thay vì retention tổng, nên giữ lâu không buộc thêm broker. Chưa dùng được cho compacted topic (https://kafka.apache.org/44/operations/tiered-storage/).",
         },
         {
           t: "Metadata cluster chạy trên KRaft thay cho ZooKeeper.",
-          why: "Từ Kafka 4.0 cluster luôn chạy không có ZooKeeper (https://kafka.apache.org/blog/2024/11/06/apache-kafka-3.9.0-release-announcement/). Bớt một hệ thống phải vận hành song song.",
+          why: "Từ Kafka 4.0 cluster luôn chạy không có ZooKeeper (https://kafka.apache.org/blog/2024/11/06/apache-kafka-3.9.0-release-announcement/). Metadata nằm ngay trong các controller của Kafka nên bớt một hệ thống phải vận hành song song.",
         },
         {
           t: "Job queue cần ack từng message dùng share group thay vì tạo topic riêng.",
-          why: "Share group bỏ giới hạn một consumer mỗi partition. Nhiều consumer xử lý xen kẽ cùng partition nên không còn giữ thứ tự theo partition (suy luận); chọn nó khi các việc độc lập với nhau. Xem Kafka chuyên sâu.",
+          why: "Share group bỏ giới hạn một consumer mỗi partition. Vì nhiều consumer xử lý xen kẽ cùng một partition, thứ tự theo partition không còn giữ được, nên chỉ chọn nó khi các việc độc lập với nhau. Xem Kafka chuyên sâu.",
         },
       ],
     },

@@ -24,7 +24,7 @@ BK.problem({
     },
     {
       t: "Chính xác “đủ dùng” (sai lệch nhỏ chấp nhận được)",
-      why: "Lọt vài request thừa hiếm khi gây hại, còn đếm chính xác tuyệt đối cần đồng bộ toàn cục rất đắt. Vì vậy dùng được token bucket/sliding counter và local pre-check.",
+      why: "Lọt vài request thừa hiếm khi gây hại, còn đếm chính xác tuyệt đối cần đồng bộ toàn cục rất đắt. Vì vậy dùng được token bucket hoặc sliding window counter, và cho gateway kiểm tra sơ bộ trong RAM trước khi gọi Redis.",
     },
   ],
   capacity: "1M req/s, mỗi lần kiểm tra 1 round-trip Redis → cần Redis cluster shard theo clientId.",
@@ -126,7 +126,7 @@ BK.problem({
       great: "Token bucket: burst có kiểm soát, chỉ hai số mỗi client.",
       why: {
         bad: "Counter reset cứng ở ranh giới, nên đủ quota ở giây cuối cửa sổ này và giây đầu cửa sổ sau. Client gửi được gấp đôi giới hạn trong 2 giây.",
-        good: "Log tính đúng mọi khoảng nên hết burst ở ranh giới. Nhưng quota 1.000 req/phút là 1.000 timestamp mỗi client; sliding counter tiết kiệm hơn nhưng chỉ xấp xỉ.",
+        good: "Log tính đúng mọi khoảng nên hết burst ở ranh giới. Nhưng quota 1.000 req/phút là 1.000 timestamp mỗi client; sliding counter chỉ giữ hai bộ đếm nên tiết kiệm hơn nhưng chỉ xấp xỉ. Xem Rate Limiting.",
         great: "Chỉ lưu `tokens` và `lastRefill`, RAM O(1) mỗi client, refill tính lười khi có request. Dung lượng bucket giới hạn burst, tốc độ refill giữ trung bình đúng quota. Leaky bucket thay thế khi cần đầu ra đều.",
       },
     },
@@ -138,18 +138,18 @@ BK.problem({
       why: {
         bad: "Hai gateway cùng GET thấy còn 1 token, cùng trừ rồi cùng SET. Cả hai request đều lọt (lost update).",
         good: "`INCR` atomic nên fixed window không mất cập nhật. Nhưng không dùng được cho token bucket, và crash giữa `INCR` với `EXPIRE` thì key không bao giờ hết hạn.",
-        great: "Lua chạy single-thread nên đọc, refill, trừ, ghi là một thao tác atomic, một round-trip dưới 10ms. Giờ refill lấy từ `TIME` của Redis vì đồng hồ các gateway lệch nhau làm bucket nạp sai (https://redis.io/docs/latest/commands/time/).",
+        great: "Redis chặn mọi lệnh khác trong lúc script chạy, nên đọc, refill, trừ, ghi là một thao tác atomic và chỉ tốn một round-trip, vừa ngân sách 10ms. Thời điểm refill lấy từ lệnh `TIME` của Redis, vì đồng hồ các gateway lệch nhau sẽ làm bucket nạp sai (https://redis.io/docs/latest/commands/time/).",
       },
     },
     {
       q: "Scale 1M req/s và khi Redis lỗi?",
-      bad: "Một Redis node.",
-      good: "Redis cluster shard theo clientId.",
+      bad: "Mọi gateway dùng chung một Redis node.",
+      good: "Redis Cluster shard theo `clientId`.",
       great: "Cluster có replica, fail-open có giám sát khi Redis lỗi.",
       why: {
         bad: "1M req/s vượt năng lực một node (ước lượng ~100k–200k ops/s), node chết thì limiter chết theo.",
         good: "Tải chia đều, mọi request của một client vào cùng shard nên đếm đúng. Nhưng chưa trả lời khi một shard chết.",
-        great: "Replica tự promote nên shard hồi phục trong vài giây; fail-open kèm alert để biết đang mất bảo vệ. Rule cache local trong gateway và local pre-check chặn client vượt rõ ràng ngay tại gateway, giảm round-trip.",
+        great: "Replica tự promote nên shard hồi phục trong vài giây; fail-open kèm alert để biết đang mất bảo vệ. Rule cache trong gateway, và bucket cục bộ trong RAM chặn client vượt quá rõ ràng ngay tại gateway, bớt round-trip tới Redis.",
       },
     },
   ],
@@ -184,7 +184,7 @@ BK.problem({
         },
         {
           t: "Gọi Lua bằng `EVALSHA` thay vì gửi cả script mỗi lần.",
-          why: "Script cache của Redis mất khi restart hoặc failover, nên khi nhận lỗi script không tồn tại phải nạp lại bằng `SCRIPT LOAD` rồi thử lại (https://redis.io/docs/latest/develop/programmability/eval-intro/).",
+          why: "Script cache của Redis mất khi restart hoặc failover, nên khi nhận lỗi `NOSCRIPT` phải nạp lại bằng `SCRIPT LOAD` rồi thử lại (https://redis.io/docs/latest/develop/programmability/eval-intro/).",
         },
         "Client cực lớn dồn vào một shard thì cho riêng nó một kênh hoặc tách key thành nhiều bucket nhỏ.",
       ],

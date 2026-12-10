@@ -153,8 +153,8 @@ BK.problem({
       good: "Presigned URL upload thẳng lên S3.",
       great: "Chia chunk, mỗi chunk một object theo hash, upload song song, lưu trạng thái chunk để resume.",
       why: {
-        bad: "File 50GB chiếm một worker và băng thông server hàng giờ. Request đơn còn dính timeout và giới hạn body (API Gateway thường 10MB), rớt mạng là mất hết.",
-        good: "Client đẩy thẳng S3, backend hết gánh băng thông. Nhưng một PUT đơn giới hạn 5GB, rớt mạng vẫn làm lại từ đầu.",
+        bad: "File 50GB chiếm một worker và băng thông server hàng giờ. Request đơn còn dính timeout và giới hạn body (REST API của AWS API Gateway nhận payload tối đa 10MB, https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-execution-service-limits-table.html), rớt mạng là mất hết.",
+        good: "Client đẩy thẳng S3, backend hết gánh băng thông. Nhưng một PUT đơn chỉ nhận object tới 5GB (https://docs.aws.amazon.com/AmazonS3/latest/userguide/upload-objects.html), và rớt mạng vẫn làm lại từ đầu.",
         great: "Chunk độc lập chạy song song, chunk lỗi chỉ gửi lại chính nó; trạng thái chunk cho resume sau khi tắt máy. Nếu ghép thành một object bằng multipart thì S3 giới hạn 10.000 part mỗi upload, nên file 50GB cần part trên 5MB và 8MB chừa dư (https://docs.aws.amazon.com/AmazonS3/latest/userguide/qfacts.html). S3 event đảm bảo metadata chỉ báo xong khi chunk thật sự tồn tại.",
       },
     },
@@ -166,7 +166,7 @@ BK.problem({
       why: {
         bad: "File 1GB sửa 1KB vẫn tốn 1GB cho mỗi thiết bị.",
         good: "Chỉ tải file đã đổi nên bớt phí. Nhưng poll 30s thì trễ tới 30s, triệu client poll tạo tải vô ích, và vẫn tải cả file.",
-        great: "Push ngay khi đổi nên trễ vài giây mà không tốn request rỗng. Chunk cắt theo nội dung (content-defined chunking), nên chèn byte chỉ đổi vài chunk.",
+        great: "Push ngay khi đổi nên trễ vài giây mà không tốn request rỗng. Chunk cắt theo nội dung (content-defined chunking), nên chèn byte chỉ đổi vài chunk. Xem Content-Defined Chunking & Dedup.",
       },
     },
     {
@@ -187,8 +187,7 @@ BK.problem({
       title: "Upload, download, chia sẻ",
       angle: "Thiết kế tối thiểu: byte ở object storage, metadata ở DB.",
       points: [
-        "Metadata DB giữ tên, kích thước, trạng thái và danh sách chunk; byte nằm ở S3.",
-        "Upload và download đi bằng presigned URL nên backend không gánh băng thông.",
+        "Metadata DB giữ tên, kích thước, trạng thái và danh sách chunk; byte đi thẳng giữa client và S3 bằng presigned URL.",
         {
           t: "Bảng `SharedFiles` kiểm quyền trước khi cấp URL tải.",
           why: "Quyền nằm ở backend, còn S3 chỉ biết URL đã ký. Vì vậy mọi lần cấp URL đều phải qua bước kiểm này.",
@@ -222,7 +221,10 @@ BK.problem({
           t: "Job đối soát định kỳ giữa danh sách object ở S3 và metadata để dọn chunk mồ côi.",
           why: "Chunk upload xong mà metadata chưa ghi, hoặc file xoá mà chunk còn lại, đều tạo object không ai trỏ tới. Job này cũng dọn bản ghi `uploading` quá hạn.",
         },
-        "Handler event `ObjectCreated` phải idempotent, vì S3 event có thể tới nhiều lần.",
+        {
+          t: "Handler event `ObjectCreated` phải **idempotent** (xử lý lại cùng event không đổi kết quả).",
+          why: "S3 Event Notification chỉ cam kết giao ít nhất một lần, nên cùng một chunk có thể báo hai lần (https://docs.aws.amazon.com/AmazonS3/latest/userguide/EventNotifications.html). Handler đánh dấu chunk đã nhận theo hash, gặp lại thì bỏ qua.",
+        },
         {
           t: "Mỗi lần sửa gửi kèm `base_version`; lệch với bản hiện tại thì tạo `conflicted copy`.",
           why: "Hai thiết bị cùng sửa khi offline cùng xuất phát từ một version. Kiểm `base_version` phát hiện xung đột mà không cần khoá toàn cục, và không file nào bị ghi đè.",
@@ -240,7 +242,7 @@ BK.problem({
         },
         {
           t: "Mã hoá at rest dùng khoá tuỳ theo mức nhạy cảm: SSE-S3 là mặc định, SSE-KMS khi cần audit khoá.",
-          why: "S3 áp SSE-S3 cho mọi object mới từ ngày 5/1/2023 (https://docs.aws.amazon.com/AmazonS3/latest/userguide/default-encryption-faq.html). SSE-KMS dùng khi cần kiểm soát khoá riêng.",
+          why: "S3 áp SSE-S3 cho mọi object mới từ ngày 5/1/2023 (https://docs.aws.amazon.com/AmazonS3/latest/userguide/default-encryption-faq.html). SSE-KMS để khoá trong AWS KMS, nên quyền dùng khoá tách khỏi quyền đọc bucket và mỗi lần dùng khoá đều có log.",
         },
         "Quét virus bất đồng bộ sau khi upload; file chưa quét xong không chia sẻ được ra ngoài.",
         "Hạn mức dung lượng và giới hạn tốc độ upload theo user; ghi audit log mỗi lần cấp URL.",
@@ -256,7 +258,7 @@ BK.problem({
         },
         {
           t: "Lifecycle rule chuyển chunk lâu không đọc sang lớp lưu trữ lạnh.",
-          why: "Lớp Glacier có thời gian lưu tối thiểu và phí lấy lại, nên chỉ áp cho dữ liệu hiếm khi mở (https://docs.aws.amazon.com/AmazonS3/latest/userguide/how-to-set-lifecycle-configuration-intro.html).",
+          why: "Lớp Glacier tính thời gian lưu tối thiểu (90 ngày với Glacier Flexible Retrieval, 180 ngày với Deep Archive) và phải lấy lại trước khi đọc (https://docs.aws.amazon.com/AmazonS3/latest/userguide/how-to-set-lifecycle-configuration-intro.html). Vì vậy chỉ áp cho chunk hiếm khi mở.",
         },
         {
           t: "Metadata ghi `chunk_scheme` cho mỗi phiên bản để chuyển từ chunk cố định sang content-defined chunking mà không đụng dữ liệu cũ.",

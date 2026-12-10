@@ -105,7 +105,7 @@ BK.problem({
           {
             note: "Hỏi cache trước, lần đầu **MISS**.",
             msgs: [["read", "cache", "GET 15FTIf"], ["cache", "read", "MISS", "err"]],
-            detail: "Link vừa tạo chưa ai đọc; mẫu **cache-aside**: app đọc DB rồi tự nạp cache. Link viral ngay thì nghìn request MISS cùng đập DB (stampede), chống bằng request coalescing.",
+            detail: "Link vừa tạo chưa ai đọc nên MISS; app tự đọc DB rồi nạp cache (mẫu **cache-aside**). Link viral ngay thì nghìn request MISS cùng đập DB (stampede), chống bằng cách chỉ cho một request nạp lại (request coalescing). Xem Caching.",
           },
           {
             note: "Đọc DB theo primary key (~1ms) rồi nạp cache.",
@@ -147,8 +147,8 @@ BK.problem({
       great: "Counter Redis `INCR` + base62, xin trước dải 1,000 số mỗi lần.",
       why: {
         bad: "Nhiều URL chung prefix (`https://www.`) nên cắt đầu trùng hàng loạt. Random 1B code trong 62^7 ≈ 3.5T thì gần như chắc chắn có cặp trùng (birthday paradox).",
-        good: "Hash phân bố đều nên hiếm trùng. Nhưng mỗi lần ghi phải đọc DB kiểm tra, thiếu unique constraint thì hai request đồng thời cùng qua.",
-        great: "`INCR` atomic nên mỗi số chỉ cấp một lần, không cần hỏi DB; xin dải 1,000 số giảm round-trip 1000 lần. Redis bật persistence và replica để counter không quay ngược khi restart, vì quay ngược là sinh code trùng. Cần mã khó đoán thì xáo counter (bijective encode).",
+        good: "Hash phân bố đều nên hiếm trùng, và cùng URL luôn ra cùng mã. Nhưng mỗi lần ghi phải đọc DB kiểm tra trùng, bảng càng đầy càng phải thử lại nhiều. Thiếu unique constraint thì hai request đồng thời có thể cùng thấy \"chưa có\" rồi cùng ghi.",
+        great: "`INCR` atomic nên mỗi số chỉ cấp một lần, không cần hỏi DB; xin dải 1,000 số giảm round-trip 1000 lần. Redis bật persistence và replica để counter không quay ngược khi restart, vì quay ngược là sinh code trùng. Cần mã khó đoán thì xáo số bằng một hoán vị một-một (bijective) trước khi base62, vẫn không trùng.",
       },
     },
     {
@@ -159,18 +159,18 @@ BK.problem({
       why: {
         bad: "Không index thì mỗi redirect quét tới 1B row, mất hàng giây.",
         good: "B-tree cho lookup O(log n), vài ms. Nhưng mọi request vẫn chạm DB. Suy luận: peak hàng chục nghìn/s dồn vào một Postgres thì còn ít dư cho ghi và cho lúc failover.",
-        great: "Traffic dồn vào số ít link nên cache LRU hit cao, DB chỉ nhận phần miss. CDN edge trả redirect ngay tại PoP, cắt round-trip về origin.",
+        great: "Traffic dồn vào số ít link nên cache LRU hit cao, DB chỉ nhận phần miss và còn dư cho ghi lẫn failover. CDN edge trả redirect ngay tại PoP (điểm phục vụ gần người dùng), cắt round-trip về origin. Nhờ vậy redirect giữ dưới 100ms cả lúc peak, không phụ thuộc một Postgres.",
       },
     },
     {
       q: "301 hay 302?",
       bad: "301 vì nhanh hơn, không nghĩ tới hệ quả.",
-      good: "302 để browser không cache vĩnh viễn.",
+      good: "302 để browser không tự nhớ redirect và luôn hỏi lại server.",
       great: "302: giữ quyền đo click, đổi đích, hết hạn link; đổi lại chịu thêm chút tải.",
       why: {
         bad: "301 được cache theo mặc định nên browser có thể giữ rất lâu và không gọi server nữa. Mất đếm click, không đổi đích, không hết hạn link được.",
-        good: "302 buộc browser hỏi lại server mỗi lần. Nhưng chưa nêu cái giá (thêm tải) và lý do nghiệp vụ.",
-        great: "Analytics, đổi đích và hết hạn là giá trị cốt lõi của dịch vụ. Cache và CDN đã hấp thụ phần tải thêm.",
+        good: "RFC 9110 định nghĩa 302 là chuyển hướng tạm thời, nên client tiếp tục dùng URL ngắn cho lần sau (https://www.rfc-editor.org/rfc/rfc9110#name-302-found). Đúng hướng, nhưng chưa nêu cái giá (mọi click đều về server) và lý do nghiệp vụ.",
+        great: "Analytics, đổi đích và hết hạn là giá trị cốt lõi của dịch vụ, nên đáng đổi lấy thêm tải. Phần tải thêm đó đã có cache và CDN hấp thụ, nên ứng viên nối được lựa chọn giao thức với kiến trúc.",
       },
     },
   ],

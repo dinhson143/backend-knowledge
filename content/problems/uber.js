@@ -13,7 +13,7 @@ BK.problem({
     },
     {
       t: "**Strong consistency**: một tài xế không nhận hai chuyến",
-      why: "Tài xế nhận hai chuyến thì một rider bị bỏ rơi. Dùng lock theo driver + conditional update khi accept.",
+      why: "Tài xế nhận hai chuyến thì một rider bị bỏ rơi. Lock theo tài xế chặn hai chuyến cùng mời một người, còn conditional update khi nhận chặn gán trùng nếu lock đã hết hạn.",
     },
     {
       t: "Chịu peak (2M tài xế gửi vị trí mỗi 5s ≈ 400k write/s)",
@@ -80,7 +80,7 @@ BK.problem({
             msgs: [["loc", "geo", "GEOADD d42", "ok"]],
             set: { geo: "drivers: 2M" },
             lesson: "Redis GEO hợp hơn Postgres: vị trí đổi liên tục, mất vài giây dữ liệu không sao.",
-            detail: "Score là **geohash** 52-bit nên tìm theo bán kính thành quét dải score; Postgres không chịu 400k UPDATE/s vì WAL, index, vacuum. Ở 2M tài xế, shard theo ô H3 hoặc geohash thô (H3 cấp 7 ~5 km²) để thành phố nóng trải ra nhiều shard (https://h3geo.org/docs/core-library/restable/).",
+            detail: "Score là **geohash** 52-bit nên tìm theo bán kính thành quét dải score; Một primary Postgres khó chịu 400k UPDATE/s vì mỗi lần ghi đều sinh WAL, sửa index và để lại bản cũ cho vacuum. Ở 2M tài xế, shard theo ô H3 hoặc geohash thô (H3 cấp 7 ~5 km²) để thành phố nóng trải ra nhiều shard (https://h3geo.org/docs/core-library/restable/).",
           },
         ],
       },
@@ -151,7 +151,7 @@ BK.problem({
             note: "10s không phản hồi, lock **tự hết hạn**.",
             set: { lock: "(hết hạn)" },
             bad: ["driver"],
-            detail: "Không có TTL thì tài xế mất sóng bị khoá mãi. Matching cần timer riêng vì Redis không báo chủ động đáng tin (keyspace notification không nên dùng để điều khiển luồng).",
+            detail: "Không có TTL thì tài xế mất sóng bị khoá mãi. Matching cần timer riêng: sự kiện `expired` của Redis chỉ phát khi key bị xoá thật nên có thể trễ, và Pub/Sub mất tin khi client rớt kết nối (https://redis.io/docs/latest/develop/pubsub/keyspace-notifications/).",
           },
           {
             note: "Chuyển sang tài xế kế tiếp.",
@@ -183,9 +183,9 @@ BK.problem({
       good: "PostGIS + batch ghi.",
       great: "Redis GEO in-memory, heartbeat key có TTL, adaptive interval.",
       why: {
-        bad: "Mỗi `UPDATE` sinh WAL, cập nhật index, lock row. Suy luận: một primary thường chỉ chịu cỡ vài chục nghìn write/s, tuỳ phần cứng. Dữ liệu sống vài giây mà ghi bền là phí.",
-        good: "Batch giảm transaction, PostGIS có spatial index. Nhưng vẫn ghi đĩa cho dữ liệu sống 5 giây, batch còn làm vị trí cũ.",
-        great: "Sorted set theo geohash trong RAM nên ghi và `GEOSEARCH` đều nhanh; suy luận: một cluster Redis nhỏ đủ chịu 400k write/s. Tài xế mất tín hiệu bị xoá bằng heartbeat key có TTL và job `ZREM`. Adaptive interval giảm tần suất gửi khi tài xế đứng yên nên cắt phần lớn write vô ích.",
+        bad: "Ứng viên biến mỗi lần gửi vị trí thành một `UPDATE` vào Postgres. Mỗi `UPDATE` sinh WAL, sửa index và để lại bản cũ cho vacuum; ước lượng một primary chỉ chịu cỡ vài chục nghìn write/s, xa mức 400k/s. Dữ liệu chỉ sống 5 giây mà ghi bền xuống đĩa là phí.",
+        good: "Gom nhiều vị trí vào một transaction giảm số lần commit, còn PostGIS (extension không gian của Postgres) cho spatial index để tìm theo bán kính. Nhưng hệ vẫn ghi đĩa và sửa index cho dữ liệu sống 5 giây, và vị trí trễ thêm đúng bằng khoảng chờ gom lô.",
+        great: "Redis GEO là sorted set trong RAM với score là geohash, nên `GEOADD` và `GEOSEARCH` đều nhanh và không chạm đĩa; ước lượng một cluster Redis vài shard đủ chịu 400k write/s. Phần tử trong GEO set không tự hết hạn, nên tài xế mất tín hiệu được dọn nhờ heartbeat key có TTL cùng job `ZREM`. Adaptive interval giãn nhịp gửi khi tài xế đứng yên, cắt phần lớn write vô ích.",
       },
     },
     {
@@ -194,9 +194,9 @@ BK.problem({
       good: "Cột status trong DB + transaction.",
       great: "Redis lock theo driver (`SET NX EX 10`), xác nhận bằng conditional update.",
       why: {
-        bad: "Hai instance cùng đọc thấy tài xế rảnh rồi cùng mời (check-then-act).",
-        good: "Chặn được gán trùng. Nhưng vòng mời 10s: giữ row lock suốt đó làm DB nghẽn, không giữ thì vẫn race.",
-        great: "`SET NX` atomic nên chỉ một instance giành lock, `EX 10` tự nhả. Conditional update khi accept là chốt cuối khi lock đã hết hạn.",
+        bad: "Ứng viên đọc trạng thái tài xế, thấy rảnh thì gửi offer. Hai instance Matching có thể cùng đọc thấy d42 rảnh trước khi ai kịp ghi, nên cùng mời: lỗi check-then-act, tức kiểm tra và hành động không nằm trong một thao tác atomic.",
+        good: "Ứng viên đổi cột `status` của tài xế trong transaction, nên DB chặn được gán trùng. Nhưng vòng mời kéo dài tới 10 giây: giữ row lock suốt thời gian đó làm DB nghẽn khi nhiều chuyến ghép cùng lúc, còn nhả lock sớm thì lại race.",
+        great: "`SET NX` atomic nên chỉ một instance giành được tài xế, còn `EX 10` tự nhả khi Matching chết hoặc tài xế im lặng. Khi nhận, Ride Service kiểm lock còn thuộc chuyến này rồi ghi `WHERE status='REQUESTED'`, nên lời nhận muộn bị từ chối. Lock vẫn có thể hết hạn giữa hai bước đó, nên DB giữ chốt cuối, ví dụ partial unique index cho mỗi tài xế một chuyến đang chạy (https://www.postgresql.org/docs/current/indexes-partial.html).",
       },
     },
     {
@@ -205,9 +205,9 @@ BK.problem({
       good: "Autoscale Matching Service.",
       great: "Queue Kafka partition theo khu vực, workflow bền cho vòng ghép.",
       why: {
-        bad: "Quá tải thì request timeout và rơi mất; crash giữa vòng ghép cũng mất.",
-        good: "Thêm năng lực khi tải tăng. Nhưng máy mới cần vài phút, peak (tan tầm, mưa) đến trong vài giây.",
-        great: "Kafka lưu request bền nên peak chỉ làm queue dài hơn. Workflow bền (Temporal) lưu trạng thái vòng ghép, worker chết thì worker khác làm tiếp.",
+        bad: "Ứng viên chạy cả vòng ghép trong request HTTP của rider. Quá tải thì request timeout và rơi mất, còn instance crash giữa vòng ghép thì chuyến biến mất vì tiến độ chỉ nằm trong bộ nhớ.",
+        good: "Ứng viên thêm instance khi tải tăng, nên chịu được tải tăng dần. Nhưng máy mới cần vài phút để lên trong khi peak lúc tan tầm hay trời mưa đến trong vài giây, và autoscale không cứu chuyến đang ghép dở khi instance chết.",
+        great: "Kafka lưu request bền, partition theo khu vực, nên peak chỉ làm hàng đợi dài thêm chứ không mất chuyến. Workflow bền (Temporal) ghi lại từng bước của vòng ghép, worker chết thì worker khác chạy tiếp đúng bước. Xem Durable Execution.",
       },
     },
   ],

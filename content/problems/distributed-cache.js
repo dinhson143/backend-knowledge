@@ -195,7 +195,7 @@ BK.problem({
               ["app", "r1", "GET product:1"],
               ["r1", "app", "value (có thể trễ)", "ok"],
             ],
-            detail: "Replica có thể trễ vài ms đến vài trăm ms so với primary, hợp với NFR eventual. Hot key ghi nhiều thì cần cách khác: tách thành nhiều key con.",
+            detail: "Replica có thể trễ vài ms đến vài trăm ms so với primary, hợp với NFR chấp nhận đọc dữ liệu cũ vài trăm ms. Hot key ghi nhiều thì cần cách khác: tách thành nhiều key con.",
           },
         ],
       },
@@ -219,7 +219,7 @@ BK.problem({
       good: "Hashmap cộng danh sách liên kết đôi cho LRU; kiểm TTL lúc đọc.",
       great: "Hết hạn lười cộng quét mẫu ngẫu nhiên; LRU xấp xỉ bằng lấy mẫu để tiết kiệm RAM.",
       why: {
-        bad: "Một tỷ key mà quét toàn bộ thì mỗi vòng quét chặn hoặc tranh CPU với request thật, latency nhảy vọt.",
+        bad: "Mỗi primary giữ khoảng 40 triệu key (1 tỷ key chia 24 node), nên mỗi vòng quét toàn bộ chặn hoặc tranh CPU với request thật. p99 vượt xa mục tiêu 10 ms ngay trong lúc quét.",
         good: "Đọc, ghi và loại key cuối danh sách đều O(1). Nhưng key hết hạn mà không ai đọc thì nằm mãi trong RAM, và hai con trỏ mỗi key tốn bộ nhớ.",
         great: "Redis xoá key khi bị đọc lúc đã hết hạn, và định kỳ thử ngẫu nhiên vài key có TTL để dọn key không ai đọc (https://redis.io/docs/latest/commands/expire/). LRU của Redis lấy mẫu vài key (`maxmemory-samples` mặc định 5) rồi loại key lâu chưa dùng nhất, vì LRU chính xác tốn thêm bộ nhớ (https://redis.io/docs/latest/develop/reference/eviction/).",
       },
@@ -232,7 +232,7 @@ BK.problem({
       why: {
         bad: "Mỗi client tự quyết theo góc nhìn riêng, nên client đứt mạng có thể ghi sang node sai và hai nơi cùng nhận ghi cho một key.",
         good: "Đúng hướng, nhưng primary bị cô lập mạng vẫn sống và vẫn nhận ghi từ client cùng phía, nên có lúc hai primary. Xem Gossip & Failure Detection.",
-        great: "Lease etcd hết hạn khi không nhận keepalive trong TTL (https://etcd.io/docs/v3.5/learning/api/), nên primary bị cô lập tự ngừng ghi trước khi replica được promote; epoch chặn node cũ quay lại. Redis Cluster làm tương tự không cần etcd: đa số primary xác nhận FAIL, phía thiểu số ngừng nhận ghi sau `NODE_TIMEOUT` (https://redis.io/docs/latest/operate/oss_and_stack/reference/cluster-spec/). Replication bất đồng bộ vẫn có cửa sổ mất write; `WAIT` chỉ giảm rủi ro (https://redis.io/docs/latest/commands/wait/); lease dựa vào thời gian nên node bị pause vẫn có thể ghi thêm một lúc, cache chịu được vì DB là nguồn đúng (https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html).",
+        great: "Lease etcd hết hạn khi không nhận keepalive trong TTL (https://etcd.io/docs/v3.5/learning/api/), nên primary bị cô lập tự ngừng ghi trước khi replica được promote, còn epoch chặn node cũ quay lại nhận ghi. Redis Cluster đạt cùng mục tiêu mà không cần etcd: đa số primary phải đánh dấu node là FAIL mới failover, và phía thiểu số ngừng nhận ghi sau `NODE_TIMEOUT` (https://redis.io/docs/latest/operate/oss_and_stack/reference/cluster-spec/). Vẫn còn cửa sổ mất write vì replication bất đồng bộ (`WAIT` chỉ giảm rủi ro, https://redis.io/docs/latest/commands/wait/) và vì node bị pause quá TTL vẫn tưởng mình giữ lease (https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html); cache chấp nhận được vì DB mới là nguồn đúng.",
       },
     },
     {
@@ -242,8 +242,8 @@ BK.problem({
       great: "Phát hiện hot key, cache L1 phía client có invalidation, tách key con khi ghi nhiều.",
       why: {
         bad: "Một key luôn băm về đúng một node, nên thêm node chỉ giúp các key khác. Node đó vẫn nhận 45.000 request/s.",
-        good: "Chia tải đọc cho một hai replica, nhưng hệ số chỉ bằng số replica và dữ liệu có thể trễ.",
-        great: "L1 trong RAM ứng dụng cắt gần hết request tới node; Redis 6 hỗ trợ tracking để server gửi invalidation khi key đổi (https://redis.io/docs/latest/develop/reference/client-side-caching/). Hot key ghi nhiều, như bộ đếm, tách thành `key#0..key#7` trên các node khác nhau rồi cộng khi đọc. Xem Distributed Cache.",
+        good: "Mỗi replica gánh một phần tải đọc, nhưng tải chỉ giảm theo số bản sao: một replica thì mỗi node vẫn nhận ~22.500 request/s cho riêng key này. Dữ liệu đọc từ replica cũng có thể trễ so với primary.",
+        great: "L1 trong RAM ứng dụng với TTL 1 giây đưa tải của key này từ 45.000 xuống ~200 request/s khi có 200 instance; Redis 6 hỗ trợ tracking để server gửi invalidation khi key đổi (https://redis.io/docs/latest/develop/reference/client-side-caching/). Hot key ghi nhiều, như bộ đếm, tách thành `key#0..key#7` trên các node khác nhau rồi cộng khi đọc. Xem Distributed Cache.",
       },
     },
   ],
@@ -299,7 +299,7 @@ BK.problem({
         },
         {
           t: "etcd mất đa số: đọc vẫn chạy theo ring cuối cùng, ghi bị từ chối tới khi etcd hồi phục.",
-          why: "Primary không gia hạn được lease nên tự ngừng ghi. Cách này dựa vào thời gian, chưa phải fencing: node bị pause qua TTL vẫn có thể nhận thêm ghi trước khi biết mình mất lease (https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html). Với cache, ghi lỗi chỉ là thêm miss; ứng dụng vẫn đọc DB. Vì vậy etcd chạy 3 hoặc 5 bản trải trên nhiều zone.",
+          why: "Primary không gia hạn được lease nên tự ngừng ghi, tránh hai primary cùng nhận ghi trong lúc không ai điều phối. Với cache, ghi lỗi chỉ là thêm miss vì ứng dụng vẫn đọc được DB. etcd chạy 3 hoặc 5 bản trải trên nhiều zone để mất một zone vẫn còn đa số.",
         },
       ],
     },

@@ -17,7 +17,7 @@ BK.problem({
     },
     {
       t: "**Không khóa tĩnh trong CI**; quyền theo từng job",
-      why: "Khóa dài hạn lưu trong CI là thứ bị đánh cắp khi một workflow hay action bị chiếm. OIDC cấp token ngắn hạn gắn với repo, nhánh, environment, và role chỉ làm đúng việc của bước đó (https://docs.github.com/en/actions/concepts/security/openid-connect).",
+      why: "Khóa dài hạn lưu trong CI là thứ bị đánh cắp khi một workflow hay action bị chiếm. OIDC (OpenID Connect) cho job đổi token danh tính lấy token cloud ngắn hạn, chỉ dùng trong một job và gắn với repo, nhánh, environment; role chỉ làm đúng việc của bước đó (https://docs.github.com/en/actions/concepts/security/openid-connect).",
     },
     {
       t: "Feedback PR nhanh, cổng cuối đầy đủ",
@@ -94,7 +94,7 @@ BK.problem({
             msgs: [["cd", "gate", "xin duyệt aaa"], ["gate", "cd", "approved bởi người khác", "ok"], ["cd", "prod", "rollout aaa", "ok"]],
             set: { prod: "A@aaa" },
             lesson: "Prod chạy đúng artifact đã test; thứ thay đổi giữa các môi trường chỉ là config.",
-            detail: "Người duyệt không được trùng người merge; quyền duyệt tách khỏi quyền viết code. Environment có required reviewers chặn job deploy cho tới khi được duyệt (https://docs.github.com/en/actions/managing-workflow-runs-and-deployments/managing-deployments/managing-environments-for-deployment).",
+            detail: "Environment có required reviewers giữ job deploy cho tới khi được duyệt; bật \"Prevent self-review\" để người kích hoạt run không tự duyệt (https://docs.github.com/en/actions/managing-workflow-runs-and-deployments/managing-deployments/managing-environments-for-deployment).",
           },
         ],
       },
@@ -124,7 +124,7 @@ BK.problem({
             note: "Sau duyệt: **snapshot** DB trước khi đụng schema.",
             msgs: [["cd", "prod", "snapshot DB", "ok"]],
             set: { prod: "snapshot xong" },
-            detail: "Snapshot là điểm quay lui cuối cùng nếu migration làm hỏng dữ liệu; restore ra instance mới và mất dữ liệu ghi sau snapshot (https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_CreateSnapshot.html).",
+            detail: "Snapshot là điểm quay lui cuối cùng nếu migration làm hỏng dữ liệu; RDS restore snapshot ra một instance mới chứ không ghi đè instance cũ, và dữ liệu ghi sau snapshot không có trong bản restore (https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_RestoreFromSnapshot.html).",
           },
           {
             note: "Migration job chạy bằng **đúng digest** `aaa`, rồi mới rolling update.",
@@ -151,7 +151,7 @@ BK.problem({
       great: "Promote theo digest, ký và đính SBOM vào digest, CD kiểm chữ ký.",
       why: {
         bad: "Cùng commit chưa chắc cùng binary: base image, dependency không ghim và cache đều có thể đổi giữa hai lần build. Test ở staging không còn nói gì về prod.",
-        good: "Tag bất biến chặn việc ghi đè (https://docs.aws.amazon.com/AmazonECR/latest/userguide/image-tag-mutability.html). Nhưng tên tag vẫn là một con trỏ do người đặt, dễ trỏ nhầm.",
+        good: "Tag bất biến khiến push trùng tag bị từ chối, nên không ai ghi đè được bản đã test (https://docs.aws.amazon.com/AmazonECR/latest/userguide/image-tag-mutability.html). Nhưng đó là cài đặt của từng repository, và CD vẫn không kiểm được image có thật sự đi qua test và scan hay không.",
         great: "Digest là hash nội dung nên không thể trỏ sang nội dung khác (https://kubernetes.io/docs/concepts/containers/images/). Chữ ký và attestation gắn vào digest cho phép CD từ chối thứ chưa qua pipeline (https://docs.sigstore.dev/cosign/verifying/verify/).",
       },
     },
@@ -172,7 +172,7 @@ BK.problem({
       good: "Chạy test theo đường dẫn thay đổi.",
       great: "Chọn theo diff ở PR, full suite ở release candidate, quality gate chỉ trên code mới.",
       why: {
-        bad: "Feedback nhiều chục phút làm dev gộp thay đổi lớn và né CI, nên lỗi bị phát hiện muộn hơn chứ không sớm hơn.",
+        bad: "Với giả định 150 PR/ngày, mỗi PR chờ khoảng 25 phút. Feedback chậm như vậy làm dev gộp thay đổi lớn và né CI, nên lỗi bị phát hiện muộn hơn chứ không sớm hơn.",
         good: "Nhanh, nhưng quan hệ phụ thuộc không nằm hết trong cây thư mục (thư viện chung, migration), nên heuristic đường dẫn có thể bỏ sót.",
         great: "Cổng cuối đầy đủ bù cho chỗ sót của heuristic. Gate trên new code để commit nhỏ pass mà không bị nợ cũ chặn (https://docs.sonarsource.com/sonarqube-server/quality-standards-administration/managing-quality-gates/introduction-to-quality-gates).",
       },
@@ -224,11 +224,11 @@ BK.problem({
       points: [
         {
           t: "Rollout theo kiểu rolling có probe; lỗi thì `rollout undo` về digest cũ.",
-          why: "Readiness probe giữ pod lỗi ngoài Service, Deployment dừng rollout khi pod mới không sẵn sàng (https://kubernetes.io/docs/concepts/workloads/controllers/deployment/). Digest cũ phải còn trong registry nên lifecycle policy không được xóa bản đã lên prod.",
+          why: "Readiness probe giữ pod lỗi ngoài Service, nên rolling update không thay tiếp pod cũ khi pod mới chưa sẵn sàng. Kubernetes chỉ báo Deployment kẹt sau `progressDeadlineSeconds`, không tự rollback, nên pipeline phải gọi `rollout undo` (https://kubernetes.io/docs/concepts/workloads/controllers/deployment/). Digest cũ phải còn trong registry nên lifecycle policy không được xóa bản đã lên prod.",
         },
         {
           t: "Thứ tự release có DB: duyệt, snapshot, migration expand, rollout.",
-          why: "Migration chỉ thêm nên app cũ lẫn mới cùng chạy; rollback app không cần đụng schema. Snapshot dành cho lúc dữ liệu hỏng.",
+          why: "Migration chỉ thêm nên app cũ lẫn mới cùng chạy, và rollback app không cần đụng schema; snapshot dành cho lúc dữ liệu hỏng. Xem Zero-downtime Deployment.",
         },
         "Migration job chết giữa chừng thì dừng release, không rollout; job phải idempotent hoặc có khóa chống chạy hai lần.",
         "Hotfix khẩn: vẫn đi qua staging bằng đường rút gọn (test tối thiểu), không bỏ cổng ký và scan.",
@@ -248,7 +248,7 @@ BK.problem({
         },
         {
           t: "Ký image, đính SBOM; CD chỉ deploy digest có chữ ký hợp lệ.",
-          why: "Biến câu hỏi \"bản này từ đâu\" thành thứ máy kiểm được. Khung SLSA mô tả các mức bảo đảm provenance (https://slsa.dev/spec/v1.0/).",
+          why: "SBOM (danh sách thành phần phần mềm) và chữ ký biến câu hỏi \"bản này từ đâu, chứa gì\" thành thứ máy kiểm được. Khung SLSA chia thành các mức bảo đảm tăng dần, gồm cả provenance là bản ghi image được build ở đâu, từ commit nào (https://slsa.dev/spec/v1.2/). Xem Software Supply Chain Security.",
         },
         "Cổng duyệt tay trước prod: người duyệt khác người merge; mọi lần duyệt có log.",
         "Shift-left: quét secret trên diff, quét IaC/Dockerfile, SCA, quét CVE image chặn mức nghiêm trọng đã có bản vá.",

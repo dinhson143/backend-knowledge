@@ -7,7 +7,7 @@ BK.problem({
   fr: [
     "Tenant tự onboard: tạo tenant, admin đầu tiên, dữ liệu mặc định",
     "Mỗi tenant có subdomain; tùy chọn gắn custom domain",
-    "Người dùng đăng nhập qua identity provider (OIDC) của tenant",
+    "Người dùng đăng nhập qua identity provider (IdP) của tenant theo chuẩn OIDC",
     "RBAC trong tenant; khóa user có hiệu lực nhanh",
     "Xuất và xóa toàn bộ dữ liệu của một tenant",
   ],
@@ -167,18 +167,18 @@ BK.problem({
       why: {
         bad: "Chỉ cần một câu query quên `WHERE` là rò dữ liệu, và review code khó bắt hết. Cô lập dựa vào kỷ luật của từng lập trình viên.",
         good: "RLS buộc database lọc cho mọi câu SQL. Nhưng nếu app kết nối bằng role chủ bảng hoặc `BYPASSRLS` thì policy bị bỏ qua mà không báo gì.",
-        great: "App dùng role không phải owner, bảng bật `FORCE ROW LEVEL SECURITY`, tenant đặt bằng `set_config(..., true)` để không dính connection trong pool. Superuser và `BYPASSRLS` luôn bỏ qua RLS nên phải tách role (https://www.postgresql.org/docs/current/ddl-rowsecurity.html).",
+        great: "App dùng role không phải owner, bảng bật `FORCE ROW LEVEL SECURITY`, tenant đặt bằng `set_config(..., true)` để không dính connection trong pool. Superuser và `BYPASSRLS` luôn bỏ qua RLS nên phải tách role (https://www.postgresql.org/docs/current/ddl-rowsecurity.html). Mạnh hơn mức mid vì mỗi lớp chặn một kiểu lỗi khác nhau (host lạ, token của tenant khác, câu SQL quên lọc), còn tenant lớn ra silo để cô lập cả tài nguyên.",
       },
     },
     {
       q: "Custom domain và TLS?",
       bad: "Tenant tự trỏ DNS, ta thêm domain vào cấu hình rồi restart.",
       good: "Xác minh DNS, cấp cert rồi cho resolve.",
-      great: "Cấp cert tự động qua workflow, trạng thái PENDING → ACTIVE, gia hạn rải đều để không chạm rate limit của CA.",
+      great: "Cấp cert tự động qua ACME (giao thức để CA xác minh domain rồi cấp cert), trạng thái PENDING → ACTIVE, gia hạn rải đều.",
       why: {
         bad: "Không xác minh thì ai cũng gắn được domain của người khác, và restart gây downtime cho mọi tenant. Thêm domain phải là thao tác runtime.",
         good: "Cert chọn theo SNI nên gateway cần cert sẵn trước khi nhận request của domain đó. Nhưng cấp tay không scale khi số domain tăng.",
-        great: "Wildcard chỉ cấp được bằng DNS-01; custom domain thường dùng HTTP-01 trên port 80 hoặc cho tenant CNAME `_acme-challenge` về zone của mình (https://letsencrypt.org/docs/challenge-types/). CA có giới hạn tần suất cấp nên gia hạn rải đều, có cảnh báo trước khi hết hạn (https://letsencrypt.org/docs/rate-limits/).",
+        great: "Wildcard cho subdomain chỉ cấp được bằng DNS-01; custom domain dùng HTTP-01 trên port 80 hoặc để tenant CNAME `_acme-challenge` về zone của mình (https://letsencrypt.org/docs/challenge-types/). Khoảng 17 lần cấp mỗi ngày còn xa giới hạn 300 đơn mỗi 3 giờ của một account, nhưng gia hạn dồn cả 1k cert một lúc thì vượt (https://letsencrypt.org/docs/rate-limits/). Vì vậy lịch gia hạn rải đều và có cảnh báo trước hạn, không còn phụ thuộc người cấp tay như mức mid.",
       },
     },
     {

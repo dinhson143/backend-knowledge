@@ -182,7 +182,7 @@ BK.problem({
         "Mỗi view là một event vào Kafka, key là `videoId`; worker cộng dồn trong RAM theo bucket phút.",
         {
           t: "Top K tính ra định kỳ và ghi vào Redis; query chỉ đọc một key.",
-          why: "Tính lúc query phải quét mọi video. Precompute mỗi phút đổi độ tươi vài chục giây lấy query dưới 100ms.",
+          why: "Tính lúc query phải quét mọi video nên không thể dưới 100ms. Precompute định kỳ, trong giới hạn trễ ~1 phút của NFR, đổi chút độ tươi lấy query chỉ đọc kết quả có sẵn.",
         },
         "All-time giữ riêng một bộ đếm cộng dồn, không cộng lại từ bucket phút.",
       ],
@@ -197,7 +197,7 @@ BK.problem({
         },
         {
           t: "Cửa sổ tháng dùng bucket giờ hoặc ngày để số bucket không phình.",
-          why: "Cửa sổ 1 ngày với bucket phút là 1.440 bucket mỗi video. Bucket thô hơn đổi độ chính xác ở mép cửa sổ lấy bộ nhớ nhỏ.",
+          why: "Cửa sổ tháng với bucket phút là 43.200 bucket mỗi video, bucket ngày chỉ còn 30. Bucket thô hơn làm mép cửa sổ kém chính xác, nhưng bộ nhớ và số phép cộng nhỏ đi rất nhiều.",
         },
       ],
     },
@@ -217,7 +217,7 @@ BK.problem({
       angle: "Từ bền sang an toàn: số view có thể bị thổi phồng và cần chứng minh là đúng.",
       points: [
         "Lọc view giả trước khi đếm: giới hạn view mỗi phiên, bỏ bot đã biết, tính một lần mỗi người trong khoảng ngắn.",
-        "Event đếm không mang thông tin định danh người xem; chỉ giữ `videoId`, thời điểm và vùng.",
+        "Sau bước lọc, event đếm không mang thông tin định danh người xem; chỉ giữ `videoId`, thời điểm và vùng.",
         "Theo dõi consumer lag và tuổi của top K trong cache; lag vượt ngưỡng thì cảnh báo trước khi trễ quá một phút.",
         {
           t: "Định kỳ so sketch với đếm chính xác trên mẫu để biết sai số thực tế.",

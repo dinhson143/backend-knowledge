@@ -22,11 +22,11 @@ BK.problem({
     },
     {
       t: "**Shard độc lập lỗi**: một shard chết chỉ ảnh hưởng tenant của nó",
-      why: "Lý do chính để shard là cô lập blast radius. Đường đi chung (registry, directory) phải nhẹ và có fallback, không thành điểm chết toàn cục.",
+      why: "Lý do chính để shard là thu hẹp phạm vi ảnh hưởng khi lỗi (blast radius). Vì vậy đường đi chung như registry và directory phải nhẹ và có fallback, nếu không chúng thành điểm chết của cả 10 shard.",
     },
     {
       t: "Đọc replica nhưng **không đọc lại dữ liệu cũ** của chính mình",
-      why: "Replication bất đồng bộ có độ trễ. Người vừa ghi mà đọc ra bản cũ sẽ tưởng mất dữ liệu và thử lại.",
+      why: "Replication bất đồng bộ nên replica luôn chậm hơn primary một chút. Người vừa ghi mà đọc ra bản cũ sẽ tưởng mất dữ liệu và thử lại.",
     },
   ],
   capacity: "Giả định: 2.000 tenant, 10 shard, 20 pod API. Mỗi pod mở 10 kết nối/shard thì tổng 2.000 kết nối, mỗi shard nhận 200, vượt `max_connections` mặc định (thường 100), nên cần proxy. Đăng ký định danh khoảng 50/giây, directory chịu thoải mái. Đọc gấp 20 lần ghi nên replica đáng giá.",
@@ -160,8 +160,8 @@ BK.problem({
       great: "Directory có conditional write, claim PENDING → confirm ACTIVE, có TTL và outbox.",
       why: {
         bad: "Unique index chỉ kiểm tra trong một shard nên hai shard cùng nhận một giá trị. Ràng buộc duy nhất không đi xuyên instance.",
-        good: "Trùng được chặn, nhưng một DB chung trở thành điểm nghẽn và điểm chết của mọi shard, trái với mục tiêu cô lập.",
-        great: "Ghi có điều kiện của DynamoDB là nguyên tử (https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Expressions.ConditionExpressions.html). Hai pha cho phép giải phóng claim treo; outbox đảm bảo confirm không lệch với commit của shard.",
+        good: "Ứng viên dồn mọi định danh vào một bảng có unique index, nên trùng được chặn. Nhưng DB chung đó là một Postgres đơn lẻ: nó chết thì không tenant nào đăng ký được, trái với mục tiêu cô lập lỗi.",
+        great: "`PutItem` với `attribute_not_exists` chỉ ghi khi chưa có item cùng khoá, nên hai claim đồng thời luôn có đúng một bên thắng (https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Expressions.ConditionExpressions.html). Directory chỉ nằm trên đường đăng ký, khoảng 50 lần/giây, không nằm trên đường đọc ghi dữ liệu thường. Hai pha PENDING rồi ACTIVE cho phép nhả claim treo khi crash, còn outbox giữ confirm khớp với commit của shard.",
       },
     },
     {
@@ -170,9 +170,9 @@ BK.problem({
       good: "Copy dữ liệu, rồi đổi registry trong một cửa sổ bảo trì ngắn.",
       great: "Sao chép logical, cắt ghi ngắn, kiểm số dòng, đổi registry, giữ shard cũ để rollback.",
       why: {
-        bad: "Dừng cả hệ thống vì một tenant làm hỏng cô lập: mọi tenant khác cũng mất dịch vụ.",
-        good: "Cách này đúng hướng nhưng dữ liệu ghi giữa lúc copy và lúc đổi registry bị mất nếu không chặn ghi.",
-        great: "Logical replication của PostgreSQL theo dõi thay đổi liên tục (https://www.postgresql.org/docs/current/logical-replication.html). Chặn ghi của riêng tenant đó vài giây, đợi bắt kịp, đổi registry, các pod tự lấy ánh xạ mới khi cache hết hạn hoặc bị xoá. Shard cũ giữ chặn ghi của tenant tới khi mọi cache đã đổi, để pod còn ánh xạ cũ không ghi nhầm chỗ.",
+        bad: "Ứng viên dừng cả hệ thống để chuyển một tenant, nên mọi tenant khác cũng mất dịch vụ suốt thời gian dump và restore. Cách này phá đúng mục tiêu cô lập của sharding.",
+        good: "Chỉ tenant đó chịu cửa sổ bảo trì nên đúng hướng. Nhưng ghi đến giữa lúc copy xong và lúc đổi registry sẽ bị mất nếu không chặn ghi, và cửa sổ dài theo cỡ dữ liệu của tenant.",
+        great: "Logical replication của PostgreSQL chép snapshot rồi gửi thay đổi liên tục (https://www.postgresql.org/docs/current/logical-replication.html), nên chỉ cần chặn ghi của riêng tenant đó vài giây để bắt kịp, rồi đổi registry. Shard cũ tiếp tục từ chối ghi của tenant này, để pod còn cache ánh xạ cũ không ghi nhầm chỗ. Xem Tenant Onboarding, Move & Offboarding.",
       },
     },
     {
@@ -181,9 +181,9 @@ BK.problem({
       good: "Pool nhỏ theo shard.",
       great: "Pool nhỏ theo shard qua proxy, tạo lười, credential ngắn hạn.",
       why: {
-        bad: "Số kết nối thật là pod × shard × cỡ pool, dễ vượt `max_connections` (https://www.postgresql.org/docs/current/runtime-config-connection.html) và làm shard từ chối mọi kết nối.",
-        good: "Giảm cỡ pool giữ tổng dưới giới hạn, nhưng thêm pod hay thêm shard vẫn làm tổng tăng theo tích.",
-        great: "Proxy gom kết nối nên tổng ở phía DB độc lập số pod (https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy.html). Tạo pool lười tránh mở kết nối tới shard chưa có tenant; token IAM sống 15 phút chỉ cần lúc mở kết nối.",
+        bad: "Số kết nối thật là pod × shard × cỡ pool: 20 pod mỗi pod 10 kết nối đã là 200 trên mỗi shard, vượt `max_connections` mặc định 100 (https://www.postgresql.org/docs/current/runtime-config-connection.html). Khi vượt, shard từ chối kết nối mới của mọi tenant trên nó.",
+        good: "Ứng viên giảm cỡ pool để tổng nằm dưới giới hạn, đủ cho quy mô hiện tại. Nhưng mỗi lần autoscale thêm pod, tổng lại tăng theo tích và phải chỉnh lại cỡ pool.",
+        great: "Proxy giữ một pool kết nối tới DB và cho các pod dùng chung, nên số kết nối phía DB không còn tăng theo số pod (https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy.html). Tạo pool lười tránh mở kết nối tới shard chưa có tenant. Token IAM sống 15 phút và chỉ dùng để xác thực lúc mở kết nối, nên lộ token cũ ít hại hơn lộ mật khẩu (https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/UsingWithRDS.IAMDBAuth.html).",
       },
     },
     {
@@ -192,9 +192,9 @@ BK.problem({
       good: "Người vừa ghi thì đọc primary vài giây.",
       great: "So LSN của lần ghi với LSN replica đã replay, thiếu thì về primary.",
       why: {
-        bad: "Replication bất đồng bộ nên replica có thể chậm; người vừa ghi thấy dữ liệu cũ và ghi lại.",
-        good: "Đơn giản nhưng dựa vào đoán độ trễ: cửa sổ ngắn thì vẫn đọc cũ khi replica chậm, dài thì đẩy tải về primary.",
-        great: "So mốc chính xác thay vì thời gian: `pg_current_wal_lsn()` sau commit và `pg_last_wal_replay_lsn()` trên replica (https://www.postgresql.org/docs/current/functions-admin.html). Người khác chấp nhận eventual consistency.",
+        bad: "Ứng viên đẩy mọi lần đọc sang replica để giảm tải primary. Replication bất đồng bộ nên replica có thể chậm, người vừa ghi thấy dữ liệu cũ và ghi lại.",
+        good: "Cách này đơn giản và chữa được phần lớn trường hợp. Nhưng nó dựa vào đoán độ trễ: cửa sổ ngắn thì vẫn đọc cũ khi replica chậm bất thường, cửa sổ dài thì đẩy nhiều đọc về primary và mất lợi ích của tỉ lệ đọc gấp 20 lần ghi.",
+        great: "LSN (Log Sequence Number) là vị trí trong WAL, nên so LSN là so mốc chính xác thay vì đoán theo thời gian: `pg_current_wal_lsn()` trên primary sau commit, `pg_last_wal_replay_lsn()` trên replica (https://www.postgresql.org/docs/current/functions-admin.html). Replica chỉ bị bỏ qua khi nó thật sự chưa tới mốc, còn người không vừa ghi vẫn đọc replica. Xem Replication & Failover.",
       },
     },
   ],
@@ -206,7 +206,7 @@ BK.problem({
       points: [
         {
           t: "**Registry** tenant → shard, tra qua cache trong RAM.",
-          why: "Cache miss thì tra registry và tạo pool cho shard tại chỗ nên thêm shard không cần restart. Đổi lại mỗi cache miss tốn một lần tra và registry thành một điểm phụ thuộc, bù bằng cache và fallback.",
+          why: "Thêm shard chỉ là thêm một dòng registry, pod gặp lần đầu thì tạo pool tại chỗ nên không cần restart. Đổi lại registry thành một điểm phụ thuộc, nên cache phải đủ để phục vụ tenant đã biết khi registry chậm.",
         },
         "Định danh duy nhất: **claim ở directory** trước khi ghi shard.",
         "Đọc ghi đều vào primary của shard.",
@@ -218,7 +218,7 @@ BK.problem({
       points: [
         {
           t: "**Pool theo shard qua proxy**: tổng kết nối không còn nhân với số pod.",
-          why: "pod × shard × cỡ pool vượt `max_connections` rất nhanh khi cả hai tăng (https://www.postgresql.org/docs/current/runtime-config-connection.html).",
+          why: "Không có proxy, tổng là pod × shard × cỡ pool; ở 20 pod đã là 200 kết nối mỗi shard, gấp đôi `max_connections` mặc định 100 (https://www.postgresql.org/docs/current/runtime-config-connection.html).",
         },
         "**Replica** cho đọc; read-your-own-writes bằng mốc LSN.",
         "Tenant quá lớn tách ra shard riêng thay vì làm shard khác chậm.",
@@ -234,9 +234,12 @@ BK.problem({
         },
         {
           t: "Crash giữa claim và confirm: claim `PENDING` **hết TTL tự nhả**.",
-          why: "TTL của DynamoDB xoá item trễ tới vài ngày (https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/TTL.html), nên đọc phải tự coi item quá hạn là không tồn tại.",
+          why: "TTL của DynamoDB xoá item hết hạn trong vòng vài ngày chứ không đúng lúc (https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/TTL.html). Vì vậy điều kiện claim phải cho phép ghi đè cả khi item chưa tồn tại lẫn khi item `PENDING` đã quá hạn.",
         },
-        "Failover replica: primary mới có thể thiếu giao dịch cuối, nên mốc LSN cũ phải bị bỏ.",
+        {
+          t: "Failover replica: primary mới có thể thiếu giao dịch cuối, nên mốc LSN cũ phải bị bỏ.",
+          why: "Replication bất đồng bộ nên replica được nâng lên có thể chưa nhận vài giao dịch cuối của primary cũ. Mốc LSN client giữ thuộc lịch sử cũ, nên so với primary mới không còn chứng minh dữ liệu đã có.",
+        },
       ],
     },
     {

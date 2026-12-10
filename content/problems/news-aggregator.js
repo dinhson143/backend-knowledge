@@ -22,7 +22,7 @@ BK.problem({
     },
     {
       t: "Đọc feed p99 dưới 200 ms, chịu đột biến gấp 10 lần lúc tin nóng",
-      why: "Tải đọc lớn hơn tải ghi hàng trăm lần và dồn vào cùng vài feed. Đường đọc phải trả từ dữ liệu đã tính sẵn, không truy vấn DB theo từng request.",
+      why: "Đọc khoảng 5.800 req/s so với ghi 23 bài/s, lệch hơn hai trăm lần, và lượt đọc dồn vào cùng vài feed. Đường đọc phải trả từ dữ liệu đã tính sẵn, không truy vấn DB theo từng request.",
     },
     {
       t: "Cuộn feed không lặp và không sót bài dù bài mới đến liên tục",
@@ -213,9 +213,9 @@ BK.problem({
       good: "Lịch poll riêng từng nguồn kèm conditional GET.",
       great: "Chu kỳ poll thích ứng theo tần suất đăng, WebSub cho nguồn hỗ trợ, poll làm lưới an toàn.",
       why: {
-        bad: "50.000 fetch/phút phần lớn trả về nội dung không đổi, và nguồn đăng mỗi ngày một bài bị poll 1.440 lần. Nguồn nhỏ có thể chặn vì bị gọi dồn.",
+        bad: "50.000 fetch/phút (khoảng 830 fetch/s, gấp 5 lần ước tính 167 fetch/s) phần lớn trả về nội dung không đổi, và nguồn đăng mỗi ngày một bài bị poll 1.440 lần. Nguồn nhỏ có thể chặn vì bị gọi dồn.",
         good: "Lưu `ETag`/`Last-Modified` và gửi `If-None-Match`/`If-Modified-Since` nên nguồn không đổi chỉ trả 304 (https://www.rfc-editor.org/rfc/rfc9110#section-13). Nhưng chu kỳ cố định vẫn bắt nguồn nóng và nguồn nguội chịu cùng tần suất.",
-        great: "Lưu `nextPollAt` theo nguồn, rút ngắn khi lần poll gần đây có bài mới và giãn khi không, trần khoảng 15 phút để còn chỗ cho pipeline, snapshot và cache trong NFR 30 phút. WebSub cho hub đẩy nội dung tới callback, ký HMAC trong `X-Hub-Signature` khi subscriber đăng ký kèm `hub.secret` (https://www.w3.org/TR/websub/). Nguồn chỉ có HTML thì giao cho crawler riêng; xem Web Crawler.",
+        great: "Lưu `nextPollAt` theo nguồn, rút ngắn khi lần poll gần đây có bài mới và giãn khi không, trần khoảng 15 phút để còn chỗ cho pipeline, snapshot và cache trong NFR 30 phút. WebSub cho hub đẩy nội dung tới callback, ký HMAC trong `X-Hub-Signature` khi subscriber đăng ký kèm `hub.secret` (https://www.w3.org/TR/websub/). Nguồn chỉ có HTML thì giao cho crawler riêng (xem Web Crawler).",
       },
     },
     {
@@ -236,7 +236,7 @@ BK.problem({
       great: "Snapshot bất biến theo feed, trang đánh địa chỉ theo snapshot, tin mới hiện thành nút.",
       why: {
         bad: "Mỗi bài mới chèn lên đầu đẩy cả danh sách xuống, nên trang sau lặp lại mục cuối của trang trước. Offset lớn còn bắt DB đọc rồi bỏ các dòng phía trước.",
-        good: "Không trượt khi bài chèn lên đầu; xem News Feed. Nhưng bài nhận trễ có `publishedAt` cũ rơi vào đoạn người đọc đã cuộn qua và bị sót, story gộp lại làm mục đổi chỗ. Cursor riêng từng người cũng làm mỗi URL một cache key.",
+        good: "Cursor nhớ vị trí theo khoá của mục cuối nên không trượt khi bài chèn lên đầu (xem News Feed (Facebook)). Nhưng bài nhận trễ có `publishedAt` cũ rơi vào đoạn người đọc đã cuộn qua và bị sót, story gộp lại làm mục đổi chỗ. Cursor riêng từng người cũng làm mỗi URL một cache key.",
         great: "Builder đóng băng top story mỗi 60 giây thành snapshot có TTL; trang của snapshot không đổi nên trả `Cache-Control: immutable` được (https://www.rfc-editor.org/rfc/rfc8246). Sắp theo thời điểm hệ thống nhận nên bài trễ nổi lên snapshot sau. Client bỏ story id đã hiện để chặn trùng khi chuyển snapshot.",
       },
     },
@@ -248,7 +248,7 @@ BK.problem({
       why: {
         bad: "Hàng nghìn request/s cùng sắp xếp lại một bảng lớn, lúc tin nóng DB nghẽn đúng khi người đọc cần nhất.",
         good: "Đọc một khoảng của sorted set rất nhanh và feed chỉ có vài nghìn key. Nhưng mọi request vẫn tới origin, đột biến ×10 dồn hết vào Redis và Feed API.",
-        great: "CloudFront gộp các request cùng cache key khi miss thành một request về origin (https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/RequestAndResponseBehaviorCustomOrigin.html#request-custom-traffic-spikes). `stale-while-revalidate` và `stale-if-error` cho cache trả bản cũ khi làm mới hoặc khi origin lỗi (https://www.rfc-editor.org/rfc/rfc5861). Ảnh thumbnail resize một lần rồi phục vụ qua CDN, không trỏ thẳng về trang nguồn.",
+        great: "CloudFront gộp các request cùng cache key khi miss thành một request về origin (https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/RequestAndResponseBehaviorCustomOrigin.html#request-custom-traffic-spikes). `stale-while-revalidate` và `stale-if-error` cho cache trả bản cũ khi làm mới hoặc khi origin lỗi (https://www.rfc-editor.org/rfc/rfc5861). Ảnh thumbnail resize một lần rồi phục vụ qua CDN, để lúc tin nóng trang nguồn không phải gánh lượt tải ảnh của cả triệu người đọc.",
       },
     },
   ],

@@ -222,7 +222,7 @@ BK.problem({
       why: {
         bad: "Index B-tree giúp tìm dòng khớp nhưng vẫn phải đếm và sắp hàng nghìn dòng cho tiền tố ngắn. Duyệt cây con của trie tốn theo số từ bên dưới, tiền tố \"a\" có thể có hàng triệu từ. Xem Trie.",
         good: "Lưu top-k ở node đổi bộ nhớ lấy latency: đi xuống theo tiền tố rồi đọc danh sách. Nhưng ~30 GB và 140.000 request/s lúc đỉnh vượt một máy, và build lại trie là việc lớn trên máy đang phục vụ.",
-        great: "Một lần get theo key, scale bằng store sẵn có; tiền tố dài hơn trần thì đọc tiền tố cắt ngắn rồi lọc tiếp. Elasticsearch completion suggester cũng giữ cấu trúc dữ liệu trong bộ nhớ và build tốn, đổi lại có fuzzy và context (https://www.elastic.co/docs/reference/elasticsearch/rest-apis/search-suggesters). Xem Typeahead & Autocomplete.",
+        great: "Mỗi phím gõ chỉ còn một lần get theo key trong RAM; shard chia ~30 GB ra nhiều node, replica gánh 140.000 request/s lúc đỉnh, còn build ghi bản mới ở chỗ khác thay vì sửa cây đang phục vụ. Elasticsearch completion suggester cũng giữ cấu trúc dữ liệu trong bộ nhớ và build tốn, đổi lại có fuzzy và context (https://www.elastic.co/docs/reference/elasticsearch/rest-apis/search-suggesters). Xem Typeahead & Autocomplete.",
       },
     },
     {
@@ -233,7 +233,7 @@ BK.problem({
       why: {
         bad: "Một lượt tìm dài L ký tự phải ghi L key, tiền tố ngắn thành hot key ghi. Đếm tổng từ trước tới nay thì cụm từ mới không bao giờ vượt cụm từ cũ.",
         good: "Đường đọc tách hẳn khỏi đường ghi, build lỗi thì giữ bảng cũ. Nhưng sự kiện vừa xảy ra phải chờ tới lần build sau mới hiện. Xem MapReduce & Spark.",
-        great: "Trọng số giảm dần giữ cụm từ cũ khỏi chiếm chỗ mãi; stream đếm theo window ngắn, ví dụ tumbling window của Flink không chồng nhau còn sliding window có thêm slide nên chồng (https://nightlies.apache.org/flink/flink-docs-stable/docs/dev/datastream/operators/windows/). Top-K của Redis chỉ ước lượng, use case nêu rõ là trending (https://redis.io/docs/latest/develop/data-types/probabilistic/top-k/), nên trending chỉ chen vài chỗ lúc trộn. Xem Windowing & Stream Join.",
+        great: "Trọng số giảm dần theo ngày làm cụm từ cũ từng rất hot nhạt dần, còn stream đếm trong cửa sổ 5 phút đưa cụm từ đang lên vào gợi ý trong vài phút, đúng NFR, thay vì chờ tới lần build sau. Top-K của Redis chỉ ước lượng và lấy trending hashtag làm use case mẫu (https://redis.io/docs/latest/develop/data-types/probabilistic/top-k/), nên trending chỉ chen vài chỗ lúc trộn. Xem Windowing & Stream Join.",
       },
     },
     {
@@ -243,7 +243,7 @@ BK.problem({
       great: "Debounce và huỷ request cũ, `max-age` ngắn cho trình duyệt và `s-maxage` cho CDN, Prefix store trong RAM có replica, deadline cho trending và personal.",
       why: {
         bad: "Gõ nhanh 6 phím thành 6 request, phần lớn trả kết quả mà người dùng không kịp thấy. Tiền tố một hai ký tự dồn tải lớn nhất vào một vài key.",
-        good: "Debounce gộp các lần gọi sát nhau thành một (https://developer.mozilla.org/en-US/docs/Glossary/Debounce). Kết quả không theo user nên cache chung được; `s-maxage` đặt thời hạn riêng cho shared cache (https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cache-Control).",
+        good: "Debounce gộp các lần gọi sát nhau thành một (https://developer.mozilla.org/en-US/docs/Glossary/Debounce). Kết quả không theo user nên cache chung được; `s-maxage` đặt thời hạn riêng cho shared cache (https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cache-Control). Nhưng request của tiền tố cũ vẫn chạy tiếp, và một nguồn phụ chậm vẫn kéo p99 vượt 100 ms.",
         great: "`AbortController` huỷ fetch đang chạy khi tiền tố đổi (https://developer.mozilla.org/en-US/docs/Web/API/AbortController). Trending hay personal trễ quá deadline thì bỏ, trả phần chung, nên p99 chỉ phụ thuộc một lần đọc RAM. Xem HTTP Caching: freshness, Vary, stale.",
       },
     },
@@ -254,7 +254,7 @@ BK.problem({
       great: "Request cá nhân riêng với `private`, context theo locale; blocklist lọc ở cả build và đọc, TTL cache ngắn làm trần, purge cho ca khẩn.",
       why: {
         bad: "Top-k riêng cho 100 triệu user không cache chung được và nhân bộ nhớ lên nhiều lần. Chờ build lại để gỡ gợi ý xấu nghĩa là nó hiện thêm cả ngày.",
-        good: "Google ghi gợi ý dựa trên lượt tìm thật, có xét ngôn ngữ, vị trí, xu hướng và lịch sử tìm của người dùng (https://support.google.com/websearch/answer/7368877). Nhưng chỉ lọc lúc build thì cụm từ mới bị chặn vẫn còn trong bảng hiện tại.",
+        good: "Phần chung giống nhau cho mọi người nên vẫn trúng CDN, chỉ vài mục cá nhân phải tính riêng. Google cũng xét ngôn ngữ, vị trí, xu hướng và lịch sử tìm của người dùng khi gợi ý (https://support.google.com/websearch/answer/7368877). Nhưng chỉ lọc lúc build thì cụm từ vừa bị chặn còn nằm trong bảng đang phục vụ tới lần build sau, có thể cả ngày.",
         great: "Google chặn bằng hệ thống tự động trước, rồi đội thực thi gỡ cả cụm vi phạm lẫn biến thể gần (https://support.google.com/websearch/answer/7368877). Lọc lúc đọc làm lệnh chặn có hiệu lực ngay; `private` giữ phần cá nhân khỏi shared cache. Xem Privacy Engineering & GDPR.",
       },
     },
@@ -318,7 +318,7 @@ BK.problem({
       points: [
         {
           t: "Blocklist lọc ở cả build và đọc; TTL cache là trần thời gian gỡ, purge cho ca khẩn.",
-          why: "Build theo lô nên bảng hiện tại có thể còn cụm từ vừa bị chặn. Lọc lúc đọc làm lệnh chặn có hiệu lực ngay.",
+          why: "Lọc lúc build giữ bảng sạch, lọc lúc đọc chặn cụm từ bị báo giữa hai lần build. Với `s-maxage=300`, bản cũ trong CDN sống tối đa 5 phút, vừa với NFR \"vài phút\"; purge chỉ cần khi không chờ nổi chừng đó.",
         },
         {
           t: "Phần cá nhân đi request riêng với `Cache-Control: private`.",
@@ -336,7 +336,7 @@ BK.problem({
       points: [
         {
           t: "Tách bảng theo locale, chuẩn hoá riêng cho từng ngôn ngữ.",
-          why: "Tiếng Việt có dấu và không dấu cùng nghĩa; so chuỗi theo byte không cho thứ tự từ điển tự nhiên với UTF-8 (https://redis.io/docs/latest/commands/zrange/).",
+          why: "Người Việt hay gõ không dấu, nên \"dien thoai\" phải ra cùng gợi ý với \"điện thoại\"; quy tắc chuẩn hoá đó không áp được cho ngôn ngữ khác. Tách theo locale cũng giữ mỗi bảng nhỏ và cụm từ của nước này không chen vào gợi ý nước kia.",
         },
         {
           t: "Thêm tín hiệu xếp hạng như tỉ lệ được chọn, đo bằng A/B test trước khi bật.",

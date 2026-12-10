@@ -195,9 +195,9 @@ BK.problem({
       good: "Chỉ lưu điểm khi giá đổi, partition theo thời gian.",
       great: "Lưu điểm thay đổi, rollup theo ngày cho range dài, cache biểu đồ theo sản phẩm.",
       why: {
-        bad: "302 triệu dòng mỗi ngày, phần lớn lặp lại giá cũ. Bảng phình nhanh, index không còn nằm trong RAM, và biểu đồ một năm phải đọc hàng chục nghìn dòng.",
+        bad: "302 triệu dòng mỗi ngày, phần lớn lặp lại giá cũ. Bảng phình nhanh nên index không còn nằm trong RAM, và biểu đồ một năm của sản phẩm crawl mỗi giờ phải đọc 8.760 dòng mỗi lần mở trang.",
         good: "Ít hơn 20 lần dữ liệu, và partition theo thời gian cho phép xoá hoặc chuyển dữ liệu cũ theo khối (https://www.postgresql.org/docs/current/ddl-partitioning.html). Biểu đồ nhiều năm vẫn đọc toàn bộ điểm thô.",
-        great: "Range trên 3 tháng đọc bảng rollup (min, max, close mỗi ngày), mỗi năm chỉ 365 dòng. Dữ liệu ghi theo thời gian tăng dần nên BRIN index nhỏ mà vẫn lọc tốt (https://www.postgresql.org/docs/current/brin.html). Kết quả biểu đồ cache theo sản phẩm và xoá khi có điểm mới.",
+        great: "Range trên 3 tháng đọc bảng rollup (min, max, close mỗi ngày), mỗi năm chỉ 365 dòng. Biểu đồ một sản phẩm đọc qua B-tree (product_id, ts); BRIN trên ts chỉ hợp cho job quét theo thời gian như tính rollup, vì bảng ghi theo thời gian tăng dần (https://www.postgresql.org/docs/current/brin.html). Kết quả biểu đồ cache theo sản phẩm và xoá khi có điểm mới.",
       },
     },
     {
@@ -246,7 +246,7 @@ BK.problem({
       points: [
         {
           t: "Scheduler ưu tiên theo số người theo dõi và tần suất đổi giá, dùng `next_crawl_at`.",
-          why: "Ngân sách cố định nên phải chọn sản phẩm nào được crawl. Sản phẩm giá ít đổi được giãn chu kỳ dần (xem Job Scheduling & Delayed Jobs).",
+          why: "Sàn quyết định số request được phép, không phải server của mình, nên phải chọn sản phẩm nào được crawl trước. Scheduler lấy các dòng có `next_crawl_at` đã tới hạn qua index, không quét cả 200 triệu sản phẩm (xem Job Scheduling & Delayed Jobs).",
         },
         {
           t: "Token bucket theo host dùng chung cho mọi worker.",

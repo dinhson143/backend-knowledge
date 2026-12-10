@@ -22,11 +22,11 @@ BK.problem({
     },
     {
       t: "Giao at-least-once, thiết bị xử lý idempotent",
-      why: "Response có thể rớt sau khi server đã trả lệnh. Giao lại tới khi có ack an toàn hơn coi đã giao, và thiết bị chống trùng bằng version của lệnh.",
+      why: "Response có thể rớt sau khi server đã trả lệnh, nên coi \"đã trả\" là \"đã giao\" sẽ làm mất lệnh. Server giao lại tới khi nhận ack, còn thiết bị chống trùng bằng version của lệnh.",
     },
     {
       t: "Lệnh phản ánh trong khoảng 1 giây sau push; push mất vẫn tới được qua sync định kỳ",
-      why: "Push không đảm bảo giao (FCM chỉ xác nhận đã nhận để chuyển đi). Sync định kỳ là lưới an toàn, push chỉ rút ngắn độ trễ.",
+      why: "Push không đảm bảo giao: FCM tách trạng thái \"đã nhận request\" khỏi \"đã tới thiết bị\", và tin gửi tới thiết bị offline có thể bị bỏ (https://firebase.google.com/docs/cloud-messaging/understand-delivery). Sync định kỳ là lưới an toàn, push chỉ rút ngắn độ trễ.",
     },
   ],
   capacity: "Giả định 3 triệu thiết bị, mỗi thiết bị sync mỗi 5 phút: 3.000.000 / 300 s = 10.000 sync/s trung bình, peak ×3 = 30.000/s. Heartbeat rỗng chiếm 99,9% (~30.000 lần/s) còn lệnh thật ~30/s. Mỗi heartbeat tốn 5 truy vấn thì DB phải chịu ~150.000 truy vấn/s; với cache trả EMPTY thì DB chỉ thấy ~30 lệnh/s cộng ghi last_seen gộp theo lô (30.000 heartbeat/s × cửa sổ 10 s ≈ 300.000 dòng mỗi lô lúc peak).",
@@ -185,7 +185,7 @@ BK.problem({
       why: {
         bad: "Với ~30.000 sync/s mà mỗi lần vài truy vấn thì DB nhận hàng trăm nghìn truy vấn/s chỉ để trả lời \"không có gì\". Connection pool cạn trước khi có lệnh thật.",
         good: "Giảm tải đọc, nhưng cache chỉ lưu khi có lệnh sẽ khiến thiết bị không có lệnh luôn MISS rồi xuống DB. Ghi last_seen từng lần vẫn là tải ghi lớn.",
-        great: "EMPTY là kết luận đã kiểm DB nên lần sau không cần hỏi lại; cache chỉ ghi khi version mới hơn để dữ liệu cũ không đè dữ liệu mới. Cột `last_seen` đệm trong Redis rồi ghi một lô bằng `UNNEST` (https://www.postgresql.org/docs/current/functions-array.html) với điều kiện chỉ tăng. Cập nhật nhiều key trong một Lua script thì atomic (https://redis.io/docs/latest/develop/programmability/eval-intro/).",
+        great: "EMPTY là kết luận đã kiểm DB nên lần sau không cần hỏi lại; cache chỉ ghi khi version mới hơn để dữ liệu cũ không đè dữ liệu mới. Cột `last_seen` đệm trong Redis rồi ghi một lô bằng `UNNEST` (https://www.postgresql.org/docs/current/functions-array.html) với điều kiện chỉ tăng, nên DB chỉ còn thấy ~30 lệnh/s cộng vài lô ghi.",
       },
     },
     {
@@ -207,7 +207,7 @@ BK.problem({
       why: {
         bad: "Relay chậm hoặc ghi cache thất bại thì cache giữ EMPTY trong khi DB đã có lệnh, và thiết bị không bao giờ thấy lệnh khóa.",
         good: "TTL giới hạn thời gian lệch nhưng TTL dài thì lệnh trễ, TTL ngắn thì nhiều MISS xuống DB. Hai writer ghi cùng key vẫn có thể ghi đè nhau.",
-        great: "Chỉ ghi khi version mới hơn trong một Lua script nên thứ tự đến không làm cache lùi. Relay ghi cache trước push; reconciler quét lệnh chưa chốt để sửa lệch. Các key cần ghi atomic phải cùng hash slot: dùng hash tag nhưng chọn theo thiết bị để không dồn vào một slot (https://redis.io/docs/latest/operate/oss_and_stack/reference/cluster-spec/).",
+        great: "So version và ghi trong cùng một Lua script, mà Redis chạy script atomic (https://redis.io/docs/latest/develop/programmability/eval-intro/), nên thứ tự đến không làm cache lùi. Relay ghi cache trước push; reconciler quét lệnh chưa chốt để sửa lệch. Các key cần ghi atomic phải cùng hash slot: dùng hash tag nhưng chọn theo thiết bị để không dồn vào một slot (https://redis.io/docs/latest/operate/oss_and_stack/reference/cluster-spec/).",
       },
     },
     {
@@ -218,7 +218,7 @@ BK.problem({
       why: {
         bad: "Thiết bị retry ngay nên lỗi 500 nhân lên thành bão request, và lệnh vẫn nằm trong DB mà không ai đọc.",
         good: "Đúng hướng nhưng toàn bộ ~30.000 sync/s đổ xuống DB cùng lúc làm DB sập theo, kéo cả đường ack.",
-        great: "Timeout ngắn để không dồn request chờ cache; single-flight gộp các miss cùng key thành một truy vấn. Bulkhead giữ chỗ cho ack, heartbeat thừa nhận 429 kèm `Retry-After` (https://www.rfc-editor.org/rfc/rfc6585#section-4) và jitter (https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/) để thiết bị không quay lại đồng loạt.",
+        great: "Timeout ngắn để không dồn request chờ cache; single-flight gộp các miss cùng key thành một truy vấn. Bulkhead (chia pool kết nối DB thành ngăn riêng) giữ chỗ cho ack, heartbeat thừa nhận 429 kèm `Retry-After` (https://www.rfc-editor.org/rfc/rfc6585#section-4) và jitter (https://builder.aws.com/content/3EumjoZascWd1oZiEgL8ORlv3qE/timeouts-retries-and-backoff-with-jitter) để thiết bị không quay lại đồng loạt.",
       },
     },
   ],
@@ -245,7 +245,7 @@ BK.problem({
       points: [
         {
           t: "Trả lời heartbeat từ cache với ba trạng thái EMPTY, PENDING, MISS.",
-          why: "EMPTY là đã kiểm DB và biết không có lệnh nên không cần hỏi lại; MISS mới xuống DB. Tách hai trạng thái này là chỗ giảm tải chính (xem Caching).",
+          why: "EMPTY là đã kiểm DB và biết không có lệnh nên không cần hỏi lại; MISS mới xuống DB. Tách hai trạng thái này là chỗ giảm tải chính. Xem Caching.",
         },
         {
           t: "Gộp ghi `last_seen` theo lô thay vì mỗi heartbeat một lần ghi.",
@@ -267,7 +267,7 @@ BK.problem({
         },
         {
           t: "Outbox cùng transaction với lệnh; relay cập nhật cache trước rồi mới push.",
-          why: "Crash sau commit mà chưa push thì relay còn bản ghi outbox để gửi lại. Cache cập nhật trước push để thiết bị tỉnh dậy thấy dữ liệu mới.",
+          why: "Ghi DB rồi gọi push riêng là ghi hai nơi: pod crash giữa hai bước thì cache vẫn EMPTY và không ai gửi push. Có outbox thì relay còn bản ghi để gửi lại sau khi khởi động. Xem Outbox & CDC.",
         },
         {
           t: "Redis chết: timeout ngắn, đọc DB có giới hạn, ưu tiên ack, 429 kèm jitter.",
