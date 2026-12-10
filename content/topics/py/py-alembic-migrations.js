@@ -69,7 +69,7 @@ BK.topic({
         },
         {
           t: "**Thêm bước dữ liệu và lock** — backfill bằng `op.execute`, đặt `lock_timeout`, index lớn dùng `CONCURRENTLY`.",
-          why: "Autogenerate chỉ thấy schema, không biết dữ liệu cũ cần đổi gì. DDL cần lock bảng; PostgreSQL mặc định chờ lock vô hạn (`lock_timeout = 0`), và trong lúc chờ các truy vấn khác xếp hàng sau nó (https://www.postgresql.org/docs/current/runtime-config-client.html).",
+          why: "Autogenerate chỉ thấy schema, không biết dữ liệu cũ cần đổi gì. DDL cần lock bảng; PostgreSQL mặc định chờ lock vô hạn (`lock_timeout = 0`), và trong lúc chờ các truy vấn khác xếp hàng sau nó (https://www.postgresql.org/docs/current/runtime-config-client.html). Alembic chuyển tham số dạng `postgresql_*` của `op.create_index` và `op.drop_index` cho SQLAlchemy (https://alembic.sqlalchemy.org/en/latest/ops.html), và SQLAlchemy hỗ trợ `postgresql_concurrently=True` cho cả tạo lẫn xoá index (https://docs.sqlalchemy.org/en/20/dialects/postgresql.html).",
         },
         {
           t: "**CI kiểm chuỗi revision** — chặn khi có hai head, chạy `upgrade head`, `downgrade -1`, rồi `upgrade head` trên database trống.",
@@ -77,7 +77,7 @@ BK.topic({
         },
         {
           t: "**Job migration chạy một lần** — `alembic upgrade head` chạy trong job riêng trước rollout, không chạy ở mỗi pod.",
-          why: "Alembic đọc `alembic_version`, chạy các revision còn thiếu theo chuỗi rồi ghi revision mới (https://alembic.sqlalchemy.org/en/latest/tutorial.html). Nhiều pod cùng chạy lúc khởi động sẽ tranh nhau áp cùng migration; vì sao cần tách bước này xem bài Zero-downtime Deployment.",
+          why: "Alembic đọc `alembic_version`, chạy các revision còn thiếu theo chuỗi rồi ghi revision mới (https://alembic.sqlalchemy.org/en/latest/tutorial.html). Suy ra từ cơ chế đó: nếu mỗi pod tự chạy migration lúc khởi động, nhiều pod có thể cùng đọc revision cũ trước khi pod nào kịp ghi revision mới. Khi đó chúng tranh nhau áp cùng một migration. Vì sao cần tách bước này, xem bài Zero-downtime Deployment.",
         },
         {
           t: "**Job xong mới rollout** — pod cũ vẫn chạy trên schema mới, nên migration lần này chỉ được thêm.",
@@ -139,7 +139,7 @@ BK.topic({
           "def downgrade():",
           "    with op.get_context().autocommit_block():",
           "        op.drop_index(\"ix_users_display_name\", table_name=\"users\",",
-          "                      postgresql_concurrently=True)",
+          ["                      postgresql_concurrently=True)", "Tham số dialect chuyển thẳng cho SQLAlchemy, sinh DROP INDEX CONCURRENTLY."],
           "    op.drop_column(\"users\", \"display_name\")",
         ],
       },
@@ -161,7 +161,7 @@ BK.topic({
         },
         {
           t: "Không import model của ứng dụng vào file migration; khai báo bảng tạm bằng `sa.table()` khi cần backfill.",
-          why: "Model thay đổi theo thời gian còn file migration thì cố định; import model hiện tại làm migration cũ chạy với cột không còn tồn tại ở thời điểm đó.",
+          why: "Model thay đổi theo thời gian còn file migration thì cố định; import model hiện tại làm migration cũ chạy với cột không còn tồn tại ở thời điểm đó. Docs của `op.execute` khuyên định nghĩa bảng ngay trong file migration thay vì import từ module có thể làm hỏng migration cũ, và ví dụ dùng `table()`, `column()` (https://alembic.sqlalchemy.org/en/latest/ops.html).",
         },
       ],
     },

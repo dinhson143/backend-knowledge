@@ -57,7 +57,7 @@ BK.topic({
         },
         {
           t: "**Tách theo time boundary** — broker hỏi bảng offline cho phần trước mốc, bảng real-time cho phần sau, rồi gộp kết quả.",
-          why: "Hai bảng chồng lên nhau ở vài ngày gần nhất; broker giữ mốc thời gian để mỗi khoảng chỉ được đếm một lần (https://docs.pinot.apache.org/basics/components/cluster/broker). Khi segment offline phủ tới một ngày, broker tự chuyển sang đọc bản offline cho ngày đó. Không có mốc này thì tổng của những ngày chồng lấn bị đếm đôi.",
+          why: "Hai bảng chồng lên nhau ở vài ngày gần nhất; broker giữ mốc thời gian để mỗi khoảng chỉ được đếm một lần (https://docs.pinot.apache.org/basics/components/cluster/broker). Khi segment offline được đẩy lên phủ tới một ngày, broker tự chuyển sang đọc bản offline cho ngày đó (https://docs.pinot.apache.org/basics/components/table). Docs chỉ nói broker giữ mốc này, không nêu công thức tính. Không có mốc này thì tổng của những ngày chồng lấn bị đếm đôi.",
         },
       ],
     },
@@ -135,7 +135,7 @@ BK.topic({
           },
           ["Warehouse (BigQuery, Snowflake)", "Báo cáo nội bộ, ít người xem, chấp nhận trễ", "Không thiết kế cho hàng nghìn query nhỏ đồng thời dưới một giây"],
           ["Apache Pinot", "Dashboard nhúng, QPS cao, cần upsert hoặc star-tree", "Phải thiết kế partition, index và routing theo query có sẵn"],
-          ["Apache Druid", "Event có thời gian, rollup lúc nạp, nhiều tenant chung cụm", "Nhiều loại tiến trình (Coordinator, Overlord, Broker, Historical) phải vận hành"],
+          ["Apache Druid", "Event có thời gian, rollup (gộp sẵn) lúc nạp (https://druid.apache.org/docs/latest/ingestion/rollup), nhiều tenant chung cụm", "Nhiều loại tiến trình (Coordinator, Overlord, Broker, Historical) phải vận hành"],
         ],
       },
       points: [

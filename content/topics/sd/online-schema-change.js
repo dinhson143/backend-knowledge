@@ -58,7 +58,7 @@ BK.topic({
       points: [
         {
           t: "**Tìm transaction đang mở lâu** — xem `pg_stat_activity` theo `xact_start`, nhất là phiên `idle in transaction`.",
-          why: "Một transaction đọc bảng vẫn giữ `ACCESS SHARE` tới khi kết thúc, và `ALTER` phải chờ nó (https://www.postgresql.org/docs/current/explicit-locking.html). Phiên `idle in transaction` là transaction mở nhưng không chạy câu nào, thường do app quên commit (https://www.postgresql.org/docs/current/monitoring-stats.html). Kết thúc hoặc chờ chúng xong trước khi chạy.",
+          why: "Một transaction đọc bảng vẫn giữ `ACCESS SHARE` tới khi kết thúc, và `ALTER` phải chờ nó (https://www.postgresql.org/docs/current/explicit-locking.html). Phiên `idle in transaction` là phiên đang ở trong transaction nhưng không chạy câu nào (https://www.postgresql.org/docs/current/monitoring-stats.html); hay gặp khi app mở transaction rồi quên commit. Kết thúc hoặc chờ chúng xong trước khi chạy.",
         },
         {
           t: "**Đặt `lock_timeout` ngắn** — ví dụ `SET lock_timeout = '2s'` trong session chạy migration, không đặt cho cả server.",
@@ -124,7 +124,7 @@ BK.topic({
           },
           {
             cells: ["Đổi trên bản sao rồi switchover", "Thao tác khoá nặng mà vẫn tương thích replication.", "Đổi tên cột hoặc tên bảng."],
-            why: "RDS Blue/Green dựng môi trường xanh đồng bộ bằng replication; thêm cột cuối bảng thì replication vẫn chạy, đổi tên cột hay bảng thì làm hỏng nó. Cần MySQL hoặc PostgreSQL dùng logical replication (https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/blue-green-deployments-best-practices.html). Switchover thường gây dưới một phút downtime (https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/blue-green-deployments-overview.html).",
+            why: "RDS Blue/Green dựng môi trường xanh đồng bộ bằng replication; thêm cột cuối bảng thì replication vẫn chạy, đổi tên cột hay bảng thì làm hỏng nó. Giới hạn này áp cho MySQL và PostgreSQL dùng logical replication; với PostgreSQL dùng physical replication thì môi trường xanh chỉ đọc, không ghi được (https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/blue-green-deployments-best-practices.html). Switchover có downtime, thường dưới một phút nhưng có thể lâu hơn tuỳ tải (https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/blue-green-deployments-overview.html).",
           },
         ],
       },
@@ -150,7 +150,7 @@ BK.topic({
         },
         {
           t: "**CI chặn migration nguy hiểm** — báo lỗi khi gặp `UPDATE`/`DELETE` không `WHERE`, `ALTER` trên bảng lớn, hoặc khoá ngoại thiếu index.",
-          why: "Phần lớn sự cố migration đến từ một nhóm thao tác lặp lại, nên luật tự động bắt được trước khi tới production. Kèm kiểm tra rollback: áp migration, rollback, áp lại, mỗi lần chạy test nhanh.",
+          why: "Các kiểu thay đổi rủi ro khá hữu hạn và lặp lại, nên có thể viết thành luật tự động để bắt trước khi tới production. Thêm một bước kiểm tra rollback: áp migration, rollback, áp lại, sau mỗi lần chạy nhanh bộ test tích hợp để chắc kịch bản rollback dùng được.",
         },
       ],
     },

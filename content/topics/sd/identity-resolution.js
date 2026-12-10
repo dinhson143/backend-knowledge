@@ -84,7 +84,7 @@ BK.topic({
           },
           {
             cells: ["GraphX `connectedComponents()`", "Đồ thị vừa phải, đã dùng GraphX.", "Đồ thị rộng hoặc có đường dài thì hội tụ chậm và tốn memory."],
-            why: "GraphX gán cho mỗi thành phần nhãn là ID nhỏ nhất của vertex trong đó (https://spark.apache.org/docs/latest/graphx-programming-guide.html#connected-components). Nó lan nhãn nhỏ nhất theo từng cạnh mỗi vòng Pregel, nên nhóm có chuỗi id dài cần nhiều vòng. Tài liệu GraphFrames ghi rõ cách này hội tụ kém trên đồ thị lớn hoặc rộng.",
+            why: "GraphX gán cho mỗi thành phần nhãn là ID nhỏ nhất của vertex trong đó (https://spark.apache.org/docs/latest/graphx-programming-guide.html#connected-components). Mỗi vòng lặp, nhãn nhỏ nhất chỉ lan thêm một bước qua các cạnh, nên số vòng cần chạy bằng đường kính đồ thị: nhóm có chuỗi id dài phải chạy nhiều vòng. Tài liệu GraphFrames ghi rõ cách này hội tụ kém trên đồ thị lớn hoặc rộng và tốn memory hơn hẳn (https://graphframes.io/04-user-guide/05-traversals.html). Mã nguồn GraphX cũng cho thấy nó chạy trên Pregel và mỗi cạnh gửi id nhỏ hơn sang đầu kia (https://github.com/apache/spark/blob/master/graphx/src/main/scala/org/apache/spark/graphx/lib/ConnectedComponents.scala).",
           },
           {
             cells: ["GraphFrames `two_phase` (mặc định)", "Đồ thị cỡ hàng tỷ cạnh trên Spark.", "Cần checkpoint dir; có thể sinh vertex bậc rất cao gây skew."],

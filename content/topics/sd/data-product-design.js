@@ -100,6 +100,7 @@ BK.topic({
     },
     {
       title: "SLO thường gặp của data product",
+      intro: "Con số ở cột ví dụ là minh hoạ tự đặt, không lấy từ chuẩn nào; mỗi data product chọn ngưỡng theo nhu cầu của người dùng phía sau.",
       table: {
         head: ["SLO", "Đo gì", "Ví dụ"],
         rows: [
@@ -168,11 +169,11 @@ BK.topic({
         },
         {
           t: "**Không đọc thẳng database service**: domain phát hành dữ liệu qua port có contract.",
-          why: "Đọc thẳng bảng nội bộ buộc service không được đổi schema của chính mình, vì mọi thay đổi làm vỡ người đọc. Phát hành qua sự kiện hoặc bảng riêng có contract thì bảng nội bộ được tự do đổi.",
+          why: "Đây là suy luận từ cách microservice giấu dữ liệu: dữ liệu nằm bên trong từng service và chỉ được truy cập qua API của nó (https://martinfowler.com/articles/data-mesh-principles.html). Nếu người dùng đọc thẳng bảng nội bộ, service không còn đổi được schema của chính mình, vì mọi thay đổi làm vỡ người đọc. Phát hành qua sự kiện hoặc bảng riêng có contract thì bảng nội bộ được tự do đổi.",
         },
         {
           t: "**Không cần khi tổ chức nhỏ**: một team data, ít nguồn, ít người dùng thì một warehouse có catalog là đủ.",
-          why: "Data product đòi mỗi domain có người, pipeline, SLO và platform tự phục vụ. Chi phí này chỉ đáng khi nút thắt thật sự là team data trung tâm không theo kịp số domain và số use case.",
+          why: "Đây là nhận định rút từ chi phí, không phải quy tắc của Data Mesh. Data product đòi mỗi domain có người, pipeline, SLO và platform tự phục vụ. Chi phí này chỉ đáng khi nút thắt thật sự là team data trung tâm không theo kịp số domain và số use case. Ngay cả khi làm, bài của Thoughtworks cũng khuyên bắt đầu bằng một team nhỏ làm mọi data product cho use case, vì tách cho nhiều team quá sớm làm tăng chi phí phối hợp (https://martinfowler.com/articles/designing-data-products.html).",
         },
       ],
     },

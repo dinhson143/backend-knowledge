@@ -103,7 +103,7 @@ BK.topic({
           },
           {
             cells: ["Nhân khoảng 1,125 (CPython `list`)", "O(1), khoảng 9 lần copy mỗi phần tử.", "Khoảng 11% dung lượng."],
-            why: "CPython cấp `newsize + newsize/8 + 6` rồi làm tròn xuống bội của 4, cho dãy 0, 4, 8, 16, 24, 32, 40, 52, 64, 76 (https://github.com/python/cpython/blob/main/Objects/listobject.c). Hệ số nào lớn hơn 1 cũng cho chuỗi hình học nên vẫn O(1); hệ số nhỏ đổi thêm copy lấy ít RAM thừa.",
+            why: "CPython cấp `newsize + newsize/8 + 6` rồi làm tròn xuống bội của 4, cho dãy 0, 4, 8, 16, 24, 32, 40, 52, 64, 76 (https://github.com/python/cpython/blob/main/Objects/listobject.c). Hai con số 9 và 11% không phải số CPython công bố mà suy ra từ công thức trên với n lớn. Số lần copy mỗi phần tử là r/(r − 1) = 1,125/0,125 = 9. Ngay sau resize, phần cấp thừa là newsize/8 trên tổng 9·newsize/8, tức 1/9 ≈ 11%. Hệ số nào lớn hơn 1 cũng cho chuỗi hình học nên vẫn O(1); hệ số nhỏ đổi thêm copy lấy ít RAM thừa.",
           },
           {
             cells: ["Cộng hằng số k", "O(n/k) mỗi append, cả chuỗi O(n²/k).", "Tối đa k ô."],

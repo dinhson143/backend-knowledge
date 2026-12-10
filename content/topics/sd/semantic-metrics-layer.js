@@ -137,7 +137,7 @@ BK.topic({
         },
         {
           t: "**Không lấy trung bình tỉ lệ**: tính tử và mẫu ở mức tổng rồi mới chia.",
-          why: "Trung bình tỉ lệ chuyển đổi của 30 ngày coi ngày 10 lượt truy cập nặng như ngày 10.000 lượt. Ratio metric tính tổng tử và tổng mẫu ở đúng độ mịn của câu hỏi rồi chia, nên gộp từ ngày lên tháng vẫn đúng (https://docs.getdbt.com/docs/build/ratio).",
+          why: "Ví dụ minh hoạ: lấy trung bình cộng tỉ lệ chuyển đổi của 30 ngày thì ngày chỉ có 10 lượt truy cập cũng nặng ngang ngày có 10.000 lượt. Con số tháng vì thế bị kéo lệch. Trong SQL mẫu của docs, ratio metric gom tử và mẫu riêng theo chiều được hỏi (ví dụ `metric_time`) rồi mới chia (https://docs.getdbt.com/docs/build/ratio). Suy ra từ cách tính đó: hỏi theo tháng thì tử và mẫu được cộng cả tháng rồi chia, không phải lấy trung bình các tỉ lệ ngày.",
         },
         {
           t: "**Không sửa dữ liệu hỏng**: semantic layer chỉ bảo đảm mọi nơi tính giống nhau.",
@@ -145,7 +145,7 @@ BK.topic({
         },
         {
           t: "**Đổi định nghĩa metric là breaking change** cho mọi dashboard đang dùng nó.",
-          why: "Lợi ích \"đổi một chỗ, đổi mọi nơi\" cũng là rủi ro: số lịch sử trên báo cáo đã gửi sẽ khác. Đưa thay đổi qua review, ghi changelog, hoặc tạo metric tên mới thay vì sửa ngầm.",
+          why: "Lợi ích \"đổi một chỗ, đổi mọi nơi\" cũng là rủi ro: số lịch sử trên báo cáo đã gửi sẽ khác. Cách làm hay gặp trong vận hành (kinh nghiệm thực tế, không phải quy định của dbt): đưa thay đổi qua review, ghi changelog, hoặc tạo metric tên mới thay vì sửa ngầm metric cũ.",
         },
         {
           t: "**Cache bỏ qua phân quyền**: kiểm lại row-level security khi bật cache.",

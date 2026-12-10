@@ -82,11 +82,11 @@ BK.topic({
         rows: [
           {
             cells: ["Source-aligned", "Sự kiện nghiệp vụ đúng như hệ thống nguồn sinh ra, chưa nắn cho ai.", "`order_placed` của domain Order, kèm snapshot theo ngày."],
-            why: "Đây là lớp nền, lưu lâu dài để sau này dựng được góc nhìn mới từ sự thật gốc (https://martinfowler.com/articles/data-monolith-to-mesh.html). Bẫy hay gặp là dùng CDC chép nguyên bảng DB của app làm product: model đó tối ưu cho transaction chứ không cho phân tích, và khoá consumer vào schema nội bộ.",
+            why: "Đây là lớp nền, lưu lâu dài để sau này dựng được góc nhìn mới từ sự thật gốc (https://martinfowler.com/articles/data-monolith-to-mesh.html). Bài viết cũng yêu cầu dữ liệu nguồn phát hành ra ngoài phải tách khỏi dữ liệu nội bộ của hệ thống nguồn. Suy ra từ đó, một bẫy hay gặp là dùng CDC chép nguyên bảng DB của app làm product. Model đó tối ưu cho transaction chứ không cho phân tích, và khoá consumer vào schema nội bộ.",
           },
           {
             cells: ["Aggregate", "Gộp dữ liệu nhiều domain nguồn quanh một khái niệm dùng chung.", "Lịch sử mua của khách, ghép Order và Payment."],
-            why: "Cần khi một khái niệm có mảnh nằm ở nhiều domain nguồn. Bài 2019 đề xuất một mã định danh chung cho thực thể đi qua nhiều domain, thay vì ép một model chung (https://martinfowler.com/articles/data-monolith-to-mesh.html). Bài cũng chấp nhận dữ liệu bị lặp ở nhiều domain. Vì vậy nên giữ bộ gộp hẹp theo một mục đích. Ôm mọi mặt của khách hàng vào một model là quay lại mô hình dữ liệu chung toàn tổ chức, vừa phức tạp vừa nhanh lỗi thời.",
+            why: "Cần khi một khái niệm có mảnh nằm ở nhiều domain nguồn. Bài 2019 đề xuất mã định danh liên bang cho thực thể đi qua nhiều domain, và chấp nhận dữ liệu bị lặp khi mỗi domain nắn lại theo nhu cầu riêng (https://martinfowler.com/articles/data-monolith-to-mesh.html). Bài 2020 thì coi model dữ liệu là việc riêng của từng domain (https://martinfowler.com/articles/data-mesh-principles.html). Suy ra: nên giữ bộ gộp hẹp theo một mục đích. Ôm mọi mặt của khách hàng vào một model là quay lại mô hình dữ liệu chung toàn tổ chức, vừa phức tạp vừa nhanh lỗi thời.",
           },
           {
             cells: ["Consumer-aligned", "Dữ liệu biến đổi cho một nhóm use case cụ thể.", "Feature dự đoán khách rời bỏ cho Marketing."],
@@ -107,7 +107,7 @@ BK.topic({
           },
           {
             cells: ["Ai chịu chất lượng", "Team data trung tâm, vá ở cuối pipeline.", "Domain sinh ra dữ liệu, cam kết ngay tại nguồn."],
-            why: "Team gần nguồn hiểu ý nghĩa dữ liệu nhất, nên sửa lỗi tại nguồn rẻ hơn đoán và vá ở cuối pipeline (https://martinfowler.com/articles/data-monolith-to-mesh.html).",
+            why: "Bài 2019 đặt việc làm sạch dữ liệu và test tính toàn vẹn tự động ngay lúc tạo data product, do domain chịu trách nhiệm (https://martinfowler.com/articles/data-monolith-to-mesh.html). Lý do dễ thấy: team gần nguồn hiểu ý nghĩa dữ liệu nhất, nên sửa tại nguồn rẻ hơn đoán và vá ở cuối pipeline.",
           },
           {
             cells: ["Đơn vị triển khai", "Cả nền tảng và pipeline dùng chung.", "Từng data product deploy độc lập."],
@@ -136,7 +136,7 @@ BK.topic({
         },
         {
           t: "**Phân quyền khi chưa có platform** — mỗi domain tự dựng stack dữ liệu, tốn gấp bội và không join được.",
-          why: "Platform tồn tại để giảm tải nhận thức và chi phí cho domain team; thiếu nó, chuyển quyền về domain chỉ nhân bản việc hạ tầng ra mọi team (https://martinfowler.com/articles/data-mesh-principles.html).",
+          why: "Platform tồn tại để che bớt độ phức tạp khi dựng, chạy và bảo trì data product cho domain team; thiếu nó, chuyển quyền về domain chỉ nhân bản việc hạ tầng ra mọi team (https://martinfowler.com/articles/data-mesh-principles.html).",
         },
         {
           t: "**Governance thành hội đồng duyệt tay** — mọi product chờ một nhóm ký duyệt, lại thành nút cổ chai mới.",

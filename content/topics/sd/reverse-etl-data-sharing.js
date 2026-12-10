@@ -38,7 +38,7 @@ BK.topic({
       },
       {
         cells: ["API từ store riêng", "App gọi API đọc từ cache hoặc DB phục vụ.", "Mỗi request cần kết quả trong vài mili giây.", "Phải dựng và vận hành thêm một store."],
-        why: "Warehouse tối ưu cho quét nhiều dòng và số query đồng thời vừa phải, không cho hàng nghìn lookup theo khoá mỗi giây. Nạp kết quả vào Redis hay DB key-value rồi đọc từ đó.",
+        why: "Đây là suy luận từ cách warehouse được thiết kế: lưu theo cột, tối ưu cho query quét nhiều dòng. Nó không nhắm tới hàng nghìn lookup theo khoá mỗi giây với độ trễ mili giây. Vì vậy nên nạp kết quả vào Redis hay một DB key-value rồi để app đọc từ đó.",
       },
     ],
   },
@@ -90,7 +90,7 @@ BK.topic({
       points: [
         {
           t: "**Provider tạo share** — chọn bảng hoặc view được chia sẻ và cấp quyền cho account bên nhận.",
-          why: "Bảng vẫn nằm trong storage của provider và provider trả tiền lưu trữ. Ở Snowflake, view thường chỉ được đưa vào share khi tắt `SECURE_OBJECTS_ONLY`; mặc định dùng secure view để không lộ định nghĩa và dòng bị lọc.",
+          why: "Bảng vẫn nằm trong storage của provider và provider trả tiền lưu trữ. Ở Snowflake, view thường chỉ được đưa vào share khi tắt `SECURE_OBJECTS_ONLY`; mặc định dùng secure view. Định nghĩa của secure view chỉ hiện cho role sở hữu nó, người khác không xem được qua `SHOW VIEWS` hay `GET_DDL` (https://docs.snowflake.com/en/user-guide/views-secure).",
         },
         {
           t: "**Consumer gắn share** — bên nhận tạo một database chỉ đọc trỏ tới share, không tốn storage của mình.",
@@ -98,7 +98,7 @@ BK.topic({
         },
         {
           t: "**Consumer query bằng compute của mình** — đọc thẳng dữ liệu hiện tại của provider, thay đổi thấy ngay.",
-          why: "Snowflake: consumer chỉ trả tiền warehouse dùng để query, còn object mới thêm vào share hiện ra ngay cho mọi consumer. Vì không có bản sao nên không có lịch sync và không có dữ liệu cũ nằm lại ở bên nhận.",
+          why: "Snowflake: consumer chỉ trả tiền warehouse dùng để query, còn object mới thêm vào share hiện ra ngay cho mọi consumer. Vì không có bản sao nên không có lịch sync và không có dữ liệu cũ nằm lại ở bên nhận (https://docs.snowflake.com/en/user-guide/data-sharing-intro).",
         },
       ],
     },

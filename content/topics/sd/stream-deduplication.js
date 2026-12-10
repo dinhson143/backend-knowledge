@@ -92,7 +92,7 @@ BK.topic({
         },
         {
           t: "**Giữ bản cuối** — kết quả thành luồng cập nhật, nên sink phải ghi đè theo khoá.",
-          why: "Bản mới hơn thay thế bản đã phát, nên downstream nhận cập nhật thay vì chỉ thêm dòng. Đây là suy ra từ ngữ nghĩa giữ bản cuối; tài liệu dedup không nói rõ dạng output (https://nightlies.apache.org/flink/flink-docs-stable/docs/sql/reference/queries/deduplication/).",
+          why: "Tài liệu Flink gọi dedup là trường hợp riêng của Top-N với N bằng 1 (https://nightlies.apache.org/flink/flink-docs-stable/docs/sql/reference/queries/deduplication/), còn kết quả Top-N là kết quả cập nhật. Dòng nào thay đổi thì được gửi xuống dưới dạng bản ghi retract/update, nên sink cần hỗ trợ cập nhật theo cùng khoá (https://nightlies.apache.org/flink/flink-docs-stable/docs/sql/reference/queries/topn/). Trang dedup không nói riêng về dạng output; việc giữ bản cuối sinh cập nhật là suy ra từ đó, vì mỗi bản mới tới phải thay bản đã phát.",
         },
       ],
     },
@@ -103,8 +103,8 @@ BK.topic({
       why: "Upsert ghi đè cả dòng tổng, không biết trong tổng có bao nhiêu event trùng. Bỏ trùng ngay sau source thì mọi bước sau nhận dữ liệu sạch.",
     },
     {
-      t: "**Ước state theo TTL** — số id bằng lưu lượng nhân TTL: 10.000 event/giây giữ một giờ là 36 triệu id.",
-      why: "Mỗi id sống trong state đúng bằng TTL, nên số entry xấp xỉ tốc độ tới nhân TTL. State cỡ này hợp với RocksDB backend trên đĩa hơn heap; con số trên là phép nhân, không phải số đo.",
+      t: "**Ước state theo TTL** — số id xấp xỉ lưu lượng nhân TTL; ví dụ minh hoạ: 10.000 event/giây giữ một giờ là 36 triệu id.",
+      why: "Mỗi id sống trong state khoảng bằng TTL, nên số entry xấp xỉ tốc độ tới nhân TTL (10.000 × 3.600 giây = 36 triệu). Con số này là phép nhân để ước lượng, không phải số đo; state cỡ này hợp với RocksDB backend trên đĩa hơn heap.",
     },
     {
       t: "**Replay dữ liệu cũ vượt TTL** — job quên id nên event cũ đi qua lần nữa.",

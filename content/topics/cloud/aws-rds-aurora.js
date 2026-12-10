@@ -7,7 +7,7 @@ BK.topic({
   needs: ["replication", "availability-redundancy", "managed-vs-self-hosted"],
   tldr: {
     t: "**Multi-AZ** là để chịu lỗi, **read replica** là để scale đọc. Aurora tách storage khỏi instance: dữ liệu luôn có 6 bản trên 3 AZ, nên failover chỉ là promote một replica.",
-    why: "Multi-AZ DB instance failover thường 60–120 giây (https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZ.Failover.html), Multi-AZ DB cluster thường dưới 35 giây (https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/multi-az-db-clusters-concepts-failover.html). Aurora có replica thì thường dưới 60 giây, hay dưới 30 giây (https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Concepts.AuroraHighAvailability.html).",
+    why: "Mỗi lần ghi, Aurora sao chép đồng bộ tới sáu storage node của cluster volume (https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Concepts.AuroraHighAvailability.html), và volume này nằm trên ba AZ (https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Overview.StorageReliability.html). Multi-AZ DB instance failover thường 60–120 giây (https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZ.Failover.html), Multi-AZ DB cluster thường dưới 35 giây (https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/multi-az-db-clusters-concepts-failover.html). Aurora có replica thì thường dưới 60 giây, hay dưới 30 giây (https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Concepts.AuroraHighAvailability.html).",
   },
   story: {
     problem: "Primary RDS chết lúc cao điểm; read replica bất đồng bộ có sẵn nhưng không tự lên thay, và có thể thiếu lệnh ghi cuối.",
@@ -91,7 +91,7 @@ BK.topic({
         },
         {
           t: "**Reader endpoint cân bằng theo kết nối**, không theo query; ngay sau failover nó có thể trỏ tạm vào writer mới.",
-          why: "Aurora chia kết nối chỉ đọc cho các replica qua reader endpoint (https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Overview.Endpoints.html). Pool giữ kết nối lâu thì tải dồn vào replica cũ, nên đặt thời gian sống tối đa cho kết nối trong pool.",
+          why: "Reader endpoint chia từng kết nối cho các replica chứ không chia từng query; muốn trải đều từng query thì phải mở kết nối mới (https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Endpoints.Reader.html). Trong lúc failover, reader endpoint có thể đưa kết nối tới writer vừa được promote trong một thời gian ngắn (https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Overview.Endpoints.html). Suy ra từ hai điều trên: pool giữ kết nối rất lâu sẽ không tự chia sang replica mới thêm vào, và kết nối mở trúng writer lúc failover sẽ ở lại đó. Vì vậy nên đặt thời gian sống tối đa cho kết nối trong pool, để chúng được mở lại và chia đều.",
         },
         {
           t: "**RDS Proxy rút ngắn failover** vì giữ kết nối của ứng dụng và tự chuyển sang instance mới, không chờ DNS.",

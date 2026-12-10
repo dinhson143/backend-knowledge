@@ -10,7 +10,7 @@ BK.topic({
     why: "Snapshot đơn giản và thấy cả dòng bị xoá nhưng tốn tải theo kích thước bảng. Incremental rẻ theo lượng thay đổi nhưng phụ thuộc một cột mốc được cập nhật đúng. File export đẩy việc xuất về phía nguồn, hợp khi không được kết nối thẳng vào DB.",
   },
   story: {
-    problem: "Job đêm đọc lại toàn bộ bảng orders 500 triệu dòng, chiếm DB production hàng giờ dù mỗi ngày chỉ vài trăm nghìn dòng đổi.",
+    problem: "Ví dụ: job đêm đọc lại bảng orders 500 triệu dòng, chiếm DB production hàng giờ dù mỗi ngày chỉ vài trăm nghìn dòng đổi.",
     idea: "Chỉ đọc các dòng có `updated_at` lớn hơn mốc của lần chạy trước, rồi MERGE theo khoá vào kho.",
     tradeoff: "Mốc sai làm mất dòng mà không báo lỗi; dòng bị xoá cứng và các trạng thái trung gian không đọc được.",
   },
@@ -30,7 +30,7 @@ BK.topic({
       },
       {
         cells: ["Incremental theo high-water mark", "Chỉ dòng có giá trị cột mốc lớn hơn mốc lần trước.", "Không, trừ khi nguồn xoá mềm bằng cột như `deleted_at`.", "Bảng lớn, có `updated_at` hoặc ID tăng dần luôn được cập nhật."],
-        why: "**High-water mark** (watermark) là giá trị lớn nhất của một cột luôn tăng, như thời điểm sửa cuối hay ID tự tăng, mà lần chạy trước đã đọc tới (https://learn.microsoft.com/en-us/azure/data-factory/tutorial-incremental-copy-overview). Dòng bị xoá cứng không còn để truy vấn nên không thể hiện trong kết quả. Airbyte chỉ xoá được ở đích khi nguồn phát ra bản ghi xoá, ví dụ nguồn CDC (https://docs.airbyte.com/platform/using-airbyte/core-concepts/sync-modes/incremental-append-deduped).",
+        why: "**High-water mark** (watermark) là giá trị lớn nhất của một cột luôn tăng, như thời điểm sửa cuối hay ID tự tăng, mà lần chạy trước đã đọc tới (https://learn.microsoft.com/en-us/azure/data-factory/tutorial-incremental-copy-overview). Điều này suy ra từ chính cách đọc: truy vấn chỉ trả các dòng còn trong bảng, nên dòng đã xoá cứng không bao giờ xuất hiện trong kết quả. Tài liệu Airbyte cũng cho thấy điều tương tự: dòng ở đích chỉ bị xoá khi nguồn phát được bản ghi xoá, ví dụ nguồn CDC (https://docs.airbyte.com/platform/using-airbyte/core-concepts/sync-modes/incremental-append-deduped).",
       },
       {
         cells: ["File export", "Các file nguồn tự xuất ra object storage hoặc SFTP.", "Tuỳ file: bản chụp đầy đủ thì thấy, file chỉ chứa thay đổi thì không.", "Nguồn không cho kết nối thẳng vào DB, hoặc là đối tác bên ngoài."],
@@ -92,7 +92,7 @@ BK.topic({
       points: [
         {
           t: "**Transaction commit muộn** — dòng mang `updated_at` nhỏ hơn mốc mới nhưng commit sau lúc đọc, nên lần sau bỏ qua mãi.",
-          why: "Trong PostgreSQL, `now()` và `CURRENT_TIMESTAMP` trả giờ bắt đầu transaction, không phải giờ commit (https://www.postgresql.org/docs/current/functions-datetime.html). Nếu app gán `updated_at` như vậy, một transaction dài 3 phút có giá trị cũ hơn mốc đã chốt. Cách chữa: mỗi lần đọc lùi cận dưới một khoảng lớn hơn transaction dài nhất rồi để MERGE bỏ trùng, hoặc chuyển sang CDC đọc log.",
+          why: "Trong PostgreSQL, `now()` và `CURRENT_TIMESTAMP` trả giờ bắt đầu transaction, không phải giờ commit (https://www.postgresql.org/docs/current/functions-datetime.html). Nếu app gán `updated_at` như vậy, thì chẳng hạn một transaction chạy 3 phút (con số minh hoạ) sẽ mang giá trị cũ hơn mốc đã chốt. Từ đó suy ra cách chữa: mỗi lần đọc lùi cận dưới một khoảng lớn hơn transaction dài nhất, rồi để MERGE bỏ trùng. Tài liệu chính thức không đưa con số chung, nên khoảng lùi phải đo từ chính hệ thống của bạn. Cách khác là chuyển sang CDC đọc log.",
         },
         {
           t: "**Sửa dòng không đổi mốc** — dòng bị sửa mà `updated_at` giữ nguyên thì không bao giờ được đọc lại.",
@@ -104,7 +104,7 @@ BK.topic({
         },
         {
           t: "**Cursor dùng `>=` hoặc theo ngày** — gửi lại một phần dữ liệu, nên đích phải bỏ trùng theo khoá.",
-          why: "Airbyte coi cursor là inclusive nên dòng có giá trị bằng mốc được đọc lại mỗi lần. Với cursor chỉ có ngày, nó chọn gửi lại cả ngày thay vì đoán, và chỉ cam kết at-least-once (https://docs.airbyte.com/platform/using-airbyte/core-concepts/sync-modes/incremental-append-deduped). Mốc không đủ độ phân giải thì nhiều dòng trùng giá trị nằm ngay ranh giới.",
+          why: "Airbyte chỉ cam kết at-least-once và khuyên nguồn gửi lại dữ liệu khi cursor không phân định được. Ví dụ cursor chỉ có ngày: chạy hai lần trong một ngày thì gửi lại các dòng của ngày đó thay vì đoán (https://docs.airbyte.com/platform/using-airbyte/core-concepts/sync-modes/incremental-append-deduped). Mốc không đủ độ phân giải thì nhiều dòng trùng giá trị nằm ngay ranh giới.",
         },
       ],
     },

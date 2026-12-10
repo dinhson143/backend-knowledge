@@ -89,11 +89,11 @@ BK.topic({
           },
           {
             cells: ["`md5`", "Nhận SCRAM hoặc MD5; MD5 đã bị đánh dấu deprecated.", "Chỉ trong lúc chuyển mật khẩu cũ sang SCRAM."],
-            why: "MD5 không còn được coi là an toàn, và lộ hash trên server là đủ để đăng nhập. Chuyển đổi: đặt `password_encryption = 'scram-sha-256'`, cho mọi user đặt lại mật khẩu, rồi đổi `pg_hba.conf` (https://www.postgresql.org/docs/current/auth-password.html).",
+            why: "Docs nói MD5 không còn được coi là an toàn trước tấn công có chủ đích, và phương thức `md5` không bảo vệ gì nếu kẻ tấn công lấy được hash trên server. Nếu mật khẩu của user đã lưu dạng SCRAM thì dòng `md5` tự chuyển sang xác thực SCRAM. Chuyển đổi: đặt `password_encryption = 'scram-sha-256'`, cho mọi user đặt lại mật khẩu, rồi đổi `pg_hba.conf` (https://www.postgresql.org/docs/current/auth-password.html).",
           },
           {
             cells: ["`scram-sha-256`", "Kiểm mật khẩu bằng challenge-response, server lưu hash.", "Mặc định cho app dùng mật khẩu."],
-            why: "Đây là phương thức mật khẩu an toàn nhất PostgreSQL hiện có; `password_encryption` mặc định là `scram-sha-256`. Thư viện client quá cũ có thể chưa hỗ trợ (https://www.postgresql.org/docs/current/auth-password.html).",
+            why: "Đây là phương thức mật khẩu an toàn nhất PostgreSQL hiện có, nhưng thư viện client quá cũ chưa hỗ trợ (https://www.postgresql.org/docs/current/auth-password.html). Tham số `password_encryption` mặc định là `scram-sha-256` (https://www.postgresql.org/docs/current/runtime-config-connection.html).",
           },
           {
             cells: ["`cert`", "Client trình chứng chỉ; CN phải khớp tên user.", "Service gọi service khi đã có PKI nội bộ cấp và xoay cert."],
@@ -162,7 +162,7 @@ BK.topic({
       points: [
         {
           t: "**Mọi database bật `log_connections` và pgAudit nhóm `ROLE`, `DDL`**; nhóm đọc, ghi chỉ bật cho bảng nhạy cảm.",
-          why: "Lần xác thực thất bại luôn được ghi; `log_connections` thêm lần nhận kết nối và lần cấp quyền thành công (https://www.postgresql.org/docs/current/runtime-config-logging.html). Object audit qua `pgaudit.role` chỉ ghi `SELECT`, `INSERT`, `UPDATE`, `DELETE` trên các bảng được chọn, nên log nhỏ hơn nhiều (https://github.com/pgaudit/pgaudit).",
+          why: "Lần xác thực thất bại luôn được ghi; `log_connections` thêm lần nhận kết nối, danh tính dùng để xác thực và lần cấp quyền thành công kèm tên user, database (https://www.postgresql.org/docs/current/runtime-config-logging.html). Object audit qua `pgaudit.role` chỉ ghi `SELECT`, `INSERT`, `UPDATE`, `DELETE` trên các bảng được chọn, nên log nhỏ hơn nhiều (https://github.com/pgaudit/pgaudit).",
         },
         {
           t: "**Đối chiếu thay đổi role và DDL với migration đã merge**; lệch nhau là dấu hiệu cửa hậu.",

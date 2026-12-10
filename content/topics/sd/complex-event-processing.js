@@ -143,7 +143,7 @@ BK.topic({
     },
     {
       t: "**Nối lỏng sinh nhiều khớp** — `followedByAny` kèm `NO_SKIP` có thể phát rất nhiều kết quả cho một chuỗi.",
-      why: "Mỗi event thoả điều kiện lại mở một nhánh khớp mới, nên số khớp tăng nhanh theo số event ứng viên. Chọn `followedBy` hoặc skip strategy chặt hơn khi chỉ cần một cảnh báo cho mỗi lần xảy ra.",
+      why: "Tài liệu Flink cho ví dụ: pattern `a b` trên chuỗi `a c b1 b2` với `followedByAny` phát cả {a b1} lẫn {a b2}, còn `followedBy` chỉ phát {a b1}. Skip strategy `NO_SKIP` thì phát mọi khớp có thể, kể cả các khớp chồng nhau (https://nightlies.apache.org/flink/flink-docs-stable/docs/libs/cep/). Suy ra: mỗi event ứng viên thêm vào lại cộng thêm khớp, nên chuỗi dài hay có nhiều bước nối lỏng thì số kết quả tăng rất nhanh. Chọn `followedBy` hoặc skip strategy chặt hơn khi chỉ cần một cảnh báo cho mỗi lần xảy ra.",
     },
     {
       t: "**Percolator nên có index riêng** — query và document dùng field khác nhau và cần cấu hình shard khác nhau.",
@@ -151,7 +151,7 @@ BK.topic({
     },
     {
       t: "**Không cần CEP** — luật chỉ xét một event thì dùng filter; đếm trong khoảng thời gian thì dùng window.",
-      why: "CEP trả giá bằng đệm theo watermark và state khớp dở. \"Giao dịch trên 1.000\" là filter không state; \"quá 5 lần sai trong 5 phút\" là count trên window, rẻ và dễ hiểu hơn pattern.",
+      why: "Đây là nhận định rút từ cách CEP hoạt động ở trên: CEP phải đệm event chờ watermark để sắp thứ tự và giữ state cho từng khớp dở. Luật không cần thứ tự thì không nên trả cái giá đó. Ví dụ minh hoạ: \"giao dịch trên 1.000\" chỉ là filter không state; \"quá 5 lần sai trong 5 phút\" là phép đếm trên window, đơn giản và dễ hiểu hơn viết thành pattern.",
     },
   ],
   tips: [

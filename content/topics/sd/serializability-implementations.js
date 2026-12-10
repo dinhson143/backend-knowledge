@@ -123,7 +123,7 @@ BK.topic({
         },
         {
           t: "**Tranh chấp cao trên vài dòng nóng** làm SSI retry liên tục; khoá dòng hoặc ghi tương đối thường tốt hơn.",
-          why: "Khi xung đột gần như chắc chắn xảy ra, thử rồi huỷ chỉ tốn công gấp đôi. Chờ khoá có thứ tự rõ ràng và không lãng phí công đã làm.",
+          why: "Đây là suy luận từ cơ chế, không phải số đo. SSI chỉ phát hiện xung đột lúc gần commit. Khi xung đột gần như chắc chắn xảy ra, phần lớn lần thử bị huỷ và phải làm lại từ đầu, công đã làm bị bỏ đi. Khoá dòng bắt bên đến sau chờ ngay từ đầu, nên mỗi transaction chỉ chạy một lần.",
         },
         {
           t: "**InnoDB `SERIALIZABLE` là khoá**: khi tắt autocommit, mọi `SELECT` thường thành `SELECT … FOR SHARE`.",

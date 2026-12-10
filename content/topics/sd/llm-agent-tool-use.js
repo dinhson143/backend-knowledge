@@ -17,7 +17,7 @@ BK.topic({
   diagrams: [
     {
       src: "content/svg/llm-agent-tool-use-loop.svg",
-      caption: "Sáu bước đánh số như mục Một vòng agent: app gửi tool cho model, nhận tool_use, kiểm quyền và chờ duyệt, chạy tool có timeout, gửi tool_result, rồi lặp hoặc dừng.",
+      caption: "Sáu bước đánh số như mục Một vòng agent: app gửi tool cho model, nhận tool_use, kiểm quyền và chờ duyệt, chạy tool có timeout, gửi tool_result, rồi lặp hoặc dừng (`search_orders`, `refund_order` chỉ là tên tool ví dụ).",
       source: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works",
     },
   ],
@@ -73,7 +73,10 @@ BK.topic({
         ],
       },
       points: [
-        "Dựng theo vòng lặp mẫu trong tài liệu tool use (https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works); `run_checked` là phần bạn tự viết.",
+        {
+          t: "Dựng theo vòng lặp mẫu trong tài liệu tool use; `run_checked` là phần kiểm soát bạn tự viết.",
+          why: "Vòng lặp mẫu nằm ở https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works. `run_checked` và `StepLimitExceeded` là tên tự đặt để minh hoạ, không có trong SDK.",
+        },
       ],
     },
     {
@@ -124,7 +127,7 @@ BK.topic({
         },
         {
           t: "**Key theo ý định nghiệp vụ** — tạo idempotency key từ task và đối tượng, ví dụ `refund:{order_id}`, không từ `tool_use.id`.",
-          why: "Khi app tự gửi lại cùng một khối thì `tool_use.id` không đổi. Nhưng khi model gọi lại sau `is_error` hay timeout, nó sinh khối mới với id mới, nên key theo id không chặn được lần hoàn tiền thứ hai (https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls).",
+          why: "Tài liệu nói mỗi khối `tool_use` có `id` riêng, và sau một `tool_result` có `is_error` model có thể gọi lại tool bằng một khối `tool_use` mới (https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls). Từ đó suy ra: key lấy theo `tool_use.id` chỉ chặn được khi app tự chạy lại đúng khối cũ. Lần model gọi lại (ví dụ sau timeout) mang id mới, nên tiền vẫn bị hoàn lần hai. Lấy key theo nghiệp vụ là khuyến nghị thiết kế của bài này, không phải quy định của tài liệu.",
         },
         {
           t: "**Rate limit và log** — giới hạn số lần gọi tool ghi mỗi phút, lưu input, output, người duyệt.",

@@ -80,7 +80,7 @@ BK.topic({
         },
         {
           t: "**Ghi request với `UNIQUE(request_id)`** cùng transaction với thay đổi đầu tiên; trùng id thì trả kết quả cũ.",
-          why: "Unique constraint của DB đúng cả ở isolation yếu, còn kiểu kiểm tra rồi mới chèn ở tầng ứng dụng có thể để hai request cùng lọt. PostgreSQL có `INSERT … ON CONFLICT` cho đúng việc này (https://www.postgresql.org/docs/current/sql-insert.html).",
+          why: "Tài liệu PostgreSQL mô tả: khi một transaction khác vừa chèn cùng key mà chưa commit, lệnh chèn sau phải chờ; bên kia commit thì lệnh sau báo vi phạm unique (https://www.postgresql.org/docs/current/index-unique-checks.html). Trang này không gắn quy tắc đó với mức isolation nào, nên suy ra unique constraint vẫn chặn trùng cả ở mức yếu như Read Committed. Ngược lại, kiểu SELECT xem có chưa rồi mới INSERT ở tầng ứng dụng thì hai request có thể cùng thấy key chưa tồn tại và cùng chèn. Chính tài liệu PostgreSQL cũng lưu ý: ở Read Committed và Repeatable Read, muốn giữ luật nghiệp vụ thường phải khoá tường minh hoặc dùng `SELECT FOR UPDATE` (https://www.postgresql.org/docs/current/transaction-iso.html). PostgreSQL có `INSERT … ON CONFLICT` cho đúng việc này (https://www.postgresql.org/docs/current/sql-insert.html).",
         },
         {
           t: "**Đưa request vào log** — request thành đúng một message; mọi thay đổi khác dẫn xuất từ message đó, mang theo id.",
