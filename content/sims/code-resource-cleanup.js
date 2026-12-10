@@ -81,7 +81,7 @@ BK.sim({
           msgs: [["fn", "os", "open f…", "warn"]],
           set: { os: "fd = giới hạn N", dq: "N Close đang chờ", fn: "vòng N" },
           bad: ["os"],
-          detail: "Mỗi process có giới hạn số file descriptor mở cùng lúc, đặt bằng `RLIMIT_NOFILE` (xem `ulimit -n`). Socket và connection cũng tiêu fd từ cùng giới hạn này.",
+          detail: "Mỗi process có giới hạn số file descriptor mở cùng lúc, đặt bằng `RLIMIT_NOFILE` (xem `ulimit -n`); vượt giới hạn này thì `open`, `pipe`, `dup` trả `EMFILE` (https://man7.org/linux/man-pages/man2/getrlimit.2.html). Giá trị cụ thể tuỳ cấu hình từng máy, nên ví dụ chỉ ghi là N. Socket cũng là một file descriptor và `socket()` hỏng với cùng lỗi `EMFILE` khi chạm giới hạn này (https://man7.org/linux/man-pages/man2/socket.2.html), nên connection mạng tranh chung chỗ với file.",
         },
         {
           note: "Lần `open` kế tiếp hỏng với **EMFILE**: \"too many open files\".",

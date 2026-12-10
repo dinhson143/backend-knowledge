@@ -93,7 +93,7 @@ BK.sim({
           note: "Worker mới chạy lại task từ đầu và gửi mail với **cùng key**.",
           msgs: [["broker", "new", "deliver 42 (lại)"], ["new", "mail", "send key=receipt-42", "warn"], ["mail", "new", "trùng key · bỏ qua", "ok"]],
           set: { new: "chạy lại 42", mail: "bỏ bản trùng" },
-          detail: "`receipt_sent_at` vẫn trống vì lần trước chết trước khi đánh dấu, nên task không biết mail đã gửi. Mail API nhận ra key cũ và không gửi lần hai: khách chỉ nhận một mail.",
+          detail: "`receipt_sent_at` vẫn trống vì lần trước chết trước khi đánh dấu, nên task không biết mail đã gửi. Theo giả định của ví dụ, Mail API nhận ra key cũ và không gửi lần hai, nên khách chỉ nhận một mail. Mail API thật có làm vậy hay không thì phải xem docs của nhà cung cấp; nếu API không hỗ trợ, task phải tự ghi lại key đã gửi và kiểm tra trước khi gửi.",
         },
         {
           note: "Task lưu PDF, đánh dấu đơn 42 rồi **ack**; broker xoá message.",

@@ -3,7 +3,7 @@ BK.sim({
   title: "BFS một chiều so với hai chiều trên Word Ladder",
   topics: ["dsa-state-space-bfs"],
   scenario: "Đổi từ `hit` thành `cog`, mỗi bước đổi đúng một chữ và từ mới phải có trong từ điển `hot, dot, dog, lot, log, cog`; xem mỗi cách BFS phải mở rộng bao nhiêu trạng thái.",
-  context: "Mỗi từ là một đỉnh của **graph ẩn**, hai từ khác nhau đúng một chữ thì nối cạnh; sơ đồ vẽ các cạnh, trừ `dot–lot` và `dog–log` cho đỡ rối. **Mở rộng** một trạng thái nghĩa là sinh mọi láng giềng của nó, đây là phần tốn thời gian. BFS tìm được đường ít cạnh nhất trong graph không trọng số và đánh dấu đỉnh ngay khi cho vào queue (https://cp-algorithms.com/graph/breadth-first-search.html).",
+  context: "Đây là ví dụ của bài LeetCode 127 **Word Ladder** (đáp án 5 từ): mỗi từ là một đỉnh của **graph ẩn**, hai từ khác nhau đúng một chữ thì nối cạnh; sơ đồ vẽ các cạnh, trừ `dot–lot` và `dog–log` cho đỡ rối. **Mở rộng** một trạng thái nghĩa là sinh mọi láng giềng của nó, đây là phần tốn thời gian. BFS tìm được đường ít cạnh nhất trong graph không trọng số và đánh dấu đỉnh ngay khi cho vào queue (https://cp-algorithms.com/graph/breadth-first-search.html).",
   h: 330,
   nodes: [
     { id: "hit", x: 60, y: 165, label: "hit", w: 90 },
@@ -95,7 +95,7 @@ BK.sim({
           note: "Đường ngắn nhất `hit → hot → dot → dog → cog` dài **5**, chỉ mở rộng 4 lần.",
           set: { cnt: "mở rộng 4 · seen 7" },
           good: ["hit", "hot", "dot", "dog", "cog", "cnt"],
-          detail: "Ở từ điển 7 từ này `seen` vẫn chứa đủ 7 từ, nên khác biệt chỉ thấy ở số lần mở rộng: 4 so với 6. Trên graph lớn, mỗi phía chỉ đi khoảng d/2 tầng, cỡ b^(d/2) trạng thái, nhỏ hơn nhiều so với b^d của một phía.",
+          detail: "Ở từ điển 7 từ này `seen` vẫn chứa đủ 7 từ, nên khác biệt chỉ thấy ở số lần mở rộng: 4 so với 6. Trên graph lớn, mỗi phía chỉ đi khoảng d/2 tầng: sách AI của Poole và Mackworth ghi BFS tốn thời gian tỉ lệ b^d, còn tìm kiếm hai chiều đối xứng chỉ cỡ 2·b^(d/2), với giả định kiểm tra hai biên giao nhau không tốn gì (https://artint.info/html1e/ArtInt_65.html).",
           lesson: "Biết rõ đích thì BFS hai chiều, luôn mở rộng biên nhỏ hơn và dừng khi hai biên chạm nhau, cho cùng đáp án mà thăm ít trạng thái hơn.",
         },
       ],

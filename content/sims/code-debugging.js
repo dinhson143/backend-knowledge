@@ -3,7 +3,7 @@ BK.sim({
   title: "git bisect chia đôi lịch sử commit",
   topics: ["code-debugging"],
   scenario: "Lịch sử có 16 commit: c1 còn đúng, c16 đã hỏng; dùng `git bisect run` để Git tự tìm commit đầu tiên gây lỗi (thật ra là c11).",
-  context: "Mỗi bước Git checkout một commit ở giữa khoảng còn nghi, chạy lệnh test rồi đọc **mã thoát**: 0 là good, 1–127 (trừ 125) là bad, 125 là bỏ qua, mã khác làm dừng bisect (https://git-scm.com/docs/git-bisect). Theo dõi dưới node `git bisect`: khoảng commit còn nghi thu hẹp dần.",
+  context: "Mỗi bước Git checkout một commit ở giữa khoảng còn nghi, chạy lệnh test rồi đọc **mã thoát**: 0 là good, 1–127 (trừ 125) là bad, 125 là bỏ qua, mã khác làm dừng bisect (https://git-scm.com/docs/git-bisect). Theo dõi dưới node `git bisect`: khoảng commit còn nghi thu hẹp dần. Thứ tự commit được checkout trong sim là ví dụ minh hoạ cho việc chia đôi; điểm giữa Git chọn thật có thể lệch một commit.",
   h: 300,
   variants: [
     {
@@ -26,7 +26,7 @@ BK.sim({
           msgs: [["git", "test", "pytest tests/test_bug.py"], ["test", "git", "exit 4", "err"]],
           set: { test: "không thấy file · exit 4", git: "nghi: c2..c8 (7)" },
           bad: ["test"],
-          detail: "Mã 4 của pytest nghĩa là lỗi dòng lệnh, ví dụ đường dẫn không tồn tại; mã 5 là không thu được test nào (https://docs.pytest.org/en/stable/reference/exit-codes.html). Cả hai nằm trong 1–127 nên Git hiểu là commit hỏng, dù bug chưa hề được kiểm.",
+          detail: "Mã 4 của pytest là lỗi dùng dòng lệnh, mã 5 là không thu được test nào (https://docs.pytest.org/en/stable/reference/exit-codes.html). Đường dẫn không tồn tại rơi vào mã 4: mã nguồn pytest ném `UsageError(\"file or directory not found: …\")` và đặt trạng thái thoát `USAGE_ERROR` (https://github.com/pytest-dev/pytest/blob/main/src/_pytest/main.py). Cả hai nằm trong 1–127 nên Git hiểu là commit hỏng, dù bug chưa hề được kiểm.",
         },
         {
           note: "Git chia đôi về phía cũ hơn: c4 cũng thiếu file, lại **bad**.",

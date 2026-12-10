@@ -2,8 +2,8 @@ BK.sim({
   id: "k8s-operations",
   title: "Liveness gọi DB: restart dây chuyền hay rút khỏi traffic",
   topics: ["k8s-operations"],
-  scenario: "Ba pod của service `payment` nằm sau một Service; database chung bỗng chậm từ 50ms lên 2 giây mỗi truy vấn, và đặt kiểm tra DB vào liveness hay vào readiness cho ra hai kết cục rất khác.",
-  context: "Liveness thất bại `failureThreshold` lần liên tiếp thì kubelet **restart container**; readiness thất bại thì pod chỉ bị **rút khỏi EndpointSlice**, không restart (https://kubernetes.io/docs/concepts/workloads/pods/probes/). Mặc định `periodSeconds` 10, `timeoutSeconds` 1, `failureThreshold` 3. Theo dõi dòng trạng thái dưới Service: số endpoint còn nhận traffic.",
+  scenario: "Ví dụ minh hoạ (các con số tự chọn, không lấy từ docs): ba pod của service `payment` nằm sau một Service; database chung bỗng chậm từ 50ms lên 2 giây mỗi truy vấn, và đặt kiểm tra DB vào liveness hay vào readiness cho ra hai kết cục rất khác.",
+  context: "Liveness thất bại `failureThreshold` lần liên tiếp thì kubelet **restart container**; readiness thất bại thì pod chỉ bị **rút khỏi EndpointSlice**, không restart. Mặc định `periodSeconds` 10, `timeoutSeconds` 1, `failureThreshold` 3 (https://kubernetes.io/docs/concepts/workloads/pods/probes/). Theo dõi dòng trạng thái dưới Service: số endpoint còn nhận traffic.",
   h: 310,
   nodes: [
     { id: "svc", x: 110, y: 150, label: "Service", w: 140, s: "endpoints: 3/3" },
@@ -35,7 +35,7 @@ BK.sim({
           msgs: [{ par: [["kubelet", "p1", "timeout 1s", "err"], ["kubelet", "p2", "timeout 1s", "err"], ["kubelet", "p3", "timeout 1s", "err"]] }],
           set: { p1: "liveness fail 3/3", p2: "liveness fail 3/3", p3: "liveness fail 3/3", kubelet: "liveness: FAIL" },
           bad: ["p1", "p2", "p3"],
-          detail: "Probe quá `timeoutSeconds` thì tính là thất bại. Với `periodSeconds` 10 và `failureThreshold` 3, khoảng 30 giây sau khi DB chậm, cả ba pod cùng chạm ngưỡng vì chúng cùng chờ một DB (https://kubernetes.io/docs/concepts/workloads/pods/probes/).",
+          detail: "Probe quá `timeoutSeconds` thì tính là thất bại. Với `periodSeconds` 10 và `failureThreshold` 3 (giá trị mặc định), suy ra khoảng 30 giây sau khi DB chậm, cả ba pod cùng chạm ngưỡng vì chúng cùng chờ một DB (https://kubernetes.io/docs/concepts/workloads/pods/probes/).",
         },
         {
           note: "Kubelet **restart cả ba container**; Service không còn endpoint nào.",

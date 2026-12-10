@@ -26,7 +26,7 @@ BK.sim({
           note: "Request 6–15 tới khi pool đã hết chỗ; pool mở **10 connection tràn**.",
           msgs: [["r6", "pool", "checkout ×10"], ["pool", "db", "mở thêm 10", "warn"], ["pool", "r6", "10 connection tràn", "ok"]],
           set: { r6: "đang giữ 10", pool: "pool 5/5 · tràn 10/10", db: "15 connection" },
-          detail: "`max_overflow=10` cho phép mở thêm 10 connection ngoài `pool_size`, nên mỗi process giữ tối đa 15 connection cùng lúc. Con số này nhân theo số process: 8 worker là tới 120 connection tới DB.",
+          detail: "`max_overflow=10` cho phép mở thêm 10 connection ngoài `pool_size`, nên mỗi process giữ tối đa 15 connection cùng lúc. Giới hạn này tính cho từng process, nên tổng phải nhân theo số process; ví dụ minh hoạ: 8 worker × 15 là tới 120 connection tới DB.",
         },
         {
           note: "Request 16 xin connection nhưng pool đã đủ 15; nó **xếp hàng chờ**.",
@@ -37,10 +37,10 @@ BK.sim({
         },
         {
           note: "Hết 30 giây mà chưa ai trả connection; request 16 nhận lỗi **QueuePool limit**.",
-          msgs: [["pool", "r16", "QueuePool limit … timeout 30", "err"]],
+          msgs: [["pool", "r16", "QueuePool limit … timeout 30.00", "err"]],
           set: { r16: "lỗi sau 30 giây", pool: "đủ 15 · từ chối 1" },
           bad: ["r16", "pool"],
-          detail: "Thông báo đầy đủ là `QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30`. Trang lỗi của SQLAlchemy gọi pool là van an toàn: lỗi này thường báo một vấn đề sâu hơn, như quá nhiều request đồng thời so với cỡ pool (https://docs.sqlalchemy.org/en/20/errors.html).",
+          detail: "Thông báo đầy đủ là `QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00` (mã nguồn in số giây với hai chữ số thập phân, https://github.com/sqlalchemy/sqlalchemy/blob/rel_2_0/lib/sqlalchemy/pool/impl.py). Trang lỗi của SQLAlchemy gọi pool là van an toàn: lỗi này thường báo một vấn đề sâu hơn, như quá nhiều request đồng thời so với cỡ pool (https://docs.sqlalchemy.org/en/20/errors.html).",
         },
         {
           note: "Request 1–15 xong và trả connection; pool **rollback** từng cái, **đóng** 10 connection tràn.",
@@ -91,7 +91,7 @@ BK.sim({
         },
         {
           note: "Một request thường tới; pool hết connection dù DB đang rảnh, request **chờ 30 giây rồi lỗi**.",
-          msgs: [["ok", "pool", "checkout", "warn"], ["pool", "ok", "QueuePool limit … timeout 30", "err"]],
+          msgs: [["ok", "pool", "checkout", "warn"], ["pool", "ok", "QueuePool limit … timeout 30.00", "err"]],
           set: { ok: "lỗi sau 30 giây", db: "15 idle · không query nào" },
           bad: ["ok", "pool"],
           detail: "Cả 15 connection đều đứng yên ở `idle in transaction`, DB không bận gì. Trang lỗi của SQLAlchemy liệt kê nguyên nhân này: connection không được trả về pool vì Session hoặc Connection không được đóng sau khi dùng (https://docs.sqlalchemy.org/en/20/errors.html).",

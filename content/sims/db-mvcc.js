@@ -19,7 +19,7 @@ BK.sim({
           note: "A mở transaction **Repeatable Read** và đọc số dư, thấy 100 từ phiên bản v1.",
           msgs: [["A", "heap", "BEGIN RR · SELECT"], ["heap", "A", "100 (v1)", "ok"]],
           set: { A: "snapshot · thấy 100" },
-          detail: "Repeatable Read giữ một snapshot cho cả transaction, nên mọi câu SELECT sau của A nhìn cùng một trạng thái dữ liệu (https://www.postgresql.org/docs/current/transaction-iso.html). v1 do transaction 100 tạo và đã commit trước snapshot, nên A thấy nó.",
+          detail: "Repeatable Read giữ một snapshot cho cả transaction, nên mọi câu SELECT sau của A nhìn cùng một trạng thái dữ liệu (https://www.postgresql.org/docs/current/transaction-iso.html). v1 do transaction 100 tạo (các số xid 100, 101 trong sim chỉ là ví dụ minh hoạ) và đã commit trước snapshot, nên A thấy nó.",
         },
         {
           note: "B chạy `UPDATE` thành 50: tạo **v2** và ghi `xmax=101` vào v1, xong ngay.",
@@ -85,7 +85,7 @@ BK.sim({
           msgs: [["B", "heap", "UPDATE liên tục"]],
           set: { heap: "bản cũ dồn · bảng phình" },
           bad: ["heap"],
-          detail: "Không có chỗ được giải phóng nên phiên bản mới phải chiếm thêm trang, bảng và index lớn dần, quét chậm dần. Tài liệu PostgreSQL nói rõ session idle lâu trong transaction góp phần làm bảng phình (https://www.postgresql.org/docs/current/runtime-config-client.html).",
+          detail: "Tài liệu PostgreSQL nói chỗ của phiên bản cũ phải được lấy lại cho dòng mới, nếu không dung lượng đĩa sẽ tăng không giới hạn; bản chết nằm cả trong bảng lẫn index (https://www.postgresql.org/docs/current/routine-vacuuming.html), và session idle lâu trong transaction góp phần làm bảng phình (https://www.postgresql.org/docs/current/runtime-config-client.html). Suy ra: bảng và index có nhiều trang hơn mức cần, nên mỗi lần quét phải đọc nhiều trang hơn và chậm đi.",
         },
         {
           note: "`idle_in_transaction_session_timeout` hết hạn, server **ngắt session A**.",

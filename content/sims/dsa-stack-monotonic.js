@@ -7,7 +7,7 @@ BK.sim({
   h: 250,
   variants: [
     {
-      name: "Giảm dần: Daily Temperatures",
+      name: "Giảm dần: 739. Daily Temperatures",
       nodes: [
         { id: "arr", x: 400, y: 40, label: "Mảng t", w: 240, s: "73 74 75 71 69 72 76 73" },
         { id: "cur", x: 85, y: 150, label: "Ngày i", w: 130, s: "chưa bắt đầu" },
@@ -60,7 +60,7 @@ BK.sim({
       ],
     },
     {
-      name: "Tăng dần: Largest Rectangle",
+      name: "Tăng dần: 84. Largest Rectangle in Histogram",
       nodes: [
         { id: "arr", x: 400, y: 40, label: "Mảng h + cột 0", w: 240, s: "2 1 5 6 2 3 | 0" },
         { id: "cur", x: 85, y: 150, label: "Cột i", w: 130, s: "chưa bắt đầu" },

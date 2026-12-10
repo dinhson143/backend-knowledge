@@ -3,7 +3,7 @@ BK.sim({
   title: "LRU cache: hash map + doubly linked list qua từng get/put",
   topics: ["dsa-design-ds"],
   scenario: "LRU cache sức chứa 3 nhận lần lượt `put(1)`, `put(2)`, `put(3)`, `get(1)`, `put(4)`, `get(1)`; xem key nào bị bỏ.",
-  context: "Hash map giữ **key → node**, doubly linked list giữ **thứ tự dùng**: node ngay sau sentinel `head` là cũ nhất, node ngay trước sentinel `tail` là mới nhất. Mọi thao tác phải sửa cả hai cấu trúc cùng lúc. Bản thuần Python của `OrderedDict` cũng dùng đúng cách này: dict cộng linked list vòng có sentinel (https://github.com/python/cpython/blob/main/Lib/collections/__init__.py).",
+  context: "Đề bài LeetCode 146. LRU Cache đòi `get` và `put` chạy O(1) trung bình, nên cần hai cấu trúc sửa cùng lúc: hash map giữ **key → node**, doubly linked list giữ **thứ tự dùng** (node ngay sau sentinel `head` là cũ nhất, node ngay trước sentinel `tail` là mới nhất). Bản thuần Python của `OrderedDict` cũng dùng đúng cách này: dict cộng linked list vòng có sentinel (https://github.com/python/cpython/blob/main/Lib/collections/__init__.py).",
   h: 320,
   nodes: [
     { id: "client", x: 690, y: 60, label: "Client", s: "cap = 3" },

@@ -39,7 +39,7 @@ BK.sim({
           msgs: [["db", "loop", "rows R1", "ok"], ["loop", "c1", "200 · 0,5 s", "ok"], ["loop", "c234", "200 · 1,0 / 1,5 / 2,0 s", "warn"]],
           set: { c1: "xong 0,5 s", c234: "R4 xong 2,0 s", loop: "chạy nối tiếp", db: "mỗi lúc 1 query" },
           bad: ["c234"],
-          detail: "Mỗi request lại chặn loop thêm 0,5 s, nên thời gian cộng dồn: 0,5 + 0,5 + 0,5 + 0,5 = 2,0 s. Đo trên Starlette 1.3 với `time.sleep(0.5)` cho đúng kết quả này; khai báo `def` thì cả bốn xong trong khoảng 0,5 s. Tải càng cao thì p99 càng tăng theo số request đang xếp hàng.",
+          detail: "Mỗi request lại chặn loop thêm 0,5 s, nên thời gian cộng dồn: 0,5 + 0,5 + 0,5 + 0,5 = 2,0 s. Con số này suy ra từ việc loop chạy nối tiếp, và khớp với một lần tự đo thử (không phải số từ docs) trên Starlette 1.3.1: bốn request vào endpoint `async def` có `time.sleep(0.5)` xong sau khoảng 2,0 s; khai báo `def` thì bốn request chạy trên bốn thread của pool nên xong trong khoảng 0,5 s. Tải càng cao thì p99 càng tăng theo số request đang xếp hàng.",
         },
         {
           note: "`GET /health` cũng phải chờ loop, nên health check **timeout** và orchestrator coi worker là hỏng.",
@@ -81,7 +81,7 @@ BK.sim({
           msgs: [["c41", "loop", "POST /orders"], ["loop", "pool", "xin token", "warn"]],
           set: { c41: "xếp hàng chờ token", pool: "40/40 · 1 đang chờ" },
           bad: ["c41"],
-          detail: "Threadpool dùng một capacity limiter của AnyIO; hết token thì task xin token phải chờ tới khi có thread trả token (https://anyio.readthedocs.io/en/stable/synchronization.html). Request 41 không lỗi ngay mà xếp hàng, nên latency tăng dần theo độ dài hàng chờ.",
+          detail: "Threadpool dùng một capacity limiter của AnyIO; `acquire()` của limiter lấy một token và chờ nếu tạm thời chưa có token nào rảnh (https://anyio.readthedocs.io/en/stable/api.html#anyio.CapacityLimiter.acquire), nên khi hết token thì task phải đợi tới lúc có thread trả token (https://anyio.readthedocs.io/en/stable/synchronization.html). Request 41 không lỗi ngay mà xếp hàng, nên latency tăng dần theo độ dài hàng chờ.",
         },
         {
           note: "`GET /health` khai báo `async def` không cần token, nên vẫn **trả 200 ngay** trên loop.",

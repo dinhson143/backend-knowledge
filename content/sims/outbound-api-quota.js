@@ -2,7 +2,7 @@ BK.sim({
   id: "outbound-api-quota",
   title: "Mười worker và một quota 100/phút",
   topics: ["outbound-api-quota"],
-  scenario: "Mười worker dùng chung một API key có quota 100 request mỗi phút; hình vẽ ba worker đại diện, xem 429 chỉ chặn một worker hay chặn cả nhóm.",
+  scenario: "Ví dụ minh hoạ với số giả định: mười worker dùng chung một API key có quota 100 request mỗi phút; hình vẽ ba worker đại diện, xem 429 chỉ chặn một worker hay chặn cả nhóm.",
   context: "Quota tính theo **API key**, nên mọi worker cùng tiêu vào một hạn mức. Provider trả **429 Too Many Requests** khi hết quota và có thể kèm `Retry-After` báo số giây phải chờ (https://www.rfc-editor.org/rfc/rfc6585#section-4). Theo dõi dưới mỗi node: worker nghĩ mình còn bao nhiêu, và key thật sự đã dùng bao nhiêu.",
   h: 340,
   variants: [
@@ -19,7 +19,7 @@ BK.sim({
           note: "Mỗi worker tự giới hạn **100 request mỗi phút** và cùng gửi; mới 10 request mỗi worker, key đã dùng hết 100.",
           msgs: [{ par: [["w1", "api", "10 request", "ok"], ["w2", "api", "10 request", "ok"], ["w3", "api", "10 request", "ok"]] }],
           set: { w1: "tự đếm: 10/100", w2: "tự đếm: 10/100", w3: "tự đếm: 10/100", api: "key: 100/100 · hết" },
-          detail: "Mười worker mỗi worker 10 request là đủ 100, trong khi bộ đếm riêng của từng worker còn báo dư 90. Hạn mức thật của cả nhóm lúc này là 10 × 100 = 1.000 request mỗi phút, gấp mười quota.",
+          detail: "Phép tính của ví dụ: mười worker, mỗi worker 10 request là đủ 100, trong khi bộ đếm riêng của từng worker còn báo dư 90. Hạn mức thật của cả nhóm lúc này là 10 × 100 = 1.000 request mỗi phút, gấp mười quota.",
         },
         {
           note: "Worker 1 gửi tiếp và nhận **429** kèm `Retry-After: 30`, nên tự dừng 30 giây.",
@@ -66,7 +66,7 @@ BK.sim({
           note: "Trước khi gọi, cả ba worker **xin token** ở Redis bằng một Lua script; hai worker được, Worker 3 phải chờ 0,6 giây.",
           msgs: [{ par: [["w1", "redis", "xin token"], ["w2", "redis", "xin token"], ["w3", "redis", "xin token"]] }, { par: [["redis", "w1", "OK", "ok"], ["redis", "w2", "OK", "ok"], ["redis", "w3", "chờ 0,6s", "warn"]] }],
           set: { redis: "tokens=0 · không dừng", w1: "có token", w2: "có token", w3: "chờ 0,6s" },
-          detail: "Script kiểm `paused_until`, nạp token theo thời gian đã trôi rồi trừ một token. Redis chạy cả script như một khối nguyên tử, chặn mọi lệnh khác trong lúc chạy, nên hai worker không thể cùng thấy còn một token (https://redis.io/docs/latest/develop/programmability/eval-intro/). Với 100 token mỗi phút, bucket nạp khoảng 1,67 token mỗi giây, nên thiếu một token thì chờ 0,6 giây.",
+          detail: "Script kiểm `paused_until`, nạp token theo thời gian đã trôi rồi trừ một token. Redis chạy cả script như một khối nguyên tử, chặn mọi lệnh khác trong lúc chạy, nên hai worker không thể cùng thấy còn một token (https://redis.io/docs/latest/develop/programmability/eval-intro/). Con số 0,6 giây suy ra từ quota giả định của ví dụ: 100 token mỗi phút nghĩa là bucket nạp khoảng 1,67 token mỗi giây, tức 60 / 100 = 0,6 giây cho một token, nên bucket vừa cạn thì worker kế tiếp chờ chừng ấy.",
         },
         {
           note: "Worker 1 và 2 gọi provider; Worker 3 **ngủ** đủ 0,6 giây thay vì gửi bừa.",

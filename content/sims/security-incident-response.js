@@ -88,14 +88,14 @@ BK.sim({
           msgs: [["resp", "trail", "LookupEvents theo key"], ["trail", "resp", "CreateUser backup-svc", "warn"]],
           set: { trail: "tìm thấy backup-svc", resp: "biết phạm vi" },
           good: ["trail"],
-          detail: "`LookupEvents` lọc management event theo access key, user name hay event name trong 90 ngày gần nhất, mỗi lần một thuộc tính (https://docs.aws.amazon.com/awscloudtrail/latest/APIReference/API_LookupEvents.html). Lưu kết quả lại làm bằng chứng trước khi xoá gì, và tra cả `AssumeRole` vì phiên tạm vẫn được gọi API đó.",
+          detail: "`LookupEvents` lọc management event theo access key, user name hay event name trong 90 ngày gần nhất, mỗi lần một thuộc tính (https://docs.aws.amazon.com/awscloudtrail/latest/APIReference/API_LookupEvents.html). Lưu kết quả lại làm bằng chứng trước khi xoá gì, vì NIST RS.AN-07 yêu cầu thu dữ liệu sự cố và giữ toàn vẹn, nguồn gốc của nó (https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-61r3.pdf). Tra cả `AssumeRole` vì phiên tạm vẫn được gọi API đó.",
         },
         {
           note: "Người trực tắt key của `backup-svc` rồi xoá user này: **gỡ điểm bám**.",
           msgs: [["resp", "api", "xoá key + user backup-svc"], ["api", "resp", "đã xoá", "ok"]],
           set: { api: "không còn backup-svc", resp: "đã gỡ điểm bám" },
           good: ["api"],
-          detail: "Đây là bước eradication: loại mọi cơ chế bám trụ đã tìm thấy trước khi khôi phục. Bỏ qua bước này thì kẻ tấn công quay lại qua đường còn lại dù key gốc đã chết.",
+          detail: "NIST SP 800-61 Rev. 3 (RS.MI-02) gọi đây là eradication: sau containment, loại bỏ cơ chế bám trụ và đường vào, ví dụ vô hiệu hoá tài khoản bị chiếm (https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-61r3.pdf). Bỏ qua bước này thì kẻ tấn công quay lại qua đường còn lại dù key gốc đã chết.",
         },
         {
           note: "Kẻ tấn công thử key của `backup-svc`, AWS từ chối vì key không còn.",

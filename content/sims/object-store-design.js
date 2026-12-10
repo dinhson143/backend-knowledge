@@ -27,7 +27,7 @@ BK.sim({
           note: "RGW A ghi các phần **dữ liệu** lên OSD, HEAD chưa ghi; GET lúc này chưa thấy object.",
           msgs: [["gA", "osd", "ghi phần dữ liệu"], ["r", "gB", "GET photo.jpg"], ["gB", "osd", "đọc HEAD", "warn"], ["gB", "r", "404 · chưa có", "err"]],
           set: { osd: "có byte · chưa HEAD", r: "GET: 404" },
-          detail: "Object lớn trải qua nhiều RADOS object, và manifest trong HEAD mô tả cách trải (https://docs.ceph.com/en/latest/radosgw/layout/). Không có HEAD thì RGW B không biết các phần kia thuộc object nào, nên GET coi như object chưa tồn tại.",
+          detail: "Object lớn trải qua nhiều RADOS object, và manifest trong HEAD mô tả cách trải (https://docs.ceph.com/en/latest/radosgw/layout/). Tài liệu Ceph nói ghi HEAD sau cùng mới làm object hiện ra với request đọc (https://docs.ceph.com/en/latest/dev/radosgw/bucket_index/); suy ra khi HEAD chưa có, RGW B không biết các phần kia thuộc object nào và GET coi như key chưa tồn tại. Theo API S3 mà RGW tuân theo, key không tồn tại thì GET trả `404 Not Found` (`NoSuchKey`) cho người có quyền `s3:ListBucket` (https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObject.html).",
         },
         {
           note: "RGW A ghi **HEAD** sau cùng: đây là **điểm commit**, từ giờ GET thấy object.",
@@ -91,7 +91,7 @@ BK.sim({
           note: "Client đọc **LIST**: entry pending nên RGW B **kiểm HEAD** trên OSD trước khi đưa vào kết quả.",
           msgs: [["r", "gB", "LIST bucket"], ["gB", "idx", "đọc entry"], ["idx", "gB", "pending", "warn"], ["gB", "osd", "HEAD có không?"], ["osd", "gB", "có", "ok"], ["gB", "r", "[photo.jpg]", "ok"]],
           set: { gB: "đã kiểm HEAD", r: "LIST: có photo.jpg" },
-          detail: "Với mọi entry pending, RGW phải kiểm HEAD có tồn tại không rồi mới đưa vào danh sách (https://docs.ceph.com/en/latest/dev/radosgw/bucket_index/). Nếu RGW A chết trước khi ghi HEAD thì HEAD không có và LIST bỏ entry đó, nên LIST không bao giờ trả key mà GET không đọc được.",
+          detail: "Với mọi entry pending, RGW phải kiểm HEAD có tồn tại không rồi mới đưa vào danh sách (https://docs.ceph.com/en/latest/dev/radosgw/bucket_index/). Tài liệu không tả riêng trường hợp RGW A chết trước khi ghi HEAD, nhưng suy ra từ quy tắc trên: khi đó HEAD không có nên LIST bỏ entry đó, và LIST không trả key mà GET không đọc được.",
         },
         {
           note: "RGW B gửi **dir suggest** về index; entry được sửa thành completed.",

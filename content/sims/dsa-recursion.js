@@ -90,7 +90,7 @@ BK.sim({
           msgs: [["t5", "lim", "sâu > giới hạn", "err"]],
           set: { t1: "fib(100000) · chờ", t5: "fib(99996) …", lim: "RecursionError" },
           bad: ["lim", "t5"],
-          detail: "Lời gọi đầu tiên với mỗi n đều chưa có trong cache, nên chuỗi `fib(n-1)` vẫn đẩy một frame mỗi tầng. Vượt `sys.getrecursionlimit()` thì Python ném `RecursionError` (https://docs.python.org/3/library/exceptions.html#RecursionError). Giới hạn này tồn tại để đệ quy vô hạn không làm tràn C stack (https://docs.python.org/3/library/sys.html#sys.getrecursionlimit).",
+          detail: "Lời gọi đầu tiên với mỗi n đều chưa có trong cache, nên chuỗi `fib(n-1)` vẫn đẩy một frame mỗi tầng (100000 chỉ là ví dụ minh hoạ, chọn thật lớn để chắc chắn vượt giới hạn mặc định). Vượt `sys.getrecursionlimit()` thì Python ném `RecursionError` (https://docs.python.org/3/library/exceptions.html#RecursionError). Giới hạn này tồn tại để đệ quy vô hạn không làm tràn C stack (https://docs.python.org/3/library/sys.html#sys.getrecursionlimit).",
         },
         {
           note: "Sửa: gọi `fib(i)` với i **tăng dần**, mỗi lời gọi mới chỉ thêm **một tầng** vì hai bài con đã có trong memo.",

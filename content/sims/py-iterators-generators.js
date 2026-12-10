@@ -2,7 +2,7 @@ BK.sim({
   id: "py-iterators-generators",
   title: "Pipeline generator kéo từng dòng từ file 50 GB",
   topics: ["py-iterators-generators"],
-  scenario: "Job đọc file log 50 GB, lọc dòng ERROR và ghi vào DB theo lô 100 dòng, trong container giới hạn RAM 16 GB.",
+  scenario: "Ví dụ minh hoạ (các con số chỉ để so sánh): job đọc file log 50 GB, lọc dòng ERROR và ghi vào DB theo lô 100 dòng, trong container giới hạn RAM 16 GB.",
   context: "Bản generator: `lines = read_lines(f)` (bên trong là `for line in f: yield line`), `rows = (parse(l) for l in lines)`, `errs = (r for r in rows if r.level == \"ERROR\")`, `batches = batched(errs, 100)`, rồi `for batch in batches: db.insert(batch)`. Bản list dùng `f.readlines()` và list comprehension cho cùng các tầng đó. Theo dõi node **RAM tiến trình**: nó lớn theo kích thước lô hay theo kích thước file.",
   h: 310,
   variants: [
@@ -89,7 +89,7 @@ BK.sim({
           note: "Từng dòng dồn vào list trong RAM; DB vẫn chưa nhận dòng nào.",
           msgs: [["file", "read", "mọi dòng", "warn"]],
           set: { ram: "8 GB và tăng", db: "0 dòng" },
-          detail: "Khác bản generator, không tầng nào chạy xen kẽ để xử lý và giải phóng dòng. List chứa 50 GB văn bản còn tốn hơn 50 GB RAM, vì mỗi dòng là một object `str` riêng có phần đầu quản lý của nó.",
+          detail: "Khác bản generator, không tầng nào chạy xen kẽ để xử lý và giải phóng dòng. Suy ra từ cách CPython lưu object: list chứa 50 GB văn bản còn tốn hơn 50 GB RAM. Mỗi dòng là một object `str` riêng, ngoài nội dung còn có phần đầu gồm bộ đếm tham chiếu và con trỏ tới kiểu (https://docs.python.org/3/c-api/structures.html); list lại giữ thêm một mảng tham chiếu tới từng object đó (https://docs.python.org/3/faq/design.html#how-are-lists-implemented-in-cpython).",
         },
         {
           note: "RAM chạm **`memory.max`** 16 GB của container và không thu hồi được gì.",

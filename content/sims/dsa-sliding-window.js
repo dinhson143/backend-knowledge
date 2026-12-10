@@ -12,7 +12,7 @@ BK.sim({
   title: "Sliding window: cập nhật đáp án trước hay trong vòng co",
   topics: ["dsa-sliding-window"],
   scenario: "Chạy cửa sổ co giãn `[left, right]` trên hai bài: chuỗi con dài nhất không lặp ký tự và cửa sổ ngắn nhất chứa đủ ký tự của t.",
-  context: "`right` luôn tiến một ô, `left` chỉ tiến khi vòng co chạy, bộ đếm giữ trạng thái của cửa sổ. Hai bài dùng cùng khung nhưng **so đáp án ở hai chỗ khác nhau**, và đó là lỗi hay gặp nhất. Đề bài: https://leetcode.com/problems/longest-substring-without-repeating-characters/ và https://leetcode.com/problems/minimum-window-substring/.",
+  context: "`right` luôn tiến một ô, `left` chỉ tiến khi vòng co chạy, bộ đếm giữ trạng thái của cửa sổ. Hai bài dùng cùng khung nhưng **so đáp án ở hai chỗ khác nhau**, và đó là lỗi hay gặp nhất. Đề bài là LeetCode 3 **Longest Substring Without Repeating Characters** (https://leetcode.com/problems/longest-substring-without-repeating-characters/) và LeetCode 76 **Minimum Window Substring** (https://leetcode.com/problems/minimum-window-substring/); hai chuỗi `abcabcbb` và `ADOBECODEBANC` là ví dụ trong đề, còn từng bước bên dưới được lần tay theo code của bài học.",
   h: 230,
   variants: [
     {

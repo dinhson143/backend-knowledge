@@ -67,14 +67,14 @@ BK.sim({
       steps: [
         ECD_START,
         {
-          note: "Ba host H4, H7, H8 **chết gần cùng lúc**; còn đúng 6 mảnh, không còn mảnh dư.",
-          set: { h4: "chết", h7: "chết", h8: "chết", obj: "còn 6/9 · hết dư", rep: "phát hiện 3 mảnh mất" },
-          bad: ["h4", "h7", "h8"],
+          note: "Ba host H4, H8, H9 **chết gần cùng lúc**; còn đúng 6 mảnh, không còn mảnh dư.",
+          set: { h4: "chết", h8: "chết", h9: "chết", obj: "còn 6/9 · hết dư", rep: "phát hiện 3 mảnh mất" },
+          bad: ["h4", "h8", "h9"],
           detail: "Object vẫn đọc được vì còn đủ k = 6 mảnh, nhưng đã dùng hết khả năng chịu lỗi của RS 6+3. Thêm một mảnh mất nữa là dưới ngưỡng.",
         },
         {
           note: "Repair worker đọc 6 mảnh còn lại và bắt đầu **dựng lại 3 mảnh**; việc này tốn nhiều ngày.",
-          msgs: [{ par: [["h1", "rep", "d1", "ok"], ["h2", "rep", "d2", "ok"], ["h3", "rep", "d3", "ok"], ["h5", "rep", "d5", "ok"], ["h6", "rep", "d6", "ok"], ["h9", "rep", "p3", "ok"]] }],
+          msgs: [{ par: [["h1", "rep", "d1", "ok"], ["h2", "rep", "d2", "ok"], ["h3", "rep", "d3", "ok"], ["h5", "rep", "d5", "ok"], ["h6", "rep", "d6", "ok"], ["h7", "rep", "p1", "ok"]] }],
           set: { rep: "đang dựng · nhiều ngày" },
           detail: "Backblaze ước lượng mỗi 1 TB cần dựng lại thì tính một ngày, và thời gian rebuild trung bình cho một ổ hỏng là 6,5 ngày (https://www.backblaze.com/blog/cloud-storage-durability/). Trong suốt khoảng đó object không còn mảnh dư nào.",
         },

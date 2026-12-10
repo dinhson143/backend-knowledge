@@ -26,7 +26,7 @@ BK.sim({
           note: "Argo CD so cluster với Git, thấy lệch và báo **OutOfSync**.",
           msgs: [["argo", "dep", "so sánh live"], ["dep", "argo", "replicas 5 ≠ 3", "warn"]],
           set: { argo: "OutOfSync · a1" },
-          detail: "Argo CD render manifest từ Git rồi so với object live; `spec.replicas` khác nên app bị đánh dấu OutOfSync. Đây mới chỉ là phát hiện, chưa phải sửa.",
+          detail: "Argo CD render manifest từ Git rồi so với object live. Sync status cho biết trạng thái live có khớp trạng thái đích trong Git hay không (https://argo-cd.readthedocs.io/en/stable/core_concepts/); ở đây `spec.replicas` khác và không nằm trong `ignoreDifferences`, nên app bị đánh dấu OutOfSync. Đây mới chỉ là phát hiện, chưa phải sửa.",
         },
         {
           note: "Argo CD **không tự sync**: commit `a1` đã sync thành công rồi.",
@@ -84,7 +84,7 @@ BK.sim({
           note: "Tải tăng, **HPA** nâng Deployment lên 6 replica.",
           msgs: [["hpa", "dep", "scale → 6", "ok"]],
           set: { hpa: "muốn 6", dep: "replicas=6 (HPA)" },
-          detail: "HPA đổi số replica qua subresource `scale` của Deployment, tức là sửa đúng field `spec.replicas` mà manifest trong Git cũng khai.",
+          detail: "HPA đổi số replica qua subresource `scale` của Deployment (https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/), tức là sửa đúng field `spec.replicas` mà manifest trong Git cũng khai.",
         },
         {
           note: "Argo CD coi đó là drift và **kéo về 3**; HPA lại nâng lên 6.",

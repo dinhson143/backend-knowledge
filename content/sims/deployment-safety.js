@@ -24,10 +24,10 @@ BK.sim({
         },
         {
           note: "Ngay sau migration, pod v1 vẫn `SELECT phone` và nhận lỗi: **500** dù rollout chưa bắt đầu.",
-          msgs: [["lb", "old", "GET /users/42"], ["old", "db", "SELECT phone", "warn"], ["db", "old", "column không tồn tại", "err"], ["old", "lb", "500", "err"]],
+          msgs: [["lb", "old", "GET /users/42"], ["old", "db", "SELECT phone", "warn"], ["db", "old", "42703 undefined_column", "err"], ["old", "lb", "500", "err"]],
           set: { old: "v1 · trả 500" },
           bad: ["old"],
-          detail: "Mọi request chạm cột này đều hỏng, vì schema đã đổi trước khi có pod nào hiểu tên mới. Khoảng lỗi kéo dài suốt thời gian chờ rollout.",
+          detail: "PostgreSQL báo lỗi cột không tồn tại, mã SQLSTATE `42703` (`undefined_column`) (https://www.postgresql.org/docs/current/errcodes-appendix.html), vì schema đã đổi trước khi có pod nào hiểu tên mới. Mọi request chạm cột này đều hỏng, và khoảng lỗi kéo dài suốt thời gian chờ rollout.",
         },
         {
           note: "Rolling update tạo pod v2, pod ready thì LB chia traffic cho **cả v1 lẫn v2**.",
@@ -45,7 +45,7 @@ BK.sim({
         },
         {
           note: "Rollback xong, toàn bộ pod là v1 và **mọi request** chạm cột đều 500.",
-          msgs: [["lb", "old", "GET /users/42"], ["old", "db", "SELECT phone", "warn"], ["db", "old", "column không tồn tại", "err"], ["old", "lb", "500", "err"]],
+          msgs: [["lb", "old", "GET /users/42"], ["old", "db", "SELECT phone", "warn"], ["db", "old", "42703 undefined_column", "err"], ["old", "lb", "500", "err"]],
           set: { new: "đã xoá", old: "v1 · 100% lỗi", lb: "100% 500" },
           bad: ["old", "lb", "db"],
           detail: "Tài liệu Kubernetes ghi rõ: khi rollback chỉ phần Pod template được đưa về bản cũ (https://kubernetes.io/docs/concepts/workloads/controllers/deployment/). Code v1 cần cột `phone` mà cột đó không còn, nên rollback biến lỗi một phần thành lỗi toàn bộ.",
@@ -81,7 +81,7 @@ BK.sim({
           note: "Hết pod v1, job **backfill theo lô** chép `phone` sang `phone_number` cho dòng cũ.",
           msgs: [["mig", "db", "UPDATE … lô vài nghìn dòng"], ["db", "mig", "lô kế tiếp…", "ok"]],
           set: { old: "đã thay bằng v2", db: "đã backfill xong" },
-          detail: "Phải chờ v1 biến mất, vì dòng v1 ghi trong lúc rollout chỉ có `phone`. Chia lô để mỗi transaction ngắn, không giữ khoá lâu và không sinh WAL lớn làm replica trễ.",
+          detail: "Phải chờ v1 biến mất, vì dòng v1 ghi trong lúc rollout chỉ có `phone`. Chia lô để mỗi transaction ngắn: khoá dòng mà `UPDATE` lấy chỉ được nhả khi transaction kết thúc (https://www.postgresql.org/docs/current/explicit-locking.html), nên một lệnh cập nhật cả bảng sẽ giữ khoá rất lâu. Lô nhỏ cũng chia lượng WAL thành nhiều phần, nên replica phát lại kịp thay vì trễ hẳn một đợt lớn (ý này suy ra từ việc replica phải phát lại toàn bộ WAL, tài liệu không nêu trực tiếp).",
         },
         {
           note: "Deploy v3 **đọc `phone_number`**, vẫn ghi cả hai cột; v3 lỗi thì `rollout undo` về v2, vẫn xanh.",

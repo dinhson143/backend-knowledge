@@ -2,7 +2,7 @@ BK.sim({
   id: "net-sockets",
   title: "Hết ephemeral port vì TIME_WAIT",
   topics: ["net-sockets", "net-tcp-deep"],
-  scenario: "Một service gọi cùng một proxy 1 000 request mỗi giây, xem bể ephemeral port cạn ra sao khi mỗi request mở một kết nối mới.",
+  scenario: "Ví dụ minh hoạ: một service gọi cùng một proxy 1 000 request mỗi giây, xem bể ephemeral port cạn ra sao khi mỗi request mở một kết nối mới.",
   context: "Khi IP nguồn, IP đích và port đích cố định, chỉ còn **port nguồn** (ephemeral port, port tạm kernel tự gán) thay đổi được: mặc định 32768 đến 60999, tức 28 232 port (https://docs.kernel.org/networking/ip-sysctl.html). Bên **đóng trước** giữ kết nối ở trạng thái TIME_WAIT, trên Linux khoảng 60 giây, và port nằm chờ suốt thời gian đó.",
   h: 300,
   variants: [
@@ -32,13 +32,13 @@ BK.sim({
           msgs: [{ par: [["cli", "pool", "connect() × 1 000/s"], ["cli", "srv", "request × 1 000/s"]] }],
           set: { pool: "rảnh 18 232 (giây 10)", tw: "10 000 port" },
           bad: ["tw"],
-          detail: "Trong 60 giây đầu chưa port nào được trả, nên bể chỉ giảm. Tốc độ bền vững tối đa là 28 232 / 60 ≈ 470 kết nối mới mỗi giây; gọi 1 000/s là vượt hơn gấp đôi.",
+          detail: "Trong 60 giây đầu chưa port nào được trả, nên bể chỉ giảm. Suy ra từ hai con số ở trên (28 232 port, mỗi port kẹt 60 giây): tốc độ bền vững tối đa chỉ khoảng 28 232 / 60 ≈ 470 kết nối mới mỗi giây, nên gọi 1 000/s là vượt hơn gấp đôi.",
         },
         {
           note: "Tới khoảng **giây 28**, cả 28 232 port đều đang kẹt TIME_WAIT.",
           set: { pool: "rảnh 0", tw: "28 232 port" },
           bad: ["pool", "tw"],
-          detail: "1 000 port mỗi giây × 28,2 giây = 28 232, đúng bằng cả khoảng `ip_local_port_range`. Lệnh `ss -s` lúc này cho thấy hàng chục nghìn socket TIME_WAIT dù số kết nối đang mở rất ít.",
+          detail: "Tính nhẩm: 1 000 port mỗi giây × 28,2 giây = 28 232, đúng bằng cả khoảng `ip_local_port_range`. Lệnh `ss -s` lúc này cho thấy hàng chục nghìn socket TIME_WAIT dù số kết nối đang mở rất ít.",
         },
         {
           note: "`connect()` tiếp theo lỗi **`EADDRNOTAVAIL`**; request thất bại dù proxy vẫn rảnh.",
@@ -60,7 +60,7 @@ BK.sim({
       ],
       steps: [
         {
-          note: "Lúc khởi động, client mở sẵn **50 kết nối** tới proxy và giữ chúng trong connection pool.",
+          note: "Lúc khởi động, client mở sẵn **50 kết nối** (con số chọn để minh hoạ) tới proxy và giữ chúng trong connection pool.",
           msgs: [["cli", "pool", "cần 50 port"], ["pool", "cli", "50 port", "ok"], ["cli", "srv", "SYN × 50"]],
           set: { pool: "rảnh 28 182", cli: "pool 50 kết nối" },
           detail: "Connection pool là tập kết nối mở sẵn để các request mượn rồi trả lại. Chỉ 50 port bị lấy, và chúng không bị đóng sau mỗi request.",
@@ -77,7 +77,7 @@ BK.sim({
           msgs: [{ par: [["cli", "srv", "request × 1 000/s"], ["srv", "cli", "response", "ok"]] }],
           set: { pool: "rảnh 28 182 (ổn định)", tw: "0 port" },
           good: ["pool"],
-          detail: "Đủ khi mỗi request xong trong khoảng 50 ms; chậm hơn thì cần pool lớn hơn, nhưng vẫn là vài trăm port chứ không phải hàng nghìn port mỗi giây.",
+          detail: "Phép tính đơn giản: một kết nối chạy lần lượt 20 request mỗi giây thì mỗi request phải xong trong khoảng 1/20 giây = 50 ms. Request chậm hơn thì cần pool lớn hơn (số kết nối cần ≈ số request mỗi giây × thời gian mỗi request), nhưng vẫn là vài trăm port cố định chứ không phải hàng nghìn port mới mỗi giây.",
         },
         {
           note: "Proxy đóng một kết nối rảnh lâu; **proxy đóng trước** nên TIME_WAIT nằm ở phía proxy.",

@@ -87,14 +87,14 @@ BK.sim({
           msgs: [["window", "main", "ứng viên w1"], ["main", "sketch", "w1? h5?"], ["sketch", "main", "w1=2 < h5=12", "warn"]],
           set: { main: "giữ h5 · bỏ w1" },
           good: ["main"],
-          detail: "TinyLFU ước lượng tần suất của victim của window và victim của main, rồi giữ key có tần suất lịch sử cao hơn (https://github.com/ben-manes/caffeine/wiki/Design). Đây là **admission**: quyết định key mới có được vào không, tách khỏi **eviction** là chọn key nào ra.",
+          detail: "TinyLFU ước lượng tần suất của victim của window và victim của main, rồi giữ key có tần suất lịch sử cao hơn (https://github.com/ben-manes/caffeine/wiki/Design). Đây là **admission**: quyết định key mới có được vào không, tách khỏi **eviction** là chọn key nào ra. Sim vẽ main thành một khối cho gọn; trong mã nguồn Caffeine, main chia thành vùng **probation** và **protected** (protected chiếm 80% main), và victim được lấy từ đầu vùng probation trước (https://github.com/ben-manes/caffeine/blob/master/caffeine/src/main/java/com/github/benmanes/caffeine/cache/BoundedLocalCache.java).",
         },
         {
           note: "s2…s20 lần lượt vào window, đẩy key scan trước đó ra; mỗi ứng viên chỉ có tần suất 1 nên đều thua.",
           msgs: [["window", "main", "ứng viên s1…s19"], ["main", "sketch", "s? h5?"], ["sketch", "main", "1 < 12 · bỏ", "warn"]],
           set: { window: "s20", main: "h1…h7 nguyên vẹn", sketch: "h≈12 · s1…s20=1" },
           good: ["main"],
-          detail: "Key scan chỉ làm bẩn đúng 1 slot của window. Caffeine còn nhận ngẫu nhiên khoảng 1% ứng viên bị từ chối có **tần suất vừa** để chống tấn công dùng va chạm hash đẩy tần suất của victim lên (https://github.com/ben-manes/caffeine/wiki/Design); key scan tần suất 1 không thuộc nhóm đó.",
+          detail: "Key scan chỉ làm bẩn đúng 1 slot của window. Caffeine còn nhận ngẫu nhiên khoảng 1% ứng viên bị từ chối có **tần suất vừa** để chống tấn công dùng va chạm hash đẩy tần suất của victim lên (https://github.com/ben-manes/caffeine/wiki/Design). Trong mã nguồn, \"tần suất vừa\" nghĩa là ứng viên có tần suất từ 6 trở lên, và xác suất được nhận là 1/128 (https://github.com/ben-manes/caffeine/blob/master/caffeine/src/main/java/com/github/benmanes/caffeine/cache/BoundedLocalCache.java); key scan tần suất 1 không thuộc nhóm đó.",
         },
         {
           note: "Sáng ra người dùng đọc h1: **HIT** ngay, Database không phải gánh thêm.",

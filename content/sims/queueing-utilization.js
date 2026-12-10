@@ -80,14 +80,14 @@ BK.sim({
           note: "Tải 180 req/s, **ρ = 0,9**: trung bình khoảng 53 ms, vẫn gấp đôi lúc 0,8.",
           msgs: [["c", "q", "180 req/s", "warn"]],
           set: { c: "TB ~53 ms (riêng: 100)", q: "TB ~7,7 request chờ", w1: "ρ = 0,9", w2: "ρ = 0,9" },
-          detail: "Cùng công thức M/M/2: xác suất chờ ≈ 0,85, E[r] ≈ 10 × (1 + 0,85 / 0,2) ≈ 53 ms. Queue chung giảm latency nhưng không bỏ được đường cong 1/(1 − ρ): vẫn phải chừa headroom.",
+          detail: "Tự tính theo cùng công thức M/M/2 (Jain không in sẵn con số này): xác suất chờ ≈ 0,85, E[r] ≈ 10 × (1 + 0,85 / 0,2) ≈ 53 ms, số request chờ trung bình ≈ 0,85 × 0,9 / 0,1 ≈ 7,7. Queue chung giảm latency nhưng không bỏ được đường cong 1/(1 − ρ): vẫn phải chừa headroom.",
         },
         {
           note: "Tải 220 req/s vượt công suất: queue chạm **giới hạn 10**, phần dư bị **từ chối 503** ngay.",
           msgs: [["c", "q", "220 req/s", "warn"], ["q", "c", "503 khi queue đầy", "err"]],
-          set: { c: "~20 req/s bị 503", q: "đầy 10/10 · từ chối sớm", w1: "ρ ≈ 1 · bận liên tục", w2: "ρ ≈ 1 · bận liên tục" },
+          set: { c: "≥ 20 req/s bị 503", q: "đầy 10/10 · từ chối sớm", w1: "ρ ≈ 1 · bận liên tục", w2: "ρ ≈ 1 · bận liên tục" },
           good: ["q"],
-          detail: "SRE book khuyên queue ngắn so với thread pool, ví dụ 50% hoặc ít hơn, để server từ chối sớm khi không theo kịp (https://sre.google/sre-book/addressing-cascading-failures/). Ở đây giới hạn 10 = 5 lần số worker, chỉ để minh hoạ. Queue không dài thêm, nên request được nhận chờ tối đa khoảng 10 / 200 req/s = 50 ms.",
+          detail: "SRE book khuyên queue ngắn so với thread pool, ví dụ 50% hoặc ít hơn, để server từ chối sớm khi không theo kịp (https://sre.google/sre-book/addressing-cascading-failures/). Giới hạn 10 (gấp 5 lần số worker) là con số tự chọn để minh hoạ; ước lượng thô: phần vượt công suất là 220 − 200 = 20 req/s nên ít nhất chừng đó bị 503; vì request đến ngẫu nhiên nên thực tế còn nhiều hơn (tự tính theo mô hình M/M/2 có giới hạn hàng: khoảng 29 req/s). Queue không dài thêm, nên request vào cuối hàng đầy chỉ chờ cỡ 10 / 200 req/s = 50 ms.",
         },
         {
           note: "Đo **thời gian chờ trong queue** và bỏ request đã chờ quá lâu trước khi xử lý.",

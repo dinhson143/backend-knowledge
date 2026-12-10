@@ -69,7 +69,7 @@ BK.sim({
           note: "`order.complete()` cập nhật đơn #42 rồi `publishEvent(OrderCompleted)` trong transaction đang mở.",
           msgs: [["order", "db", "UPDATE status=COMPLETED"], ["order", "bus", "publishEvent(OrderCompleted)"]],
           set: { db: "#42 = COMPLETED (chưa commit)" },
-          detail: "`@ApplicationModuleListener` gộp `@Async`, `@Transactional(propagation = REQUIRES_NEW)` và `@TransactionalEventListener`. Listener kiểu transactional mặc định chỉ chạy **sau khi** transaction gốc commit (https://docs.spring.io/spring-modulith/reference/events.html).",
+          detail: "`@ApplicationModuleListener` được meta-annotate bằng `@Async`, `@Transactional(propagation = REQUIRES_NEW)` và `@TransactionalEventListener`, tức là cách viết gọn của bộ ba này (https://docs.spring.io/spring-modulith/docs/current/api/org/springframework/modulith/events/ApplicationModuleListener.html). Listener kiểu transactional mặc định chỉ chạy **sau khi** transaction gốc commit (https://docs.spring.io/spring-modulith/reference/events.html).",
         },
         {
           note: "Registry ghi một **publication** cho Billing, trong **cùng transaction** với đơn hàng.",
@@ -103,7 +103,7 @@ BK.sim({
           msgs: [["billing", "reg", "mark completed", "ok"]],
           set: { reg: "Billing · completed" },
           good: ["reg"],
-          detail: "Mặc định entry được cập nhật ngày hoàn tất (`completion-mode=UPDATE`); có thể chọn `DELETE` hoặc `ARCHIVE` để khỏi tự dọn bảng (https://docs.spring.io/spring-modulith/reference/events.html). Resubmit có thể giao lại một event mà listener đã xử lý một phần, nên listener cần idempotent.",
+          detail: "Mặc định entry được cập nhật ngày hoàn tất (`completion-mode=UPDATE`); có thể chọn `DELETE` hoặc `ARCHIVE` để khỏi tự dọn bảng (https://docs.spring.io/spring-modulith/reference/events.html). Tài liệu không nói về idempotency, nhưng suy ra từ cơ chế thử lại ở trên: resubmit có thể giao lại một event mà listener đã xử lý một phần trước khi lỗi, vì vậy listener nên được viết idempotent.",
           lesson: "`@ApplicationModuleListener` tách lỗi của module nghe khỏi transaction của module phát; Event Publication Registry lưu event cùng transaction gốc để thử lại, không mất.",
         },
       ],

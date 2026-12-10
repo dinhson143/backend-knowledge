@@ -40,7 +40,7 @@ BK.sim({
           msgs: [["new", "alarm", "5xx tăng", "err"]],
           set: { alarm: "ALARM", new: "2 node · lỗi 5xx" },
           bad: ["new", "alarm"],
-          detail: "Health check của ASG vẫn có thể đạt vì máy chạy và cổng mở; lỗi chỉ lộ ra ở số liệu như `HTTPCode_ELB_5XX_Count` mà AWS gợi ý dùng làm alarm (https://docs.aws.amazon.com/autoscaling/ec2/userguide/instance-refresh-rollback.html).",
+          detail: "Tình huống giả định cho ví dụ này: health check chỉ hỏi một đường dẫn đơn giản nên vẫn đạt, còn request thật thì lỗi. Vì vậy lỗi chỉ lộ ra ở số liệu như `HTTPCode_ELB_5XX_Count`, một metric mà AWS nêu làm ví dụ cho alarm của instance refresh (https://docs.aws.amazon.com/autoscaling/ec2/userguide/instance-refresh-rollback.html).",
         },
         {
           note: "Refresh chuyển **Failed** và dừng, nhưng 2 node lỗi vẫn ở lại phục vụ.",
@@ -50,11 +50,11 @@ BK.sim({
           detail: "AWS ghi rõ: có alarm mà không bật auto rollback thì khi alarm vào `ALARM`, instance refresh thất bại mà không rollback (https://docs.aws.amazon.com/autoscaling/ec2/userguide/instance-refresh-rollback.html). Rollback thủ công cũng không có, vì nó cũng bị chặn khi ASG dùng `$Latest`.",
         },
         {
-          note: "Muốn quay lại phải tạo **version 3** trỏ AMI v1 rồi chạy một refresh mới.",
+          note: "Muốn quay lại phải làm tay, ví dụ tạo **version 3** trỏ AMI v1 rồi chạy một refresh mới.",
           msgs: [["lt", "asg", "v3 = AMI v1", "warn"]],
           set: { lt: "$Latest = v3 (AMI v1)", asg: "refresh mới · thủ công" },
           bad: ["lt"],
-          detail: "Trong lúc đội làm tay, `$Latest` vẫn là v2 nên node nào ASG launch thêm (scale-out hay thay node hỏng) cũng dùng AMI lỗi. Không thể tìm \"cấu hình trước\" từ `$Latest`, vì `$Latest` luôn là bản mới nhất.",
+          detail: "ASG launch node mới theo version đã chọn: default, latest hay một số cụ thể (https://docs.aws.amazon.com/autoscaling/ec2/userguide/create-asg-launch-template.html). Suy ra trong lúc đội làm tay, `$Latest` vẫn là v2 nên node nào ASG launch thêm (scale-out hay thay node hỏng) cũng dùng AMI lỗi. Refresh đã fail thì không rollback được nữa, chỉ còn cách chạy một refresh mới (https://docs.aws.amazon.com/autoscaling/ec2/userguide/instance-refresh-rollback.html); tạo version 3 trỏ AMI v1 là một cách làm, ghim ASG lại version 1 cũng được.",
           lesson: "ASG trỏ `$Latest` thì bản vá hỏng chỉ dừng được chứ không tự lùi được: AWS chỉ rollback về version launch template đánh số cụ thể.",
         },
       ],

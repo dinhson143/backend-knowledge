@@ -102,7 +102,7 @@ BK.sim({
           msgs: [["net", "rx", "A2", "ok"], ["rx", "A", "A2", "ok"]],
           set: { A: "có A1 A2", srv: "" },
           good: ["A", "rx"],
-          detail: "Chỉ stream A chịu thêm độ trễ của lần gửi lại; B và C đã xong từ bước trước. Muốn giữ lợi ích này, nén header cũng phải đổi: HTTP/3 dùng QPACK thay HPACK để header của stream này không phải chờ stream khác (https://www.rfc-editor.org/rfc/rfc9114#section-2).",
+          detail: "Chỉ stream A chịu thêm độ trễ của lần gửi lại; B và C đã xong từ bước trước. Muốn giữ lợi ích này, nén header cũng phải đổi: HPACK cần các khối header tới đúng thứ tự, nên HTTP/3 thay HPACK bằng QPACK; QPACK cập nhật bảng nén qua các stream một chiều riêng (https://www.rfc-editor.org/rfc/rfc9114#section-2) và cho bên mã hoá tự kiểm soát mức head-of-line blocking do nén header gây ra (https://www.rfc-editor.org/rfc/rfc9114#section-4.2.1).",
           lesson: "HTTP/3 trên QUIC khôi phục mất gói theo từng stream, nên một gói mất chỉ làm chậm đúng stream chứa nó.",
         },
       ],
