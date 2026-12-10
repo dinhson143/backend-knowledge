@@ -7,7 +7,7 @@ BK.topic({
   needs: ["cost-awareness", "spot-interruption", "capacity-planning"],
   tldr: {
     t: "**Commitment discount** (Savings Plans của AWS, CUD của GCP): hứa dùng một mức compute trong 1 hoặc 3 năm để được giá thấp hơn On-Demand. Chỉ cam kết **mức sàn**; phần dao động để On-Demand.",
-    why: "CUD là committed use discount. Savings Plans tính cam kết theo từng giờ: giờ nào dùng ít hơn mức cam kết thì phần thừa mất, không dồn sang giờ sau; dùng vượt thì phần vượt trả giá On-Demand (https://docs.aws.amazon.com/savingsplans/latest/userguide/sp-applying.html). Cam kết không huỷ được trong kỳ hạn (https://docs.aws.amazon.com/savingsplans/latest/userguide/sp-ris.html), nên cam kết quá mức sàn là trả tiền cho capacity không chạy.",
+    why: "CUD là committed use discount. Savings Plans tính cam kết theo từng giờ: giờ nào dùng ít hơn mức cam kết thì phần thừa mất, không dồn sang giờ sau; dùng vượt thì phần vượt trả giá On-Demand (https://docs.aws.amazon.com/savingsplans/latest/userguide/sp-applying.html). Cam kết không huỷ được trong kỳ hạn (https://docs.aws.amazon.com/savingsplans/latest/userguide/sp-ris.html). Ngoại lệ là trả lại plan mua nhầm, chỉ khi cam kết từ 100 USD mỗi giờ trở xuống, mua chưa quá 7 ngày và còn trong cùng tháng (https://docs.aws.amazon.com/savingsplans/latest/userguide/return-sp.html). Vì vậy cam kết quá mức sàn là trả tiền cho capacity không chạy.",
   },
   story: {
     problem: "Team mua Savings Plan bằng mức usage trung bình; mỗi đêm usage tụt dưới mức đó và phần cam kết thừa bị mất.",
@@ -29,7 +29,7 @@ BK.topic({
       points: [
         {
           t: "**Lấy usage theo giờ** — xem chi phí compute từng giờ trong 30 tới 60 ngày, sau khi đã rightsizing.",
-          why: "Recommendation của AWS dựa trên usage quá khứ với lookback 7, 30 hoặc 60 ngày (https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_GetSavingsPlansPurchaseRecommendation.html). Lookback 7 ngày dễ dính một tuần bất thường. Rightsizing trước vì cam kết cho instance quá cỡ là khoá luôn phần lãng phí suốt kỳ hạn.",
+          why: "Recommendation của AWS dựa trên usage quá khứ với lookback 7, 30 hoặc 60 ngày (https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_GetSavingsPlansPurchaseRecommendation.html). Nên chọn 30 hoặc 60 ngày; đây là suy luận, không phải khuyến nghị của AWS. Lookback 7 ngày chỉ phản ánh một tuần, nên một tuần bất thường (sự cố, đợt khuyến mãi) dễ kéo lệch mức đề xuất. Rightsizing trước vì cam kết cho instance quá cỡ là khoá luôn phần lãng phí suốt kỳ hạn.",
         },
         {
           t: "**Tách phần lên Spot** — batch, CI, worker chịu gián đoạn chuyển sang Spot trước khi tính mức sàn.",
@@ -120,11 +120,11 @@ BK.topic({
     },
     {
       t: "**Đừng đặt chỉ tiêu coverage**: coverage là phần usage được cam kết phủ, cao chưa chắc là tiết kiệm nhiều.",
-      why: "AWS khuyên không đặt coverage mục tiêu vì mức giảm khác nhau theo loại usage; hãy theo dõi khoản tiết kiệm tiềm năng trong recommendation và chỉ dùng utilization, coverage để phát hiện thay đổi (https://docs.aws.amazon.com/wellarchitected/latest/cost-optimization-pillar/select-the-best-pricing-model.html).",
+      why: "AWS khuyên không đặt coverage mục tiêu vì mức giảm khác nhau theo loại usage; hãy theo dõi khoản tiết kiệm tiềm năng trong recommendation và chỉ dùng utilization, coverage để phát hiện thay đổi (https://docs.aws.amazon.com/wellarchitected/latest/cost-optimization-pillar/select-the-best-pricing-model.html). Coverage là phần usage đã được Savings Plans phủ chia cho toàn bộ usage đủ điều kiện (https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_SavingsPlansCoverageData.html). Utilization là phần cam kết đã dùng chia cho tổng cam kết đã mua (https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_SavingsPlansUtilization.html).",
     },
     {
       t: "**Trả trước giảm sâu hơn**: All upfront, Partial upfront, No upfront đổi tiền mặt lấy mức giảm.",
-      why: "Ba lựa chọn thanh toán áp cho cả Savings Plans và RI; trả trước một phần cho mức giảm cao hơn không trả trước (https://docs.aws.amazon.com/wellarchitected/latest/cost-optimization-pillar/select-the-best-pricing-model.html). Kỳ hạn 3 năm khoá lâu hơn 1 năm, nên rủi ro đổi kiến trúc giữa chừng lớn hơn.",
+      why: "Ba lựa chọn thanh toán áp cho cả Savings Plans và RI; trả trước một phần cho mức giảm cao hơn không trả trước (https://docs.aws.amazon.com/wellarchitected/latest/cost-optimization-pillar/select-the-best-pricing-model.html). Suy ra từ việc cam kết không huỷ được: kỳ hạn 3 năm khoá lâu gấp ba kỳ hạn 1 năm, nên khả năng phải đổi kiến trúc giữa chừng cũng lớn hơn.",
     },
   ],
   tips: [

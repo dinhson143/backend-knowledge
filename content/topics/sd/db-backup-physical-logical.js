@@ -53,7 +53,7 @@ BK.topic({
         },
         {
           t: "**Dừng, kiểm, rồi promote** — mặc định server pause ở mốc; truy vấn kiểm xong mới promote sang timeline mới.",
-          why: "`recovery_target_action` mặc định là `pause`: chọn mốc sai thì đổi mốc và phát lại, không mất gì (https://www.postgresql.org/docs/current/runtime-config-wal.html). Promote tạo timeline mới, giữ được nhánh cũ để quay lại nếu cần. File cấu hình như `postgresql.conf` không nằm trong WAL nên phải backup riêng (https://www.postgresql.org/docs/current/continuous-archiving.html).",
+          why: "`recovery_target_action` mặc định là `pause`: chọn mốc sai thì đổi mốc và phát lại, không mất gì. Muốn truy vấn kiểm lúc đang pause thì phải bật `hot_standby`; nếu tắt, `pause` hoạt động như `shutdown` và server dừng hẳn ở mốc (https://www.postgresql.org/docs/current/runtime-config-wal.html). Promote tạo timeline mới, giữ được nhánh cũ để quay lại nếu cần. File cấu hình như `postgresql.conf` không nằm trong WAL nên phải backup riêng (https://www.postgresql.org/docs/current/continuous-archiving.html).",
         },
       ],
     },
@@ -106,11 +106,11 @@ BK.topic({
         rows: [
           {
             cells: ["Node hỏng, cần thêm node", "Full vật lý mới nhất, không nén.", "Storage nhanh, giữ vài ngày gần nhất."],
-            why: "Đây là kiểu restore hay gặp nhất và cần nhanh nhất; giải nén tốn thời gian nên bản phục vụ việc này thường để nguyên. Dùng nó đều đặn khi dựng node mới cũng là một cách test restore liên tục.",
+            why: "Đây là cách xếp theo kinh nghiệm vận hành, không phải quy định của PostgreSQL. Thay node là kiểu restore hay gặp nhất và cần nhanh nhất, mà giải nén tốn thêm thời gian. Vì vậy bản phục vụ việc này thường để nguyên, và chỉ giữ vài ngày gần nhất cho đỡ tốn storage nhanh. Dùng nó đều đặn khi dựng node mới cũng là một cách test restore liên tục.",
           },
           {
             cells: ["Xoá nhầm, bug ghi sai dữ liệu", "PITR vào máy riêng, rồi chép phần đúng về.", "Storage rẻ, giữ lâu hơn thời gian phát hiện lỗi."],
-            why: "Lỗi ứng dụng có khi vài tuần mới lộ ra; nếu hạn giữ ngắn hơn thế thì bản sạch đã bị xoá. Restore vào máy riêng rồi chỉ chép bảng hoặc row bị hỏng về, không quay cả DB làm mất ghi hợp lệ sau đó.",
+            why: "Hạn giữ này suy ra từ chính loại lỗi: bug ứng dụng có khi vài tuần mới lộ ra. Nếu hạn giữ ngắn hơn thế thì lúc phát hiện, bản sạch cuối cùng đã bị xoá. Restore vào máy riêng rồi chỉ chép bảng hoặc row bị hỏng về, không quay cả DB làm mất ghi hợp lệ sau đó.",
           },
           {
             cells: ["Lên major version, đổi engine", "Dump logic.", "Tạm thời, xoá sau khi chuyển xong."],
@@ -124,11 +124,11 @@ BK.topic({
   points: [
     {
       t: "**Kiểm bản restore bằng dữ liệu**: so số row, ID tự tăng lớn nhất và checksum bảng chỉ insert với số ghi lúc backup.",
-      why: "Ghi các con số này ngay lúc backup thì sau restore so được tự động. Kiểm nhanh trước (DB khởi động, schema khớp), kiểm chậm sau (đếm row, checksum). Lịch và cách tự động hoá restore test đã có ở DR Drill & Backup Restore Test.",
+      why: "Đây là các phép kiểm gợi ý, không phải tính năng có sẵn của DB. ID tự tăng lớn nhất cho biết bản restore tới gần mốc đến đâu. Bảng chỉ insert thì không ai sửa row cũ, nên checksum phần dữ liệu tới mốc phải khớp y nguyên. Ghi các con số này ngay lúc backup thì sau restore so được tự động; kiểm nhanh trước (DB khởi động, schema khớp), kiểm chậm sau (đếm row, checksum). Lịch và cách tự động hoá restore test đã có ở DR Drill & Backup Restore Test.",
     },
     {
       t: "**Dữ liệu restore lệch schema** — migration chạy sau mốc restore chưa có trên bản đó, còn code đang chạy thì cần.",
-      why: "Restore về hôm qua trong khi app đã deploy bản đọc cột mới thì app lỗi hoặc ghi sai lên dữ liệu cũ. Ghi version schema vào backup và giữ migration tương thích ngược thì mới chọn mốc restore tự do được.",
+      why: "Suy ra từ cách restore hoạt động: bản restore mang schema đúng như tại mốc đó. Ví dụ restore về hôm qua trong khi app đã deploy bản đọc cột mới thì app lỗi hoặc ghi sai lên dữ liệu cũ. Ghi version schema vào backup và giữ migration tương thích ngược thì mới chọn mốc restore tự do được.",
     },
     {
       t: "**Snapshot ổ đĩa** là backup vật lý; chỉ an toàn khi chụp cả data lẫn WAL cùng một thời điểm.",

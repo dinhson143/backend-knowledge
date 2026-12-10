@@ -7,9 +7,9 @@ BK.sim({
   nodes: [
     { id: "svc", x: 100, y: 90, label: "Order service" },
     { id: "db", x: 340, y: 90, label: "Database", w: 160, s: "orders: —" },
-    { id: "cdc", x: 340, y: 230, label: "CDC relay", s: "đọc WAL" },
-    { id: "kafka", x: 580, y: 230, label: "Kafka" },
-    { id: "inv", x: 580, y: 90, label: "Inventory", s: "chưa biết đơn" },
+    { id: "cdc", x: 200, y: 230, label: "CDC relay", s: "đọc WAL" },
+    { id: "kafka", x: 600, y: 230, label: "Kafka" },
+    { id: "inv", x: 600, y: 90, label: "Inventory", s: "chưa biết đơn" },
   ],
   h: 300,
   variants: [

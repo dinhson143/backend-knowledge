@@ -5,11 +5,11 @@ BK.sim({
   scenario: "Server trừ 100k xong nhưng response mất trên đường về, client timeout và gửi lại.",
   context: "Client **không phân biệt được** request mất trên đường đi với response mất trên đường về, nên buộc phải gửi lại và server phải tự nhận ra lần trùng. Theo dõi dòng chữ dưới Database: số lần trừ tiền và các key đã lưu (cột `key` có unique constraint).",
   nodes: [
-    { id: "client", x: 100, y: 130, label: "Client" },
-    { id: "api", x: 380, y: 130, label: "API" },
-    { id: "db", x: 670, y: 130, label: "Database", w: 170, s: "charges: 0" },
+    { id: "client", x: 230, y: 60, label: "Client" },
+    { id: "api", x: 110, y: 220, label: "API" },
+    { id: "db", x: 690, y: 220, label: "Database", w: 160, s: "charges: 0" },
   ],
-  h: 260,
+  h: 300,
   variants: [
     {
       name: "Không có key",

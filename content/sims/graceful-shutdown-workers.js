@@ -3,7 +3,7 @@ BK.sim({
   title: "Worker SQS nhận SIGTERM giữa batch 10 message",
   topics: ["graceful-shutdown-workers"],
   scenario: "Pod worker đang giữ 10 message SQS (1 đang chạy, 9 chờ) thì bị deploy thay, kubelet gửi `SIGTERM` với grace mặc định 30 giây.",
-  context: "Worker nhận tối đa 10 message mỗi lần `ReceiveMessage`, mỗi message mất khoảng 5 giây; queue đặt visibility timeout 120 giây để che cả batch. Message đã nhận mà chưa xoá thì bị ẩn với consumer khác tới hết visibility timeout (https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html). Theo dõi dưới mỗi node: message còn giữ, buffer chưa gửi và kết nối DB.",
+  context: "Worker nhận tối đa 10 message mỗi lần `ReceiveMessage`; các con số còn lại là ví dụ minh hoạ, không lấy từ tài liệu: mỗi message mất khoảng 5 giây, queue đặt visibility timeout 120 giây để che cả batch. Message đã nhận mà chưa xoá thì bị ẩn với consumer khác tới hết visibility timeout (https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html). Theo dõi dưới mỗi node: message còn giữ, buffer chưa gửi và kết nối DB.",
   h: 300,
   nodes: [
     { id: "k8s", x: 100, y: 50, label: "Kubelet", s: "grace 30s" },
@@ -57,11 +57,11 @@ BK.sim({
           detail: "m1 và lệnh ghi của nó đã xong ở bước 3, nên đóng pool lúc này không cắt ngang câu lệnh nào. Đóng pool sớm hơn thì việc đang chạy lỗi kết nối, bị coi là thất bại và retry, sinh trùng.",
         },
         {
-          note: "Worker **thoát với mã 0** sau khoảng 7 giây, trước khi hết grace 30 giây.",
+          note: "Worker **thoát với mã 0** sau khoảng 7 giây (ước tính theo số liệu ví dụ), trước khi hết grace 30 giây.",
           msgs: [["w", "k8s", "exit 0", "ok"]],
           set: { w: "đã thoát · exit 0", k8s: "dừng gọn · không KILL" },
           good: ["w", "k8s"],
-          detail: "Tổng thời gian bằng một message cộng vài lệnh gọi mạng, không phụ thuộc kích thước batch, nên luôn nằm trong grace. Không message nào mất, không message nào bị ẩn vô ích, không span nào thiếu.",
+          detail: "Con số 7 giây suy ra từ ví dụ: khoảng 5 giây cho m1 cộng vài lệnh gọi mạng. Tổng thời gian bằng một message cộng vài lệnh gọi mạng, không phụ thuộc kích thước batch, nên luôn nằm trong grace. Không message nào mất, không message nào bị ẩn vô ích, không span nào thiếu.",
           lesson: "Dừng worker theo thứ tự: ngừng lấy việc, làm xong việc dở, trả lại phần chưa làm, flush buffer, đóng pool cuối cùng; thời gian dừng khi đó chỉ bằng một việc, không bằng cả batch.",
         },
       ],
@@ -94,7 +94,7 @@ BK.sim({
           cut: [["w", "buf"], ["w", "db"]],
           set: { k8s: "đã KILL", w: "chết giữa m6", buf: "mất 6 event · mất span", db: "kết nối bị cắt ngang" },
           bad: ["k8s", "w", "buf", "db"],
-          detail: "`KILL` không bắt được nên không có cơ hội flush hay đóng gì (https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/#pod-termination). Buffer trong bộ nhớ mất theo process, kể cả span của đúng đoạn cần để điều tra sự cố.",
+          detail: "Kubelet gửi `KILL` khi hết grace (https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/#pod-termination). `SIGKILL` không thể bắt, chặn hay bỏ qua (https://man7.org/linux/man-pages/man7/signal.7.html), nên process không có cơ hội flush hay đóng gì. Buffer trong bộ nhớ mất theo process, kể cả span của đúng đoạn cần để điều tra sự cố.",
         },
         {
           note: "m6 tới m10 vẫn **ẩn thêm khoảng 90 giây**, không consumer nào lấy được.",

@@ -129,7 +129,10 @@ BK.topic({
       table: {
         head: ["Kiểu", "Khi giá trị đổi", "Báo cáo quá khứ", "Dùng cho"],
         rows: [
-          ["Type 0", "Giữ nguyên giá trị ban đầu.", "Luôn theo giá trị gốc.", "Ngày sinh, ngày đăng ký."],
+          {
+            cells: ["Type 0", "Giữ nguyên giá trị ban đầu.", "Luôn theo giá trị gốc.", "Điểm tín dụng ban đầu, cột của dimension ngày."],
+            why: "Kimball dùng Type 0 cho thuộc tính mang nghĩa \"gốc\", như điểm tín dụng ban đầu hay khoá bền (durable key). Phần lớn cột của dimension ngày cũng vậy, vì thứ trong tuần của một ngày không bao giờ đổi (https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/type-0/).",
+          },
           {
             cells: ["Type 1", "Ghi đè dòng hiện có.", "Viết lại theo giá trị mới.", "Email, số điện thoại, sửa lỗi gõ."],
             why: "Không giữ lịch sử, nên doanh thu cũ của nhân viên đổi vùng sẽ cộng sang vùng mới như thể họ luôn ở đó. Microsoft khuyên dùng Type 1 cho đa số thuộc tính (https://learn.microsoft.com/en-us/fabric/data-warehouse/dimensional-modeling-dimension-tables).",

@@ -38,7 +38,7 @@ BK.sim({
           msgs: [["snd", "rcv", "gói 5 (gửi lại)", "ok"]],
           set: { rcv: "đủ 4 5 6 · t≈30 ms" },
           good: ["rcv"],
-          detail: "Từ lúc phát hiện mất tới lúc nhận bản gửi lại tốn khoảng một RTT, ở đây cỡ 20 ms. Gói 5 tới lúc khoảng 30 ms tính từ dấu thời gian gốc, trong khi hạn giao là 120 ms, nên còn dư chỗ cho cả một lần gửi lại nữa.",
+          detail: "Từ lúc phát hiện mất tới lúc nhận bản gửi lại tốn khoảng một RTT, ở đây cỡ 20 ms. Các mốc giờ trong ví dụ này là phép tính minh hoạ: coi mỗi chiều mất nửa RTT (10 ms) và bỏ qua khoảng cách giữa các gói lẫn thời gian xử lý. Gói 6 tới lúc khoảng 10 ms, NAK về sender lúc khoảng 20 ms, nên bản gửi lại của gói 5 tới lúc khoảng 30 ms tính từ dấu thời gian gốc, còn xa hạn giao 120 ms và dư chỗ cho thêm một lần gửi lại nữa.",
         },
         {
           note: "TSBPD giao 4, 5, 6 cho decoder **đúng giờ**: dấu thời gian gốc + 120 ms.",
@@ -57,7 +57,7 @@ BK.sim({
           note: "Encoder giao gói 4, 5, 6; sender **đóng dấu thời gian gốc** và giữ bản sao trong buffer.",
           msgs: [["enc", "snd", "4 · 5 · 6"]],
           set: { snd: "buffer: 4 5 6" },
-          detail: "Cùng luồng như trước, chỉ khác đường mạng: RTT 120 ms, nghĩa là mỗi chiều mất khoảng 60 ms. Latency vẫn để mặc định 120 ms.",
+          detail: "Cùng luồng như trước, chỉ khác đường mạng: RTT 120 ms. Để dễ tính, ví dụ coi mỗi chiều mất đúng nửa RTT (khoảng 60 ms) và bỏ qua thời gian xử lý, nên các mốc 60, 120, 180 ms ở các bước sau là phép cộng minh hoạ, không phải số đo. Latency vẫn để mặc định 120 ms.",
         },
         {
           note: "Gói 5 **mất**; gói 6 tới receiver sau khoảng 60 ms.",

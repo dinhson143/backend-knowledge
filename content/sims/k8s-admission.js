@@ -5,11 +5,11 @@ BK.sim({
   scenario: "Team áp Deployment `web` với 8 replica vào namespace `environment: test`; xem từng chặng admission làm gì, và chuyện gì xảy ra khi webhook của policy engine chết.",
   context: "API server xử lý theo thứ tự: authn, authz, **mutating** admission, kiểm schema, **ValidatingAdmissionPolicy** (CEL, chạy ngay trong API server), **validating webhook**, rồi lưu etcd. Bất kỳ chặng nào từ chối là hỏng cả request (https://kubernetes.io/docs/reference/access-authn-authz/extensible-admission-controllers/). Luật ví dụ lấy từ tài liệu Kubernetes: namespace test tối đa 5 replica.",
   nodes: [
-    { id: "kubectl", x: 100, y: 150, label: "kubectl" },
-    { id: "apis", x: 330, y: 150, label: "API server", w: 150, s: "authn · authz · CEL" },
-    { id: "mut", x: 560, y: 50, label: "Mutating webhook", w: 160, s: "chèn label mặc định" },
-    { id: "val", x: 560, y: 250, label: "Kyverno (validating)", w: 170, s: "image từ registry nội bộ" },
-    { id: "etcd", x: 330, y: 280, label: "etcd" },
+    { id: "kubectl", x: 65, y: 150, label: "kubectl", w: 100 },
+    { id: "apis", x: 430, y: 150, label: "API server", w: 150, s: "authn · authz · CEL" },
+    { id: "mut", x: 690, y: 50, label: "Mutating webhook", w: 160, s: "chèn label mặc định" },
+    { id: "val", x: 690, y: 250, label: "Kyverno (validating)", w: 170, s: "image từ registry nội bộ" },
+    { id: "etcd", x: 430, y: 280, label: "etcd" },
   ],
   h: 330,
   variants: [

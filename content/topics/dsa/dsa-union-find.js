@@ -167,18 +167,18 @@ BK.topic({
       points: [
         { t: "**Cần đường đi cụ thể** hay khoảng cách ngắn nhất giữa hai nút: dùng BFS hoặc Dijkstra trong bài Graph.", why: "DSU chỉ biết hai nút cùng nhóm; cây trong `parent` không phải cây đường đi của graph gốc." },
         { t: "**Graph có hướng**, hỏi nút nào tới được nút nào: dùng SCC trong bài SCC, Bridge & Articulation Point.", why: "Union không có chiều: gộp a với b nghĩa là cả hai hướng. Quan hệ tới được trong graph có hướng không đối xứng." },
-        { t: "**Có xoá cạnh**: nếu biết trước mọi thao tác thì xử lý ngược thời gian, biến xoá thành thêm.", why: "Đi từ trạng thái cuối về đầu, mỗi lần xoá trở thành một lần union. Không biết trước thao tác thì cần cấu trúc dynamic connectivity phức tạp hơn nhiều." },
+        { t: "**Có xoá cạnh**: nếu chỉ có xoá và biết trước mọi thao tác thì xử lý ngược thời gian, biến xoá thành thêm.", why: "Suy ra trực tiếp từ việc DSU chỉ thêm được: bắt đầu từ graph sau lần xoá cuối rồi đi ngược về đầu, mỗi lần xoá trở thành một lần union. Cách này chỉ đúng khi không có thêm cạnh xen giữa, vì đi ngược thì thêm lại thành xoá. Thêm và xoá xen nhau nhưng biết trước thì dùng DSU có rollback kết hợp chia để trị trên trục thời gian, mỗi thao tác tốn thêm hệ số log n (https://cp-algorithms.com/data_structures/deleting_in_log_n.html). Không biết trước thao tác thì cần cấu trúc dynamic connectivity online phức tạp hơn nhiều." },
         { t: "**Graph tĩnh, chỉ hỏi một lần** số thành phần: BFS hoặc DFS một lượt O(n + m) là đủ.", why: "DSU có lợi khi cạnh đến dần và câu hỏi xen giữa; hỏi một lần thì hai cách cùng độ phức tạp, BFS không cần thêm mảng." },
       ],
     },
     {
       title: "Bài LeetCode tiêu biểu",
       points: [
-        "**547. Number of Provinces** (https://leetcode.com/problems/number-of-provinces/): đếm nhóm bằng `count`.",
-        "**721. Accounts Merge** (https://leetcode.com/problems/accounts-merge/): union theo email chung.",
-        "**990. Satisfiability of Equality Equations** (https://leetcode.com/problems/satisfiability-of-equality-equations/): union `==` trước, kiểm `!=` sau.",
-        "**399. Evaluate Division** (https://leetcode.com/problems/evaluate-division/): DSU có trọng số.",
-        "**305. Number of Islands II** (https://leetcode.com/problems/number-of-islands-ii/): ô đất thêm dần, đếm đảo sau mỗi lần.",
+        "**547. Number of Provinces**: đếm nhóm bằng `count`.",
+        "**721. Accounts Merge**: union theo email chung.",
+        "**990. Satisfiability of Equality Equations**: union `==` trước, kiểm `!=` sau.",
+        "**399. Evaluate Division**: DSU có trọng số.",
+        "**305. Number of Islands II**: ô đất thêm dần, đếm đảo sau mỗi lần.",
       ],
     },
     {

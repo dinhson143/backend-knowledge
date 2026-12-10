@@ -6,12 +6,12 @@ BK.sim({
   context: "Không ai ra lệnh \"tạo lại pod\": mỗi **controller** lặp mãi, so `spec` với trạng thái thật qua **API server** rồi ghi phần lệch trở lại (https://kubernetes.io/docs/concepts/architecture/controller/). Theo dõi chữ dưới API server (pod mong muốn/đang có), dưới từng node và dưới Service (endpoint).",
   h: 380,
   nodes: [
-    { id: "api", x: 330, y: 60, label: "API server + etcd", w: 190, s: "web: muốn 3 · có 3" },
-    { id: "rs", x: 110, y: 170, label: "ReplicaSet controller", w: 190 },
-    { id: "sch", x: 110, y: 300, label: "Scheduler", w: 150 },
-    { id: "n1", x: 560, y: 170, label: "Node 1 · kubelet", w: 170, s: "web-a, web-b" },
-    { id: "n2", x: 560, y: 300, label: "Node 2 · kubelet", w: 170, s: "web-c" },
-    { id: "svc", x: 330, y: 330, label: "Service web", w: 160, s: "endpoint: a, b, c" },
+    { id: "api", x: 400, y: 50, label: "API server + etcd", w: 190, s: "web: muốn 3 · có 3" },
+    { id: "rs", x: 120, y: 170, label: "ReplicaSet controller", w: 190 },
+    { id: "sch", x: 170, y: 300, label: "Scheduler", w: 150 },
+    { id: "n1", x: 690, y: 140, label: "Node 1 · kubelet", w: 170, s: "web-a, web-b" },
+    { id: "n2", x: 630, y: 270, label: "Node 2 · kubelet", w: 170, s: "web-c" },
+    { id: "svc", x: 360, y: 330, label: "Service web", w: 160, s: "endpoint: a, b, c" },
   ],
   links: [["api", "rs"], ["api", "sch"], ["api", "n1"], ["api", "n2"], ["api", "svc"], ["svc", "n1"], ["svc", "n2"]],
   variants: [

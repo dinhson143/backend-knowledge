@@ -108,7 +108,7 @@ BK.sim({
           set: { lb: "khoẻ 2/5 · panic", b4: "unhealthy" },
           cut: [["lb", "b4"]],
           bad: ["lb"],
-          detail: "Panic threshold mặc định là 50%. Dưới ngưỡng đó, Envoy bỏ qua trạng thái health và chia traffic cho **mọi host** (https://www.envoyproxy.io/docs/envoy/latest/intro/arch_overview/upstream/load_balancing/panic_threshold). Host bị outlier detection loại mang cờ `FAILED_OUTLIER_CHECK`, nên cũng tính là không khoẻ (https://github.com/envoyproxy/envoy/blob/main/source/common/upstream/outlier_detection_impl.cc).",
+          detail: "Panic threshold mặc định là 50%. Dưới ngưỡng đó, Envoy bỏ qua trạng thái health và chia traffic cho **mọi host** (https://www.envoyproxy.io/docs/envoy/latest/intro/arch_overview/upstream/load_balancing/panic_threshold). Host bị outlier detection loại cũng bị đánh dấu là không khoẻ, nên không được tính vào số host khoẻ; chỉ khi panic nó mới nhận traffic trở lại (https://www.envoyproxy.io/docs/envoy/latest/intro/arch_overview/upstream/outlier).",
         },
         {
           note: "Envoy chia đều cho **cả năm host**, nên Backend 1 và 5 không phải gánh toàn bộ tải và không sập theo.",

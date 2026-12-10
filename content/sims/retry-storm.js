@@ -5,12 +5,12 @@ BK.sim({
   scenario: "Payment bắt đầu lỗi trong chuỗi Client, Gateway, Order service; ai retry bao nhiêu lần quyết định Payment chịu bao nhiêu tải.",
   context: "Payment quá tải và mỗi tầng tự retry mà **không biết** tầng trên cũng retry. Theo dõi con số dưới Payment: số lời gọi cho **một** thao tác của user; variant 2 thêm circuit breaker ở Order service.",
   nodes: [
-    { id: "client", x: 90, y: 130, label: "Client" },
-    { id: "gw", x: 290, y: 130, label: "Gateway" },
-    { id: "order", x: 490, y: 130, label: "Order service" },
-    { id: "pay", x: 700, y: 130, label: "Payment", s: "đã nhận: 0" },
+    { id: "client", x: 90, y: 80, label: "Client" },
+    { id: "gw", x: 280, y: 80, label: "Gateway" },
+    { id: "order", x: 490, y: 210, label: "Order service" },
+    { id: "pay", x: 715, y: 210, w: 124, label: "Payment", s: "đã nhận: 0" },
   ],
-  h: 260,
+  h: 290,
   variants: [
     {
       name: "Retry ở mọi tầng",

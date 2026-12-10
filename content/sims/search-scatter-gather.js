@@ -5,11 +5,11 @@ BK.sim({
   scenario: "Client tìm `from: 0, size: 2` trên index 3 shard; xem coordinator gộp top-k, rồi xem shard 2 trả chậm quá `timeout`.",
   context: "Pha **query** hỏi mọi shard lấy top `from + size` chỉ gồm id và điểm; coordinator gộp theo thứ tự toàn cục, rồi pha **fetch** chỉ lấy `_source` của document thắng (https://www.elastic.co/search-labs/blog/elasticsearch-batched-query-phase). Shard timeout hoặc lỗi mà `allow_partial_search_results` là `true` (mặc định) thì search trả kết quả một phần, và `timed_out` báo điều đó (https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-search).",
   nodes: [
-    { id: "client", x: 110, y: 160, label: "Client", s: "from 0 · size 2" },
-    { id: "coord", x: 360, y: 160, label: "Coordinator", s: "node nhận request" },
-    { id: "s0", x: 650, y: 60, label: "Shard 0" },
-    { id: "s1", x: 650, y: 160, label: "Shard 1" },
-    { id: "s2", x: 650, y: 260, label: "Shard 2" },
+    { id: "client", x: 80, y: 160, w: 120, label: "Client", s: "from 0 · size 2" },
+    { id: "coord", x: 400, y: 160, label: "Coordinator", s: "node nhận request" },
+    { id: "s0", x: 700, y: 60, label: "Shard 0" },
+    { id: "s1", x: 700, y: 160, label: "Shard 1" },
+    { id: "s2", x: 700, y: 260, label: "Shard 2" },
   ],
   h: 310,
   variants: [

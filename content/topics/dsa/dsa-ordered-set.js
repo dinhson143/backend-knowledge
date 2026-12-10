@@ -163,7 +163,7 @@ BK.topic({
       title: "Bài LeetCode tiêu biểu",
       points: [
         "**729. My Calendar I**: tra floor và ceiling của start mới để kiểm hai hàng xóm.",
-        "**220. Contains Duplicate III**: giữ `TreeSet` các giá trị trong cửa sổ chỉ số, tra `ceiling(x - valueDiff)`.",
+        "**220. Contains Duplicate III**: giữ `TreeSet` các giá trị trong cửa sổ `indexDiff` phần tử gần nhất, tra `ceiling(x - valueDiff)` rồi kiểm kết quả ≤ `x + valueDiff`.",
         "**846. Hand of Straights**: `TreeMap` đếm số lần, luôn bắt đầu dãy từ key nhỏ nhất.",
         "**480. Sliding Window Median**: hai heap xoá lười, hoặc `SortedList` nếu được dùng thư viện.",
         "**352. Data Stream as Disjoint Intervals**: tra hàng xóm trái phải của số mới để gộp khoảng.",

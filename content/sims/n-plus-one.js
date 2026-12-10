@@ -6,9 +6,9 @@ BK.sim({
   context: "Resolver con `venue` chạy **một lần cho mỗi phần tử** resolver cha `events` trả về và mặc định không biết các lần gọi anh em. Theo dõi số query dưới Database: nó phải gần cố định, không tăng theo số dòng.",
   h: 260,
   nodes: [
-    { id: "client", x: 90, y: 120, label: "Client" },
-    { id: "gql", x: 350, y: 120, label: "GraphQL Server" },
-    { id: "db", x: 640, y: 120, label: "Database", s: "0 query" },
+    { id: "client", x: 95, y: 120, label: "Client" },
+    { id: "gql", x: 415, y: 120, label: "GraphQL Server" },
+    { id: "db", x: 705, y: 120, label: "Database", s: "0 query" },
   ],
   variants: [
     {

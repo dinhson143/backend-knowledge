@@ -3,7 +3,7 @@ BK.sim({
   title: "Collector khi backend chết: queue trong RAM hay trên đĩa",
   topics: ["otel-collector-ops"],
   scenario: "Backend telemetry chết vài phút trong khi app vẫn gửi span qua OpenTelemetry Collector; xem phần nào của dữ liệu còn sống sót.",
-  context: "Exporter của collector giữ request chưa gửi được trong **`sending_queue`** (mặc định 1000 request, nằm trong RAM) và retry với backoff. Queue có trần: đầy thì dữ liệu mới bị bỏ, collector crash thì mất phần đang nằm trong queue bộ nhớ (https://opentelemetry.io/docs/collector/resiliency/). Theo dõi node **Metric nội bộ**: đó là thứ on-call nhìn thấy.",
+  context: "Exporter của collector giữ request chưa gửi được trong **`sending_queue`** (mặc định 1000 request, nằm trong RAM) và retry với backoff. Queue có trần: đầy thì dữ liệu mới bị bỏ, collector crash thì mất phần đang nằm trong queue bộ nhớ (https://opentelemetry.io/docs/collector/resiliency/). Theo dõi node **Metric nội bộ** (thứ on-call nhìn thấy); các con số trong queue (300, 720, 3500…) chỉ là ví dụ minh hoạ.",
   h: 300,
   links: [["app", "ml"], ["ml", "q"], ["q", "be"]],
   variants: [
@@ -49,7 +49,7 @@ BK.sim({
           msgs: [["app", "ml", "batch lớn", "warn"]],
           set: { ml: "OOM · bị kill", q: "mất cả 1000 request" },
           bad: ["ml", "q"],
-          detail: "Queue đếm theo request chứ không theo byte, nên 1000 request lớn vẫn có thể chiếm nhiều RAM. Không có `memory_limiter` thì receiver không có cơ chế từ chối khi RAM cao (https://github.com/open-telemetry/opentelemetry-collector/blob/main/processor/memorylimiterprocessor/README.md). Collector chết thì dữ liệu trong bộ nhớ mất theo (https://opentelemetry.io/docs/collector/resiliency/).",
+          detail: "Đây là kịch bản suy ra, không phải một sự cố được tài liệu mô tả: queue đếm theo request chứ không theo byte (`sizer` mặc định là `requests`), nên 1000 request lớn vẫn có thể chiếm nhiều RAM. `memory_limiter` là processor sinh ra để tránh tình trạng hết bộ nhớ; không có nó thì không có gì từ chối dữ liệu khi RAM cao (https://github.com/open-telemetry/opentelemetry-collector/blob/main/processor/memorylimiterprocessor/README.md). Collector chết thì dữ liệu trong bộ nhớ mất theo (https://opentelemetry.io/docs/collector/resiliency/).",
         },
         {
           note: "Collector khởi động lại với queue **rỗng**; backend sống lại chỉ nhận dữ liệu mới.",

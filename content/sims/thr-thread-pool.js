@@ -2,19 +2,19 @@ BK.sim({
   id: "thr-thread-pool",
   title: "Thread pool gặp API chậm: queue vô hạn hay có giới hạn",
   topics: ["thr-thread-pool"],
-  scenario: "Service nhận 200 request/s, mỗi request gửi một task vào `ThreadPoolExecutor` (core 2, max 4) để gọi một API bỗng chậm lên 5 giây mỗi lời gọi.",
+  scenario: "Ví dụ giả định: service nhận 200 request/s, mỗi request gửi một task vào `ThreadPoolExecutor` (core 2, max 4) để gọi một API bỗng chậm lên 5 giây mỗi lời gọi.",
   context: "Pool xử lý task mới theo thứ tự: dưới `corePoolSize` thì tạo thread, đủ core thì **vào queue**, queue đầy mới tạo thêm tới `maximumPoolSize`, vẫn đầy thì gọi rejection handler (https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ThreadPoolExecutor.html). Theo dõi dưới mỗi node: số task trong queue, số thread và bộ nhớ.",
-  h: 300,
+  h: 340,
   variants: [
     {
       name: "LinkedBlockingQueue vô hạn",
       nodes: [
-        { id: "prod", x: 100, y: 70, label: "Producer", s: "200 request/s" },
-        { id: "heap", x: 100, y: 240, label: "JVM heap", s: "200 MB dùng" },
-        { id: "queue", x: 330, y: 150, label: "Queue vô hạn", w: 150, s: "0 task" },
+        { id: "prod", x: 100, y: 60, label: "Producer", s: "200 request/s" },
+        { id: "heap", x: 100, y: 280, label: "JVM heap", s: "200 MB dùng" },
+        { id: "queue", x: 330, y: 180, label: "Queue vô hạn", w: 150, s: "0 task" },
         { id: "core", x: 570, y: 60, label: "Thread core", w: 150, s: "0/2" },
-        { id: "extra", x: 570, y: 240, label: "Thread thêm", w: 150, s: "0/2" },
-        { id: "api", x: 735, y: 150, label: "Slow API", w: 110, s: "5 s/lời gọi" },
+        { id: "extra", x: 570, y: 280, label: "Thread thêm", w: 150, s: "0/2" },
+        { id: "api", x: 735, y: 190, label: "Slow API", w: 110, s: "5 s/lời gọi" },
       ],
       steps: [
         {
@@ -34,14 +34,14 @@ BK.sim({
           msgs: [["prod", "queue", "execute", "warn"]],
           set: { queue: "≈ 12.000 task", heap: "đang tăng" },
           bad: ["queue"],
-          detail: "Hai thread, mỗi lời gọi 5 giây, nên chỉ xử lý 0,4 task/s trong khi 200 task/s đổ vào. Tài liệu Java nói rõ: với queue vô hạn, không bao giờ có quá `corePoolSize` thread và `maximumPoolSize` không có tác dụng; queue tăng không giới hạn khi việc tới nhanh hơn tốc độ xử lý (https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ThreadPoolExecutor.html).",
+          detail: "Con số tự tính từ giả định của ví dụ: hai thread, mỗi lời gọi 5 giây, nên chỉ xử lý 0,4 task/s trong khi 200 task/s đổ vào; sau 60 giây còn khoảng 200 × 60 ≈ 12.000 task chờ. Tài liệu Java nói rõ: với queue vô hạn, không bao giờ có quá `corePoolSize` thread và `maximumPoolSize` không có tác dụng; queue tăng không giới hạn khi việc tới nhanh hơn tốc độ xử lý (https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ThreadPoolExecutor.html).",
         },
         {
           note: "Task mới chờ sau hàng nghìn task cũ: client đã **timeout** nhưng task vẫn nằm trong queue.",
           msgs: [["core", "queue", "lấy task cũ", "warn"]],
           set: { core: "2/2 · chạy việc vô ích" },
           bad: ["core"],
-          detail: "Task thứ 12.000 phải chờ 12.000 / 0,4 = 30.000 giây mới tới lượt. Không ai huỷ task khi client bỏ đi, nên worker vẫn tốn lời gọi API cho kết quả không còn ai đọc.",
+          detail: "Theo cùng phép tính, task thứ 12.000 phải chờ khoảng 12.000 / 0,4 = 30.000 giây mới tới lượt. Pool không biết client đã timeout: trừ khi code tự huỷ task (ví dụ gọi `Future.cancel`) hoặc kiểm tra hạn chót trước khi gọi API, task cũ vẫn được lấy ra chạy, nên worker tốn lời gọi API cho kết quả không còn ai đọc.",
         },
         {
           note: "Mỗi task giữ request và buffer trong bộ nhớ; heap đầy thì JVM ném **OutOfMemoryError**.",
@@ -56,12 +56,12 @@ BK.sim({
     {
       name: "Queue 4 + CallerRunsPolicy",
       nodes: [
-        { id: "prod", x: 100, y: 70, label: "Producer", s: "200 request/s" },
-        { id: "rej", x: 100, y: 240, label: "CallerRunsPolicy", w: 150, s: "chưa dùng" },
-        { id: "queue", x: 330, y: 150, label: "Queue (4)", w: 150, s: "0/4" },
+        { id: "prod", x: 100, y: 60, label: "Producer", s: "200 request/s" },
+        { id: "rej", x: 100, y: 280, label: "CallerRunsPolicy", w: 150, s: "chưa dùng" },
+        { id: "queue", x: 330, y: 180, label: "Queue (4)", w: 150, s: "0/4" },
         { id: "core", x: 570, y: 60, label: "Thread core", w: 150, s: "0/2" },
-        { id: "extra", x: 570, y: 240, label: "Thread thêm", w: 150, s: "0/2" },
-        { id: "api", x: 735, y: 150, label: "Slow API", w: 110, s: "5 s/lời gọi" },
+        { id: "extra", x: 570, y: 280, label: "Thread thêm", w: 150, s: "0/2" },
+        { id: "api", x: 735, y: 190, label: "Slow API", w: 110, s: "5 s/lời gọi" },
       ],
       steps: [
         {

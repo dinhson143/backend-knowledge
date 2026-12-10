@@ -3,7 +3,7 @@ BK.sim({
   title: "Inventory: hai đơn cùng giành món cuối",
   topics: ["lld-inventory"],
   scenario: "Kho còn đúng một cây `pen`, và hai đơn o1, o2 cùng gọi `reserve` gần như một lúc.",
-  context: "Tồn tách hai số: `on_hand` là hàng thật trong kho, `reserved` là hàng đã giữ cho đơn chưa thanh toán; khả dụng bằng `on_hand - reserved` và không được âm. Theo dõi dưới StockLevel: `oh` là `on_hand`, `rs` là `reserved`.",
+  context: "Tồn tách hai số: `on_hand` là hàng thật trong kho, `reserved` là hàng đã giữ cho đơn chưa thanh toán; khả dụng bằng `on_hand - reserved` và không được âm. Theo dõi dưới StockLevel: `oh` là `on_hand`, `rs` là `reserved`. Đề gốc của Hello Interview chỉ yêu cầu thread-safe và từ chối thao tác làm tồn âm; việc giữ hàng cho đơn, all-or-nothing và gọi lại idempotent là phần thiết kế mở rộng của bài này, trả lời câu hỏi mở rộng mà đề nêu nhưng không giải: làm sao tránh bán vượt khi đơn còn đang xử lý.",
   variants: [
     {
       name: "Không lock: kiểm rồi mới giữ",

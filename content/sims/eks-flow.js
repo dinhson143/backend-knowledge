@@ -7,12 +7,12 @@ BK.sim({
   h: 360,
   nodes: [
     { id: "dev", x: 90, y: 60, label: "ArgoCD / kubectl", w: 150 },
-    { id: "api", x: 310, y: 170, label: "EKS control plane", w: 170, s: "API server · etcd · scheduler" },
+    { id: "api", x: 250, y: 170, label: "EKS control plane", w: 170, s: "API server · etcd · scheduler" },
     { id: "karp", x: 90, y: 300, label: "Karpenter" },
-    { id: "n1", x: 540, y: 60, label: "Node A (EC2)", s: "pod v1 ×2" },
-    { id: "n2", x: 540, y: 180, label: "Node B (EC2)", s: "pod v1 ×2" },
-    { id: "n3", x: 540, y: 300, label: "Node C", s: "(chưa có)" },
-    { id: "alb", x: 720, y: 180, label: "ALB", w: 120, s: "targets: pod IP" },
+    { id: "n1", x: 560, y: 60, label: "Node A (EC2)", s: "pod v1 ×2" },
+    { id: "n2", x: 560, y: 180, label: "Node B (EC2)", s: "pod v1 ×2" },
+    { id: "n3", x: 560, y: 300, label: "Node C", s: "(chưa có)" },
+    { id: "alb", x: 720, y: 200, label: "ALB", w: 120, s: "targets: pod IP" },
   ],
   links: [
     ["dev", "api"],

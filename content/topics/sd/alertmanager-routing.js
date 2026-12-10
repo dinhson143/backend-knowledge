@@ -85,6 +85,7 @@ BK.topic({
     },
     {
       title: "Ví dụ: cây route cho hai đội",
+      intro: "Các trường `global.slack_api_url`, `route`, `inhibit_rules` và `receivers` theo đúng tên trong tài liệu cấu hình Alertmanager (https://prometheus.io/docs/alerting/latest/configuration/); tên receiver, label và URL là ví dụ minh hoạ.",
       code: {
         lang: "yaml",
         lines: [
@@ -168,7 +169,7 @@ BK.topic({
         },
         {
           t: "**Inhibit thiếu `equal`** — không khai `equal` thì `ClusterDown` ở cluster A tắt cả alert của cluster B.",
-          why: "Inhibit chỉ đòi source và target cùng giá trị ở các label trong `equal`; danh sách rỗng thì điều kiện này luôn đúng. Thiếu label và label rỗng được coi như nhau. Tài liệu cũng khuyên chọn matcher để không alert nào khớp cả hai vế (https://prometheus.io/docs/alerting/latest/configuration/).",
+          why: "Tài liệu chỉ nói inhibit cần source và target có cùng giá trị ở các label trong `equal`, và thiếu label được coi như label rỗng. Suy ra từ quy tắc đó: không khai `equal` thì chẳng còn label nào phải so, nên `ClusterDown` ở bất kỳ cluster nào cũng tắt target ở mọi cluster. Tài liệu cũng khuyên chọn matcher để không alert nào khớp cả hai vế (https://prometheus.io/docs/alerting/latest/configuration/).",
         },
         {
           t: "**Dùng `repeat_interval` thay leo thang** — gửi lại sau 4h vẫn gọi đúng người đang ngủ quên, không ai khác biết.",

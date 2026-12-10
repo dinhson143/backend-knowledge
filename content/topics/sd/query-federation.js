@@ -89,7 +89,7 @@ BK.topic({
           ["FROM iceberg.sales.orders o", "Bảng lớn trên S3: phía probe, nhận dynamic filter."],
           ["JOIN pg.crm.customers c ON o.customer_id = c.id", "Khác catalog: join chạy trong Trino."],
           ["WHERE c.tier = 'gold'", "So bằng trên VARCHAR: PostgreSQL connector đẩy được."],
-          ["  AND o.order_date >= DATE '2026-11-01'", "Iceberg bỏ file theo thống kê cột trong manifest."],
+          ["  AND o.order_date >= DATE '2026-11-01'", "Manifest của Iceberg lưu min, max của từng cột cho mỗi file; khi lập plan, file nào có khoảng ngày nằm ngoài điều kiện thì bị bỏ, không cần đọc (https://iceberg.apache.org/spec/)."],
           ["GROUP BY c.tier;", "Aggregate sau join: chạy trong Trino."],
         ],
       },
@@ -124,7 +124,7 @@ BK.topic({
         },
         {
           t: "**Dùng Trino làm bước nạp** — `INSERT INTO iceberg... SELECT ... FROM pg...` chạy lúc nguồn rảnh; báo cáo đọc bản trên S3.",
-          why: "Database production chỉ bị đọc một lần mỗi đêm thay vì mỗi lần analyst mở dashboard. Cùng một engine vừa query khám phá vừa làm ETL, nên khi query thử đã ổn thì chuyển thành job nạp chỉ cần thêm `INSERT INTO`.",
+          why: "Database production chỉ bị đọc một lần mỗi đêm thay vì mỗi lần analyst mở dashboard. `INSERT INTO ... SELECT` là cú pháp chuẩn của Trino (https://trino.io/docs/current/sql/insert.html), và Iceberg connector hỗ trợ ghi (https://trino.io/docs/current/connector/iceberg.html). Phần `SELECT` đọc được catalog khác như mọi query federation. Vì vậy khi query thử đã ổn, muốn biến nó thành job nạp chỉ cần thêm `INSERT INTO` ở đầu. Blog của Trino có ví dụ nạp từ PostgreSQL sang ClickHouse theo đúng cách này (https://trino.io/blog/2022/06/08/building-a-modern-data-stack-for-qaz-ai.html).",
         },
       ],
     },

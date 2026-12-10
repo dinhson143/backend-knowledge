@@ -10,8 +10,8 @@ BK.sim({
       name: "Listener đồng bộ (mặc định)",
       nodes: [
         { id: "order", x: 90, y: 60, label: "Module Order", w: 150 },
-        { id: "bus", x: 390, y: 60, label: "Spring events", w: 150 },
-        { id: "billing", x: 690, y: 150, label: "Billing listener", w: 150 },
+        { id: "bus", x: 460, y: 60, label: "Spring events", w: 150 },
+        { id: "billing", x: 700, y: 160, label: "Billing listener", w: 150 },
         { id: "db", x: 90, y: 270, label: "Database", w: 150, s: "#42 = PENDING" },
       ],
       steps: [
@@ -59,17 +59,17 @@ BK.sim({
       name: "@ApplicationModuleListener + Registry",
       nodes: [
         { id: "order", x: 90, y: 60, label: "Module Order", w: 150 },
-        { id: "bus", x: 390, y: 60, label: "Spring events", w: 150 },
-        { id: "billing", x: 690, y: 150, label: "Billing listener", w: 150 },
+        { id: "bus", x: 460, y: 60, label: "Spring events", w: 150 },
+        { id: "billing", x: 700, y: 160, label: "Billing listener", w: 150 },
         { id: "db", x: 90, y: 270, label: "Database", w: 150, s: "#42 = PENDING" },
-        { id: "reg", x: 390, y: 270, label: "Publication Registry", w: 170, s: "rỗng" },
+        { id: "reg", x: 460, y: 270, label: "Publication Registry", w: 170, s: "rỗng" },
       ],
       steps: [
         {
           note: "`order.complete()` cập nhật đơn #42 rồi `publishEvent(OrderCompleted)` trong transaction đang mở.",
           msgs: [["order", "db", "UPDATE status=COMPLETED"], ["order", "bus", "publishEvent(OrderCompleted)"]],
           set: { db: "#42 = COMPLETED (chưa commit)" },
-          detail: "`@ApplicationModuleListener` gộp `@Async`, `@Transactional(propagation = REQUIRES_NEW)` và `@TransactionalEventListener`. Listener kiểu transactional mặc định chỉ chạy **sau khi** transaction gốc commit (https://docs.spring.io/spring-modulith/reference/events.html).",
+          detail: "`@ApplicationModuleListener` được meta-annotate bằng `@Async`, `@Transactional(propagation = REQUIRES_NEW)` và `@TransactionalEventListener`, tức là cách viết gọn của bộ ba này (https://docs.spring.io/spring-modulith/docs/current/api/org/springframework/modulith/events/ApplicationModuleListener.html). Listener kiểu transactional mặc định chỉ chạy **sau khi** transaction gốc commit (https://docs.spring.io/spring-modulith/reference/events.html).",
         },
         {
           note: "Registry ghi một **publication** cho Billing, trong **cùng transaction** với đơn hàng.",
@@ -103,7 +103,7 @@ BK.sim({
           msgs: [["billing", "reg", "mark completed", "ok"]],
           set: { reg: "Billing · completed" },
           good: ["reg"],
-          detail: "Mặc định entry được cập nhật ngày hoàn tất (`completion-mode=UPDATE`); có thể chọn `DELETE` hoặc `ARCHIVE` để khỏi tự dọn bảng (https://docs.spring.io/spring-modulith/reference/events.html). Resubmit có thể giao lại một event mà listener đã xử lý một phần, nên listener cần idempotent.",
+          detail: "Mặc định entry được cập nhật ngày hoàn tất (`completion-mode=UPDATE`); có thể chọn `DELETE` hoặc `ARCHIVE` để khỏi tự dọn bảng (https://docs.spring.io/spring-modulith/reference/events.html). Tài liệu không nói về idempotency, nhưng suy ra từ cơ chế thử lại ở trên: resubmit có thể giao lại một event mà listener đã xử lý một phần trước khi lỗi, vì vậy listener nên được viết idempotent.",
           lesson: "`@ApplicationModuleListener` tách lỗi của module nghe khỏi transaction của module phát; Event Publication Registry lưu event cùng transaction gốc để thử lại, không mất.",
         },
       ],

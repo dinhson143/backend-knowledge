@@ -5,8 +5,8 @@ BK.sim({
   scenario: "Request `GET /images/cat.png` cần tới Image service, không phải API service.",
   context: "LB chỉ route được theo thứ nó nhìn thấy: **L7** (ALB) đọc HTTP, **L4** (NLB) chỉ thấy IP và port. Theo dõi dòng chữ dưới Load Balancer để biết nó thấy gì trong request.",
   nodes: [
-    { id: "client", x: 90, y: 150, label: "Client" },
-    { id: "lb", x: 340, y: 150, label: "Load Balancer" },
+    { id: "client", x: 70, y: 150, label: "Client", w: 110 },
+    { id: "lb", x: 355, y: 150, label: "Load Balancer" },
     { id: "api", x: 620, y: 65, label: "API service", s: "/api/*" },
     { id: "img", x: 620, y: 225, label: "Image service", s: "/images/*" },
   ],

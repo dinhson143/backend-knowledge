@@ -46,7 +46,7 @@ BK.sim({
           note: "Ngày thứ 3: **hết sạch budget 30 ngày**; on-call biết chuyện qua ticket khiếu nại của user.",
           set: { svc: "lỗi TB 1% · hết budget", oncall: "biết qua ticket user" },
           bad: ["svc", "oncall"],
-          detail: "Burn rate 10 tiêu hết budget sau 30 / 10 = 3 ngày. Theo error budget policy, hết budget thì dừng release cho tới khi về lại trong SLO (https://sre.google/workbook/error-budget-policy/). Alert lẽ ra phải báo từ lâu trước đó.",
+          detail: "Burn rate 10 tiêu hết budget sau 30 / 10 = 3 ngày. Theo policy mẫu trong Workbook, hết budget thì dừng mọi thay đổi và release, trừ lỗi P0 và bản vá bảo mật, cho tới khi service về lại trong SLO (https://sre.google/workbook/error-budget-policy/). Alert lẽ ra phải báo từ lâu trước đó.",
         },
         {
           note: "Rollback, lỗi về 0%; rule vẫn **inactive**, vì nó chưa từng bắn lần nào.",
@@ -106,7 +106,7 @@ BK.sim({
           msgs: [["rec", "prom", "30m < 0.6%", "ok"], ["prom", "am", "alert hết active", "ok"], ["am", "oncall", "resolved", "ok"]],
           set: { rec: "6h 0.67% · 30m < 0.6%", prom: "inactive", am: "resolved", oncall: "đóng sự cố" },
           good: ["prom", "oncall"],
-          detail: "Tỉ lệ 30 phút cần khoảng 12 phút không lỗi để giảm từ 1% xuống dưới 0.6%. Cặp 1h/5m còn nhanh hơn: tỉ lệ 5 phút rơi dưới ngưỡng 5 phút sau khi hết lỗi, nên alert tắt sau 5 phút thay vì một giờ (https://sre.google/workbook/alerting-on-slos/).",
+          detail: "Tỉ lệ 30 phút cần khoảng 12 phút không lỗi để giảm từ 1% xuống dưới 0.6%. Cặp 1h/5m còn nhanh hơn: tỉ lệ 5 phút rơi dưới ngưỡng 5 phút sau khi hết lỗi, nên alert tắt sau 5 phút thay vì một giờ (https://sre.google/workbook/alerting-on-slos/). Thông báo resolved tới on-call chỉ được gửi khi receiver bật `send_resolved`; mặc định là true với webhook hay PagerDuty nhưng false với Slack (https://prometheus.io/docs/alerting/latest/configuration/).",
           lesson: "Cửa sổ dài xác nhận đã tiêu đủ budget đáng page, kể cả khi lỗi chập chờn; cửa sổ ngắn xác nhận lỗi còn đang diễn ra, nên sửa xong vài phút là alert tắt.",
         },
       ],

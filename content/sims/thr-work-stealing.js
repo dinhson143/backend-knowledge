@@ -17,7 +17,7 @@ BK.sim({
         {
           note: "G0 chạy `go f()` 8 lần; mỗi G mới vào **runnext**, G cũ trong runnext bị đẩy xuống cuối run queue.",
           set: { p0: "runnext G8 · runq G1–G7" },
-          detail: "`newproc` gọi `runqput(pp, newg, true)`: G mới chiếm `runnext`, G đang ở đó bị đẩy ra queue thường (https://go.dev/src/runtime/proc.go). Sau 8 lần, G8 ở runnext, G1 tới G7 nằm trong run queue của P0, còn P1 không có gì.",
+          detail: "`newproc` gọi `runqput(pp, newg, true)`: G mới chiếm `runnext`, G đang ở đó bị đẩy ra queue thường (https://go.dev/src/runtime/proc.go). Sau 8 lần, G8 ở runnext, G1 tới G7 nằm trong run queue của P0, còn P1 không có gì. Tên hàm và hằng số trong sim lấy theo mã nguồn runtime mà go.dev hiển thị vào tháng 12/2026; đây là chi tiết cài đặt, có thể đổi giữa các phiên bản Go.",
         },
         {
           note: "P1 thấy queue riêng rỗng, hỏi **global queue**: cũng rỗng.",
@@ -73,7 +73,7 @@ BK.sim({
           msgs: [["p1", "gq", "globrunqgetbatch"], ["gq", "p1", "65 G", "ok"]],
           set: { p1: "chạy 1 G · runq 64", gq: "64 G" },
           good: ["p1"],
-          detail: "Cỡ lô là min(128, 129, 129/GOMAXPROCS + 1) = 65: mỗi P lấy khoảng phần chia đều, chừa việc cho P khác. Lấy cả lô thì P1 không phải quay lại lock global queue cho từng G.",
+          detail: "`globrunqgetbatch` tính cỡ lô là min(128, số G trong global queue, số G / GOMAXPROCS + 1) (https://go.dev/src/runtime/proc.go), nên con số phụ thuộc vào global queue và GOMAXPROCS ngay lúc gọi. Con số 65 ở đây là ví dụ minh hoạ, giả định GOMAXPROCS=2, P1 gọi trước và không ai khác đụng vào global queue: min(128, 129, 129/2 + 1) = 65. Mỗi P lấy khoảng phần chia đều, chừa việc cho P khác; lấy cả lô thì P1 không phải quay lại lock global queue cho từng G.",
         },
         {
           note: "P0 vẫn bận queue riêng, nhưng cứ **61 lượt** lập lịch lại lấy 1 G từ global queue.",
@@ -87,7 +87,7 @@ BK.sim({
           msgs: [["p1", "gq", "globrunqgetbatch"], ["gq", "p1", "32 G", "ok"]],
           set: { p1: "chạy 1 G · runq 31", gq: "31 G" },
           good: ["p1"],
-          detail: "Lô lần này là 63/2 + 1 = 32. Global queue là nơi gom việc dư của P quá tải, và được rút cả bởi P rảnh (lấy lô) lẫn P bận (1 G mỗi 61 lượt).",
+          detail: "Cùng giả định như trên (GOMAXPROCS=2, chỉ P0 và P1 đụng vào global queue), lô lần này là min(128, 63, 63/2 + 1) = 32. Global queue là nơi gom việc dư của P quá tải, và được rút cả bởi P rảnh (lấy lô) lẫn P bận (1 G mỗi 61 lượt).",
           lesson: "Queue riêng đầy thì tràn một nửa sang global queue; P rảnh lấy theo lô, P bận vẫn xem global mỗi 61 lượt nên không G nào bị bỏ đói.",
         },
       ],

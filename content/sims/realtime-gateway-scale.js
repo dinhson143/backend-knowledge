@@ -6,11 +6,11 @@ BK.sim({
   context: "**Handshake** (TLS, xác thực, nạp danh sách room) tốn hơn hẳn việc giữ một kết nối đã mở, nên tổng số client không đổi nhưng cách chúng nối lại quyết định G2 sống hay chết. Mỗi tin có **seq** tăng dần trong kho bền để client biết mình thiếu từ đâu.",
   h: 310,
   nodes: [
-    { id: "C", x: 90, y: 150, label: "10.000 client", s: "nối với G1" },
-    { id: "LB", x: 290, y: 150, label: "Load balancer" },
-    { id: "G1", x: 510, y: 55, label: "Gateway cũ G1", w: 150, s: "10.000 kết nối" },
-    { id: "G2", x: 510, y: 245, label: "Gateway mới G2", w: 150, s: "vừa khởi động · 0" },
-    { id: "DB", x: 700, y: 150, label: "Kho bền (seq)", w: 140, s: "seq mới nhất 5000" },
+    { id: "C", x: 70, y: 150, label: "10.000 client", w: 120, s: "nối với G1" },
+    { id: "LB", x: 320, y: 150, label: "Load balancer", w: 124 },
+    { id: "G1", x: 530, y: 55, label: "Gateway cũ G1", w: 150, s: "10.000 kết nối" },
+    { id: "G2", x: 530, y: 245, label: "Gateway mới G2", w: 150, s: "vừa khởi động · 0" },
+    { id: "DB", x: 718, y: 150, label: "Kho bền (seq)", w: 140, s: "seq mới nhất 5000" },
   ],
   variants: [
     {
@@ -73,14 +73,14 @@ BK.sim({
           note: "G1 đóng kết nối **theo lô**, mỗi lô vài trăm, gửi close code `1012`.",
           msgs: [["G1", "C", "close 1012 · lô 500", "warn"]],
           set: { G1: "draining · còn 9.500", C: "500 nhận 1012" },
-          detail: "`1012` nghĩa là Service Restart trong IANA WebSocket Close Code registry (https://www.iana.org/assignments/websocket/websocket.xhtml). Client đọc code này biết đây là deploy có chủ đích nên nối lại bình thường, không báo lỗi cho người dùng.",
+          detail: "`1012` nghĩa là Service Restart trong IANA WebSocket Close Code registry (https://www.iana.org/assignments/websocket/websocket.xhtml). Lô 500 chỉ là con số minh hoạ; kích thước lô tuỳ năng lực handshake của gateway mới. Client đọc code này biết đây là deploy có chủ đích nên nối lại bình thường, không báo lỗi cho người dùng.",
         },
         {
           note: "Client chờ một khoảng **ngẫu nhiên (jitter)** rồi mới nối lại qua LB.",
           msgs: [["C", "LB", "nối lại rải ra", "req"], ["LB", "G2", "~100 handshake/s", "ok"]],
           set: { G2: "~100 handshake/s" },
           good: ["G2"],
-          detail: "Đóng theo lô đã rải tải theo thời gian; jitter rải tiếp trong từng lô. Discord dùng cùng ý cho heartbeat đầu tiên: chờ `heartbeat_interval * jitter`, jitter ngẫu nhiên từ 0 tới 1 (https://docs.discord.com/developers/events/gateway).",
+          detail: "Đóng theo lô đã rải tải theo thời gian; jitter rải tiếp trong từng lô (con số ~100 handshake/s ở đây chỉ để minh hoạ). Discord dùng cùng ý cho heartbeat đầu tiên: chờ `heartbeat_interval * jitter`, jitter ngẫu nhiên từ 0 tới 1 (https://docs.discord.com/developers/events/gateway).",
         },
         {
           note: "G2 giữ **trần handshake mỗi giây**; vượt trần thì đóng với `1013`, client thử lại sau.",
@@ -94,7 +94,7 @@ BK.sim({
           msgs: [["C", "LB", "Resume · seq 4988"], ["LB", "G2", "Resume · seq 4988"], ["G2", "DB", "đọc seq > 4988"], ["DB", "G2", "12 tin", "ok"], ["G2", "LB", "12 tin · Resumed", "ok"], ["LB", "C", "12 tin · Resumed", "ok"]],
           set: { DB: "chỉ đọc phần thiếu", C: "resume · không full sync" },
           good: ["DB"],
-          detail: "Discord Resume gửi `session_id` và `seq`; gateway phát lại các event lỡ theo thứ tự rồi gửi event `Resumed` để báo phần phát lại đã xong (https://docs.discord.com/developers/events/gateway). Mỗi client chỉ đọc vài tin thay vì cả lịch sử room.",
+          detail: "Discord Resume gửi `session_id` và `seq`; gateway phát lại các event lỡ theo thứ tự rồi gửi event `Resumed` để báo phần phát lại đã xong (https://docs.discord.com/developers/events/gateway). Seq 4988 và 12 tin là ví dụ minh hoạ: mỗi client chỉ đọc vài tin thay vì cả lịch sử room.",
         },
         {
           note: "G1 hết kết nối và thoát **trước** khi hết grace period; G2 giữ đủ 10.000 kết nối.",

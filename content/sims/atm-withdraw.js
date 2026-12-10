@@ -5,14 +5,14 @@ BK.sim({
   scenario: "Thẻ c1 có 500, khay có hai tờ 50 và năm tờ 20; khách rút 90, rồi thử rút 60 và rút 40 khi khay kẹt.",
   context: "Số liệu lấy từ code mẫu của bài, chạy bằng `python -I`: chuỗi cassette chỉ ghi kế hoạch, ATM gọi `debit` ở bank rồi mới `dispense`, nhả lỗi thì `reverse`. Bank là interface ngoài nên test dùng bank giả có `log`.",
   nodes: [
-    { id: "user", x: 100, y: 60, label: "Khách", s: "thẻ c1, PIN đúng" },
-    { id: "atm", x: 330, y: 60, label: "ATM", s: "Authenticated" },
-    { id: "bank", x: 640, y: 60, label: "Bank", s: "c1: 500" },
-    { id: "disp", x: 330, y: 190, label: "Dispenser", s: "plan · dispense" },
-    { id: "c50", x: 160, y: 290, label: "Cassette 50", s: "2 tờ" },
-    { id: "c20", x: 500, y: 290, label: "Cassette 20", s: "5 tờ" },
+    { id: "user", x: 70, y: 60, label: "Khách", s: "thẻ c1, PIN đúng", w: 120 },
+    { id: "atm", x: 400, y: 60, label: "ATM", s: "Authenticated" },
+    { id: "bank", x: 670, y: 60, label: "Bank", s: "c1: 500" },
+    { id: "disp", x: 290, y: 200, label: "Dispenser", s: "plan · dispense" },
+    { id: "c50", x: 110, y: 310, label: "Cassette 50", s: "2 tờ" },
+    { id: "c20", x: 560, y: 310, label: "Cassette 20", s: "5 tờ" },
   ],
-  h: 330,
+  h: 360,
   variants: [
     {
       name: "Rút 90 thành công",

@@ -79,7 +79,7 @@ BK.sim({
           msgs: [{ par: [["job", "db", "DELETE + outbox"], ["job", "ids", "thêm 42"]] }],
           set: { db: "đã xoá · outbox 1", ids: "42" },
           good: ["db"],
-          detail: "Outbox là bảng nằm trong cùng DB: lệnh xoá và event cùng commit hoặc cùng rollback, nên không có trường hợp xoá xong mà mất event. Từ giờ mọi job đồng bộ đọc DB đều không còn thấy user 42 để chép lại.",
+          detail: "Outbox là bảng nằm trong cùng DB: lệnh xoá và event cùng commit hoặc cùng rollback, nên không có trường hợp xoá xong mà mất event; một relay riêng sau đó đọc outbox và đẩy event lên broker (mẫu transactional outbox: https://microservices.io/patterns/data/transactional-outbox.html). Từ giờ mọi job đồng bộ đọc DB đều không còn thấy user 42 để chép lại.",
         },
         {
           note: "Relay đọc outbox và phát `UserErased 42` tới **mọi bản sao**.",
@@ -113,7 +113,7 @@ BK.sim({
           msgs: [["ids", "db", "xoá lại 42", "ok"]],
           set: { db: "đã xoá 42", job: "xong · trả lời user" },
           good: ["db", "ids"],
-          detail: "Danh sách id đã xoá phải sống lâu hơn backup cũ nhất, nếu không lần restore sau sẽ đưa người đã xoá trở lại. Chạy lại xoá trước khi mở traffic để bản ghi không kịp lan sang cache hay index.",
+          detail: "Đây cũng là cách làm suy ra từ cơ chế backup ở bước trước, không phải quy định có sẵn: danh sách id đã xoá phải sống lâu hơn backup cũ nhất, nếu không lần restore sau sẽ đưa người đã xoá trở lại. Chạy lại xoá trước khi mở traffic để bản ghi không kịp lan sang cache hay index.",
           lesson: "Xoá ở nguồn cùng outbox, chờ ack của mọi bản sao và vendor, và giữ danh sách id đã xoá để chạy lại sau mỗi lần restore backup.",
         },
       ],

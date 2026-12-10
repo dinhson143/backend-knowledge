@@ -5,13 +5,13 @@ BK.sim({
   scenario: "Trace `4bf9` có một span DB lỗi, trace `7a1c` chạy bình thường; so tầng 1 route theo trace id với load balancer chia span không theo trace.",
   context: "Tail sampling processor yêu cầu mọi span của một trace tới **cùng một collector instance**; để scale thì dùng hai tầng: load balancing exporter rồi tầng tail sampling (https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/main/processor/tailsamplingprocessor/README.md). Với trace, exporter mặc định dùng `routing_key` là `traceID` (https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/main/exporter/loadbalancingexporter/README.md).",
   nodes: [
-    { id: "app", x: 100, y: 150, label: "App + SDK", s: "head giữ 100%" },
-    { id: "lb", x: 290, y: 150, label: "LB exporter", s: "routing_key: traceID" },
-    { id: "ca", x: 490, y: 70, label: "Collector A", s: "tail_sampling" },
-    { id: "cb", x: 490, y: 230, label: "Collector B", s: "tail_sampling" },
-    { id: "be", x: 700, y: 150, label: "Backend", s: "trống" },
+    { id: "app", x: 110, y: 50, label: "App + SDK", s: "head giữ 100%" },
+    { id: "lb", x: 110, y: 260, label: "LB exporter", s: "routing_key: traceID" },
+    { id: "ca", x: 450, y: 50, label: "Collector A", s: "tail_sampling" },
+    { id: "cb", x: 450, y: 260, label: "Collector B", s: "tail_sampling" },
+    { id: "be", x: 710, y: 155, label: "Backend", s: "trống" },
   ],
-  h: 300,
+  h: 330,
   variants: [
     {
       name: "Route theo trace id",
@@ -45,11 +45,11 @@ BK.sim({
     {
       name: "LB không theo trace id",
       nodes: [
-        { id: "app", x: 100, y: 150, label: "App + SDK", s: "head giữ 100%" },
-        { id: "lb", x: 290, y: 150, label: "LB thường", s: "không theo trace id" },
-        { id: "ca", x: 490, y: 70, label: "Collector A", s: "tail_sampling" },
-        { id: "cb", x: 490, y: 230, label: "Collector B", s: "tail_sampling" },
-        { id: "be", x: 700, y: 150, label: "Backend", s: "trống" },
+        { id: "app", x: 110, y: 50, label: "App + SDK", s: "head giữ 100%" },
+        { id: "lb", x: 110, y: 260, label: "LB thường", s: "không theo trace id" },
+        { id: "ca", x: 450, y: 50, label: "Collector A", s: "tail_sampling" },
+        { id: "cb", x: 450, y: 260, label: "Collector B", s: "tail_sampling" },
+        { id: "be", x: 710, y: 155, label: "Backend", s: "trống" },
       ],
       steps: [
         {

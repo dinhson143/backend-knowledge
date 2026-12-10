@@ -64,7 +64,7 @@ BK.topic({
         },
         {
           t: "**Tính rank mới** — từ superstep 1, vertex cộng các message nhận được: `rank = 0.15/N + 0.85 × tổng`.",
-          why: "0,85 là xác suất người lướt web đi tiếp theo link; 0,15 là xác suất nhảy ngẫu nhiên sang trang bất kỳ, nên trang không ai link tới vẫn có rank khác 0. GraphX dùng cùng giá trị qua tham số `resetProb = 0.15` (https://spark.apache.org/docs/latest/graphx-programming-guide.html).",
+          why: "Paper PageRank gốc mô tả một \"random surfer\" cứ bấm link, tới lúc chán thì nhảy sang một trang ngẫu nhiên, và đặt hệ số giảm `d = 0.85` (https://doi.org/10.1016/S0169-7552(98)00110-X). Đọc theo công thức: 0,85 là xác suất đi tiếp theo link, 0,15 là xác suất nhảy sang trang bất kỳ, nên trang không ai link tới vẫn có rank khác 0. GraphX dùng cùng giá trị qua tham số `resetProb = 0.15` (https://spark.apache.org/docs/latest/graphx-programming-guide.html).",
         },
         {
           t: "**Dừng** — sau vòng cuối, vertex ngừng gửi message và vote to halt.",
@@ -149,12 +149,12 @@ BK.topic({
           why: "Trong graph processing, chính dữ liệu là đồ thị. Hai thứ cùng chữ \"graph\" nên dễ nhầm khi phỏng vấn.",
         },
         {
-          t: "**Message tràn mạng** — chia theo hash đẩy phần lớn message qua mạng; lượng message mỗi vòng có thể lớn hơn chính đồ thị.",
-          why: "Hash không quan tâm ai là hàng xóm của ai. Tìm cách chia để vertex hay nói chuyện nằm cùng máy là bài toán khó, nên thực tế hay chấp nhận hash rồi giảm message bằng combiner.",
+          t: "**Message tràn mạng** — chia theo hash đẩy phần lớn message qua mạng, mỗi vòng cỡ một message trên mỗi cạnh.",
+          why: "Suy ra từ cách chạy PageRank: mỗi vertex gửi một message theo từng cạnh ra, và hash không quan tâm ai là hàng xóm của ai, nên đa số message phải đi qua máy khác. Tìm cách chia để vertex hay nói chuyện nằm cùng máy là bài toán khó, nên thực tế hay chấp nhận hash rồi giảm message bằng combiner.",
         },
         {
           t: "**Vertex quá nhiều cạnh** — một worker giữ vertex đó chạy chậm, và barrier bắt cả cụm chờ nó.",
-          why: "Một tài khoản nổi tiếng với hàng triệu follower nhận hàng triệu message mỗi vòng. Đây là data skew giống một key nóng trong shuffle; vertex-cut của GraphX tách cạnh của vertex đó ra nhiều máy.",
+          why: "Ví dụ minh hoạ: một tài khoản nổi tiếng với hàng triệu follower có hàng triệu cạnh, nên mỗi vòng nhận hàng triệu message, giống một key nóng trong shuffle. Paper PowerGraph chỉ ra đồ thị thực tế có phân bố bậc lệch (power-law). Vertex bậc cao gây nghẽn giao tiếp, tốn memory, và việc của nó không chia ra được. Cách chữa là vertex-cut: chia cạnh của một vertex ra nhiều máy (https://www.usenix.org/conference/osdi12/technical-sessions/presentation/gonzalez). GraphX cũng chia đồ thị theo vertex-cut.",
         },
       ],
     },

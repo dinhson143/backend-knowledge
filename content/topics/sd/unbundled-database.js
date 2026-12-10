@@ -120,7 +120,7 @@ BK.topic({
           },
           {
             cells: ["Log là nguồn (OLEP)", "Event log.", "View của kho đó trễ, không mất.", "Nhiều kho dẫn xuất, cần audit và dựng lại view."],
-            why: "OLEP (online event processing) đặt log ở tầng mô hình lập trình của app. The New York Times giữ mọi nội dung từ năm 1851 trong một partition Kafka, và search, trang cache, cá nhân hoá đều đọc log đó (https://martin.kleppmann.com/papers/olep-cacm.pdf).",
+            why: "OLEP (online event processing) đặt log ở tầng mô hình lập trình của app. The New York Times giữ toàn bộ nội dung chữ đã đăng từ năm 1851 trong một partition Kafka duy nhất, và search, các trang cache, hệ cá nhân hoá đều đọc log đó (https://martin.kleppmann.com/papers/olep-cacm.pdf).",
           },
         ],
       },

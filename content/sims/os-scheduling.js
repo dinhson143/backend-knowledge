@@ -9,11 +9,11 @@ BK.sim({
     {
       name: "Chỉ có cpu.max, không burst",
       nodes: [
-        { id: "req", x: 90, y: 150, label: "Request", w: 120 },
-        { id: "th", x: 300, y: 150, label: "4 worker thread", w: 150 },
-        { id: "quota", x: 540, y: 55, label: "cgroup cpu.max", w: 160, s: "20 ms / 100 ms" },
-        { id: "cpu", x: 540, y: 245, label: "4 CPU core", w: 150 },
-        { id: "stat", x: 720, y: 150, label: "cpu.stat", w: 150, s: "nr_throttled=0" },
+        { id: "req", x: 70, y: 150, label: "Request", w: 110 },
+        { id: "th", x: 330, y: 150, label: "4 worker thread", w: 150 },
+        { id: "quota", x: 565, y: 55, label: "cgroup cpu.max", w: 160, s: "20 ms / 100 ms" },
+        { id: "cpu", x: 565, y: 245, label: "4 CPU core", w: 150 },
+        { id: "stat", x: 728, y: 150, label: "cpu.stat", w: 136, s: "nr_throttled=0" },
       ],
       steps: [
         {
@@ -37,7 +37,7 @@ BK.sim({
         {
           note: "Tới t=5 ms quota cạn: cả 4 thread bị **throttle**, `nr_throttled` tăng.",
           msgs: [["quota", "th", "throttle tới t=100", "err"], ["quota", "stat", "nr_throttled +1", "warn"]],
-          set: { th: "throttled · còn 3 ms/thread", stat: "nr_throttled=1", cpu: "rảnh, cgroup chờ" },
+          set: { quota: "t=5 · còn 0 ms", th: "throttled · còn 3 ms/thread", stat: "nr_throttled=1", cpu: "rảnh, cgroup chờ" },
           bad: ["th", "quota"],
           detail: "Khi quota đã cấp hết, thread nào xin thêm đều bị throttle và không chạy lại được tới chu kỳ sau, lúc quota được nạp lại (https://docs.kernel.org/scheduler/sched-bwc.html). Mỗi thread mới làm 5 trong 8 ms việc.",
         },
@@ -45,13 +45,13 @@ BK.sim({
           note: "Request đứng chờ **95 ms** dù core rảnh; CPU trung bình vẫn trông thấp.",
           set: { req: "chờ 95 ms", stat: "nr_throttled=1 · throttled_usec↑" },
           bad: ["req"],
-          detail: "Cả chu kỳ cgroup chỉ dùng 20 ms CPU, nên biểu đồ CPU trung bình theo phút không báo gì bất thường. `cpu.stat` mới thấy chuyện này qua `nr_throttled` và `throttled_usec` (https://docs.kernel.org/admin-guide/cgroup-v2.html).",
+          detail: "Con số 95 ms là tính từ kịch bản này: bị throttle từ t=5 ms tới khi chu kỳ mới bắt đầu ở t=100 ms. Cả chu kỳ cgroup chỉ dùng 20 ms CPU, nên biểu đồ CPU trung bình theo phút không báo gì bất thường. `cpu.stat` mới thấy chuyện này qua `nr_throttled` và `throttled_usec` (https://docs.kernel.org/admin-guide/cgroup-v2.html).",
         },
         {
           note: "t=100 ms: quota nạp lại, mỗi thread chạy nốt 3 ms, request xong lúc **t≈103 ms**.",
           msgs: [["quota", "th", "nạp lại 20 ms", "ok"], ["th", "cpu", "chạy 3 ms"], ["th", "req", "xong t≈103 ms", "warn"]],
           set: { quota: "t=100 · còn 8 ms", th: "xong", cpu: "4 core bận 3 ms", req: "latency ≈ 103 ms" },
-          detail: "Việc chỉ cần 8 ms đồng hồ nếu không bị giới hạn, nhưng mất khoảng 103 ms. Request nào rơi vào khoảng throttle đều chịu độ trễ theo nhịp period, nên p99 nhảy theo bậc 100 ms.",
+          detail: "Tính theo kịch bản: 5 ms chạy, 95 ms chờ, rồi 3 ms chạy nốt, cộng lại khoảng 103 ms, trong khi việc chỉ cần 8 ms đồng hồ nếu không bị giới hạn. Đây là ví dụ minh hoạ đã làm tròn, bỏ qua chi phí lập lịch. Request nào rơi vào khoảng throttle đều chịu độ trễ theo nhịp period, nên p99 nhảy theo bậc 100 ms.",
           lesson: "Nhiều thread cùng chạy đốt quota `cpu.max` rất nhanh rồi phải chờ hết chu kỳ: xem `nr_throttled`, đừng nhìn CPU trung bình.",
         },
       ],
@@ -59,11 +59,11 @@ BK.sim({
     {
       name: "Thêm cpu.max.burst 20 ms",
       nodes: [
-        { id: "req", x: 90, y: 150, label: "Request", w: 120 },
-        { id: "th", x: 300, y: 150, label: "4 worker thread", w: 150 },
-        { id: "quota", x: 540, y: 55, label: "cgroup cpu.max", w: 160, s: "20/100 ms · burst 20" },
-        { id: "cpu", x: 540, y: 245, label: "4 CPU core", w: 150 },
-        { id: "stat", x: 720, y: 150, label: "cpu.stat", w: 150, s: "nr_throttled=0" },
+        { id: "req", x: 70, y: 150, label: "Request", w: 110 },
+        { id: "th", x: 330, y: 150, label: "4 worker thread", w: 150 },
+        { id: "quota", x: 565, y: 55, label: "cgroup cpu.max", w: 160, s: "20/100 ms · burst 20" },
+        { id: "cpu", x: 565, y: 245, label: "4 CPU core", w: 150 },
+        { id: "stat", x: 728, y: 150, label: "cpu.stat", w: 136, s: "nr_throttled=0" },
       ],
       steps: [
         {

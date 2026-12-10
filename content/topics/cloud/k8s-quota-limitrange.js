@@ -91,7 +91,7 @@ BK.topic({
           },
           {
             cells: ["`min`, `max`", "Biên dưới và trên cho request, limit của mỗi container hoặc Pod."],
-            why: "`max` chặn một container xin lớn hơn node lớn nhất rồi `Pending` mãi; `min` chặn request quá nhỏ làm scheduler nhồi quá nhiều Pod lên một node.",
+            why: "`max` dùng để từ chối ngay Pod xin nhiều hơn node lớn nhất có thể đáp ứng, ví dụ node chỉ có 2 GiB memory thì không nhận Pod xin quá 2 GiB (https://kubernetes.io/docs/tasks/administer-cluster/manage-resources/memory-constraint-namespace/). `min` thì theo suy luận: request quá nhỏ khiến scheduler tưởng node còn nhiều chỗ và xếp quá nhiều Pod lên cùng một node, nên đặt sàn để tránh điều đó.",
           },
           {
             cells: ["`maxLimitRequestRatio`", "Giới hạn limit chia request, tức mức burst tối đa."],
@@ -137,7 +137,7 @@ BK.topic({
       points: [
         {
           t: "**Deployment tạo được mà thiếu Pod**: quota chặn Pod, không chặn Deployment.",
-          why: "Lệnh apply thành công, nhưng ReplicaSet không tạo đủ Pod và `status` của Deployment ghi `exceeded quota` (https://kubernetes.io/docs/tasks/administer-cluster/manage-resources/quota-pod-namespace/). Suy luận từ đó: namespace sát trần thì rolling update có thể kẹt, vì Pod tạo thêm theo `maxSurge` cũng phải lọt quota.",
+          why: "Lệnh apply thành công, nhưng ReplicaSet không tạo đủ Pod và `status` của Deployment ghi `exceeded quota` (https://kubernetes.io/docs/tasks/administer-cluster/manage-resources/quota-pod-namespace/). Rolling update cũng có thể kẹt: tài liệu Deployment liệt kê thiếu quota và LimitRange trong các nguyên nhân khiến ReplicaSet mới không bao giờ triển khai xong, khi đó condition `ReplicaFailure` ghi `exceeded quota` (https://kubernetes.io/docs/concepts/workloads/controllers/deployment/#failed-deployment). Lý do dễ gặp khi namespace sát trần là Pod tạo thêm theo `maxSurge` cũng phải lọt quota.",
         },
         {
           t: "**Hai LimitRange trong một namespace** cho mặc định không xác định được.",

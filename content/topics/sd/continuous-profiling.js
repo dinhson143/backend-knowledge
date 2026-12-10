@@ -10,7 +10,7 @@ BK.topic({
     why: "Profile theo yêu cầu chỉ có khi đã có người nghi ngờ và bật profiler; lúc đó dữ liệu trước sự cố đã mất. Google chạy Google-Wide Profiling trên gần như mọi máy trong nhiều năm và trả lời được câu hỏi như hiệu năng khác nhau thế nào giữa các phiên bản phần mềm (https://research.google.com/pubs/archive/36575.pdf).",
   },
   story: {
-    problem: "Sau một bản deploy, CPU cả fleet tăng 8% nhưng không ai đang bật profiler, nên không biết hàm nào gây ra.",
+    problem: "Ví dụ: sau một bản deploy, CPU cả fleet tăng chừng 8% mà không ai bật profiler, nên không biết hàm nào gây ra.",
     idea: "Lấy mẫu stack liên tục ở tần số thấp trên mọi instance, gắn nhãn version, rồi so hai phiên bản.",
     tradeoff: "Phải trả overhead thường trực, kho lưu profile, và đa số agent chỉ cho CPU profile.",
   },
@@ -86,7 +86,7 @@ BK.topic({
     },
     {
       t: "**Không đặt ID người dùng hay request vào nhãn**; chỉ dùng nhãn có ít giá trị như service, version, region.",
-      why: "Mỗi tổ hợp nhãn là một chuỗi profile riêng trong kho (https://www.parca.dev/docs/overview). Nhãn có hàng triệu giá trị làm số chuỗi nổ ra, mỗi chuỗi chỉ vài mẫu nên vừa tốn lưu trữ vừa không đọc được.",
+      why: "Mỗi tổ hợp nhãn là một chuỗi profile riêng trong kho (https://www.parca.dev/docs/overview). Prometheus cũng định danh chuỗi bằng nhãn key/value và cảnh báo rằng mỗi tổ hợp nhãn mới làm lượng dữ liệu lưu tăng mạnh. Vì vậy Prometheus khuyên không dùng nhãn có nhiều giá trị như ID người dùng hay email (https://prometheus.io/docs/practices/naming/#labels). Áp sang profile thì thêm một hệ quả: mỗi chuỗi chỉ có vài mẫu nên flame graph của nó gần như không đọc được.",
     },
     {
       t: "**Nối profile với trace** — OpenTelemetry cho mẫu profile mang trace ID và span ID; signal này còn ở mức Alpha.",
@@ -98,7 +98,7 @@ BK.topic({
     },
     {
       t: "**Không đáng làm** khi chỉ có vài service ít tải; profile theo yêu cầu khi có sự cố là đủ.",
-      why: "Lợi ích của continuous profiling lớn lên theo kích thước fleet: vài phần trăm CPU của hàng nghìn máy mới đáng công tìm. Với hệ nhỏ, chi phí agent, kho lưu và người vận hành thường lớn hơn khoản CPU tìm lại được.",
+      why: "Đây là nhận định suy ra từ cách tính lợi và chi phí, không phải số liệu đo. Lợi ích của continuous profiling lớn lên theo kích thước fleet, vì vài phần trăm CPU của hàng nghìn máy mới đáng công tìm. Với hệ nhỏ, chi phí agent, kho lưu và người vận hành dễ lớn hơn khoản CPU tìm lại được.",
     },
   ],
   tips: [

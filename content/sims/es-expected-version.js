@@ -5,10 +5,10 @@ BK.sim({
   scenario: "Tài khoản `acc-7` còn 100; hai request rút 80 tới cùng lúc, xem event store chặn lần rút thứ hai thế nào.",
   context: "Mỗi aggregate là một stream event. Command **nạp** stream (nhớ version cuối), **quyết định** trên trạng thái dựng lại, rồi **append kèm expected version**: store chỉ ghi khi version hiện tại bằng version đã đọc (https://docs.kurrent.io/clients/node/v1.3/appending-events).",
   nodes: [
-    { id: "a", x: 110, y: 70, label: "Request A", s: "rút 80" },
-    { id: "b", x: 110, y: 230, label: "Request B", s: "rút 80" },
-    { id: "store", x: 430, y: 150, label: "Event store", w: 170, s: "acc-7: v3 · số dư 100" },
-    { id: "proj", x: 690, y: 150, label: "Projection", s: "số dư: 100" },
+    { id: "a", x: 90, y: 70, label: "Request A", s: "rút 80" },
+    { id: "b", x: 90, y: 230, label: "Request B", s: "rút 80" },
+    { id: "store", x: 400, y: 150, label: "Event store", w: 170, s: "acc-7: v3 · số dư 100" },
+    { id: "proj", x: 715, y: 150, label: "Projection", s: "số dư: 100" },
   ],
   h: 300,
   steps: [

@@ -5,9 +5,9 @@ BK.sim({
   scenario: "Instance v1 xử lý đơn từ topic `orders` sang `invoices` thì bị GC pause; instance v2 cùng `transactional.id` lên thay, xem v1 bị chặn ra sao.",
   context: "Một transaction gom output và offset input vào một khối: `beginTransaction`, `send`, `sendOffsetsToTransaction`, `commitTransaction`. Consumer `read_committed` chỉ thấy record của transaction đã commit. Producer mới cùng `transactional.id` gọi `initTransactions()` thì **epoch tăng**, producer epoch cũ bị từ chối (https://cwiki.apache.org/confluence/display/KAFKA/KIP-98+-+Exactly+Once+Delivery+and+Transactional+Messaging).",
   nodes: [
-    { id: "v1", x: 110, y: 70, label: "App v1", s: "txn-id=inv-0 · epoch 5" },
-    { id: "v2", x: 110, y: 240, label: "App v2", s: "chưa chạy" },
-    { id: "coord", x: 400, y: 70, label: "Txn coordinator", w: 160, s: "inv-0: epoch 5" },
+    { id: "v1", x: 90, y: 70, label: "App v1", s: "txn-id=inv-0 · epoch 5" },
+    { id: "v2", x: 90, y: 240, label: "App v2", s: "chưa chạy" },
+    { id: "coord", x: 480, y: 70, label: "Txn coordinator", w: 160, s: "inv-0: epoch 5" },
     { id: "out", x: 400, y: 240, label: "invoices", s: "partition 0" },
     { id: "cons", x: 680, y: 240, label: "Consumer", s: "read_committed" },
   ],

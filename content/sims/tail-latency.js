@@ -3,7 +3,7 @@ BK.sim({
   title: "Hedged request: chờ quá p95 rồi gửi bản sao",
   topics: ["tail-latency"],
   scenario: "Client đọc một key có hai replica A và B; A bị GC pause đúng lúc nhận request, xem độ trễ khi không hedge, khi hedge sau p95 và khi cả hai replica quá tải.",
-  context: "**Hedged request** là gửi thêm một bản sao của cùng request tới replica khác khi bản đầu chờ quá lâu, rồi lấy trả lời về trước. Ví dụ dùng p95 = 10 ms làm `hedgingDelay` và theo dõi dòng trạng thái dưới Client: thời điểm `t` và độ trễ cuối cùng (https://research.google/pubs/the-tail-at-scale/).",
+  context: "**Hedged request** là gửi thêm một bản sao của cùng request tới replica khác khi bản đầu chờ quá lâu, rồi lấy trả lời về trước. Các con số trong sim (p95 = 10 ms, GC pause 200 ms, B trả lời lúc 13 ms) là ví dụ minh hoạ, riêng mốc hedge 10 ms trùng với benchmark trong paper. Sim lấy p95 = 10 ms làm `hedgingDelay`; hãy theo dõi dòng trạng thái dưới Client: thời điểm `t` và độ trễ cuối cùng (https://research.google/pubs/the-tail-at-scale/).",
   h: 320,
   nodes: [
     { id: "C", x: 110, y: 60, label: "Client" },
@@ -25,7 +25,7 @@ BK.sim({
           note: "A bị **GC pause 200 ms** ngay khi đang xử lý request.",
           set: { A: "GC pause 200 ms" },
           bad: ["A"],
-          detail: "GC, compaction hay job khác tranh CPU là nhiễu tạm thời trên **một máy**, không do bản thân request. Request khác gửi tới A lúc này cũng chậm theo (https://research.google/pubs/the-tail-at-scale/).",
+          detail: "Con số 200 ms chỉ là giả định cho ví dụ. GC, compaction hay job khác tranh CPU là nhiễu tạm thời trên **một máy**, không do bản thân request. Request khác gửi tới A lúc này cũng chậm theo (https://research.google/pubs/the-tail-at-scale/).",
         },
         {
           note: "Tới t = 10 ms (p95) vẫn chưa có trả lời, client tiếp tục chờ.",
@@ -74,7 +74,7 @@ BK.sim({
           msgs: [["B", "C", "200 OK · t=13 ms", "ok"]],
           set: { C: "xong · 13 ms", B: "đã trả lời" },
           good: ["B", "C"],
-          detail: "GC hay tranh CPU thường chỉ đánh vào một máy tại một thời điểm, nên hai replica hiếm khi cùng chậm. Độ trễ cuối gần bằng p95 cộng thời gian xử lý bình thường của B.",
+          detail: "GC hay tranh CPU thường chỉ đánh vào một máy tại một thời điểm, nên hai replica hiếm khi cùng chậm. Độ trễ cuối gần bằng p95 cộng thời gian xử lý bình thường của B (13 ms ở đây là số minh hoạ).",
         },
         {
           note: "Client **huỷ** request còn treo ở A.",

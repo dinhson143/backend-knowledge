@@ -4,13 +4,13 @@ BK.sim({
   topics: ["auth"],
   scenario: "Một app di động đăng nhập bằng authorization code, và một app độc hại trên cùng máy lấy được bản sao của `code`.",
   context: "App di động là **public client**: mã của nó nằm trên máy người dùng nên không giữ được client secret (RFC 6749 §2.1, https://www.rfc-editor.org/rfc/rfc6749). `code` quay về app qua trình duyệt và hệ điều hành, nên có thể lộ cho app khác đăng ký cùng URI scheme (https://www.rfc-editor.org/rfc/rfc7636). Theo dõi dưới authorization server và hai app: ai đang cầm `code`, verifier và token.",
-  h: 300,
+  h: 340,
   nodes: [
-    { id: "as", x: 110, y: 150, label: "Authorization server", w: 170 },
+    { id: "as", x: 110, y: 140, label: "Authorization server", w: 170 },
     { id: "browser", x: 400, y: 60, label: "Trình duyệt" },
     { id: "api", x: 690, y: 60, label: "API" },
-    { id: "app", x: 400, y: 240, label: "App thật" },
-    { id: "evil", x: 690, y: 240, label: "App độc hại", w: 150, s: "cùng scheme myapp://" },
+    { id: "app", x: 400, y: 275, label: "App thật" },
+    { id: "evil", x: 690, y: 275, label: "App độc hại", w: 150, s: "cùng scheme myapp://" },
   ],
   variants: [
     {
@@ -33,7 +33,7 @@ BK.sim({
           msgs: [{ par: [["browser", "app", "code X", "ok"], ["browser", "evil", "code X", "err"]] }],
           set: { app: "có code X", evil: "có code X" },
           bad: ["evil"],
-          detail: "Trên mobile, nhiều app có thể đăng ký cùng một custom URI scheme, nên app độc hại nhận được URL chứa `code` (RFC 7636 §1). `code` còn có thể lộ qua lịch sử trình duyệt hoặc header Referer (RFC 9700 §4.2, §4.3, https://www.rfc-editor.org/rfc/rfc9700).",
+          detail: "Trên mobile, nhiều app có thể đăng ký cùng một custom URI scheme, nên app độc hại có thể chặn được URL chứa `code` (RFC 7636 §1, https://www.rfc-editor.org/rfc/rfc7636#section-1). `code` còn có thể lộ qua lịch sử trình duyệt hoặc header Referer (RFC 9700 §4.2, §4.3, https://www.rfc-editor.org/rfc/rfc9700).",
         },
         {
           note: "App độc hại gửi `code X` và `client_id` tới `/token` trước, authorization server **cấp access token**.",
@@ -65,13 +65,13 @@ BK.sim({
           note: "App tạo **verifier V** ngẫu nhiên, gửi `/authorize` kèm **challenge C** = SHA-256 của V.",
           msgs: [["app", "browser", "mở /authorize · C"], ["browser", "as", "/authorize · C"]],
           set: { app: "giữ verifier V", as: "nhận challenge C" },
-          detail: "`code_verifier` là chuỗi ngẫu nhiên 43–128 ký tự, tạo mới cho mỗi lần đăng nhập. Với phương thức `S256`, `code_challenge = BASE64URL(SHA256(code_verifier))`, nên nhìn thấy C không suy ngược được V (RFC 7636 §4.1, §4.2, https://www.rfc-editor.org/rfc/rfc7636).",
+          detail: "`code_verifier` là chuỗi ngẫu nhiên 43–128 ký tự, tạo mới cho mỗi lần đăng nhập. Với phương thức `S256`, `code_challenge = BASE64URL(SHA256(code_verifier))`, nên nhìn thấy C không suy ngược được V (RFC 7636 §4.1, https://www.rfc-editor.org/rfc/rfc7636#section-4.1; §4.2, https://www.rfc-editor.org/rfc/rfc7636#section-4.2).",
         },
         {
           note: "Authorization server cấp **code X**, lưu kèm C, rồi redirect về `myapp://cb?code=X`.",
           msgs: [["as", "browser", "302 myapp://cb?code=X", "ok"]],
           set: { as: "code X ↔ challenge C" },
-          detail: "Server phải gắn `code_challenge` và phương thức với chính authorization code đó để kiểm lại ở bước đổi token (RFC 7636 §4.4). Verifier V không bao giờ đi qua trình duyệt.",
+          detail: "Server phải gắn `code_challenge` và phương thức với chính authorization code đó để kiểm lại ở bước đổi token (RFC 7636 §4.4, https://www.rfc-editor.org/rfc/rfc7636#section-4.4). Verifier V không bao giờ đi qua trình duyệt.",
         },
         {
           note: "`code` vẫn lộ: app độc hại nhận **bản sao** của code X.",
@@ -85,7 +85,7 @@ BK.sim({
           msgs: [["evil", "as", "POST /token · X · V?"], ["as", "evil", "400 invalid_grant", "ok"]],
           set: { evil: "code X vô dụng" },
           good: ["as"],
-          detail: "Server tính SHA-256 của verifier nhận được rồi so với C đã lưu; không khớp thì trả lỗi `invalid_grant` (RFC 7636 §4.6). V có tối thiểu 43 ký tự ngẫu nhiên nên đoán trúng là không thực tế.",
+          detail: "Server băm SHA-256 verifier nhận được, mã hoá base64url rồi so với C đã lưu; không khớp thì trả lỗi `invalid_grant` (RFC 7636 §4.6, https://www.rfc-editor.org/rfc/rfc7636#section-4.6). V có tối thiểu 43 ký tự ngẫu nhiên nên đoán trúng là không thực tế.",
         },
         {
           note: "App thật gửi code X kèm **verifier V**; SHA-256(V) khớp C nên server cấp token.",

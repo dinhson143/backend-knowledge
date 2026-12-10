@@ -6,13 +6,13 @@ BK.sim({
   context: "Xoá pod thì hai việc chạy **song song**: kubelet bắt đầu tắt pod, còn control plane rút pod khỏi EndpointSlice; kube-proxy và LB nhận thay đổi qua watch nên cập nhật **trễ** (https://kubernetes.io/docs/concepts/workloads/pods/pod-termination/). `preStop` chạy xong kubelet mới gửi `SIGTERM`; grace mặc định 30 giây tính cả `preStop` (https://kubernetes.io/docs/concepts/containers/container-lifecycle-hooks/).",
   nodes: [
     { id: "api", x: 110, y: 60, label: "API server", s: "api-1: Running" },
-    { id: "kubelet", x: 110, y: 240, label: "kubelet" },
+    { id: "kubelet", x: 110, y: 290, label: "kubelet" },
     { id: "eps", x: 400, y: 60, label: "EndpointSlice", s: "api-1 ready" },
-    { id: "lb", x: 400, y: 240, label: "kube-proxy / LB", s: "gửi tới api-1" },
-    { id: "pod", x: 690, y: 240, label: "Pod api-1", s: "đang phục vụ" },
+    { id: "lb", x: 400, y: 175, label: "kube-proxy / LB", s: "gửi tới api-1" },
+    { id: "pod", x: 690, y: 290, label: "Pod api-1", s: "đang phục vụ" },
     { id: "client", x: 690, y: 60, label: "Client" },
   ],
-  h: 300,
+  h: 350,
   variants: [
     {
       name: "Có preStop sleep 10s",

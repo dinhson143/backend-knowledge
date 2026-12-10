@@ -70,7 +70,7 @@ BK.topic({
         },
         {
           t: "**Kiểm ghi đĩa và replication** — checkpoint dày, WAL dồn, replica trễ đều làm ghi chậm.",
-          why: "Checkpoint phải ghi mọi trang bẩn ra đĩa và làm WAL tăng sau đó, nên checkpoint quá dày làm I/O tăng (https://www.postgresql.org/docs/current/wal-configuration.html). `num_requested` cao so với `num_timed` trong `pg_stat_checkpointer` gợi ý `max_wal_size` nhỏ. Replica đồng bộ trễ làm commit trên primary phải chờ.",
+          why: "Checkpoint phải ghi mọi trang bẩn ra đĩa và làm WAL tăng sau đó, nên checkpoint quá dày làm I/O tăng (https://www.postgresql.org/docs/current/wal-configuration.html). `pg_stat_checkpointer` đếm riêng checkpoint theo lịch (`num_timed`) và checkpoint được yêu cầu (`num_requested`) (https://www.postgresql.org/docs/current/monitoring-stats.html). Checkpoint chạy khi tới `checkpoint_timeout` hoặc khi WAL sắp vượt `max_wal_size`, nên suy ra: `num_requested` tăng nhanh hơn hẳn `num_timed` thường là dấu hiệu `max_wal_size` nhỏ. Docs cũng khuyên tăng `max_wal_size` khi log hay báo cảnh báo `checkpoint_warning`. Replica đồng bộ trễ làm commit trên primary phải chờ.",
         },
       ],
     },
@@ -124,7 +124,7 @@ BK.topic({
         },
         {
           t: "**Bật log chờ lock** — `log_lock_waits` ghi log khi session chờ quá `deadlock_timeout`, mặc định 1 giây.",
-          why: "Docs bản hiện tại ghi `log_lock_waits` mặc định là `on`; bản cũ hơn có thể mặc định tắt, nên kiểm cấu hình đang chạy (https://www.postgresql.org/docs/current/runtime-config-logging.html). Hạ `deadlock_timeout` làm lock chờ hiện sớm hơn trong log, nhưng cũng làm DB kiểm deadlock thường hơn (https://www.postgresql.org/docs/current/runtime-config-locks.html).",
+          why: "Từ PostgreSQL 19, `log_lock_waits` mặc định là `on` (https://www.postgresql.org/docs/current/runtime-config-logging.html); bản 18 trở về trước mặc định là `off` (https://www.postgresql.org/docs/18/runtime-config-logging.html), nên kiểm cấu hình đang chạy. Hạ `deadlock_timeout` làm lock chờ hiện sớm hơn trong log, nhưng cũng làm DB kiểm deadlock thường hơn (https://www.postgresql.org/docs/current/runtime-config-locks.html).",
         },
         {
           t: "**Theo dõi deadlock và rollback** — tăng đột ngột nghĩa là app giữ lock sai thứ tự hoặc quá lâu.",
@@ -149,11 +149,11 @@ BK.topic({
         },
         {
           t: "**`Seconds_Behind_Source = 0` chưa chắc bắt kịp** — số này chỉ so applier với receiver, không so với source.",
-          why: "Mạng chậm thì receiver trễ so với source mà applier vẫn bắt kịp receiver, nên giá trị vẫn là 0 (https://dev.mysql.com/doc/refman/8.4/en/show-replica-status.html). Đồng hồ lệch sau khi khởi động cũng làm số sai. Có GTID thì so `Retrieved_Gtid_Set` với `Executed_Gtid_Set`, hoặc ghi một dòng heartbeat có timestamp lên primary rồi đọc ở replica.",
+          why: "Mạng chậm thì receiver trễ so với source mà applier vẫn bắt kịp receiver, nên giá trị vẫn là 0 (https://dev.mysql.com/doc/refman/8.4/en/show-replica-status.html). Đồng hồ lệch sau khi khởi động cũng làm số sai. Có GTID thì so `Retrieved_Gtid_Set` với `Executed_Gtid_Set`. Cách khác là ghi một dòng heartbeat có timestamp lên primary rồi đọc ở replica và so với giờ hiện tại, như `pt-heartbeat` làm. Cách này cần đồng hồ hai máy được đồng bộ bằng NTP (https://docs.percona.com/percona-toolkit/pt-heartbeat.html).",
         },
         {
           t: "**Hit ratio chỉ tính buffer cache** — ở PostgreSQL, trang lấy từ page cache của OS vẫn bị tính là đọc.",
-          why: "`blks_hit` chỉ đếm lần trúng buffer cache của PostgreSQL, không tính page cache của hệ điều hành (https://www.postgresql.org/docs/current/monitoring-stats.html), nên một phần `blks_read` thực ra lấy từ RAM của OS. Hit ratio thấp chưa chắc là đọc đĩa thật; xem kèm I/O của host trước khi tăng `shared_buffers`.",
+          why: "`blks_hit` chỉ đếm lần trúng buffer cache của PostgreSQL, không tính page cache của hệ điều hành (https://www.postgresql.org/docs/current/monitoring-stats.html). Docs cũng nói thống kê I/O của PostgreSQL không phân biệt dữ liệu phải lấy từ đĩa với dữ liệu đã nằm sẵn trong page cache của kernel. Vì vậy một phần `blks_read` thực ra lấy từ RAM của OS. Hit ratio thấp chưa chắc là đọc đĩa thật; xem kèm I/O của host trước khi tăng `shared_buffers`.",
         },
         {
           t: "**Log mọi query làm chậm DB** — chỉ log query vượt ngưỡng, hoặc dùng thống kê gộp.",

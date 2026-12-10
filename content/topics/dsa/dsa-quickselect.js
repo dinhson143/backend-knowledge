@@ -113,11 +113,11 @@ BK.topic({
       points: [
         {
           t: "**Pivot tốt với xác suất 1/2**: pivot ngẫu nhiên rơi vào nửa giữa của thứ tự thì phía còn lại có tối đa 3/4 đoạn.",
-          why: "Một nửa số ô của đoạn có hạng nằm trong khoảng từ 1/4 đến 3/4, nên trung bình hai vòng có một vòng tốt. Đây là suy luận chuẩn của sách giáo khoa, không phải con số đo.",
+          why: "Một nửa số ô của đoạn có hạng nằm trong khoảng từ 1/4 đến 3/4, nên trung bình hai vòng có một vòng tốt. Đây là ước lượng suy ra từ xác suất chọn pivot (cách lập luận quen thuộc khi phân tích thuật toán ngẫu nhiên), không phải con số đo.",
         },
         {
           t: "**Tổng là chuỗi hình học**: khoảng `2·(n + 3n/4 + 9n/16 + …) = 8n`, nên vẫn O(n).",
-          why: "Mỗi vòng partition tốn số phép so sánh bằng độ dài đoạn. Đoạn co lại theo hệ số cố định nên tổng hội tụ về bội của n, khác quick sort phải trả n ở mỗi tầng của log n tầng.",
+          why: "Hệ số 2 là số vòng trung bình để gặp một pivot tốt, và mỗi vòng tốn số phép so sánh bằng độ dài đoạn. Vì vậy 8n chỉ là cận trên thô suy ra từ lập luận này, không phải số đo thực tế. Đoạn co lại theo hệ số cố định nên tổng hội tụ về bội của n, khác quick sort phải trả n ở mỗi tầng của log n tầng.",
         },
         {
           t: "**Tệ nhất O(n²)** khi pivot liên tục là min hoặc max của đoạn.",
@@ -204,7 +204,7 @@ BK.topic({
     },
   ],
   tips: [
-    "Bài 215 nêu ba cách: sort O(n log n), heap O(n log k) cho stream, quickselect O(n) trung bình nhưng sửa mảng.",
+    "Bài 215 nên nêu ba cách: sort O(n log n), heap O(n log k) cho stream, quickselect O(n) trung bình nhưng sửa mảng.",
     {
       t: "Được hỏi \"tệ nhất thì sao\" thì nói pivot ngẫu nhiên, rồi introselect hoặc median of medians cho đảm bảo O(n).",
       why: "Người phỏng vấn muốn nghe bạn biết O(n) chỉ là kỳ vọng và cách thư viện chuẩn chặn trường hợp xấu.",

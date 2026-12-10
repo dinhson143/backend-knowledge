@@ -5,10 +5,10 @@ BK.sim({
   scenario: "Client gọi Service A, A cần gọi Service B thay user; so cách đổi token tại STS với cách chuyển nguyên token user xuống B.",
   context: "A gửi token user tới STS với `grant_type=urn:ietf:params:oauth:grant-type:token-exchange`, `subject_token` và đích B, rồi nhận token mới (https://www.rfc-editor.org/rfc/rfc8693#section-2.1). Resource server MUST từ chối token không có audience của mình (https://www.rfc-editor.org/rfc/rfc9068).",
   nodes: [
-    { id: "client", x: 110, y: 160, label: "Client", s: "token aud=A" },
-    { id: "a", x: 360, y: 160, label: "Service A", s: "kiểm aud=A" },
-    { id: "sts", x: 640, y: 55, label: "STS", s: "chính sách đổi token" },
-    { id: "b", x: 640, y: 265, label: "Service B", s: "chỉ nhận aud=B" },
+    { id: "client", x: 85, y: 160, label: "Client", s: "token aud=A" },
+    { id: "a", x: 390, y: 160, label: "Service A", s: "kiểm aud=A" },
+    { id: "sts", x: 700, y: 55, label: "STS", s: "chính sách đổi token" },
+    { id: "b", x: 700, y: 265, label: "Service B", s: "chỉ nhận aud=B" },
   ],
   h: 320,
   variants: [

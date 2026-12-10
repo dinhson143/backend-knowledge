@@ -3,7 +3,7 @@ BK.sim({
   title: "Chạy lại DAG: INSERT nhân đôi và ghi đè phân vùng",
   topics: ["data-pipelines"],
   scenario: "Task daily nạp đơn hàng ngày 06/12 vào kho bị lỗi giữa chừng rồi được retry; xem bảng còn đúng 1.000 dòng hay không.",
-  context: "Nguồn có đúng **1.000 đơn** ngày 06/12. Airflow có thể retry task lỗi, nên mỗi lần chạy lại phải cho cùng kết quả (https://airflow.apache.org/docs/apache-airflow/stable/best-practices.html). Theo dõi dòng trạng thái dưới **Bảng kho**: số dòng trong phân vùng `dt=06/12`.",
+  context: "Số liệu trong sim là ví dụ minh hoạ: nguồn có đúng **1.000 đơn** ngày 06/12. Airflow có thể retry task lỗi, nên mỗi lần chạy lại phải cho cùng kết quả (https://airflow.apache.org/docs/apache-airflow/stable/best-practices.html). Theo dõi dòng trạng thái dưới **Bảng kho**: số dòng trong phân vùng `dt=06/12`.",
   h: 300,
   nodes: [
     { id: "sch", x: 90, y: 150, label: "Scheduler" },
@@ -39,7 +39,7 @@ BK.sim({
           msgs: [["sch", "task", "retry", "warn"], ["task", "src", "ts >= now() - 1 ngày"], ["src", "task", "950 đơn, lệch ngày", "warn"]],
           set: { sch: "run 06/12 · lần 2", task: "đọc 950 dòng lệch ngày" },
           bad: ["task"],
-          detail: "Khoảng đọc giờ là 06:00 ngày 06/12 tới 06:00 ngày 07/12: thiếu 200 đơn đầu ngày 06/12 và lẫn 150 đơn của ngày 07/12. Cùng một run mà dữ liệu đầu vào đã khác lần trước.",
+          detail: "Khoảng đọc giờ là 06:00 ngày 06/12 tới 06:00 ngày 07/12: trong ví dụ này thiếu 200 đơn đầu ngày 06/12 và lẫn 150 đơn của ngày 07/12 (1.000 − 200 + 150 = 950). Cùng một run mà dữ liệu đầu vào đã khác lần trước.",
         },
         {
           note: "Task lại `INSERT` thêm 950 dòng vào phân vùng 06/12.",
@@ -52,7 +52,7 @@ BK.sim({
           note: "Bảng có **1.550 dòng** thay vì 1.000: có đơn bị đếm hai lần, có đơn của ngày khác.",
           set: { tbl: "1.550 dòng · sai số liệu" },
           bad: ["tbl"],
-          detail: "Đơn 06/12 nào có mặt ở cả hai lần ghi thì bị đếm hai lần, cộng thêm 150 đơn của ngày 07/12. Task báo SUCCESS nên không ai được cảnh báo, và chạy lại thêm lần nữa chỉ làm số dòng tăng tiếp.",
+          detail: "Đơn 06/12 nào có mặt ở cả hai lần ghi thì bị đếm hai lần, cộng thêm 150 đơn của ngày 07/12: 600 + 950 = 1.550 dòng. Task báo SUCCESS nên không ai được cảnh báo, và chạy lại thêm lần nữa chỉ làm số dòng tăng tiếp.",
           lesson: "Đọc theo `now()` và ghi bằng `INSERT` làm mỗi lần chạy lại cho kết quả khác và nhân đôi dòng; task lỗi rồi retry là thành sai số liệu.",
         },
       ],

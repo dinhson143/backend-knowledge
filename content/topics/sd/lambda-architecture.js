@@ -123,7 +123,7 @@ BK.topic({
     },
     {
       t: "**Batch chậm, speed layer phình** — realtime view phải chứa khoảng một tới hai chu kỳ batch.",
-      why: "Ngay trước khi một lần batch xong, speed layer đang giữ cả phần lần batch này đang tính lẫn phần đến trong lúc nó chạy. Batch mất 12 giờ thì speed layer giữ tới khoảng 24 giờ dữ liệu, và sửa bug cũng chờ lâu chừng ấy mới thấy số đúng.",
+      why: "Ngay trước khi một lần batch xong, speed layer đang giữ cả phần lần batch này đang tính lẫn phần đến trong lúc nó chạy. Ví dụ tự tính: batch mất 12 giờ thì lúc sắp xong, speed layer giữ khoảng 24 giờ dữ liệu. Đó là 12 giờ batch đang tính cộng 12 giờ đến trong lúc chạy. Sửa bug cũng phải chờ cỡ chừng ấy mới thấy số đúng.",
     },
     {
       t: "**Không cần Lambda khi** — stream tự tính đúng được, hoặc người dùng chấp nhận số trễ vài giờ.",

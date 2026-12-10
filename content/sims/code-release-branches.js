@@ -82,7 +82,7 @@ BK.sim({
           note: "Dev sửa conflict, `git add`, rồi `git cherry-pick --continue`.",
           msgs: [["dev", "r10", "git cherry-pick --continue"]],
           set: { r10: "F'' · chờ CI" },
-          detail: "`--continue` đi tiếp sau khi giải conflict; `--abort` huỷ cả lượt và đưa nhánh về trạng thái trước đó. Tài liệu ghi dòng `-x` chỉ tự thêm khi không có conflict, nên kiểm lại message và ghi SHA gốc nếu thiếu (https://git-scm.com/docs/git-cherry-pick).",
+          detail: "`--continue` đi tiếp sau khi giải conflict; `--abort` huỷ cả lượt và đưa nhánh về trạng thái trước đó. Tài liệu ghi dòng `-x` chỉ được thêm khi cherry-pick không có conflict (https://git-scm.com/docs/git-cherry-pick). Thử với git 2.55 thì dòng \"(cherry picked from commit …)\" vẫn có sẵn trong message gợi ý lúc `--continue`, nhưng vì tài liệu không hứa điều đó nên cứ đọc lại message và tự ghi SHA gốc nếu thiếu.",
         },
         {
           note: "**CI của release-1.0** chạy lại và qua; gắn tag **v1.0.1** rồi deploy.",

@@ -4,16 +4,16 @@ BK.sim({
   topics: ["dist-lock", "zookeeper-etcd", "consensus"],
   scenario: "Hai server A và B dùng lock kèm fencing token để ghi cùng Storage; nơi cấp token gặp sự cố đúng lúc A đang giữ lock, xem token có còn tăng dần không.",
   context: "Storage nhớ **max token** đã thấy và từ chối mọi lệnh ghi có token nhỏ hơn. Cơ chế này chỉ đúng khi token **không bao giờ lùi** và **không bao giờ cấp trùng**, kể cả khi nơi cấp token failover (https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html).",
-  h: 300,
+  h: 340,
   variants: [
     {
       name: "Bộ đếm INCR trên một Redis",
       nodes: [
-        { id: "A", x: 100, y: 65, label: "Server A" },
-        { id: "B", x: 100, y: 235, label: "Server B" },
-        { id: "primary", x: 390, y: 45, label: "Redis primary", w: 150, s: "fence=32" },
-        { id: "replica", x: 390, y: 255, label: "Redis replica", w: 150, s: "fence=32" },
-        { id: "db", x: 680, y: 150, label: "Storage", w: 150, s: "x=0 · max token=32" },
+        { id: "A", x: 100, y: 110, label: "Server A" },
+        { id: "B", x: 100, y: 230, label: "Server B" },
+        { id: "primary", x: 390, y: 40, label: "Redis primary", w: 150, s: "fence=32" },
+        { id: "replica", x: 390, y: 288, label: "Redis replica", w: 150, s: "fence=32" },
+        { id: "db", x: 680, y: 170, label: "Storage", w: 150, s: "x=0 · max token=32" },
       ],
       steps: [
         {
@@ -61,11 +61,11 @@ BK.sim({
     {
       name: "Revision của etcd",
       nodes: [
-        { id: "A", x: 100, y: 65, label: "Server A" },
-        { id: "B", x: 100, y: 235, label: "Server B" },
-        { id: "leader", x: 390, y: 45, label: "etcd leader", w: 150, s: "revision 1200" },
-        { id: "f", x: 390, y: 255, label: "etcd followers", w: 150, s: "revision 1200" },
-        { id: "db", x: 680, y: 150, label: "Storage", w: 150, s: "x=0 · max token=1200" },
+        { id: "A", x: 100, y: 110, label: "Server A" },
+        { id: "B", x: 100, y: 230, label: "Server B" },
+        { id: "leader", x: 390, y: 40, label: "etcd leader", w: 150, s: "revision 1200" },
+        { id: "f", x: 390, y: 288, label: "etcd followers", w: 150, s: "revision 1200" },
+        { id: "db", x: 680, y: 170, label: "Storage", w: 150, s: "x=0 · max token=1200" },
       ],
       steps: [
         {

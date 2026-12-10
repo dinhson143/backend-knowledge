@@ -66,7 +66,7 @@ BK.sim({
           note: "User đăng nhập, server cấp `s1` và ghi giờ tạo cùng giờ hoạt động cuối.",
           msgs: [["user", "app", "POST /login"], ["app", "store", "tạo s1 · index user→s1"], ["app", "user", "Set-Cookie: sid=s1", "ok"]],
           set: { user: "cookie sid=s1", store: "s1 · idle 0' · 0h" },
-          detail: "Ngoài bản ghi theo session id, server giữ thêm index từ `user_id` sang các session id để thu hồi theo user. Index này là cách làm thực tế, OWASP và NIST không quy định.",
+          detail: "Ngoài bản ghi theo session id, server giữ thêm index từ `user_id` sang các session id để thu hồi theo user. Index này là cách cài đặt thường gặp, suy ra từ nhu cầu thu hồi mọi phiên của một user; OWASP và NIST chỉ đòi vô hiệu được phiên, không quy định cách lưu.",
         },
         {
           note: "User làm việc đều tay: mỗi request **đặt lại idle**, tuổi phiên vẫn tăng.",
@@ -101,7 +101,7 @@ BK.sim({
           msgs: [["user", "app", "POST /logout"], ["app", "store", "xoá s2 + refresh"], ["app", "user", "xoá cookie sid", "ok"]],
           set: { user: "không còn cookie", store: "trống" },
           good: ["store"],
-          detail: "NIST: secret phải bị xoá hoặc vô hiệu khi user logout (https://pages.nist.gov/800-63-4/sp800-63b/session/). Nếu chỉ xoá access token mà còn refresh token thì bản sao refresh token vẫn đổi được token mới.",
+          detail: "NIST: secret phải bị xoá hoặc vô hiệu khi user logout (https://pages.nist.gov/800-63-4/sp800-63b/session/). Refresh token là credential dùng để lấy access token mới (RFC 6749 §1.5, https://www.rfc-editor.org/rfc/rfc6749#section-1.5). Suy ra: nếu chỉ xoá access token mà để lại refresh token, ai giữ bản sao refresh token vẫn đổi được access token mới.",
           lesson: "Chỉ server quyết định phiên còn sống: logout, reset mật khẩu và timeout đều phải xoá hoặc chặn bản ghi ở kho session.",
         },
       ],

@@ -5,11 +5,11 @@ BK.sim({
   scenario: "Hai document qua tokenizer và stemmer để thành index tra cứu được.",
   context: "**Inverted index** map mỗi term tới danh sách document chứa nó (posting list), sau khi văn bản qua Tokenizer và Stemmer. Theo dõi posting list dưới Inverted Index lớn dần, và bước cuối chỉ cần một lần tra.",
   nodes: [
-    { id: "d1", x: 90, y: 65, label: "doc1", s: "\"Running fast\"" },
-    { id: "d2", x: 90, y: 225, label: "doc2", s: "\"He runs daily\"" },
-    { id: "tok", x: 300, y: 145, label: "Tokenizer" },
-    { id: "stem", x: 490, y: 145, label: "Stemmer" },
-    { id: "idx", x: 690, y: 145, label: "Inverted Index", w: 150, s: "(trống)" },
+    { id: "d1", x: 80, y: 45, label: "doc1", s: "\"Running fast\"" },
+    { id: "d2", x: 80, y: 245, label: "doc2", s: "\"He runs daily\"" },
+    { id: "tok", x: 300, y: 125, label: "Tokenizer" },
+    { id: "stem", x: 480, y: 125, label: "Stemmer" },
+    { id: "idx", x: 712, y: 125, label: "Inverted Index", w: 140, s: "(trống)" },
   ],
   steps: [
     {

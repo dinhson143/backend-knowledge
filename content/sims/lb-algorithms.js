@@ -92,7 +92,7 @@ BK.sim({
           set: { B: "bị loại 30s", lb: "lỗi về ~0" },
           cut: [["lb", "B"]],
           good: ["A", "C", "lb"],
-          detail: "Envoy mặc định `consecutive_5xx` = 5 và `base_ejection_time` = 30s. Nhưng `max_ejection_percent` mặc định chỉ 10%, còn B là 1/3 cụm, nên phải nâng giá trị này hoặc bật `always_eject_one_host` (https://www.envoyproxy.io/docs/envoy/latest/api-v3/config/cluster/v3/outlier_detection.proto). Google sửa theo cách khác: đếm lỗi gần đây như request đang chạy, để B trông bận.",
+          detail: "Envoy mặc định `consecutive_5xx` = 5 và `base_ejection_time` = 30s, nhưng `max_ejection_percent` mặc định chỉ 10% trong khi B chiếm 1/3 cụm. Tài liệu không nói ngưỡng này làm tròn ra sao với cụm 3 host, chỉ nói `always_eject_one_host` (mặc định tắt) luôn cho loại ít nhất một host, nên muốn chắc B bị loại thì nâng `max_ejection_percent` hoặc bật cờ đó (https://www.envoyproxy.io/docs/envoy/latest/api-v3/config/cluster/v3/outlier_detection.proto). Google sửa theo cách khác: đếm lỗi gần đây như request đang chạy, để B trông bận.",
           lesson: "P2C chia đều request dài nhờ đọc số request đang chạy, nhưng chính tín hiệu đó làm backend lỗi nhanh trông rảnh; luôn kèm outlier detection hoặc đếm lỗi như tải.",
         },
       ],

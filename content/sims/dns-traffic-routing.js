@@ -28,7 +28,7 @@ BK.sim({
           msgs: [["client", "a", "GET /orders"], ["a", "client", "503", "err"]],
           set: { a: "503 · vẫn nhận TCP", client: "lỗi 503" },
           bad: ["a", "client"],
-          detail: "Kết nối TCP vẫn sống nên client không có lý do mở kết nối mới. Với HTTP, tên miền chỉ được resolve khi mở kết nối, nên chừng nào kết nối keep-alive còn mở thì đổi DNS cũng không ảnh hưởng tới nó.",
+          detail: "Kết nối TCP vẫn sống nên client không có lý do mở kết nối mới. Suy ra từ cách kết nối hoạt động: tên miền được resolve thành IP trước khi mở kết nối TCP, còn kết nối đã mở thì gắn với IP đó, nên chừng nào kết nối keep-alive còn mở thì đổi DNS cũng không ảnh hưởng tới nó.",
         },
         {
           note: "Health checker gặp **3 lần lỗi liên tiếp**, cách nhau 30 giây: sau khoảng **90 giây** A bị đánh dấu unhealthy.",
@@ -79,7 +79,7 @@ BK.sim({
           msgs: [["client", "resolver", "api.example.com?"], ["resolver", "r53", "query"], ["r53", "resolver", "B · TTL 60", "ok"], ["resolver", "client", "IP Region B", "ok"]],
           set: { resolver: "B · còn 60s" },
           good: ["resolver"],
-          detail: "Ước tính tệ nhất với mặc định: 30s × 3 = 90s phát hiện, cộng 60s TTL, khoảng 2,5 phút. Đây là phép cộng các tham số, không phải con số AWS công bố.",
+          detail: "Ước tính tệ nhất, tự cộng từ các mặc định ở trên: 30s × 3 = 90s phát hiện, cộng 60s TTL, khoảng 2,5 phút. Đây là phép cộng minh hoạ, không phải con số AWS công bố, và chưa tính resolver không tôn trọng TTL.",
         },
         {
           note: "Client mở kết nối mới tới **Region B**, request thành công.",

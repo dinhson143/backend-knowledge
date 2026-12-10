@@ -103,7 +103,7 @@ BK.topic({
         },
         {
           t: "**Query thiếu key quét mọi partition** — `WHERE user_id = 42` không có `created_at` phải mở từng partition.",
-          why: "Pruning chỉ dựa vào điều kiện trên partition key. Với 36 partition, câu đó thành 36 lần index scan nhỏ, có khi chậm hơn một index scan trên bảng không chia.",
+          why: "Pruning chỉ dựa vào điều kiện trên partition key (https://www.postgresql.org/docs/current/ddl-partitioning.html). Ví dụ minh hoạ suy ra từ đó: bảng giữ 36 tháng thì câu này thành 36 lần index scan nhỏ. Tổng lại có khi chậm hơn một index scan trên bảng không chia.",
         },
         {
           t: "**Số partition vừa phải** — planner xử lý tốt tới vài nghìn partition, miễn query thường pruning còn ít.",
@@ -111,7 +111,7 @@ BK.topic({
         },
         {
           t: "**Thêm index không chặn ghi** — bảng cha không nhận `CREATE INDEX CONCURRENTLY`, nên tạo `ON ONLY` rồi attach index từng partition.",
-          why: "`ON ONLY` tạo index ở bảng cha ở trạng thái invalid. Sau đó tạo index từng partition bằng `CREATE INDEX CONCURRENTLY` và `ALTER INDEX ... ATTACH PARTITION`; attach đủ thì index cha thành valid (https://www.postgresql.org/docs/current/ddl-partitioning.html).",
+          why: "`ON ONLY` tạo index ở bảng cha ở trạng thái invalid. Sau đó tạo index từng partition bằng `CREATE INDEX CONCURRENTLY` và `ALTER INDEX ... ATTACH PARTITION`; attach đủ thì index cha thành valid (https://www.postgresql.org/docs/current/ddl-partitioning.html). Trang `CREATE INDEX` cũng ghi rõ chưa hỗ trợ build concurrent cho index trên bảng partition, và partition tạo sau này bằng `PARTITION OF` tự có index khớp (https://www.postgresql.org/docs/current/sql-createindex.html).",
         },
         {
           t: "**Default partition có giá** — mỗi lần thêm partition, PostgreSQL quét default partition để kiểm dòng lạc.",

@@ -70,7 +70,7 @@ BK.sim({
           msgs: [["B", "api", "PATCH · If-Match v7", "warn"], ["api", "db", "v7 ≠ v8 · không ghi"], ["api", "B", "412 Precondition Failed", "err"]],
           set: { B: "nhận 412", db: "v8 · tags=[dev,vip]" },
           good: ["db"],
-          detail: "Điều kiện sai thì server **không được** thực hiện method và có thể báo bằng `412 Precondition Failed` (https://www.rfc-editor.org/rfc/rfc9110#section-13.1.1). Kiểm và ghi phải nằm trong một thao tác nguyên tử ở DB, ví dụ `UPDATE … WHERE version = 7`; tách thành hai bước thì vẫn có khe để hai request cùng lọt qua.",
+          detail: "Điều kiện sai thì server **không được** thực hiện method và có thể báo bằng `412 Precondition Failed` (https://www.rfc-editor.org/rfc/rfc9110#section-13.1.1). Từ đó suy ra một điều về cách cài đặt (không phải câu chữ của RFC): việc kiểm và việc ghi nên gộp thành một thao tác nguyên tử ở DB, ví dụ minh hoạ là `UPDATE … WHERE version = 7`. Nếu tách thành hai bước (đọc version rồi mới ghi) thì vẫn còn khe hở để hai request cùng qua bước kiểm trước khi bên nào kịp ghi.",
         },
         {
           note: "B `GET` lại, thấy `tags=[dev,vip]` ở `v8`.",

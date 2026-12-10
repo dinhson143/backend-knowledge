@@ -5,14 +5,14 @@ BK.sim({
   scenario: "Client gọi A, A gọi B với deadline 300 ms, B gọi C, còn DB của C treo; so C có kiểm cancellation với C không kiểm.",
   context: "gRPC không có deadline mặc định; deadline lan truyền xuống call con dưới dạng timeout đã trừ thời gian trôi qua, bật sẵn ở Java và Go, C++ phải bật tay (https://grpc.io/docs/guides/deadlines/). Hết hạn thì client nhận `DEADLINE_EXCEEDED`, server tự huỷ call với trạng thái `CANCELLED`, nhưng việc server đã tách ra chạy thì code phải tự kiểm để dừng.",
   nodes: [
-    { id: "cl", x: 110, y: 60, label: "Client" },
-    { id: "a", x: 110, y: 210, label: "Service A" },
-    { id: "b", x: 340, y: 210, label: "Service B" },
-    { id: "c", x: 570, y: 210, label: "Service C" },
-    { id: "db", x: 570, y: 60, label: "DB của C" },
+    { id: "cl", x: 80, y: 60, label: "Client" },
+    { id: "a", x: 80, y: 220, label: "Service A" },
+    { id: "b", x: 400, y: 220, label: "Service B" },
+    { id: "c", x: 720, y: 220, label: "Service C" },
+    { id: "db", x: 720, y: 60, label: "DB của C" },
   ],
   links: [["cl", "a"], ["a", "b"], ["b", "c"], ["c", "db"]],
-  h: 280,
+  h: 300,
   variants: [
     {
       name: "C kiểm cancellation",

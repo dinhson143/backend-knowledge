@@ -47,7 +47,7 @@ BK.sim({
           msgs: [["c2", "lock", "giành lại lock"], ["c2", "buf", "pop()", "err"], ["buf", "c2", "IndexError", "err"]],
           set: { c2: "IndexError · crash", lock: "C2 giữ", cv: "chờ: không ai" },
           bad: ["c2", "buf"],
-          detail: "Giữ lock không có nghĩa điều kiện còn đúng. Python giải thích `wait()` có thể trả về khi điều kiện gây ra `notify()` không còn đúng nữa (https://docs.python.org/3/library/threading.html). `pop()` trên list rỗng ném `IndexError`; với hàng đợi khác có thể là đọc rác hay xử lý trùng.",
+          detail: "Giữ lock không có nghĩa điều kiện còn đúng. Python giải thích `wait()` có thể trả về khi điều kiện gây ra `notify()` không còn đúng nữa (https://docs.python.org/3/library/threading.html). `pop()` trên list rỗng ném `IndexError` (https://docs.python.org/3/tutorial/datastructures.html); với hàng đợi khác có thể là đọc rác hay xử lý trùng.",
         },
         {
           note: "Kể cả chỉ có một consumer, `if` vẫn hỏng: C1 có thể thức dậy mà **không ai** gọi notify.",

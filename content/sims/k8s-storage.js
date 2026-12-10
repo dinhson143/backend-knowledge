@@ -82,10 +82,10 @@ BK.sim({
         },
         {
           note: "CSI driver nhận node đã chọn và tạo ổ **ở zone-a**.",
-          msgs: [["sched", "csi", "node: zone-a"], ["csi", "disk", "tạo ổ ở zone-a", "ok"]],
+          msgs: [["sched", "csi", "selected-node: node zone-a"], ["csi", "disk", "tạo ổ ở zone-a", "ok"]],
           set: { disk: "zone-a" },
           good: ["disk"],
-          detail: "Zone của ổ giờ đi theo quyết định xếp lịch thay vì ngược lại. Nhờ vậy StorageClass thường không cần `allowedTopologies` để ghim zone nữa; vẫn dùng được khi muốn giới hạn ổ trong vài zone.",
+          detail: "Scheduler không gọi thẳng driver: nó ghi annotation `volume.kubernetes.io/selected-node` lên PVC, giá trị là tên node đã chọn, và phần cấp phát động đọc annotation này để biết tạo ổ ở đâu (https://kubernetes.io/docs/reference/labels-annotations-taints/#volume-kubernetes-io-selected-node). Zone của ổ giờ đi theo quyết định xếp lịch thay vì ngược lại. Nhờ vậy StorageClass thường không cần `allowedTopologies` để ghim zone nữa; vẫn dùng được khi muốn giới hạn ổ trong vài zone.",
         },
         {
           note: "PV mới mang node affinity zone-a và **bind** với PVC.",

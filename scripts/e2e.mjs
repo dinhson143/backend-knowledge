@@ -2,7 +2,9 @@
 // Chạy: node scripts/e2e.mjs        (CHROME=<đường dẫn> nếu Chrome không ở chỗ mặc định; thoát 1 khi có lỗi)
 // Kiểm: lỗi JS / console.error; #main có nội dung; ảnh trong trang tải được; mỗi khung sim vẽ ra SVG;
 // mỗi variant của sim flow bấm "Bước sau" tới đúng bước cuối; link nội bộ #/t, #/p, #/sim trỏ tới id có thật;
-// a11y tối thiểu: alt, tên nút/link, id trùng, một h1, heading không nhảy bậc, nhãn ô nhập.
+// a11y tối thiểu: alt, tên nút/link, id trùng, một h1, heading không nhảy bậc, nhãn ô nhập;
+// sim flow: ở mọi bước, chữ không đè nhau (nhãn mũi tên, khung node, chữ dưới node).
+// node scripts/e2e.mjs <sim-id>... chỉ chạy các sim đó.
 import { createServer } from "node:http";
 import { readFile, mkdtemp, rm } from "node:fs/promises";
 import { existsSync } from "node:fs";
@@ -49,6 +51,8 @@ listeners.push((m) => {
   if (m.method === "Log.entryAdded" && m.params.entry.level === "error") errors.push(`${where} → ${m.params.entry.source}: ${m.params.entry.text} ${m.params.entry.url || ""}`);
 });
 await S("Runtime.enable"); await S("Log.enable"); await S("Page.enable");
+// Giảm chuyển động: sim vẽ mũi tên và nhãn ngay, không đợi gói tin bay, để kiểm chữ đè ở từng bước
+await S("Emulation.setEmulatedMedia", { features: [{ name: "prefers-reduced-motion", value: "reduce" }] });
 await S("Page.navigate", { url: base });
 for (let k = 0; k < 100 && !(await ev("!!(window.BK && document.querySelector('#main') && document.querySelector('#main').children.length)").catch(() => false)); k++) await sleep(100);
 
@@ -99,9 +103,14 @@ const checkPage = async (hash) => {
 };
 
 const t0 = Date.now();
-for (const h of ["#/", "#/sims", "#/problems", "#/glossary", "#/search/kafka"]) await checkPage(h);
-for (const id of ids.t) await checkPage(`#/t/${id}`);
-for (const id of ids.p) await checkPage(`#/p/${id}`);
+// node scripts/e2e.mjs <sim-id> ...  → chỉ chạy các sim đó (để sửa nhanh một sim)
+const only = process.argv.slice(2);
+if (only.length) { ids.t = []; ids.p = []; ids.s = ids.s.filter((id) => only.includes(id)); }
+else {
+  for (const h of ["#/", "#/sims", "#/problems", "#/glossary", "#/search/kafka"]) await checkPage(h);
+  for (const id of ids.t) await checkPage(`#/t/${id}`);
+  for (const id of ids.p) await checkPage(`#/p/${id}`);
+}
 
 // Mỗi sim: trang riêng, mỗi variant bấm "Bước sau" tới cuối (chỉ sim flow có nút data-a="next" và .sim-step)
 let stepped = 0;
@@ -115,7 +124,21 @@ for (const id of ids.s) {
     for (let v = 0; v < variants.length; v++) {
       const chip = box.querySelectorAll(".sim-variants .chip")[v]; if (chip) { chip.click(); await sl(30); }
       const n = variants[v].steps.length;
-      for (let k = 0; k < n; k++) { box.querySelector('[data-a="next"]').click(); await sl(15); }
+      for (let k = 0; k < n; k++) {
+        box.querySelector('[data-a="next"]').click(); await sl(15);
+        // Chữ đè nhau ở bước này: nhãn mũi tên với nhau, nhãn với khung node, chữ dưới node với khung node khác
+        const R = (e) => e.getBoundingClientRect();
+        const hit = (a, b) => Math.min(a.right, b.right) - Math.max(a.left, b.left) > 3 && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 3;
+        const labels = [...box.querySelectorAll(".sim-svg .sm-l:not(.sm-numt)")].filter((e) => e.textContent.trim()).map((e) => ({ t: e.textContent.trim(), r: R(e) }));
+        const rects = [...box.querySelectorAll(".sim-svg .sn")].map((g) => ({ t: g.querySelector(".sn-t").textContent, r: R(g.querySelector("rect")) }));
+        const subs = [...box.querySelectorAll(".sim-svg .sn")].map((g) => ({ t: g.querySelector(".sn-t").textContent, s: g.querySelector(".sn-s") })).filter((x) => x.s.textContent.trim()).map((x) => ({ t: x.t, r: R(x.s) }));
+        const found = [];
+        labels.forEach((a, i) => labels.slice(i + 1).forEach((b) => hit(a.r, b.r) && found.push("nhãn “" + a.t + "” đè nhãn “" + b.t + "”")));
+        labels.forEach((a) => rects.forEach((b) => hit(a.r, b.r) && found.push("nhãn “" + a.t + "” đè node " + b.t)));
+        subs.forEach((a) => rects.forEach((b) => a.t !== b.t && hit(a.r, b.r) && found.push("chữ dưới " + a.t + " đè node " + b.t)));
+        subs.forEach((a) => labels.forEach((b) => hit(a.r, b.r) && found.push("chữ dưới " + a.t + " đè nhãn “" + b.t + "”")));
+        found.forEach((f) => out.push("variant " + v + " bước " + (k + 1) + ": " + f));
+      }
       await sl(30);
       const step = box.querySelector(".sim-step")?.textContent.trim();
       if (step !== n + " / " + n) out.push("variant " + v + ": dừng ở " + step + ", cần " + n + " / " + n);

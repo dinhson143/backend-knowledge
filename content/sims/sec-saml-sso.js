@@ -83,7 +83,7 @@ BK.sim({
           msgs: [["sp", "br", "Set-Cookie · 302 /reports", "ok"]],
           set: { sp: "session · _r42 đã dùng", br: "vào /reports" },
           good: ["sp"],
-          detail: "Từ đây request dùng cookie của App, không gửi lại assertion. Replay cache giữ ID tới khi assertion hết hạn, vì sau đó kiểm `NotOnOrAfter` đã tự chặn.",
+          detail: "Từ đây request dùng cookie của App, không gửi lại assertion. Đặc tả SAML Profiles (§4.1.4.5, POST binding) yêu cầu SP giữ tập ID đã dùng trong suốt thời gian assertion còn hiệu lực theo `NotOnOrAfter` của `SubjectConfirmationData`; quá mốc đó thì kiểm `NotOnOrAfter` đã tự chặn, nên cache không cần giữ lâu hơn (https://docs.oasis-open.org/security/saml/v2.0/saml-profiles-2.0-os.pdf).",
         },
         {
           note: "App B POST assertion của Alice (`aud=B`) tới ACS; chữ ký hợp lệ nhưng **bị từ chối**.",

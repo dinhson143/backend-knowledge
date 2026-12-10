@@ -5,12 +5,12 @@ BK.sim({
   scenario: "Batch job đã chạy sáu giờ trên Spot instance `i-1` thì EC2 thu hồi instance; so worker có checkpoint với worker không checkpoint.",
   context: "EC2 có thể thu hồi Spot Instance với cảnh báo hai phút, gửi qua EventBridge (`EC2 Spot Instance Interruption Warning`) và metadata `spot/instance-action` (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/spot-instance-termination-notices.html). AWS khuyên dùng cảnh báo để checkpoint tiến độ của workload (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/spot-best-practices.html).",
   nodes: [
-    { id: "ec2", x: 110, y: 60, label: "EC2", s: "capacity Spot" },
-    { id: "sig", x: 400, y: 60, label: "EventBridge / metadata", w: 180 },
-    { id: "asg", x: 690, y: 60, label: "Auto Scaling group", w: 160, s: "giữ 1 instance" },
-    { id: "w1", x: 110, y: 240, label: "Worker i-1 (Spot)", w: 150, s: "job: giờ thứ 6" },
-    { id: "s3", x: 400, y: 240, label: "S3", s: "chưa có checkpoint" },
-    { id: "w2", x: 690, y: 240, label: "Worker i-2", s: "chưa chạy" },
+    { id: "ec2", x: 100, y: 60, label: "EC2", s: "capacity Spot" },
+    { id: "sig", x: 470, y: 60, label: "EventBridge / metadata", w: 180 },
+    { id: "asg", x: 700, y: 60, label: "Auto Scaling group", w: 160, s: "giữ 1 instance" },
+    { id: "w1", x: 100, y: 240, label: "Worker i-1 (Spot)", w: 150, s: "job: giờ thứ 6" },
+    { id: "s3", x: 470, y: 240, label: "S3", s: "chưa có checkpoint" },
+    { id: "w2", x: 700, y: 240, label: "Worker i-2", s: "chưa chạy" },
   ],
   h: 300,
   variants: [

@@ -46,7 +46,7 @@ BK.sim({
           msgs: [["micro", "stack", "qM · sau await · then 2"], ["stack", "log", "5 · 6 · 7", "ok"]],
           set: { stack: "chạy microtask", micro: "rỗng", log: "… 5 queueMicrotask · 6 async sau await · 7 then 2" },
           good: ["micro"],
-          detail: "`then 2` sinh ra trong lúc đang cạn queue nhưng vẫn chạy trong lượt này: event loop gọi microtask tới khi queue không còn gì, kể cả khi có thêm microtask mới (https://developer.mozilla.org/en-US/docs/Web/API/HTML_DOM_API/Microtask_guide).",
+          detail: "`then 2` sinh ra trong lúc đang cạn queue nhưng vẫn chạy trong lượt này: event loop gọi microtask tới khi queue không còn gì, kể cả khi có thêm microtask mới (https://developer.mozilla.org/en-US/docs/Web/API/HTML_DOM_API/Microtask_guide). Đặc tả HTML ghi đúng như vậy: bước \"perform a microtask checkpoint\" lặp \"while the microtask queue is not empty\" (https://html.spec.whatwg.org/multipage/webappapis.html#perform-a-microtask-checkpoint).",
         },
         {
           note: "Mọi hàng ưu tiên đã rỗng, loop mới lấy **một task**: `timeout` là dòng log cuối.",
@@ -86,7 +86,7 @@ BK.sim({
           msgs: [["micro", "stack", "phần 3 … 1000", "warn"]],
           set: { stack: "phần 1000", io: "timer trễ · socket chưa đọc", log: "không có phản hồi" },
           bad: ["io", "log"],
-          detail: "Loop không rời được bước cạn microtask nên không tới phase poll, nơi Node.js đọc sự kiện I/O mới. `process.nextTick` gọi đệ quy cũng làm đói I/O theo cùng cách (https://nodejs.org/en/learn/asynchronous-work/event-loop-timers-and-nexttick).",
+          detail: "Tài liệu Node.js nói thẳng rằng gọi `process.nextTick` đệ quy làm đói I/O vì loop không tới được phase poll, nơi Node.js đọc sự kiện I/O mới (https://nodejs.org/en/learn/asynchronous-work/event-loop-timers-and-nexttick). Với `queueMicrotask` thì đây là suy ra: Node.js cạn microtask queue ngay sau mỗi lần cạn next tick queue (https://nodejs.org/api/process.html), và queue chỉ được coi là cạn khi rỗng hẳn, nên microtask tự xếp lại chính nó cũng giữ loop đứng yên như vậy.",
         },
         {
           note: "Sửa: phần kế tiếp đặt bằng `setImmediate(next)`, đi vào hàng của **phase check**.",

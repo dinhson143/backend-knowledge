@@ -5,10 +5,10 @@ BK.sim({
   scenario: "Consumer đọc message “charge $5” rồi crash: thời điểm commit offset quyết định message mất hay bị xử lý hai lần.",
   context: "Consumer mới đọc tiếp từ offset đã commit, mà offset commit là message **kế tiếp** cần đọc (commit 101 nghĩa là \"đã xong 100\"). Theo dõi `committed = …` dưới `__consumer_offsets` và dòng chữ dưới Database.",
   nodes: [
-    { id: "kafka", x: 100, y: 120, label: "Partition", s: "offset 100, 101, 102" },
-    { id: "consumer", x: 380, y: 120, label: "Consumer" },
-    { id: "offsets", x: 380, y: 250, label: "__consumer_offsets", w: 170, s: "committed = 100" },
-    { id: "db", x: 670, y: 120, label: "Database", s: "—" },
+    { id: "kafka", x: 75, y: 120, label: "Partition", w: 120, s: "offset 100, 101, 102" },
+    { id: "consumer", x: 360, y: 120, label: "Consumer", w: 120 },
+    { id: "offsets", x: 360, y: 250, label: "__consumer_offsets", w: 170, s: "committed = 100" },
+    { id: "db", x: 712, y: 120, label: "Database", w: 120, s: "—" },
   ],
   h: 300,
   variants: [

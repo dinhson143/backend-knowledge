@@ -9,12 +9,12 @@ BK.sim({
     {
       name: "Thread pool song song",
       nodes: [
-        { id: "prod", x: 75, y: 160, label: "Producer", w: 120 },
-        { id: "p1", x: 225, y: 160, label: "Partition P1", w: 120, s: "trống" },
-        { id: "cons", x: 370, y: 160, label: "Consumer", w: 120, s: "pool 2 thread" },
-        { id: "ta", x: 545, y: 45, label: "Thread A", w: 110, s: "rảnh" },
-        { id: "tb", x: 545, y: 265, label: "Thread B", w: 110, s: "rảnh" },
-        { id: "db", x: 735, y: 160, label: "Orders DB", w: 120, s: "CREATED" },
+        { id: "prod", x: 85, y: 50, label: "Producer", w: 120 },
+        { id: "p1", x: 85, y: 260, label: "Partition P1", w: 120, s: "trống" },
+        { id: "cons", x: 320, y: 155, label: "Consumer", w: 120, s: "pool 2 thread" },
+        { id: "ta", x: 550, y: 50, label: "Thread A", w: 110, s: "rảnh" },
+        { id: "tb", x: 550, y: 260, label: "Thread B", w: 110, s: "rảnh" },
+        { id: "db", x: 725, y: 155, label: "Orders DB", w: 120, s: "CREATED" },
       ],
       steps: [
         {
@@ -63,12 +63,12 @@ BK.sim({
     {
       name: "Chia theo key + version",
       nodes: [
-        { id: "prod", x: 75, y: 160, label: "Producer", w: 120 },
-        { id: "p1", x: 225, y: 160, label: "Partition P1", w: 120, s: "trống" },
-        { id: "cons", x: 370, y: 160, label: "Consumer", w: 120, s: "chia theo key" },
-        { id: "ta", x: 545, y: 45, label: "Thread A", w: 110, s: "key order-42" },
-        { id: "tb", x: 545, y: 265, label: "Thread B", w: 110, s: "key order-77" },
-        { id: "db", x: 735, y: 160, label: "Orders DB", w: 120, s: "CREATED · v0" },
+        { id: "prod", x: 85, y: 50, label: "Producer", w: 120 },
+        { id: "p1", x: 85, y: 260, label: "Partition P1", w: 120, s: "trống" },
+        { id: "cons", x: 320, y: 155, label: "Consumer", w: 120, s: "chia theo key" },
+        { id: "ta", x: 550, y: 50, label: "Thread A", w: 110, s: "key order-42" },
+        { id: "tb", x: 550, y: 260, label: "Thread B", w: 110, s: "key order-77" },
+        { id: "db", x: 725, y: 155, label: "Orders DB", w: 120, s: "CREATED · v0" },
       ],
       steps: [
         {
