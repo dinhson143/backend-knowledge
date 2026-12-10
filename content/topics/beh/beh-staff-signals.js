@@ -28,7 +28,7 @@ BK.topic({
         cells: ["Proactivity", "Thay đổi tác động cả team, thường từ ba người.", "Thay đổi tác động cả tổ chức, thường từ hai team."],
         why: "Cả hai mức đều theo Tech Interview Handbook. Bảng junior so với senior: xem Tín hiệu senior.",
       },
-      ["Việc mơ hồ", "Đồng thuận stakeholder trong team hoặc tổ chức.", "Đồng thuận stakeholder trong tổ chức, thường từ hai team."],
+      ["Việc mơ hồ", "Đưa stakeholder trong team hoặc tổ chức đi đến thống nhất.", "Đưa stakeholder trong tổ chức, thường từ hai team, đi đến thống nhất."],
       ["Conflict", "Bất đồng với vài đồng nghiệp hoặc lead về hướng dự án.", "Bất đồng với từ hai team về hướng một dự án lớn."],
       ["Growth", "Kỹ năng có thể ảnh hưởng cả team.", "Kỹ năng có thể ảnh hưởng từ hai team."],
     ],

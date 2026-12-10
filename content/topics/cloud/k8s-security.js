@@ -29,8 +29,8 @@ BK.topic({
         why: "Root trong container vẫn là UID 0 trên node, nên lỗ hổng thoát container nguy hiểm hơn nhiều. Image phải đặt `USER` số khác 0 hoặc pod đặt `runAsUser`.",
       },
       {
-        cells: ["`allowPrivilegeEscalation: false`", "Tiến trình không lấy thêm quyền, ví dụ qua setuid", "Có"],
-        why: "Cờ này đặt `no_new_privs` cho tiến trình (https://kubernetes.io/docs/tasks/configure-pod-container/security-context/). Mặc định là `true` nếu không khai báo, nên phải đặt tường minh.",
+        cells: ["`allowPrivilegeEscalation: false`", "Process không lấy thêm quyền, ví dụ qua setuid", "Có"],
+        why: "Cờ này đặt `no_new_privs` cho process (https://kubernetes.io/docs/tasks/configure-pod-container/security-context/). Mặc định là `true` nếu không khai báo, nên phải đặt tường minh.",
       },
       {
         cells: ["`capabilities.drop: [\"ALL\"]`", "Bỏ mọi Linux capability, chỉ thêm lại thứ cần", "Có"],

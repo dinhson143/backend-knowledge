@@ -247,7 +247,7 @@ BK.topic({
     ],
     [
       "Lock Redis cho thao tác quan trọng cần thêm gì?",
-      "Fencing token tăng dần từ lock service có đồng thuận (ZooKeeper, etcd); storage từ chối token cũ. Value ngẫu nhiên của lock Redis không làm token được.",
+      "Fencing token tăng dần từ lock service có consensus (ZooKeeper, etcd); storage từ chối token cũ. Value ngẫu nhiên của lock Redis không làm token được.",
     ],
   ],
 });

@@ -22,7 +22,7 @@ BK.problem({
     },
     {
       t: "Cùng user và cùng flag luôn ra **cùng biến thể**; tăng phần trăm không đổi nhóm của user cũ.",
-      why: "User thấy tính năng lúc có lúc không thì vừa khó chịu vừa làm hỏng số liệu A/B. Băm id user thay vì bốc ngẫu nhiên là cách giữ ổn định. Xem Feature flag trong vận hành.",
+      why: "User thấy tính năng lúc có lúc không thì vừa khó chịu vừa làm hỏng số liệu A/B. Hash id user thay vì bốc ngẫu nhiên là cách giữ ổn định. Xem Feature flag trong vận hành.",
     },
     {
       t: "Quy tắc targeting **không lộ ra thiết bị** người dùng.",
@@ -108,7 +108,7 @@ BK.problem({
             detail: "SDK kiểm patch nối tiếp đúng bản đang có (v41 lên v42). Hở version thì SDK tải lại snapshot đầy đủ thay vì áp patch thiếu.",
           },
           {
-            note: "Request tới: SDK **băm flagKey, salt và userId** ra bucket, không gọi mạng.",
+            note: "Request tới: SDK **hash flagKey, salt và userId** ra bucket, không gọi mạng.",
             msgs: [
               ["user", "app", "GET /checkout (u_17)"],
               ["app", "user", "bucket 0,07 < 0,10 → giao diện mới", "ok"],
@@ -212,11 +212,11 @@ BK.problem({
       q: "Rollout 10% sao cho ổn định và không dồn vào cùng một nhóm user?",
       bad: "`random() < 0.1` ở mỗi request.",
       good: "`hash(userId) % 100 < 10`.",
-      great: "Băm flagKey hoặc salt cùng userId ra bucket mịn trong [0, 1); thuộc tính để băm chọn được; tăng phần trăm chỉ thêm user.",
+      great: "Hash flagKey hoặc salt cùng userId ra bucket mịn trong [0, 1); thuộc tính đem hash chọn được; tăng phần trăm chỉ thêm user.",
       why: {
         bad: "User thấy tính năng lúc có lúc không giữa hai lần tải trang. Số liệu hai nhóm A/B lẫn vào nhau, và bug chỉ tái hiện ngẫu nhiên.",
         good: "Ổn định cho một flag, nhưng mọi flag cùng chọn đúng nhóm 10% đầu: nhóm này gánh mọi tính năng mới và các thí nghiệm song song chồng lên nhau. 100 bucket cũng quá thô khi cần bật 0,1%.",
-        great: "Salt là chuỗi riêng của từng flag, nên mỗi flag chọn một nhóm user khác nhau; bucket mịn trong [0, 1) bật được cả 0,1%. LaunchDarkly lấy 15 ký tự hex đầu của SHA1 trên `flagKey.salt.giá trị thuộc tính` rồi chia cho `0xFFFFFFFFFFFFFFF` (https://launchdarkly.com/docs/sdk/concepts/flag-evaluation-rules), còn Unleash băm userId cùng `groupId`, mặc định là tên flag, bằng MurmurHash (https://docs.getunleash.io/concepts/stickiness). GrowthBook ghi rằng hash v1 gây lệch khi chạy thí nghiệm song song và cung cấp thêm hash v2 (https://docs.growthbook.io/lib/build-your-own).",
+        great: "Salt là chuỗi riêng của từng flag, nên mỗi flag chọn một nhóm user khác nhau; bucket mịn trong [0, 1) bật được cả 0,1%. LaunchDarkly lấy 15 ký tự hex đầu của SHA1 trên `flagKey.salt.giá trị thuộc tính` rồi chia cho `0xFFFFFFFFFFFFFFF` (https://launchdarkly.com/docs/sdk/concepts/flag-evaluation-rules), còn Unleash hash userId cùng `groupId`, mặc định là tên flag, bằng MurmurHash (https://docs.getunleash.io/concepts/stickiness). GrowthBook ghi rằng hash v1 gây lệch khi chạy thí nghiệm song song và cung cấp thêm hash v2 (https://docs.growthbook.io/lib/build-your-own).",
       },
     },
     {
@@ -246,8 +246,8 @@ BK.problem({
           why: "Đánh giá là hàm thuần trên rule và context, nên không cần gọi mạng. Backend SDK của Unleash làm đúng như vậy (https://docs.getunleash.io/sdks).",
         },
         {
-          t: "Rollout theo bucket băm từ flagKey và userId; lỗi thì trả mặc định trong code.",
-          why: "Băm kèm flagKey để mỗi flag chọn một nhóm user khác nhau. OpenFeature yêu cầu đánh giá không ném lỗi và trả mặc định khi lỗi (https://openfeature.dev/specification/sections/flag-evaluation); mặc định nên là hành vi cũ đã chạy ổn.",
+          t: "Rollout theo bucket hash từ flagKey và userId; lỗi thì trả mặc định trong code.",
+          why: "Hash kèm flagKey để mỗi flag chọn một nhóm user khác nhau. OpenFeature yêu cầu đánh giá không ném lỗi và trả mặc định khi lỗi (https://openfeature.dev/specification/sections/flag-evaluation); mặc định nên là hành vi cũ đã chạy ổn.",
         },
       ],
     },

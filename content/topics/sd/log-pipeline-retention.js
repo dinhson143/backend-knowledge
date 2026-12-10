@@ -64,7 +64,7 @@ BK.topic({
           },
           {
             cells: ["Lấy mẫu theo trace id", "Probabilistic sampler ở collector.", "Mất log của các trace không được chọn."],
-            why: "Với `attribute_source: traceID`, quyết định dựa trên trace id nên mọi dòng log của một trace được giữ hoặc bỏ cùng nhau. Không có trace id thì băm một attribute qua `from_attribute`. Hỗ trợ log còn ở mức alpha (https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/main/processor/probabilisticsamplerprocessor/README.md).",
+            why: "Với `attribute_source: traceID`, quyết định dựa trên trace id nên mọi dòng log của một trace được giữ hoặc bỏ cùng nhau. Không có trace id thì hash một attribute qua `from_attribute`. Hỗ trợ log còn ở mức alpha (https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/main/processor/probabilisticsamplerprocessor/README.md).",
           },
           {
             cells: ["Lấy mẫu dòng lặp lại", "Trong app, ở logger.", "Mất các bản sao của cùng một lỗi."],

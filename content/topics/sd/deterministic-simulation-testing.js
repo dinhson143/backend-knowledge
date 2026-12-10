@@ -7,7 +7,7 @@ BK.topic({
   needs: ["chaos-engineering", "linearizability"],
   tldr: {
     t: "**Deterministic simulation testing** chạy cả cluster trong một process với clock, network, disk giả; mọi lựa chọn ngẫu nhiên đi từ **seed**. **Jepsen** tiêm lỗi vào hệ thật rồi kiểm history với consistency model.",
-    why: "FoundationDB mô phỏng cả cluster trong một process đơn luồng, và determinism cho phép lặp lại hoàn hảo một lần chạy (https://apple.github.io/foundationdb/testing.html). Jepsen ghi lúc bắt đầu và kết thúc của mỗi thao tác, rồi checker phân tích history đó (https://github.com/jepsen-io/jepsen). Hai cách bổ sung nhau: simulation tìm bug sớm trong code, Jepsen kiểm bản build thật.",
+    why: "FoundationDB mô phỏng cả cluster trong một process single-thread, và determinism cho phép lặp lại hoàn hảo một lần chạy (https://apple.github.io/foundationdb/testing.html). Jepsen ghi lúc bắt đầu và kết thúc của mỗi thao tác, rồi checker phân tích history đó (https://github.com/jepsen-io/jepsen). Hai cách bổ sung nhau: simulation tìm bug sớm trong code, Jepsen kiểm bản build thật.",
   },
   story: {
     problem: "Bug mất dữ liệu chỉ xuất hiện khi partition đúng lúc leader đổi, một lần trong vài nghìn lần chạy, không tái hiện được.",
@@ -59,7 +59,7 @@ BK.topic({
           },
           {
             cells: ["Thread scheduling và random", "Một luồng event loop; mọi số ngẫu nhiên lấy từ PRNG khởi tạo bằng seed."],
-            why: "FoundationDB chạy simulation trong một process đơn luồng (https://apple.github.io/foundationdb/testing.html). Seed còn quyết định tham số tiêm lỗi, nên mỗi seed là một kịch bản lỗi khác (https://github.com/tigerbeetle/tigerbeetle/blob/main/docs/internals/vopr.md).",
+            why: "FoundationDB chạy simulation trong một process single-thread (https://apple.github.io/foundationdb/testing.html). Seed còn quyết định tham số tiêm lỗi, nên mỗi seed là một kịch bản lỗi khác (https://github.com/tigerbeetle/tigerbeetle/blob/main/docs/internals/vopr.md).",
           },
         ],
       },
@@ -143,7 +143,7 @@ BK.topic({
   ],
   cards: [
     [
-      "Vì sao simulation phải chạy đơn luồng?",
+      "Vì sao simulation phải chạy single-thread?",
       "Scheduler của hệ điều hành không do seed điều khiển; một luồng event loop thì thứ tự sự kiện chỉ phụ thuộc seed.",
     ],
     [

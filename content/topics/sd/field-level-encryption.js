@@ -85,7 +85,7 @@ BK.topic({
           ["index_key = secrets.token_bytes(32)", "Key riêng cho index, khác key mã hoá; thực tế lấy từ KMS."],
           "",
           "def beacon(value: str, bits: int = 16) -> int:",
-          ["    tag = hmac.new(index_key, value.strip().lower().encode(), hashlib.sha256).digest()", "Chuẩn hoá trước khi băm để tìm không phân biệt hoa thường."],
+          ["    tag = hmac.new(index_key, value.strip().lower().encode(), hashlib.sha256).digest()", "Chuẩn hoá trước khi hash để tìm không phân biệt hoa thường."],
           ["    return int.from_bytes(tag, \"big\") >> (256 - bits)", "Giữ 16 bit đầu: nhiều email trùng beacon, che phân bố."],
           "",
           "print(beacon(\"An@Example.com\") == beacon(\"an@example.com \"))",

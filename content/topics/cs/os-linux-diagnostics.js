@@ -42,7 +42,7 @@ BK.topic({
           },
           {
             cells: ["`mpstat -P ALL 1`", "CPU từng core.", "Một core 100% còn các core khác rảnh."],
-            why: "Một core nóng thường là dấu hiệu app đơn luồng (https://www.brendangregg.com/Articles/Netflix_Linux_Perf_Analysis_60s.pdf).",
+            why: "Một core nóng thường là dấu hiệu app single-thread (https://www.brendangregg.com/Articles/Netflix_Linux_Perf_Analysis_60s.pdf).",
           },
           {
             cells: ["`pidstat 1`", "CPU theo process, in cuộn theo giây.", "Một process chiếm nhiều core liên tục."],

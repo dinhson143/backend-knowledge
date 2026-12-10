@@ -163,7 +163,7 @@ BK.topic({
       points: [
         {
           t: "**Profiler lấy mẫu stack liên tục** và vẽ flamegraph theo thời gian và theo version, như tín hiệu thứ tư.",
-          why: "Trace nói chậm ở span nào, flamegraph nói hàm nào tốn CPU trong span đó. Dùng sampling profiler ở tần số thấp cố định trong server đa luồng; bật profiler chi tiết như `cProfile` cho từng request dễ xung đột giữa các thread và tốn tài nguyên. OpenTelemetry mới đang chuẩn hóa profiles (https://opentelemetry.io/docs/concepts/signals/).",
+          why: "Trace nói chậm ở span nào, flamegraph nói hàm nào tốn CPU trong span đó. Dùng sampling profiler ở tần số thấp cố định trong server multi-thread; bật profiler chi tiết như `cProfile` cho từng request dễ xung đột giữa các thread và tốn tài nguyên. OpenTelemetry mới đang chuẩn hóa profiles (https://opentelemetry.io/docs/concepts/signals/).",
         },
       ],
     },

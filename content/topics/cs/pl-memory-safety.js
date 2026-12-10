@@ -57,7 +57,7 @@ BK.topic({
       why: "UBSan sửa chương trình lúc compile để bắt UB khi chạy; ví dụ báo `signed integer overflow: 2147483647 + 1 cannot be represented in type 'int'` (https://clang.llvm.org/docs/UndefinedBehaviorSanitizer.html). Nhóm `undefined` bỏ vài check như tràn số không dấu, vì đó không phải UB.",
     },
     {
-      t: "**Data race trong C++ cũng là UB**; memory-safe với bộ nhớ đơn luồng chưa đủ cho code đa luồng.",
+      t: "**Data race trong C++ cũng là UB**; memory-safe khi chạy single-thread chưa đủ cho code multi-thread.",
       why: "Hai thao tác xung đột có thể chạy đồng thời, ít nhất một không atomic và không cái nào happens-before cái kia, là data race, và mọi data race đều dẫn tới UB (https://eel.is/c++draft/intro.races). Xem Memory Model & Happens-before.",
     },
   ],

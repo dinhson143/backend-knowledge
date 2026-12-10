@@ -7,7 +7,7 @@ BK.topic({
   needs: ["multi-region", "sharding"],
   tldr: {
     t: "**Geo-partitioning** chia dữ liệu theo vị trí: mỗi bản ghi có **home region** giữ replica, ghi ở đó nhanh như DB một region. Query chạm nhiều home region thì chậm như gọi chéo region.",
-    why: "Partition key ở đây là region chứ không phải hash, nên một lần ghi chỉ cần đồng thuận giữa replica trong một region. CockroachDB gọi kiểu này là bảng `REGIONAL BY ROW`, home region lưu trong cột ẩn `crdb_region` (https://docs.cockroachlabs.com/docs/stable/table-localities). Data residency là dùng cùng cơ chế để giữ dữ liệu trong một vùng pháp lý.",
+    why: "Partition key ở đây là region chứ không phải hash, nên một lần ghi chỉ cần consensus giữa các replica trong một region. CockroachDB gọi kiểu này là bảng `REGIONAL BY ROW`, home region lưu trong cột ẩn `crdb_region` (https://docs.cockroachlabs.com/docs/stable/table-localities). Data residency là dùng cùng cơ chế để giữ dữ liệu trong một vùng pháp lý.",
   },
   story: {
     problem: "User ở Frankfurt ghi vào DB đặt ở Mỹ, mỗi lần ghi chịu round-trip xuyên Đại Tây Dương.",
@@ -17,7 +17,7 @@ BK.topic({
   diagrams: [
     {
       src: "content/svg/geo-partitioning-home-region.svg",
-      caption: "Dòng của user ở Frankfurt có home region EU: gateway định tuyến về EU, ghi đồng thuận trong EU, region khác đọc stale ở gần hoặc gọi về nhà.",
+      caption: "Dòng của user ở Frankfurt có home region EU: gateway định tuyến về EU, ghi chạy consensus trong EU, region khác đọc stale ở gần hoặc gọi về nhà.",
       source: "https://docs.cockroachlabs.com/docs/stable/table-localities",
     },
   ],
@@ -53,7 +53,7 @@ BK.topic({
           why: "DNS chỉ đoán vị trí theo resolver, không biết home region của user. Bảng tra nhỏ, đọc nhiều nên có thể replicate tới mọi region. Xem DNS Traffic Routing & Failover.",
         },
         {
-          t: "**Ghi đồng thuận trong home region** — mọi replica bỏ phiếu của dòng đó nằm trong region nhà.",
+          t: "**Ghi chạy consensus trong home region** — mọi replica bỏ phiếu của dòng đó nằm trong region nhà.",
           why: "Ghi không phải chờ region khác nên latency như database một region. Đổi lại mất cả region thì dòng đó không ghi được, trừ khi replica trải qua nhiều region trong cùng vùng pháp lý.",
         },
         {
@@ -101,7 +101,7 @@ BK.topic({
   ],
   cards: [
     ["Geo-partitioning khác replicate toàn cầu thế nào?", "Geo-partitioning đặt mỗi bản ghi ở một home region nên ghi nhanh tại đó. Replicate toàn cầu đọc nhanh mọi nơi nhưng ghi chậm."],
-    ["User EU ghi vào DB, request tới region Mỹ thì sao?", "Gateway chuyển về home region EU; ghi vẫn đồng thuận ở EU, chỉ thêm một chặng chuyển tiếp."],
+    ["User EU ghi vào DB, request tới region Mỹ thì sao?", "Gateway chuyển về home region EU; ghi vẫn chạy consensus ở EU, chỉ thêm một chặng chuyển tiếp."],
     ["Đặt DB ở EU đã đủ data residency chưa?", "Chưa: index, log, backup, metadata và truy cập từ xa đều có thể đưa dữ liệu ra ngoài vùng."],
   ],
 });

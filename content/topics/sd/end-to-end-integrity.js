@@ -153,7 +153,7 @@ BK.topic({
         },
         {
           t: "**Tính lại state từ log** rồi so với state đang chạy; lệch là có lỗi ở đâu đó trên đường.",
-          why: "Khi state dẫn xuất deterministic từ log bất biến, chạy lại cùng code trên cùng log phải ra cùng kết quả. Băm (hash) từng đoạn log giúp phát hiện chính log bị hỏng.",
+          why: "Khi state dẫn xuất deterministic từ log bất biến, chạy lại cùng code trên cùng log phải ra cùng kết quả. Tính hash từng đoạn log giúp phát hiện chính log bị hỏng.",
         },
         {
           t: "**Đối soát hai đầu** — tổng debit bằng tổng credit, mỗi request có đúng một cặp lệnh.",

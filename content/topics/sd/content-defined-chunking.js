@@ -29,7 +29,7 @@ BK.topic({
       points: [
         {
           t: "**Trượt cửa sổ** — tính rolling hash của W byte cuối tại mỗi vị trí, cập nhật O(1) khi thêm một byte và bỏ một byte.",
-          why: "Hash thường phải băm lại cả cửa sổ ở mỗi byte, tốn khoảng W lần cỡ file; rolling hash làm chi phí gần như không phụ thuộc W (https://borgbackup.readthedocs.io/en/stable/internals/data-structures.html). Công thức rolling giống Rabin-Karp. Xem String Matching: KMP & Rabin-Karp.",
+          why: "Hash thường phải hash lại cả cửa sổ ở mỗi byte, tốn khoảng W lần cỡ file; rolling hash làm chi phí gần như không phụ thuộc W (https://borgbackup.readthedocs.io/en/stable/internals/data-structures.html). Công thức rolling giống Rabin-Karp. Xem String Matching: KMP & Rabin-Karp.",
         },
         {
           t: "**Cắt khi hash khớp mẫu** — k bit thấp của hash bằng một giá trị chọn trước thì đặt ranh giới; chunk trung bình khoảng 2^k byte.",
@@ -40,7 +40,7 @@ BK.topic({
           why: "Không chặn thì dữ liệu xấu có thể cắt mỗi 48 byte hoặc không cắt bao giờ; một dải toàn số 0 không bao giờ sinh ranh giới Rabin. LBFS đặt min 2 KB, max 64 KB; ép cắt có thể làm lệch đồng bộ giữa hai phiên bản (https://pdos.csail.mit.edu/papers/lbfs:sosp01/lbfs.pdf).",
         },
         {
-          t: "**Băm mạnh từng chunk** — SHA-256 hoặc MAC của nội dung chunk làm id; chunk cùng id coi là cùng dữ liệu.",
+          t: "**Hash mạnh từng chunk** — SHA-256 hoặc MAC của nội dung chunk làm id; chunk cùng id coi là cùng dữ liệu.",
           why: "Borg chỉ dùng buzhash để chọn chỗ cắt, còn tiêu chí dedup là hash hay MAC mạnh trên nội dung chunk (https://borgbackup.readthedocs.io/en/stable/internals/data-structures.html). LBFS giả định SHA-1 không va chạm nhưng vẫn tính lại hash trước khi dùng chunk.",
         },
         {
@@ -145,7 +145,7 @@ BK.topic({
           why: "Server bỏ qua upload chỉ vì client khai một hash thì ai biết hash cũng lấy được file của người khác. Đề Dropbox nêu đúng rủi ro này; server phải tự tính hash trên byte đã nhận.",
         },
         {
-          t: "**CDC tốn CPU hơn**: so với chunk cố định, mỗi byte phải qua rolling hash, nên các bản sau tìm cách bỏ bớt byte phải băm.",
+          t: "**CDC tốn CPU hơn**: so với chunk cố định, mỗi byte phải qua rolling hash, nên các bản sau tìm cách bỏ bớt byte phải hash.",
           why: "FastCDC bỏ qua điểm cắt dưới min, đơn giản hoá phép thử hash và chuẩn hoá phân bố cỡ chunk. Bài báo đo nhanh khoảng 10 lần CDC dựa trên Rabin, dedup gần như ngang (https://www.usenix.org/conference/atc16/technical-sessions/presentation/xia).",
         },
       ],

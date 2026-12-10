@@ -279,7 +279,7 @@ BK.topic({
       points: [
         {
           t: "**`book_any` là check-then-act trên nhiều phòng**: tìm phòng trống và đặt phải cùng một lượt khoá.",
-          why: "Tìm xong mới khoá để đặt thì hai request cùng chọn phòng A, request sau thất bại dù phòng B còn trống. Test đa luồng thường xanh dù thiếu lock vì cửa sổ race quá hẹp; `SlowRoom` trong test nới cửa sổ đó ra. Lý thuyết check-then-act: xem Movie Ticket Booking (LLD).",
+          why: "Tìm xong mới khoá để đặt thì hai request cùng chọn phòng A, request sau thất bại dù phòng B còn trống. Test multi-thread thường xanh dù thiếu lock vì cửa sổ race quá hẹp; `SlowRoom` trong test nới cửa sổ đó ra. Lý thuyết check-then-act: xem Movie Ticket Booking (LLD).",
         },
         {
           t: "**Lock theo phòng** khi cần throughput; `book_any` khoá thử từng phòng một, không giữ hai lock cùng lúc.",

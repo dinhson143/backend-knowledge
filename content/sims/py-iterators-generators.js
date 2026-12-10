@@ -3,7 +3,7 @@ BK.sim({
   title: "Pipeline generator kéo từng dòng từ file 50 GB",
   topics: ["py-iterators-generators"],
   scenario: "Ví dụ minh hoạ (các con số chỉ để so sánh): job đọc file log 50 GB, lọc dòng ERROR và ghi vào DB theo lô 100 dòng, trong container giới hạn RAM 16 GB.",
-  context: "Bản generator: `lines = read_lines(f)` (bên trong là `for line in f: yield line`), `rows = (parse(l) for l in lines)`, `errs = (r for r in rows if r.level == \"ERROR\")`, `batches = batched(errs, 100)`, rồi `for batch in batches: db.insert(batch)`. Bản list dùng `f.readlines()` và list comprehension cho cùng các tầng đó. Theo dõi node **RAM tiến trình**: nó lớn theo kích thước lô hay theo kích thước file.",
+  context: "Bản generator: `lines = read_lines(f)` (bên trong là `for line in f: yield line`), `rows = (parse(l) for l in lines)`, `errs = (r for r in rows if r.level == \"ERROR\")`, `batches = batched(errs, 100)`, rồi `for batch in batches: db.insert(batch)`. Bản list dùng `f.readlines()` và list comprehension cho cùng các tầng đó. Theo dõi node **RAM process**: nó lớn theo kích thước lô hay theo kích thước file.",
   h: 370,
   variants: [
     {
@@ -11,7 +11,7 @@ BK.sim({
       nodes: [
         { id: "db", x: 90, y: 50, label: "DB", w: 120, s: "0 dòng" },
         { id: "loop", x: 390, y: 50, label: "for batch → insert", w: 150 },
-        { id: "ram", x: 670, y: 50, label: "RAM tiến trình", w: 136, s: "giới hạn 16 GB" },
+        { id: "ram", x: 670, y: 50, label: "RAM process", w: 136, s: "giới hạn 16 GB" },
         { id: "file", x: 75, y: 175, label: "file 50 GB", w: 116 },
         { id: "read", x: 160, y: 300, label: "read_lines()", w: 116 },
         { id: "parse", x: 355, y: 300, label: "parse", w: 116 },
@@ -71,7 +71,7 @@ BK.sim({
       nodes: [
         { id: "db", x: 90, y: 50, label: "DB", w: 120, s: "0 dòng" },
         { id: "loop", x: 390, y: 50, label: "script chính", w: 150 },
-        { id: "ram", x: 670, y: 50, label: "RAM tiến trình", w: 136, s: "giới hạn 16 GB" },
+        { id: "ram", x: 670, y: 50, label: "RAM process", w: 136, s: "giới hạn 16 GB" },
         { id: "file", x: 75, y: 175, label: "file 50 GB", w: 116 },
         { id: "read", x: 160, y: 300, label: "f.readlines()", w: 116 },
         { id: "parse", x: 355, y: 300, label: "[parse(l) …]", w: 116 },
@@ -98,7 +98,7 @@ BK.sim({
           detail: "`memory.max` là giới hạn cứng của cgroup; khi bộ nhớ chạm giới hạn mà không giảm được thì kernel gọi OOM killer trong cgroup đó (https://docs.kernel.org/admin-guide/cgroup-v2.html). List `lines` vẫn đang được tham chiếu nên không phần nào được giải phóng.",
         },
         {
-          note: "OOM killer giết tiến trình Python: list đang gom mất sạch, DB vẫn 0 dòng.",
+          note: "OOM killer giết process Python: list đang gom mất sạch, DB vẫn 0 dòng.",
           cut: [["read", "file"]],
           set: { loop: "bị OOM killer giết", read: "mất list đang gom", db: "0 dòng" },
           bad: ["loop", "read"],

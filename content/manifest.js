@@ -16,6 +16,7 @@
 
   const FILES = [
     "content/glossary.js",
+    "content/glossary-2.js",
     "content/tracks.js",
     "content/topics/sd/delivery.js",
     "content/topics/sd/networking.js",

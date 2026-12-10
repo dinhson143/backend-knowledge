@@ -28,7 +28,7 @@ BK.topic({
       flow: true,
       points: [
         {
-          t: "**NIC chọn receive queue** — băm header của gói, thường là 4-tuple, rồi tra indirection table ra số queue.",
+          t: "**NIC chọn receive queue** — hash header của gói, thường là 4-tuple, rồi tra indirection table ra số queue.",
           why: "Phần cứng thường dùng Toeplitz hash và lấy các bit thấp của hash làm chỉ số vào bảng (https://docs.kernel.org/networking/scaling.html). Cùng flow luôn ra cùng queue, nên gói của một kết nối TCP giữ đúng thứ tự.",
         },
         {

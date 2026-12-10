@@ -81,8 +81,8 @@ BK.topic({
           why: "Đặc tả OpenFeature yêu cầu lời gọi đánh giá flag không được ném lỗi, luôn trả giá trị mặc định khi bất thường, kèm mã lỗi trong evaluation details (https://openfeature.dev/specification/sections/flag-evaluation). Chọn mặc định là hành vi cũ đã chạy ổn, để khi dịch vụ flag sập app rơi về đường đã kiểm chứng.",
         },
         {
-          t: "**Chia phần trăm theo user**: băm id user, không bốc ngẫu nhiên mỗi request.",
-          why: "Unleash băm một trường context (`userId`, rồi `sessionId`) cùng `groupId` ra số 0–100; tăng phần trăm thì user cũ vẫn ở trong, thêm user mới. Thiếu cả hai trường thì ra số ngẫu nhiên, user thấy tính năng lúc có lúc không (https://docs.getunleash.io/concepts/stickiness).",
+          t: "**Chia phần trăm theo user**: hash id user, không bốc ngẫu nhiên mỗi request.",
+          why: "Unleash hash một trường context (`userId`, rồi `sessionId`) cùng `groupId` ra số 0–100; tăng phần trăm thì user cũ vẫn ở trong, thêm user mới. Thiếu cả hai trường thì ra số ngẫu nhiên, user thấy tính năng lúc có lúc không (https://docs.getunleash.io/concepts/stickiness).",
         },
         {
           t: "**Cho xem cấu hình flag đang chạy**, kèm chủ sở hữu, ngày tạo, hạn gỡ.",
@@ -128,8 +128,8 @@ BK.topic({
       "Trả giá trị mặc định, không ném lỗi. Mặc định chọn hành vi cũ đã chạy ổn, nên tính năng mới tắt thay vì app hỏng.",
     ],
     [
-      "Vì sao bật 10% user phải băm theo id user?",
-      "Bốc ngẫu nhiên mỗi request làm user thấy tính năng lúc có lúc không. Băm id giữ user ổn định, tăng phần trăm vẫn giữ user cũ.",
+      "Vì sao bật 10% user phải hash theo id user?",
+      "Bốc ngẫu nhiên mỗi request làm user thấy tính năng lúc có lúc không. Hash id giữ user ổn định, tăng phần trăm vẫn giữ user cũ.",
     ],
     [
       "Vì sao không dùng lại tên flag cũ?",

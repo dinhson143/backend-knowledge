@@ -11,7 +11,7 @@ BK.topic({
   },
   story: {
     problem: "Crawler gặp cùng bài báo ở nhiều trang, chỉ khác quảng cáo và giờ đăng; SHA-256 coi chúng là khác nhau.",
-    idea: "Băm sao cho văn bản giống nhau ra chữ ký giống nhau, rồi chỉ so các văn bản có chung một phần chữ ký.",
+    idea: "Hash sao cho văn bản giống nhau ra chữ ký giống nhau, rồi chỉ so các văn bản có chung một phần chữ ký.",
     tradeoff: "Kết quả là xác suất: có cặp gần trùng bị bỏ sót và cặp khác nhau lọt vào, phải kiểm lại.",
   },
   diagrams: [
@@ -53,14 +53,14 @@ BK.topic({
       points: [
         {
           t: "**Cắt shingle** — biến văn bản thành tập các chuỗi k ký tự hoặc k từ liên tiếp.",
-          why: "Sửa một từ chỉ đổi các shingle nằm trong k−1 vị trí quanh nó, nên văn bản gần giống vẫn chung phần lớn shingle. Slide CS246 ghi k = 8, 9 hoặc 10 ký tự thường dùng, và băm shingle về 4 byte cho gọn (https://snap.stanford.edu/class/cs246-2025/WWW/slides/03-lsh.pdf). Ví dụ của Elasticsearch dùng shingle 5 từ.",
+          why: "Sửa một từ chỉ đổi các shingle nằm trong k−1 vị trí quanh nó, nên văn bản gần giống vẫn chung phần lớn shingle. Slide CS246 ghi k = 8, 9 hoặc 10 ký tự thường dùng, và hash shingle về 4 byte cho gọn (https://snap.stanford.edu/class/cs246-2025/WWW/slides/03-lsh.pdf). Ví dụ của Elasticsearch dùng shingle 5 từ.",
         },
         {
           t: "**Tính chữ ký MinHash** — với mỗi trong K hàm hash, giữ giá trị nhỏ nhất trên tập shingle.",
           why: "Pr[min-hash bằng nhau] = Jaccard, nên tỉ lệ vị trí trùng trong K giá trị ước lượng Jaccard; slide chọn K = 100. Chữ ký có độ dài cố định dù văn bản dài bao nhiêu (https://snap.stanford.edu/class/cs246-2025/WWW/slides/03-lsh.pdf).",
         },
         {
-          t: "**Chia band và băm** — cắt chữ ký thành b band, mỗi band r giá trị; trùng nguyên một band thì vào chung bucket.",
+          t: "**Chia band và hash** — cắt chữ ký thành b band, mỗi band r giá trị; trùng nguyên một band thì vào chung bucket.",
           why: "Hai văn bản có Jaccard s thành ứng viên với xác suất 1 − (1 − s^r)^b. Đường cong này dốc như hàm bậc thang quanh ngưỡng, nên cặp giống nhiều gần như chắc chắn vào, cặp giống ít hiếm khi vào (https://snap.stanford.edu/class/cs246-2025/WWW/slides/03-lsh.pdf).",
         },
         {
@@ -95,7 +95,7 @@ BK.topic({
           why: "Bài báo dùng kỹ thuật IR chuẩn: tokenize, đưa về chữ thường, bỏ stop word, stemming, nhận cụm từ. Tập feature có trọng số là một vector nhiều chiều (https://static.googleusercontent.com/media/research.google.com/en//pubs/archive/33026.pdf).",
         },
         {
-          t: "**Cộng trừ theo bit** — băm mỗi feature ra f bit; bit 1 cộng trọng số, bit 0 trừ trọng số vào vector V.",
+          t: "**Cộng trừ theo bit** — hash mỗi feature ra f bit; bit 1 cộng trọng số, bit 0 trừ trọng số vào vector V.",
           why: "Sau mọi feature, dấu của từng thành phần V cho bit tương ứng của fingerprint. Feature nặng kéo dấu về phía nó, nên đổi vài feature nhẹ chỉ lật vài bit (https://static.googleusercontent.com/media/research.google.com/en//pubs/archive/33026.pdf).",
         },
         {
@@ -156,7 +156,7 @@ BK.topic({
           why: "Đề News Aggregator chỉ so bài mới với story trong 48 giờ gần nhất, nên tập ứng viên nhỏ dù kho lớn. Đây là lựa chọn thiết kế theo nghiệp vụ, không phải tính chất của MinHash.",
         },
         {
-          t: "**Làm sạch trước khi băm**: bỏ HTML, menu, quảng cáo trước khi cắt shingle hay trích feature.",
+          t: "**Làm sạch trước khi hash**: bỏ HTML, menu, quảng cáo trước khi cắt shingle hay trích feature.",
           why: "Phần khung trang giống nhau trên mọi trang của một site làm hai bài khác nhau trông gần trùng. Phần quảng cáo đổi theo lượt tải làm hai bản của cùng bài trông khác nhau.",
         },
       ],

@@ -119,7 +119,24 @@ for (const id of ids.s) {
   const res = await ev(`(async () => {
     const sl = (ms) => new Promise((r) => setTimeout(r, ms));
     const box = document.getElementById("sim-${id}"); const sim = BK.sims.find((s) => s.id === "${id}");
-    if (!box || sim.custom) return { skip: true };
+    if (!box) return { skip: true };
+    // Sim kiểu riêng (custom): không có bước chuẩn; bấm lần lượt từng nút trong khung, sau mỗi lần kiểm chữ SVG đè chữ hoặc tràn khung
+    if (sim.custom) {
+      const out = [], seen = new Set();
+      const check = (when) => {
+        box.querySelectorAll("svg").forEach((svg) => {
+          const fr = svg.getBoundingClientRect(); if (!fr.width) return;
+          const T = [...svg.querySelectorAll("text")].filter((t) => t.textContent.trim()).map((t) => ({ s: t.textContent.trim().slice(0, 40), r: t.getBoundingClientRect(), col: t.getAttribute("x") + "|" + getComputedStyle(t).textAnchor + "|" + getComputedStyle(t).fontSize })).filter((x) => x.r.width);
+          const hit = (a, b) => Math.min(a.r.right, b.r.right) - Math.max(a.r.left, b.r.left) > 3 && Math.min(a.r.bottom, b.r.bottom) - Math.max(a.r.top, b.r.top) > (a.col === b.col ? Math.max(3, 0.35 * Math.min(a.r.height, b.r.height)) : 3);
+          for (let i = 0; i < T.length; i++) for (let j = i + 1; j < T.length; j++) if (hit(T[i], T[j])) { const m = "chữ “" + T[i].s + "” đè chữ “" + T[j].s + "”"; if (!seen.has(m)) { seen.add(m); out.push(when + ": " + m); } }
+          T.forEach((x) => { if (x.r.left < fr.left - 2 || x.r.right > fr.right + 2 || x.r.top < fr.top - 2 || x.r.bottom > fr.bottom + 2) { const m = "chữ “" + x.s + "” tràn khung"; if (!seen.has(m)) { seen.add(m); out.push(when + ": " + m); } } });
+        });
+      };
+      check("lúc đầu");
+      const btns = [...box.querySelectorAll("button, [role=button]")].slice(0, 40);
+      for (let k = 0; k < btns.length; k++) { if (!btns[k].isConnected) continue; const name = (btns[k].getAttribute("aria-label") || btns[k].textContent).trim().slice(0, 20); btns[k].click(); await sl(60); check("sau nút “" + name + "”"); }
+      return { out, v: 0 };
+    }
     const variants = sim.variants || [{ steps: sim.steps }]; const out = [];
     for (let v = 0; v < variants.length; v++) {
       const chip = box.querySelectorAll(".sim-variants .chip")[v]; if (chip) { chip.click(); await sl(30); }

@@ -156,7 +156,7 @@ BK.topic({
       points: [
         {
           t: "**Spike latency** — request trúng lần resize phải chờ copy cả bảng, dù tổng thời gian vẫn tốt.",
-          why: "Với bảng hàng triệu key, một lần rehash là spike thấy rõ trên p99. Hệ thống đơn luồng như Redis chịu ảnh hưởng nặng nhất vì mọi lệnh khác phải đợi.",
+          why: "Với bảng hàng triệu key, một lần rehash là spike thấy rõ trên p99. Hệ thống single-thread như Redis chịu ảnh hưởng nặng nhất vì mọi lệnh khác phải đợi.",
         },
         {
           t: "**Rehash dần (incremental rehash)** — giữ hai bảng song song, mỗi lệnh chuyển một ít key sang bảng mới.",

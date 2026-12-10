@@ -7,7 +7,7 @@ BK.topic({
   needs: ["auth", "service-mesh"],
   tldr: {
     t: "Một lời gọi giữa service trả lời hai câu: **workload nào đang gọi** (mTLS, SPIFFE ID, client credentials) và **gọi thay ai** (token exchange). Mỗi token chỉ mang `aud` của đúng service đích.",
-    why: "mTLS chứng minh tiến trình giữ private key của chứng chỉ, không nói user nào bấm nút. Token có `aud` hẹp không đem sang service khác dùng được, nên một service bị chiếm không biến thành chìa khoá vạn năng (https://www.rfc-editor.org/rfc/rfc8707).",
+    why: "mTLS chứng minh process giữ private key của chứng chỉ, không nói user nào bấm nút. Token có `aud` hẹp không đem sang service khác dùng được, nên một service bị chiếm không biến thành chìa khoá vạn năng (https://www.rfc-editor.org/rfc/rfc8707).",
   },
   story: {
     problem: "Service A chuyển nguyên token user xuống B, C, D; chiếm được một service là cầm token gọi mọi service còn lại.",

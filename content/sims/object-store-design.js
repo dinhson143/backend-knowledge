@@ -98,7 +98,7 @@ BK.sim({
           msgs: [["gB", "idx", "dir suggest (từ HEAD)"]],
           set: { idx: "photo.jpg: completed" },
           good: ["idx", "gB"],
-          detail: "Sau khi kiểm, RGW gửi thông tin lấy từ HEAD về bucket index. Index coi đó là **gợi ý** chứ không phải lệnh, nên tên là \"dir suggest\" (https://docs.ceph.com/en/latest/dev/radosgw/bucket_index/). Không cần tiến trình dọn dẹp riêng: lần LIST sau đọc entry đã completed và không phải kiểm HEAD nữa.",
+          detail: "Sau khi kiểm, RGW gửi thông tin lấy từ HEAD về bucket index. Index coi đó là **gợi ý** chứ không phải lệnh, nên tên là \"dir suggest\" (https://docs.ceph.com/en/latest/dev/radosgw/bucket_index/). Không cần process dọn dẹp riêng: lần LIST sau đọc entry đã completed và không phải kiểm HEAD nữa.",
           lesson: "HEAD là nguồn sự thật về việc object có tồn tại; bucket index có thể lệch khi gateway chết, và được sửa dần mỗi khi LIST gặp entry pending.",
         },
       ],

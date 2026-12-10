@@ -114,7 +114,7 @@ BK.topic({
           ["Đọc stream, trả lời trên dữ liệu mới", "Real-time server với consuming segment", "MiddleManager và Peon, hoặc Indexer"],
           {
             cells: ["Phục vụ segment đã chốt", "Server (offline hoặc real-time)", "Historical, không nhận ghi"],
-            why: "Historical tải segment từ deep storage và chỉ đọc (https://druid.apache.org/docs/latest/design/architecture). Ở Pinot, server real-time và offline cùng một tiến trình, chỉ khác bảng được gán.",
+            why: "Historical tải segment từ deep storage và chỉ đọc (https://druid.apache.org/docs/latest/design/architecture). Ở Pinot, server real-time và offline cùng một process, chỉ khác bảng được gán.",
           },
           {
             cells: ["Điều phối, gán segment cho server", "Controller, dùng Helix và ZooKeeper", "Coordinator gán segment, Overlord gán task ingestion"],
@@ -135,7 +135,7 @@ BK.topic({
           },
           ["Warehouse (BigQuery, Snowflake)", "Báo cáo nội bộ, ít người xem, chấp nhận trễ", "Không thiết kế cho hàng nghìn query nhỏ đồng thời dưới một giây"],
           ["Apache Pinot", "Dashboard nhúng, QPS cao, cần upsert hoặc star-tree", "Phải thiết kế partition, index và routing theo query có sẵn"],
-          ["Apache Druid", "Event có thời gian, rollup (gộp sẵn) lúc nạp (https://druid.apache.org/docs/latest/ingestion/rollup), nhiều tenant chung cụm", "Nhiều loại tiến trình (Coordinator, Overlord, Broker, Historical) phải vận hành"],
+          ["Apache Druid", "Event có thời gian, rollup (gộp sẵn) lúc nạp (https://druid.apache.org/docs/latest/ingestion/rollup), nhiều tenant chung cụm", "Nhiều loại process (Coordinator, Overlord, Broker, Historical) phải vận hành"],
         ],
       },
       points: [

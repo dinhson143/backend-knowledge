@@ -123,7 +123,7 @@ BK.problem({
             note: "Mỗi lô tới gateway đúng một lần, dù node đó giữ 100.000 người xem video này.",
             msgs: [["pubsub", "gw", "lô 10 comment", "ok"]],
             set: { gw: "video:42 → 100.000 kết nối" },
-            detail: "Số lần gửi qua mạng bằng số gateway có người xem, không bằng số người xem. LB băm theo `video_id` để gom người xem một video vào ít gateway.",
+            detail: "Số lần gửi qua mạng bằng số gateway có người xem, không bằng số người xem. LB hash theo `video_id` để gom người xem một video vào ít gateway.",
           },
           {
             note: "Gateway ghi lô vào buffer từng kết nối, event SSE mang `id` là id trong Redis Stream.",
@@ -168,7 +168,7 @@ BK.problem({
       why: {
         bad: "5 triệu request/s chỉ để hỏi \"có gì mới không\", phần lớn trả rỗng, và trễ trung bình nửa chu kỳ poll. Long polling đỡ hơn nhưng mỗi tin vẫn tốn một request mới (https://www.rfc-editor.org/rfc/rfc6202).",
         good: "SSE hợp vì người xem đọc nhiều hơn gửi, và trình duyệt tự nối lại (https://html.spec.whatwg.org/multipage/server-sent-events.html). Nhưng người xem rải đều trên 1.000 gateway thì mỗi comment vẫn phải tới gần như mọi gateway.",
-        great: "LB băm `video_id` ra một nhóm gateway, nhóm nới thêm node khi video đông, nên video nóng chỉ nằm trên vài chục gateway. Redis sharded Pub/Sub giữ kênh trong một shard (https://redis.io/docs/latest/develop/pubsub/). Worker gửi lô 500 ms và lấy mẫu còn ~20 comment/s, nên mỗi kết nối nhận tối đa 2 lô mỗi giây dù video có 2.000 comment/s.",
+        great: "LB hash `video_id` ra một nhóm gateway, nhóm nới thêm node khi video đông, nên video nóng chỉ nằm trên vài chục gateway. Redis sharded Pub/Sub giữ kênh trong một shard (https://redis.io/docs/latest/develop/pubsub/). Worker gửi lô 500 ms và lấy mẫu còn ~20 comment/s, nên mỗi kết nối nhận tối đa 2 lô mỗi giây dù video có 2.000 comment/s.",
       },
     },
     {
@@ -228,7 +228,7 @@ BK.problem({
           why: "Gateway tốn RAM theo số kết nối, Comment Service tốn CPU theo số comment, nên hai bên scale riêng. Xem Realtime Gateway Ở Quy Mô Lớn.",
         },
         {
-          t: "LB băm theo `video_id` để người xem cùng video dồn về ít gateway.",
+          t: "LB hash theo `video_id` để người xem cùng video dồn về ít gateway.",
           why: "Mỗi lô phải tới mọi gateway có người xem video đó. Rải đều trên 1.000 gateway thì một comment thành 1.000 lần gửi; gom về 50 gateway thì còn 50.",
         },
         {

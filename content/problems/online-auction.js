@@ -309,7 +309,7 @@ BK.problem({
           why: "Gia hạn giảm lợi thế đặt giá giây cuối nhưng phiên kết thúc khó đoán hơn. Cập nhật `end_at` nằm ngay trong câu ghi bid nên close worker không cần đổi.",
         },
         {
-          t: "Chuyển phiên đã đóng và bid cũ sang kho rẻ hơn, phân vùng bảng `bids` theo thời gian.",
+          t: "Chuyển phiên đã đóng và bid cũ sang kho rẻ hơn, partition bảng `bids` theo thời gian.",
           why: "Dữ liệu nóng chỉ là các phiên đang mở; phiên đã đóng hầu như chỉ được đọc khi tra lịch sử hoặc tranh chấp.",
         },
       ],

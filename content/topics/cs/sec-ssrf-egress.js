@@ -7,7 +7,7 @@ BK.topic({
   needs: ["sec-web-attacks", "net-ip-subnet-nat"],
   tldr: {
     t: "Kiểm URL trong code có lúc lọt: encoding IP lạ, parser lệch, thư viện resolve lại. Thêm lớp hạ tầng: **egress proxy** là đường ra duy nhất, **IMDSv2**, role tối thiểu.",
-    why: "OWASP gọi denylist là dễ bị vượt và khuyên chặn thêm ở tầng mạng bằng firewall và phân vùng (https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html). Lớp sau chỉ cần chặn được cái lớp trước để lọt.",
+    why: "OWASP gọi denylist là dễ bị vượt và khuyên chặn thêm ở tầng mạng bằng firewall và network segmentation (https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html). Lớp sau chỉ cần chặn được cái lớp trước để lọt.",
   },
   story: {
     problem: "Validator chặn chuỗi `169.254.169.254` nhưng lọt dạng IPv6 ánh xạ của nó, và app server ra internet trực tiếp nên không lớp nào chặn tiếp.",
@@ -34,7 +34,7 @@ BK.topic({
       },
       {
         cells: ["Firewall, security group cho egress", "App không có route ra ngoài trừ qua proxy", "Đích nội bộ cùng mạng không bị chặn"],
-        why: "OWASP khuyên định nghĩa luồng hợp lệ ở firewall và phân vùng mạng để chặn ngay ở tầng mạng (https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html).",
+        why: "OWASP khuyên định nghĩa luồng hợp lệ ở firewall và network segmentation để chặn ngay ở tầng mạng (https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html).",
       },
       {
         cells: ["IMDSv2 bắt buộc", "SSRF chỉ điều khiển URL, không lấy được token", "SSRF đặt được method và header tuỳ ý"],

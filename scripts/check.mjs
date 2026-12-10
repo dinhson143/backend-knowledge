@@ -323,12 +323,22 @@ const strs = (v, out = []) => { if (typeof v === "string") out.push(v); else if 
 }));
 // Câu trỏ "Xem <title>." phải trỏ đúng title đang có (D1176): đổi title hay viết tắt tên làm người đọc không tìm được bài
 const TITLES = [...BK.topics, ...BK.problems, ...BK.sims].map((x) => x.title).filter(Boolean);
-loaded.filter((f) => f.startsWith("content/") && f.endsWith(".js") && f !== "content/glossary.js").forEach((f) => {
+loaded.filter((f) => f.startsWith("content/") && f.endsWith(".js") && !f.startsWith("content/glossary")).forEach((f) => {
   read(f).split(/\r?\n/).forEach((l, i) => {
     for (const m of l.matchAll(/(?:^|[."(]\s*|^\s*")Xem (?=\p{Lu})/gu)) {
       const rest = l.slice(m.index + m[0].length).replace(/\\"/g, '"');
       if (!TITLES.some((t) => rest.startsWith(t))) at(f, `dòng ${i + 1}`, `"Xem ${rest.slice(0, 40)}…" không khớp title nào`);
     }
+  });
+});
+// Từ tiếng Việt nhiều nghĩa (docs/terminology.md §4, D3160): trong mọi văn bản viết key term thay cho các từ này.
+// Bỏ qua đoạn trong `code` và URL. Thêm từ vào đây khi §4 ghi "(không dùng)".
+const AMBIG = [["tiến trình", "process"], ["phân vùng", "partition / network partition"], ["băm", "hash"], ["đồng thuận", "consensus"], ["đa luồng", "multi-thread"], ["đơn luồng", "single-thread"]];
+const ambigRe = new RegExp(`(?<!\\p{L})(${AMBIG.map(([w]) => w).join("|")})(?!\\p{L})`, "giu");
+loaded.filter((f) => f.startsWith("content/") && f.endsWith(".js")).forEach((f) => {
+  read(f).split(/\r?\n/).forEach((l, i) => {
+    const text = l.replace(/`[^`]*`/g, " ").replace(/https?:\/\/\S+/g, " ");
+    for (const m of text.matchAll(ambigRe)) at(f, `dòng ${i + 1}`, `"${m[1]}" nhiều nghĩa — viết "${AMBIG.find(([w]) => w === m[1].toLowerCase())[1]}" (docs/terminology.md §4)`);
   });
 });
 if (loaded.at(-1) !== "app.js") at("content/manifest.js", "FILES", "app.js phải là file nạp cuối cùng");

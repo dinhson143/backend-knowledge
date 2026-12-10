@@ -129,7 +129,7 @@ BK.topic({
   cards: [
     [
       "Vì sao chạy xen kẽ base và PR thay vì chạy hết base rồi mới tới PR?",
-      "Máy nóng dần, tần số CPU và tiến trình nền đổi theo thời gian; chạy tuần tự gán các thay đổi đó cho bản chạy sau.",
+      "Máy nóng dần, tần số CPU và process nền đổi theo thời gian; chạy tuần tự gán các thay đổi đó cho bản chạy sau.",
     ],
     [
       "Kết quả significant mà chỉ chậm 0,5%, có nên đánh trượt PR?",

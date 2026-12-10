@@ -32,7 +32,7 @@ BK.topic({
         },
         {
           t: "**Publish theo room, tới từng gateway**: chủ room gửi một bản cho mỗi gateway có member, không cho từng user.",
-          why: "Slack băm id channel vào một Channel Server; Gateway Server subscribe các Channel Server giữ channel của user, và Channel Server gửi tin tới mọi gateway đã subscribe (https://slack.engineering/real-time-messaging/). Số lần gửi qua mạng bằng số gateway, không bằng số member.",
+          why: "Slack hash id channel để chọn một Channel Server; Gateway Server subscribe các Channel Server giữ channel của user, và Channel Server gửi tin tới mọi gateway đã subscribe (https://slack.engineering/real-time-messaging/). Số lần gửi qua mạng bằng số gateway, không bằng số member.",
         },
         {
           t: "**Gateway fan-out cục bộ**: tra bảng room tới danh sách kết nối trong RAM, rồi đưa tin vào buffer từng kết nối.",

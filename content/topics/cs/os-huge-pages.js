@@ -74,7 +74,7 @@ BK.topic({
       flow: true,
       points: [
         {
-          t: "**Redis `fork`** — tiến trình con ghi RDB hoặc rewrite AOF, chia sẻ trang với tiến trình cha.",
+          t: "**Redis `fork`** — process con ghi RDB hoặc rewrite AOF, chia sẻ trang với process cha.",
           why: "Redis fork process nền để tạo RDB hoặc rewrite AOF (https://redis.io/docs/latest/operate/oss_and_stack/management/optimization/latency/). Trang dùng chung tới khi một bên ghi: copy-on-write.",
         },
         {

@@ -161,7 +161,7 @@ BK.topic({
   ],
   points: [
     {
-      t: "**Hash không key chưa ẩn danh** — email hay số CCCD băm SHA-256 bị đảo bằng cách băm thử mọi giá trị.",
+      t: "**Hash không key chưa ẩn danh** — email hay số CCCD hash bằng SHA-256 bị đảo bằng cách hash thử mọi giá trị.",
       why: "WP29 chỉ ra hash nhanh dễ bị brute force và bảng tính sẵn; salt công khai cũng chưa đủ. Keyed hash với key bí mật khó đảo hơn nhiều, nhưng kết quả vẫn là pseudonymised (https://ec.europa.eu/justice/article-29/documentation/opinion-recommendation/files/2014/wp216_en.pdf).",
     },
     {

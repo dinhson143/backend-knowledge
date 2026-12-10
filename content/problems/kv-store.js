@@ -44,7 +44,7 @@ BK.problem({
     "Admin: thêm node (bootstrap), rút node (decommission), chạy repair theo token range",
   ],
   hldWhy: [
-    "**Coordinator** là node bất kỳ nhận request, băm key ra token và tìm preference list N node; không có node chủ.",
+    "**Coordinator** là node bất kỳ nhận request, hash key ra token và tìm preference list N node; không có node chủ.",
     "**Ring** chia token cho node theo vnode, đặt N replica ở các rack khác nhau; mọi node biết ring nhờ gossip nên gửi thẳng tới replica.",
     "**Node** ghi commit log rồi memtable, flush ra SSTable bất biến và compaction nền; đây là LSM, không sửa tại chỗ.",
     "**Hint** do coordinator giữ cho replica đang chết, phát lại khi replica sống lại trong cửa sổ cho phép.",
@@ -79,7 +79,7 @@ BK.problem({
         name: "Ghi và đọc quorum",
         steps: [
           {
-            note: "Coordinator băm key, tìm **preference list** A, B, C trên ring.",
+            note: "Coordinator hash key, tìm **preference list** A, B, C trên ring.",
             msgs: [
               ["client", "coord", "PUT cart:42 cl=QUORUM"],
             ],
@@ -186,7 +186,7 @@ BK.problem({
       why: {
         bad: "Vị trí ngẫu nhiên một điểm mỗi node làm dữ liệu và tải chia lệch, và node mới chỉ lấy dữ liệu từ hàng xóm ngay cạnh trên ring (https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf). Xem Consistent Hashing.",
         good: "Với vnode, N vị trí kế tiếp có thể thuộc ít hơn N máy, nên Dynamo dựng preference list bằng cách bỏ qua vị trí để chỉ còn máy khác nhau (https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf). Nhưng ba máy cùng rack vẫn chết cùng lúc khi rack mất điện.",
-        great: "`NetworkTopologyStrategy` chọn replica ở rack khác nhau trong mỗi datacenter, và docs Cassandra nói mọi production nên dùng nó (https://cassandra.apache.org/doc/latest/cassandra/architecture/dynamo.html). `num_tokens` mặc định 16 và `allocate_tokens_for_local_replication_factor` mặc định 3 (https://cassandra.apache.org/doc/latest/cassandra/managing/configuration/cass_yaml_file.html). Bootstrap ở Dynamo từng mất gần một ngày mùa cao điểm vì node bàn giao quét dữ liệu ở ưu tiên thấp nhất, nên Dynamo chuyển sang Q phân vùng bằng nhau (https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf).",
+        great: "`NetworkTopologyStrategy` chọn replica ở rack khác nhau trong mỗi datacenter, và docs Cassandra nói mọi production nên dùng nó (https://cassandra.apache.org/doc/latest/cassandra/architecture/dynamo.html). `num_tokens` mặc định 16 và `allocate_tokens_for_local_replication_factor` mặc định 3 (https://cassandra.apache.org/doc/latest/cassandra/managing/configuration/cass_yaml_file.html). Bootstrap ở Dynamo từng mất gần một ngày mùa cao điểm vì node bàn giao quét dữ liệu ở ưu tiên thấp nhất, nên Dynamo chuyển sang Q partition bằng nhau (https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf).",
       },
     },
     {

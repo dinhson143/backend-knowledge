@@ -69,7 +69,7 @@ BK.topic({
       title: "Load balancer và connection ID",
       points: [
         {
-          t: "**LB băm 4-tuple làm hỏng migration** — client đổi IP thì gói đi tới server khác không có state.",
+          t: "**LB hash 4-tuple làm hỏng migration** — client đổi IP thì gói đi tới server khác không có state.",
           why: "RFC 9000 nêu hai cách giữ liên tục: chuyển gói sang đúng server theo connection ID bằng cơ chế ngoài, hoặc dùng `preferred_address` trỏ tới địa chỉ riêng của server (https://www.rfc-editor.org/rfc/rfc9000.html#section-5.2.3).",
         },
         {

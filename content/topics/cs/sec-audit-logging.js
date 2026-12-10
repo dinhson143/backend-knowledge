@@ -45,7 +45,7 @@ BK.topic({
   points: [
     {
       t: "**Không ghi nguyên văn**: mật khẩu, session id, access token, khoá, connection string, dữ liệu thẻ và thông tin cá nhân nhạy cảm.",
-      why: "OWASP dặn bỏ, che, băm hoặc mã hoá các giá trị này trước khi ghi, giả danh hoá dữ liệu cá nhân và xoá tham số nhạy cảm trong URL (https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html).",
+      why: "OWASP dặn bỏ, che, hash hoặc mã hoá các giá trị này trước khi ghi, giả danh hoá dữ liệu cá nhân và xoá tham số nhạy cảm trong URL (https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html).",
     },
     {
       t: "**Chống log injection**: dùng định dạng có cấu trúc (JSON) và mã hoá giá trị người dùng nhập.",
@@ -71,7 +71,7 @@ BK.topic({
         },
         {
           t: "**Gửi ngay sang kho ghi một chiều**; tài khoản ghi chỉ được thêm.",
-          why: "OWASP yêu cầu tamper detection, chuyển log sang phương tiện chỉ đọc sớm nhất có thể và ghi lại mọi truy cập log. OWASP cũng gợi ý tài khoản database riêng với quyền rất hạn chế để ghi log, tách phân vùng và giới hạn người đọc (https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html). Người đọc log là nhóm khác người ghi.",
+          why: "OWASP yêu cầu tamper detection, chuyển log sang phương tiện chỉ đọc sớm nhất có thể và ghi lại mọi truy cập log. OWASP cũng gợi ý tài khoản database riêng với quyền rất hạn chế để ghi log, tách partition lưu log riêng và giới hạn người đọc (https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html). Người đọc log là nhóm khác người ghi.",
         },
         {
           t: "**Neo hash mới nhất** ở nơi kẻ tấn công không ghi được.",
@@ -80,7 +80,7 @@ BK.topic({
       ],
     },
     {
-      title: "Ví dụ: audit log có chuỗi băm phát hiện sửa (Python)",
+      title: "Ví dụ: audit log có hash chain phát hiện sửa (Python)",
       code: {
         lang: "python",
         lines: [
@@ -109,6 +109,6 @@ BK.topic({
   cards: [
     ["Audit log cần những trường nào?", "Khi nào, ở đâu, ai, làm gì lên đối tượng nào, kết quả, cộng id tương quan."],
     ["Những gì không được ghi nguyên văn vào log?", "Mật khẩu, session id, token, khoá, connection string, dữ liệu thẻ và thông tin cá nhân nhạy cảm chưa che."],
-    ["Làm sao biết log bị sửa?", "Gửi sang nơi ghi một chiều, dùng chuỗi băm hoặc chữ ký, và cảnh báo khi log ngừng hoặc mất bản ghi."],
+    ["Làm sao biết log bị sửa?", "Gửi sang nơi ghi một chiều, dùng hash chain hoặc chữ ký, và cảnh báo khi log ngừng hoặc mất bản ghi."],
   ],
 });

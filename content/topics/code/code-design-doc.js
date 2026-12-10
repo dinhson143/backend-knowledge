@@ -51,7 +51,7 @@ BK.topic({
     },
     {
       t: "**Doc là công cụ tranh luận**, không phải để xin chữ ký: nêu rõ điều chưa chắc và mời phản biện.",
-      why: "Bài viết nêu ba mục đích: bắt lỗi thiết kế khi sửa còn rẻ, đạt đồng thuận trong tổ chức, lan hiểu biết của kỹ sư senior ra cả nhóm (https://www.industrialempathy.com/posts/design-docs-at-google/).",
+      why: "Bài viết nêu ba mục đích: bắt lỗi thiết kế khi sửa còn rẻ, đạt sự thống nhất trong tổ chức, lan hiểu biết của kỹ sư senior ra cả nhóm (https://www.industrialempathy.com/posts/design-docs-at-google/).",
     },
   ],
   sections: [
@@ -72,8 +72,8 @@ BK.topic({
           why: "Lỗi thiết kế bị bắt ở đây chỉ tốn công sửa doc; nếu đợi tới khi code xong mới có người xem thì phải đập code (https://www.industrialempathy.com/posts/design-docs-at-google/).",
         },
         {
-          t: "**Mở cho reviewer rộng hơn** để đạt đồng thuận, rồi mới code.",
-          why: "Đạt đồng thuận trong tổ chức và lan hiểu biết của kỹ sư senior là hai mục đích chính của design doc. Bước này đi sau để reviewer ở xa đọc bản đã qua vòng góp ý của người cộng tác gần (https://www.industrialempathy.com/posts/design-docs-at-google/).",
+          t: "**Mở cho reviewer rộng hơn** để cả tổ chức thống nhất, rồi mới code.",
+          why: "Đạt sự thống nhất trong tổ chức và lan hiểu biết của kỹ sư senior là hai mục đích chính của design doc. Bước này đi sau để reviewer ở xa đọc bản đã qua vòng góp ý của người cộng tác gần (https://www.industrialempathy.com/posts/design-docs-at-google/).",
         },
         {
           t: "**Giữ doc sống**: design đổi khi chưa ship thì cập nhật, một hai năm sau đọc lại.",

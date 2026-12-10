@@ -46,7 +46,7 @@ BK.problem({
   hldWhy: [
     "**Broker** giữ log append-only của các partition; mỗi partition có một leader nhận ghi và follower kéo bản sao.",
     "**Controller** giữ metadata của cluster và bầu leader mới từ ISR khi leader chết.",
-    "**Producer** băm key chọn partition rồi gửi batch tới leader, chờ ack theo `acks`.",
+    "**Producer** hash key để chọn partition rồi gửi batch tới leader, chờ ack theo `acks`.",
     "**Consumer group** chia partition cho các consumer, mỗi partition một consumer, rồi commit offset về **coordinator**.",
     "**Remote storage** giữ segment cũ để đĩa broker chỉ chứa phần mới và replay dài hạn vẫn đọc được.",
   ],
@@ -84,7 +84,7 @@ BK.problem({
         name: "Ghi bền rồi đọc theo offset",
         steps: [
           {
-            note: "Producer băm `order-42` vào P0 và gửi batch tới **leader** kèm producer ID và sequence.",
+            note: "Producer hash `order-42` vào P0 và gửi batch tới **leader** kèm producer ID và sequence.",
             msgs: [["prod", "b1", "batch key=order-42, seq=7"]],
             set: { b1: "log tới offset 100" },
             detail: "Cùng key luôn vào cùng partition nên các sự kiện của một đơn hàng giữ thứ tự. Sequence cho broker nhận ra batch gửi lại khi producer retry.",

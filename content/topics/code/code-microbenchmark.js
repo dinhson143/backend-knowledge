@@ -70,7 +70,7 @@ BK.topic({
         },
         {
           t: "**Chạy bản mới cùng môi trường** — cùng máy, cùng số lần, cùng JVM flag hay bản Go.",
-          why: "Đổi máy, nguồn điện hay tiến trình nền thì chênh lệch đo được có thể đến từ môi trường chứ không từ code. benchstat dặn chọn số lần chạy rồi giữ cố định.",
+          why: "Đổi máy, nguồn điện hay process chạy nền thì chênh lệch đo được có thể đến từ môi trường chứ không từ code. benchstat dặn chọn số lần chạy rồi giữ cố định.",
         },
         {
           t: "**So bằng thống kê** — `benchstat old.txt new.txt`; JMH đọc cột `Error`.",

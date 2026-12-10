@@ -29,7 +29,7 @@ BK.topic({
       points: [
         {
           t: "**Dọn lease hết hạn** — `ZREMRANGEBYSCORE sem -inf now` xoá holder đã quá hạn.",
-          why: "Biên mặc định là inclusive, nên lease hết hạn đúng lúc `now` cũng bị xoá (https://redis.io/docs/latest/commands/zremrangebyscore/). Worker chết không gia hạn, nên slot của nó tự trả ở lần acquire kế tiếp mà không cần tiến trình dọn riêng.",
+          why: "Biên mặc định là inclusive, nên lease hết hạn đúng lúc `now` cũng bị xoá (https://redis.io/docs/latest/commands/zremrangebyscore/). Worker chết không gia hạn, nên slot của nó tự trả ở lần acquire kế tiếp mà không cần process dọn riêng.",
         },
         {
           t: "**Đếm rồi chiếm trong một script** — `ZCARD` nhỏ hơn N thì `ZADD sem <now+ttl> <token>`.",

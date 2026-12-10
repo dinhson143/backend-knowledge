@@ -29,7 +29,7 @@ BK.topic({
       points: [
         {
           t: "**Rút khoá join** — mỗi task đọc một phần bảng, sinh cặp `(user_id, dòng)` cho cả click lẫn user.",
-          why: "Hai bảng là hai input riêng nhưng phải dùng cùng một khoá và cùng một hàm băm. Nếu bảng user ra khoá kiểu chuỗi còn click ra kiểu số thì các dòng khớp sẽ rơi vào partition khác nhau và join ra thiếu.",
+          why: "Hai bảng là hai input riêng nhưng phải dùng cùng một khoá và cùng một hàm hash. Nếu bảng user ra khoá kiểu chuỗi còn click ra kiểu số thì các dòng khớp sẽ rơi vào partition khác nhau và join ra thiếu.",
         },
         {
           t: "**Shuffle cả hai bên** — gửi mỗi dòng tới partition `hash(user_id) % N`.",

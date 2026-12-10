@@ -44,8 +44,8 @@ BK.problem({
     "Admin: POST /cluster/nodes { addr } và DELETE /cluster/nodes/{id} → epoch mới",
   ],
   hldWhy: [
-    "**Client lib** giữ bản sao ring và tự băm key để gọi thẳng node giữ key, không tốn thêm một hop qua proxy.",
-    "**Node** là một tiến trình giữ hashmap cộng danh sách LRU trong RAM, xử lý `GET`/`SET`/TTL đều O(1).",
+    "**Client lib** giữ bản sao ring và tự hash key để gọi thẳng node giữ key, không tốn thêm một hop qua proxy.",
+    "**Node** là một process giữ hashmap cộng danh sách LRU trong RAM, xử lý `GET`/`SET`/TTL đều O(1).",
     "**Replica** nhận luồng ghi bất đồng bộ từ primary để thay primary khi nó chết.",
     "**Config (etcd)** lưu ring kèm `epoch` tăng dần và lease của từng primary, client và node watch để thấy ngay khi ring đổi.",
     "**Controller** health check node từ nhiều điểm, chờ lease của primary hết hạn rồi mới promote replica và ghi epoch mới.",
@@ -54,7 +54,7 @@ BK.problem({
     id: "hld-distributed-cache",
     title: "HLD — Distributed Cache tự xây",
     h: 460,
-    scenario: "Client lib băm key trên ring để gọi thẳng node; controller thay primary chết bằng replica và tăng epoch.",
+    scenario: "Client lib hash key trên ring để gọi thẳng node; controller thay primary chết bằng replica và tăng epoch.",
     context: "Theo dõi ô Config: mỗi lần topology đổi, `epoch` tăng và client chỉ tin ring có epoch mới nhất. DB nguồn chỉ bị chạm khi miss.",
     nodes: [
       { id: "app", x: 100, y: 170, label: "App + client lib", s: "ring epoch 7", w: 150 },
@@ -88,15 +88,15 @@ BK.problem({
               ["app", "cfg", "watch ring"],
               ["cfg", "app", "epoch 7 · token → node", "ok"],
             ],
-            detail: "Không có proxy nên không thêm hop và không có điểm nghẽn chung. Đổi lại mọi client phải dùng cùng hàm băm và cùng ring.",
+            detail: "Không có proxy nên không thêm hop và không có điểm nghẽn chung. Đổi lại mọi client phải dùng cùng hàm hash và cùng ring.",
           },
           {
-            note: "`GET user:42`: băm key ra token, token rơi vào **Node A**, hit.",
+            note: "`GET user:42`: hash key ra token, token rơi vào **Node A**, hit.",
             msgs: [
               ["app", "n1", "GET user:42"],
               ["n1", "app", "value", "ok"],
             ],
-            lesson: "Một lần băm và một round-trip: latency cache gần bằng latency mạng.",
+            lesson: "Một lần hash và một round-trip: latency cache gần bằng latency mạng.",
             detail: "Trong node, hashmap tìm entry O(1); entry được chuyển lên đầu danh sách LRU. Entry đã quá `expireAt` bị xoá ngay lúc đọc và trả nil.",
           },
           {
@@ -205,7 +205,7 @@ BK.problem({
     {
       q: "Chia key cho các node thế nào để thêm node không làm miss hàng loạt?",
       bad: "`hash(key) % N`.",
-      good: "Consistent hashing: node và key cùng nằm trên một vòng băm.",
+      good: "Consistent hashing: node và key cùng nằm trên một hash ring.",
       great: "Ring có vnode, cấu hình có epoch trong etcd, dời key dần theo từng dải.",
       why: {
         bad: "Đổi N từ 24 lên 25 thì gần như mọi key đổi node, tức gần như toàn bộ cache miss cùng lúc. DB nhận toàn bộ tải đọc và có thể sập.",
@@ -241,7 +241,7 @@ BK.problem({
       good: "Cho phép đọc hot key từ replica.",
       great: "Phát hiện hot key, cache L1 phía client có invalidation, tách key con khi ghi nhiều.",
       why: {
-        bad: "Một key luôn băm về đúng một node, nên thêm node chỉ giúp các key khác. Node đó vẫn nhận 45.000 request/s.",
+        bad: "Một key luôn hash về đúng một node, nên thêm node chỉ giúp các key khác. Node đó vẫn nhận 45.000 request/s.",
         good: "Mỗi replica gánh một phần tải đọc, nhưng tải chỉ giảm theo số bản sao: một replica thì mỗi node vẫn nhận ~22.500 request/s cho riêng key này. Dữ liệu đọc từ replica cũng có thể trễ so với primary.",
         great: "L1 trong RAM ứng dụng với TTL 1 giây đưa tải của key này từ 45.000 xuống ~200 request/s khi có 200 instance; Redis 6 hỗ trợ tracking để server gửi invalidation khi key đổi (https://redis.io/docs/latest/develop/reference/client-side-caching/). Hot key ghi nhiều, như bộ đếm, tách thành `key#0..key#7` trên các node khác nhau rồi cộng khi đọc. Xem Distributed Cache.",
       },

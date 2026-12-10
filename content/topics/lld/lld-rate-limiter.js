@@ -266,7 +266,7 @@ BK.topic({
           },
           {
             cells: ["Lock registry thành nút cổ chai?", "Lock striping: chia `_entries` thành N mảnh, mỗi mảnh một lock."],
-            why: "Key băm vào mảnh, hai key khác mảnh không tranh nhau khi tạo bucket. Xem Monitor, RW Lock, Spinlock.",
+            why: "Hash key để chọn mảnh, hai key khác mảnh không tranh nhau khi tạo bucket. Xem Monitor, RW Lock, Spinlock.",
           },
         ],
       },

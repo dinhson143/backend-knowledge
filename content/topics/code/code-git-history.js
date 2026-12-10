@@ -80,7 +80,7 @@ BK.topic({
         },
         {
           t: "**Đẩy bằng `git push --force-with-lease`**: chỉ ghi đè khi nhánh trên remote vẫn ở commit bạn đã thấy.",
-          why: "`--force` mù sẽ xoá commit người khác vừa đẩy. Tiến trình chạy `git fetch` ngầm làm lease mất tác dụng; thêm `--force-if-includes` để Git từ chối nếu chưa tích hợp phần remote mới (https://git-scm.com/docs/git-push).",
+          why: "`--force` mù sẽ xoá commit người khác vừa đẩy. Process chạy `git fetch` ngầm làm lease mất tác dụng; thêm `--force-if-includes` để Git từ chối nếu chưa tích hợp phần remote mới (https://git-scm.com/docs/git-push).",
         },
       ],
       code: {
