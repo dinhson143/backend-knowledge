@@ -30,7 +30,7 @@ BK.topic({
           "Chỉ ghi vào metadata, không viết lại bảng, khoá rất ngắn.",
           "`ALGORITHM=INSTANT`, mặc định từ MySQL 8.0.12.",
         ],
-        why: "Default volatile là biểu thức cho giá trị khác nhau mỗi lần gọi. PostgreSQL tính default không volatile một lần rồi lưu vào metadata; default volatile như `clock_timestamp()` thì vẫn viết lại cả bảng và index (https://www.postgresql.org/docs/current/sql-altertable.html). MySQL ghi mỗi lần thêm hoặc xoá cột kiểu INSTANT thành một row version, tối đa 64; quá mức thì báo lỗi 4092 và phải dựng lại bảng (https://dev.mysql.com/doc/refman/8.0/en/innodb-online-ddl-operations.html).",
+        why: "Default volatile là biểu thức cho giá trị khác nhau mỗi lần gọi. PostgreSQL tính default không volatile một lần rồi lưu vào metadata; default volatile như `clock_timestamp()` thì vẫn viết lại cả bảng và index (https://www.postgresql.org/docs/current/sql-altertable.html). MySQL ghi mỗi lần thêm hoặc xoá cột kiểu INSTANT thành một row version, tối đa 64 (255 từ MySQL 9.1.0); quá mức thì báo lỗi 4092 và phải dựng lại bảng (https://dev.mysql.com/doc/refman/8.4/en/innodb-online-ddl-operations.html).",
       },
       {
         cells: [
@@ -46,7 +46,7 @@ BK.topic({
           "`CREATE INDEX CONCURRENTLY`: không chặn ghi nhưng chậm hơn.",
           "Secondary index tạo tại chỗ, vẫn cho ghi đồng thời.",
         ],
-        why: "Bản concurrent quét bảng hai lần, chờ các transaction cũ kết thúc và không chạy được trong transaction block. Lỗi giữa chừng để lại index INVALID vẫn tốn chi phí khi ghi, phải xoá rồi tạo lại (https://www.postgresql.org/docs/current/sql-createindex.html). MySQL: https://dev.mysql.com/doc/refman/8.0/en/innodb-online-ddl-operations.html.",
+        why: "Bản concurrent quét bảng hai lần, chờ các transaction cũ kết thúc và không chạy được trong transaction block. Lỗi giữa chừng để lại index INVALID vẫn tốn chi phí khi ghi, phải xoá rồi tạo lại (https://www.postgresql.org/docs/current/sql-createindex.html). MySQL: https://dev.mysql.com/doc/refman/8.4/en/innodb-online-ddl-operations.html.",
       },
     ],
   },

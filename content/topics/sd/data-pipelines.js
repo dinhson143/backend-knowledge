@@ -67,7 +67,7 @@ BK.topic({
         },
         {
           t: "**Retry hay backfill** chạy lại cùng khoảng và cho cùng kết quả.",
-          why: "Backfill chạy lại Dag cho mọi khoảng trong một dải ngày quá khứ; **catchup** (mặc định tắt từ Airflow 3) tự chạy các khoảng bị lỡ. Nhờ ba bước trên, bảng không có dòng trùng sau khi chạy lại.",
+          why: "Backfill chạy lại Dag cho mọi khoảng trong một dải ngày quá khứ; **catchup** (mặc định tắt từ Airflow 3) tự chạy các khoảng bị lỡ (https://airflow.apache.org/docs/apache-airflow/3.0.0/release_notes.html). Nhờ ba bước trên, bảng không có dòng trùng sau khi chạy lại.",
         },
       ],
     },

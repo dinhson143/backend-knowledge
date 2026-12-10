@@ -60,8 +60,8 @@ BK.topic({
             why: "Kyverno chạy như dynamic admission controller, nhận callback từ validating và mutating webhook (https://kyverno.io/docs/introduction/how-kyverno-works/). Gatekeeper cũng là webhook dựa trên OPA (Open Policy Agent).",
           },
           {
-            cells: ["Ngôn ngữ", "CEL.", "YAML; các loại policy mới viết bằng CEL.", "Rego, hoặc CEL."],
-            why: "Từ Kyverno v1.19, `ClusterPolicy` kiểu cũ bị deprecated và dự kiến gỡ ở v1.20; thay bằng ValidatingPolicy, MutatingPolicy, GeneratingPolicy, DeletingPolicy, ImageValidatingPolicy (https://kyverno.io/docs/guides/migration-to-cel/). ConstraintTemplate của Gatekeeper chứa code Rego hoặc CEL.",
+            cells: ["Ngôn ngữ", "CEL.", "CEL; từ v1.20 chỉ còn chạy các loại policy viết bằng CEL.", "Rego, hoặc CEL."],
+            why: "`ClusterPolicy` kiểu cũ (luật YAML) bị deprecated ở Kyverno v1.19; từ v1.20 Kyverno không còn thực thi nó, chỉ cho đọc, xuất và xoá (https://kyverno.io/docs/installation/upgrading/). Loại thay thế là ValidatingPolicy, MutatingPolicy, GeneratingPolicy, DeletingPolicy, ImageValidatingPolicy (https://kyverno.io/docs/guides/migration-to-cel/). ConstraintTemplate của Gatekeeper chứa code Rego hoặc CEL.",
           },
           {
             cells: ["Làm được", "Chỉ validate.", "Validate, mutate, generate, xoá, kiểm image.", "Validate và mutate."],

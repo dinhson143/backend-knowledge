@@ -94,7 +94,7 @@ BK.topic({
           ["Differential", "Thay đổi kể từ bản full gần nhất.", "Bản full cộng một bản differential.", "Càng xa bản full càng lớn dần."],
           {
             cells: ["Incremental", "Thay đổi kể từ bản backup gần nhất, full hay incremental.", "Bản full cộng mọi incremental theo thứ tự.", "Nhỏ nhất, nhưng hỏng một mắt xích là hỏng cả chuỗi."],
-            why: "MySQL làm incremental bằng binary log, phát lại bằng `mysqlbinlog` qua client `mysql` sau khi restore bản full (https://dev.mysql.com/doc/refman/8.4/en/backup-types.html, https://dev.mysql.com/doc/refman/8.4/en/point-in-time-recovery-binlog.html). PostgreSQL 17 làm theo block (https://www.postgresql.org/docs/current/continuous-archiving.html).",
+            why: "MySQL làm incremental bằng binary log, phát lại bằng `mysqlbinlog` qua client `mysql` sau khi restore bản full (https://dev.mysql.com/doc/refman/8.4/en/backup-types.html, https://dev.mysql.com/doc/refman/8.4/en/point-in-time-recovery-binlog.html). PostgreSQL từ bản 17 làm theo block (https://www.postgresql.org/docs/current/continuous-archiving.html).",
           },
         ],
       },

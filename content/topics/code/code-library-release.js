@@ -127,7 +127,7 @@ BK.topic({
           },
           {
             cells: ["`npm deprecate`", "Ai cài bản trong range sẽ thấy cảnh báo.", "Có; truyền message rỗng `\"\"` để bỏ cảnh báo."],
-            why: "Ví dụ `npm deprecate my-thing@\"< 0.2.3\" \"critical bug fixed in v0.2.3\"`. Range tính cả bản pre-release, và chỉ owner của package chạy được (https://docs.npmjs.com/cli/v11/commands/npm-deprecate).",
+            why: "Ví dụ `npm deprecate my-thing@\"< 0.2.3\" \"critical bug fixed in v0.2.3\"`. Range tính cả bản pre-release, và chỉ owner của package chạy được (https://docs.npmjs.com/cli/v12/commands/npm-deprecate).",
           },
           {
             cells: ["Yank trên PyPI", "Installer bỏ qua bản bị yank khi có bản khác thoả yêu cầu.", "Có, khi pin đúng bản đó; yank gỡ lại được."],
