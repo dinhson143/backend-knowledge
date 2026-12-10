@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 556" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Một lần cloud scheduled task chạy: lịch, lệnh POST tới /fire hoặc GitHub event kích hoạt task; cloud tạo session mới và clone repo; environment quyết định mạng, biến và setup script; prompt đã lưu là nhiệm vụ còn text gửi kèm /fire chỉ là dữ liệu; session chạy ở auto mode và dùng connector dưới tên bạn; thay đổi được đẩy lên nhánh claude/; run hiện ở trang chi tiết của task</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; font-weight: 600; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #475569; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="554" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="26">Mỗi lần trigger kích hoạt, cloud tạo một session mới; máy của bạn tắt vẫn chạy.</text>
+
+  <!-- Trigger -->
+  <rect class="grp" x="16" y="40" width="186" height="364" rx="12"/>
+  <text class="hl" x="28" y="58">Trigger (gắn được nhiều)</text>
+  <rect class="app" x="28" y="70" width="160" height="66" rx="8"/>
+  <text class="hc" x="108" y="92">Lịch</text>
+  <text class="sc" x="108" y="110">biểu thức cron: UTC</text>
+  <text class="sc" x="108" y="126">dày nhất 1 giờ một lần</text>
+  <rect class="app" x="28" y="160" width="160" height="66" rx="8"/>
+  <text class="hc" x="108" y="182">API /fire</text>
+  <text class="sc" x="108" y="200">POST + bearer token</text>
+  <text class="sc" x="108" y="216">kèm text tuỳ chọn</text>
+  <rect class="app" x="28" y="250" width="160" height="66" rx="8"/>
+  <text class="hc" x="108" y="272">GitHub event</text>
+  <text class="sc" x="108" y="290">PR, release, issue</text>
+  <text class="sc" x="108" y="306">cần Claude GitHub App</text>
+
+  <!-- Cloud -->
+  <rect class="grp" x="226" y="40" width="298" height="364" rx="12"/>
+  <text class="hl" x="238" y="58">Cloud (mặc định Anthropic quản lý)</text>
+  <rect class="ext" x="240" y="66" width="270" height="66" rx="8"/>
+  <text class="hc" x="375" y="88">Prompt đã lưu là nhiệm vụ</text>
+  <text class="sc" x="375" y="106">text gửi kèm /fire là dữ liệu untrusted,</text>
+  <text class="sc" x="375" y="122">bọc trong routine-fire-payload</text>
+  <rect class="srv" x="240" y="156" width="270" height="144" rx="8"/>
+  <text class="hc" x="375" y="178">Cloud session mới</text>
+  <text class="sc" x="375" y="198">mỗi lần kích hoạt là một session riêng</text>
+  <text class="sc" x="375" y="216">chạy shell, skill, connector</text>
+  <text class="c" x="375" y="244">auto mode</text>
+  <text class="sc" x="375" y="262">classifier duyệt thay cho bạn</text>
+  <text class="sc" x="375" y="280">bị chặn lặp lại thì dừng chờ người</text>
+  <rect class="box" x="240" y="324" width="270" height="66" rx="8"/>
+  <text class="hc" x="375" y="346">Cloud environment</text>
+  <text class="sc" x="375" y="364">mạng Limited: allowlist mặc định</text>
+  <text class="sc" x="375" y="380">biến môi trường, setup script có cache</text>
+
+  <!-- Bên ngoài -->
+  <rect class="grp" x="548" y="40" width="196" height="364" rx="12"/>
+  <text class="hl" x="560" y="58">Bên ngoài cloud session</text>
+  <rect class="box" x="560" y="66" width="172" height="144" rx="8"/>
+  <text class="hc" x="646" y="88">Repo GitHub</text>
+  <text class="sc" x="646" y="108">clone lại mỗi lần chạy</text>
+  <text class="sc" x="646" y="124">từ nhánh mặc định,</text>
+  <text class="sc" x="646" y="140">hoặc head commit của PR</text>
+  <text class="sc" x="646" y="168">nhận nhánh claude/…</text>
+  <text class="sc" x="646" y="184">branch protection vẫn áp</text>
+  <rect class="ext" x="560" y="228" width="172" height="66" rx="8"/>
+  <text class="hc" x="646" y="250">Connector (MCP)</text>
+  <text class="sc" x="646" y="268">Slack, Linear, issue tracker</text>
+  <text class="sc" x="646" y="284">hành động dưới tên bạn</text>
+  <rect class="app" x="560" y="314" width="172" height="76" rx="8"/>
+  <text class="hc" x="646" y="336">Trang chi tiết task</text>
+  <text class="sc" x="646" y="356">lịch sử các run</text>
+  <text class="sc" x="646" y="374">trả lời prompt đang chờ</text>
+
+  <!-- 1 trigger → session -->
+  <path class="ln" d="M188,103 L212,103 L212,283 L188,283"/>
+  <path class="ln" d="M188,193 L212,193"/>
+  <path class="ln" d="M212,228 L238,228" marker-end="url(#a)"/>
+  <circle class="n" cx="212" cy="148" r="9"/><text class="nt" x="212" y="152">1</text>
+  <!-- 2 repo → session (clone) -->
+  <path class="ln" d="M560,176 L512,176" marker-end="url(#a)"/>
+  <circle class="n" cx="536" cy="163" r="9"/><text class="nt" x="536" y="167">2</text>
+  <!-- 3 environment → session -->
+  <path class="ln" d="M375,324 L375,302" marker-end="url(#a)"/>
+  <circle class="n" cx="395" cy="312" r="9"/><text class="nt" x="395" y="316">3</text>
+  <!-- 4 prompt → session -->
+  <path class="ln" d="M375,132 L375,154" marker-end="url(#a)"/>
+  <circle class="n" cx="395" cy="144" r="9"/><text class="nt" x="395" y="148">4</text>
+  <!-- 5 session → connector -->
+  <path class="ln" d="M510,262 L558,262" marker-end="url(#a)"/>
+  <circle class="n" cx="536" cy="249" r="9"/><text class="nt" x="536" y="253">5</text>
+  <!-- 6 session → repo (push claude/) -->
+  <path class="ln" d="M510,196 L558,196" marker-end="url(#a)"/>
+  <circle class="n" cx="536" cy="212" r="9"/><text class="nt" x="536" y="216">6</text>
+  <!-- 7 session → trang chi tiết -->
+  <path class="ln" d="M510,288 L536,288 L536,352 L558,352" marker-end="url(#a)"/>
+  <circle class="n" cx="536" cy="320" r="9"/><text class="nt" x="536" y="324">7</text>
+
+  <!-- Chú giải từng bước -->
+  <line x1="20" y1="424" x2="740" y2="424" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="446" r="8"/><text class="nt" x="28" y="450">1</text>
+  <text class="lg" x="42" y="450">Lịch, POST tới /fire hoặc GitHub event kích hoạt task.</text>
+  <circle class="n" cx="28" cy="470" r="8"/><text class="nt" x="28" y="474">2</text>
+  <text class="lg" x="42" y="474">Session mới clone repo, thường từ nhánh mặc định.</text>
+  <circle class="n" cx="28" cy="494" r="8"/><text class="nt" x="28" y="498">3</text>
+  <text class="lg" x="42" y="498">Environment quyết định mạng, biến và setup script.</text>
+  <circle class="n" cx="28" cy="518" r="8"/><text class="nt" x="28" y="522">4</text>
+  <text class="lg" x="42" y="522">Prompt đã lưu là nhiệm vụ; text /fire chỉ là dữ liệu.</text>
+  <circle class="n" cx="388" cy="446" r="8"/><text class="nt" x="388" y="450">5</text>
+  <text class="lg" x="402" y="450">Auto mode duyệt; connector hành động dưới tên bạn.</text>
+  <circle class="n" cx="388" cy="470" r="8"/><text class="nt" x="388" y="474">6</text>
+  <text class="lg" x="402" y="474">Thay đổi được đẩy lên nhánh claude/, có thể mở PR.</text>
+  <circle class="n" cx="388" cy="494" r="8"/><text class="nt" x="388" y="498">7</text>
+  <text class="lg" x="402" y="498">Run hiện ở trang chi tiết; prompt chờ duyệt trả lời ở đó.</text>
+</svg>

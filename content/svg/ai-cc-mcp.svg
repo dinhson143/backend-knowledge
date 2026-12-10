@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 540" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">MCP trong Claude Code: Claude Code đọc cấu hình server theo scope, tạo một MCP client cho mỗi server qua stdio hoặc HTTP, chỉ đưa tên tool vào context, nạp schema bằng tool search khi cần, kiểm tra quyền trước khi gọi tool, server làm việc với hệ thống ngoài, kết quả qua giới hạn output rồi mới vào context</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .hc { font-size: 13.5px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="538" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="26">Claude Code là host: mỗi server một client; schema của tool chỉ nạp khi Claude cần.</text>
+
+  <!-- Cấu hình -->
+  <rect class="grp" x="16" y="40" width="172" height="330" rx="12"/>
+  <text class="hl" x="28" y="60">Cấu hình (ưu tiên từ trên)</text>
+  <rect class="box" x="28" y="72" width="148" height="50" rx="8"/>
+  <text class="hc" x="102" y="93">Managed</text>
+  <text class="sc" x="102" y="111">do tổ chức cấp</text>
+  <rect class="app" x="28" y="130" width="148" height="50" rx="8"/>
+  <text class="hc" x="102" y="151">Local (mặc định)</text>
+  <text class="sc" x="102" y="169">~/.claude.json</text>
+  <rect class="app" x="28" y="188" width="148" height="50" rx="8"/>
+  <text class="hc" x="102" y="209">Project</text>
+  <text class="sc" x="102" y="227">.mcp.json trong repo</text>
+  <rect class="app" x="28" y="246" width="148" height="50" rx="8"/>
+  <text class="hc" x="102" y="267">User</text>
+  <text class="sc" x="102" y="285">~/.claude.json (chung)</text>
+  <rect class="box" x="28" y="304" width="148" height="50" rx="8"/>
+  <text class="hc" x="102" y="325">Plugin</text>
+  <text class="sc" x="102" y="343">bật plugin là có server</text>
+
+  <!-- Claude Code (host) -->
+  <rect class="grp" x="204" y="40" width="346" height="330" rx="12"/>
+  <text class="hl" x="216" y="60">Claude Code (MCP host)</text>
+  <rect class="app" x="218" y="76" width="160" height="64" rx="8"/>
+  <text class="hc" x="298" y="100">Claude (model)</text>
+  <text class="sc" x="298" y="120">chọn tool theo mô tả</text>
+  <rect class="box" x="396" y="76" width="144" height="64" rx="8"/>
+  <text class="hc" x="468" y="100">Tool search</text>
+  <text class="sc" x="468" y="120">nạp schema khi cần</text>
+  <rect class="box" x="258" y="166" width="120" height="56" rx="8"/>
+  <text class="hc" x="318" y="189">Kiểm tra quyền</text>
+  <text class="sc" x="318" y="207">allow, ask, deny</text>
+  <rect class="srv" x="410" y="166" width="130" height="56" rx="8"/>
+  <text class="hc" x="475" y="189">MCP client A</text>
+  <text class="sc" x="475" y="207">nối server stdio</text>
+  <rect class="box" x="218" y="270" width="160" height="64" rx="8"/>
+  <text class="hc" x="298" y="294">Giới hạn output</text>
+  <text class="sc" x="298" y="314">quá lớn thì lưu ra file</text>
+  <rect class="srv" x="410" y="274" width="130" height="56" rx="8"/>
+  <text class="hc" x="475" y="297">MCP client B</text>
+  <text class="sc" x="475" y="315">nối server HTTP</text>
+
+  <!-- MCP server và bên ngoài -->
+  <rect class="grp" x="566" y="40" width="178" height="330" rx="12"/>
+  <text class="hl" x="578" y="60">MCP server · bên ngoài</text>
+  <rect class="ext" x="578" y="76" width="154" height="64" rx="8"/>
+  <text class="hc" x="655" y="100">Hệ thống ngoài</text>
+  <text class="sc" x="655" y="120">DB, issue tracker, API</text>
+  <rect class="srv" x="578" y="166" width="154" height="56" rx="8"/>
+  <text class="hc" x="655" y="189">Server stdio</text>
+  <text class="sc" x="655" y="207">process trên máy bạn</text>
+  <rect class="srv" x="578" y="274" width="154" height="56" rx="8"/>
+  <text class="hc" x="655" y="297">Server HTTP</text>
+  <text class="sc" x="655" y="315">chạy từ xa, có OAuth</text>
+
+  <!-- 1: cấu hình → Claude Code -->
+  <path class="ln" d="M176,212 L214,212" marker-end="url(#a)"/>
+  <circle class="n" cx="196" cy="198" r="9"/><text class="nt" x="196" y="202">1</text>
+  <!-- 2: client → server -->
+  <path class="ln" d="M540,194 L576,194" marker-end="url(#a)"/>
+  <path class="ln" d="M540,302 L576,302" marker-end="url(#a)"/>
+  <circle class="n" cx="558" cy="180" r="9"/><text class="nt" x="558" y="184">2</text>
+  <!-- 3: danh sách tool về tool search -->
+  <path class="ln dash" d="M500,166 L500,142" marker-end="url(#a)"/>
+  <circle class="n" cx="516" cy="154" r="9"/><text class="nt" x="516" y="158">3</text>
+  <!-- 4: tool search → model -->
+  <path class="ln" d="M396,96 L380,96" marker-end="url(#a)"/>
+  <circle class="n" cx="387" cy="122" r="8"/><text class="nt" x="387" y="126">4</text>
+  <!-- 5: model → quyền → client → server -->
+  <path class="ln" d="M338,140 L338,164" marker-end="url(#a)"/>
+  <path class="ln" d="M378,194 L408,194" marker-end="url(#a)"/>
+  <circle class="n" cx="356" cy="152" r="9"/><text class="nt" x="356" y="156">5</text>
+  <!-- 6: server → hệ thống ngoài -->
+  <path class="ln" d="M655,166 L655,142" marker-end="url(#a)"/>
+  <circle class="n" cx="671" cy="154" r="9"/><text class="nt" x="671" y="158">6</text>
+  <!-- 7: kết quả → giới hạn output → model -->
+  <path class="ln dash" d="M440,222 L440,246 L330,246 L330,268" marker-end="url(#a)"/>
+  <path class="ln dash" d="M236,270 L236,142" marker-end="url(#a)"/>
+  <circle class="n" cx="400" cy="246" r="9"/><text class="nt" x="400" y="250">7</text>
+
+  <!-- Chú giải từng bước -->
+  <line x1="20" y1="392" x2="740" y2="392" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="414" r="8"/><text class="nt" x="28" y="418">1</text>
+  <text class="lg" x="42" y="418">Lúc khởi động, đọc server từ mọi scope; trùng tên thì</text>
+  <text class="lg" x="42" y="434">scope cao hơn thắng, không gộp field.</text>
+  <circle class="n" cx="28" cy="456" r="8"/><text class="nt" x="28" y="460">2</text>
+  <text class="lg" x="42" y="460">Mỗi server một client: stdio chạy process, HTTP gọi URL.</text>
+  <circle class="n" cx="28" cy="482" r="8"/><text class="nt" x="28" y="486">3</text>
+  <text class="lg" x="42" y="486">Server trả danh sách tool; chỉ tên tool vào context.</text>
+  <circle class="n" cx="28" cy="508" r="8"/><text class="nt" x="28" y="512">4</text>
+  <text class="lg" x="42" y="512">Khi việc cần, tool search nạp schema đầy đủ.</text>
+  <circle class="n" cx="398" cy="414" r="8"/><text class="nt" x="398" y="418">5</text>
+  <text class="lg" x="412" y="418">Claude gọi mcp__server__tool; luật quyền duyệt trước,</text>
+  <text class="lg" x="412" y="434">rồi client gửi tools/call tới server.</text>
+  <circle class="n" cx="398" cy="456" r="8"/><text class="nt" x="398" y="460">6</text>
+  <text class="lg" x="412" y="460">Server làm việc với hệ thống ngoài bằng quyền của nó.</text>
+  <circle class="n" cx="398" cy="482" r="8"/><text class="nt" x="398" y="486">7</text>
+  <text class="lg" x="412" y="486">Kết quả quá lớn bị cảnh báo hoặc lưu ra file,</text>
+  <text class="lg" x="412" y="502">rồi mới vào context của Claude.</text>
+</svg>

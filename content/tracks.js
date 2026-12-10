@@ -59,3 +59,10 @@ BK.section({ id: "py-concurrency", track: "py", title: "Concurrency trong Python
 BK.section({ id: "py-tooling", track: "py", title: "Packaging & Testing" });
 BK.section({ id: "py-perf", track: "py", title: "Hiệu năng" });
 BK.section({ id: "py-backend", track: "py", title: "Python cho backend" });
+
+BK.track({ id: "ai", title: "Claude & Agent", subtitle: "Claude Code · Claude API · Agent SDK · MCP · Claude Architect" });
+BK.section({ id: "ai-claude-code", track: "ai", title: "Claude Code" });
+BK.section({ id: "ai-claude-api", track: "ai", title: "Claude API" });
+BK.section({ id: "ai-agents", track: "ai", title: "Agent" });
+BK.section({ id: "ai-anthropic", track: "ai", title: "Anthropic" });
+BK.section({ id: "ai-exam", track: "ai", title: "Ôn thi Claude Architect" });

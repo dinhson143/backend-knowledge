@@ -1,10 +1,10 @@
 BK.topic({
   id: "mcp-server-design",
-  track: "sd",
-  section: "sd-deep",
+  track: "ai",
+  section: "ai-claude-code",
   title: "MCP Server: tool cho agent",
-  goal: "Thiết kế MCP server: chọn tool, transport, OAuth theo từng user, kết quả vừa context",
-  needs: ["llm-agent-tool-use", "auth", "api-design"],
+  goal: "Thiết kế MCP server: chọn tool, transport, OAuth theo từng user, kết quả gọn vừa context",
+  needs: ["ai-cc-mcp", "auth", "api-design"],
   tldr: {
     t: "**MCP server** đưa tool, resource, prompt của backend cho app AI qua JSON-RPC. Thiết kế nó như một API công khai: ít tool nhưng đúng việc, OAuth theo từng user, kết quả gọn.",
     why: "MCP (Model Context Protocol) là giao thức mở để app LLM nối với nguồn dữ liệu và tool bên ngoài; bản hiện hành là 2026-07-28 (https://modelcontextprotocol.io/specification/versioning). Người gọi tool là model, nên input có thể sai hoặc bị thao túng. Vì vậy server phải tự kiểm quyền và kiểm input như với một client lạ.",
@@ -23,22 +23,8 @@ BK.topic({
   ],
   sections: [
     {
-      title: "Vai trò và ba primitive",
-      intro: "MCP tách app AI thành host và client, còn backend của bạn là server. Server mở ra ba loại primitive, mỗi loại do một bên khác điều khiển.",
-      points: [
-        {
-          t: "**Host** — app AI mà user mở, ví dụ IDE hay chat; host tạo các client và xin user đồng ý.",
-          why: "Spec giao cho host việc áp chính sách bảo mật, xin đồng ý và gom context từ nhiều client (https://modelcontextprotocol.io/specification/2026-07-28/architecture). Toàn bộ hội thoại nằm ở host, server không đọc được.",
-        },
-        {
-          t: "**Client** — connector nằm trong host, mỗi client nối đúng một server.",
-          why: "Quan hệ 1:1 giữ ranh giới giữa các server: server A không nhìn vào server B, mọi tương tác chéo do host điều phối (https://modelcontextprotocol.io/specification/2026-07-28/architecture).",
-        },
-        {
-          t: "**Server** — service của bạn, chạy như process cục bộ hoặc service từ xa, mỗi server lo một việc rõ ràng.",
-          why: "Nguyên tắc thiết kế của MCP là server dễ viết và ghép được với nhau; phần điều phối phức tạp để host lo (https://modelcontextprotocol.io/specification/2026-07-28/architecture).",
-        },
-      ],
+      title: "Server mở primitive nào",
+      intro: "Mỗi năng lực của backend mở thành một primitive, mỗi primitive do một bên điều khiển. Host, client, cấu hình xem bài MCP: nối Claude với hệ thống ngoài.",
       table: {
         head: ["Primitive", "Ai điều khiển", "Ví dụ trong backend"],
         rows: [
@@ -84,7 +70,7 @@ BK.topic({
         },
         {
           t: "**Trả kết quả hoặc `isError`** — kết quả nằm trong `content`, thêm `structuredContent` nếu tool có `outputSchema`; lỗi nghiệp vụ đặt `isError: true`.",
-          why: "Spec tách hai loại lỗi. Lỗi giao thức như tool không tồn tại hay request sai dạng trả JSON-RPC error. Lỗi khi chạy tool như API lỗi hay input ngoài khoảng trả trong kết quả để model đọc và tự sửa (https://modelcontextprotocol.io/specification/2026-07-28/server/tools).",
+          why: "Spec tách hai loại lỗi. Lỗi giao thức, như tool không tồn tại hay request sai dạng, trả về JSON-RPC error. Lỗi khi chạy tool, như API phía sau lỗi hay input ngoài khoảng cho phép, nằm trong kết quả để model đọc và tự sửa (https://modelcontextprotocol.io/specification/2026-07-28/server/tools).",
         },
         {
           t: "**Ghi audit** — lưu user, tool, tham số (đã che dữ liệu nhạy cảm) và kết quả cho mỗi lời gọi.",
@@ -108,11 +94,11 @@ BK.topic({
           },
           {
             cells: ["Kết quả dài", "Chung một kênh `stdout` cho mọi message.", "Trả JSON hoặc một SSE stream riêng cho request."],
-            why: "SSE stream của request mang `notifications/progress` rồi tới response cuối. Proxy như nginx có thể giữ buffer, nên server nên gửi `X-Accel-Buffering: no` (https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/streamable-http).",
+            why: "SSE (Server-Sent Events) là cách server đẩy nhiều message trên một HTTP response. SSE stream của request mang `notifications/progress` rồi tới response cuối. Proxy như nginx có thể giữ buffer, nên server nên gửi `X-Accel-Buffering: no` (https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/streamable-http).",
           },
           {
             cells: ["Rủi ro chính", "Lệnh khởi động chứa mã độc chạy với quyền của user.", "DNS rebinding nếu không kiểm `Origin`."],
-            why: "Server HTTP phải kiểm header `Origin`, sai thì trả 403; chạy cục bộ thì nên chỉ bind 127.0.0.1 (https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/streamable-http). Với server cục bộ, spec khuyên client chạy chúng trong sandbox với quyền tối thiểu (https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices).",
+            why: "DNS rebinding là khi một trang web lạ trỏ tên miền của nó về 127.0.0.1 để trình duyệt gọi vào server cục bộ. Server HTTP phải kiểm header `Origin`, sai thì trả 403; chạy cục bộ thì nên chỉ bind 127.0.0.1 (https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/streamable-http). Với server cục bộ, spec khuyên client chạy chúng trong sandbox với quyền tối thiểu (https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices).",
           },
         ],
       },
@@ -131,7 +117,7 @@ BK.topic({
         },
         {
           t: "**Handle không phải quyền** — mỗi lần gọi, server kiểm handle có thuộc user trong token hay không.",
-          why: "Spec cấm coi việc cầm handle là đã xác thực và khuyên lưu state theo key `<user_id>:<handle>`, với user ID lấy từ token đã kiểm chứ không do client gửi (https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices). Kẻ đoán được handle vẫn không đọc được state của người khác.",
+          why: "Spec nói handle chỉ là tên, không phải quyền (https://modelcontextprotocol.io/specification/2026-07-28/server/tools), và khuyên lưu state theo key `<user_id>:<handle>`, với user ID lấy từ token đã kiểm chứ không do client gửi (https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices). Kẻ đoán được handle vẫn không đọc được state của người khác.",
         },
         {
           t: "**Tool ghi chịu được gửi lại** — stream đứt thì request mất và client gửi lại bằng request mới.",
@@ -140,28 +126,20 @@ BK.topic({
       ],
     },
     {
-      title: "Thiết kế tool cho model đọc",
-      intro: "Người dùng tool là model, mỗi token kết quả chiếm chỗ trong context. Các ý dưới đây lấy từ spec và từ bài viết của Anthropic về tool cho agent.",
+      title: "Danh sách tool phía server",
+      intro: "Đây là ràng buộc spec MCP đặt riêng lên server. Mô tả, schema, độ gọn kết quả và số tool vừa đủ xem bài Tool use & thiết kế tool.",
       points: [
         {
-          t: "**Ít tool, theo việc** — gộp một quy trình thành một tool như `schedule_event` thay vì bọc từng endpoint.",
-          why: "Anthropic nói thêm tool không chắc làm kết quả tốt hơn, và bọc nguyên từng endpoint API là lỗi hay gặp; nên ưu tiên `search_contacts` thay cho `list_contacts` (https://www.anthropic.com/engineering/writing-tools-for-agents). Bọc từng endpoint buộc model gọi nhiều lượt, đọc nhiều dữ liệu thừa.",
-        },
-        {
-          t: "**Tên và mô tả rõ** — tên tool có tiền tố theo dịch vụ; tham số đặt `user_id` thay vì `user`.",
-          why: "Tên tool trong spec nên dài 1–128 ký tự, phân biệt hoa thường và chỉ gồm chữ, số, `_`, `-`, `.` (https://modelcontextprotocol.io/specification/2026-07-28/server/tools). Client gom tool từ nhiều server có thể gặp hai tool `search`, nên spec khuyên thêm tiền tố theo server. Gợi ý tiền tố theo dịch vụ và tên tham số `user_id` lấy từ https://www.anthropic.com/engineering/writing-tools-for-agents.",
-        },
-        {
-          t: "**Kết quả gọn, vừa context** — mặc định trả ít dòng, có lọc và con trỏ trang tiếp; trả tên dễ đọc thay vì UUID.",
-          why: "Anthropic khuyên dùng pagination, lọc, cắt bớt với giá trị mặc định hợp lý, và cho chọn kiểu trả `concise` hoặc `detailed` (https://www.anthropic.com/engineering/writing-tools-for-agents). Kết quả quá dài đẩy phần hội thoại quan trọng ra khỏi context và tốn token mỗi vòng.",
-        },
-        {
-          t: "**Lỗi chỉ cách sửa** — thông báo `isError` nói sai ở đâu và nên thử gì, không trả stack trace.",
-          why: "Spec nói lỗi khi chạy tool chứa phản hồi để model tự sửa tham số rồi gọi lại, ví dụ \"ngày khởi hành phải ở tương lai\" (https://modelcontextprotocol.io/specification/2026-07-28/server/tools). Stack trace vừa vô ích cho model vừa lộ chi tiết nội bộ.",
+          t: "**Tên tool theo spec** — dài 1–128 ký tự, chỉ gồm chữ, số, `_`, `-`, `.`, thêm tiền tố theo server để tránh trùng.",
+          why: "Spec khuyến nghị (mức SHOULD) tên tool phân biệt hoa thường và chỉ dùng tập ký tự trên (https://modelcontextprotocol.io/specification/2026-07-28/server/tools). Client gom tool từ nhiều server nên có thể gặp hai tool cùng tên `search`; tiền tố theo server giúp host và model phân biệt chúng.",
         },
         {
           t: "**Lọc tool theo quyền** — `tools/list` chỉ trả tool mà scope của token cho phép, theo thứ tự cố định.",
           why: "Spec cho phép danh sách tool khác nhau theo authorization của request nhưng cấm khác nhau theo kết nối (https://modelcontextprotocol.io/specification/2026-07-28/server/tools). Thứ tự cố định giúp client cache danh sách và tăng tỉ lệ trúng prompt cache.",
+        },
+        {
+          t: "**Lỗi không lộ nội bộ** — kết quả `isError` nói sai ở đâu và nên thử gì, không kèm stack trace.",
+          why: "Spec nói lỗi khi chạy tool chứa phản hồi để model tự sửa tham số rồi gọi lại (https://modelcontextprotocol.io/specification/2026-07-28/server/tools). Với server, stack trace còn lộ đường dẫn, tên bảng và phiên bản thư viện cho bất kỳ ai đọc được hội thoại.",
         },
       ],
     },
@@ -192,7 +170,7 @@ BK.topic({
         },
         {
           t: "**Chỉ tin header của bản mới** — request có version cũ hoặc thiếu version thì gateway từ chối thay vì route theo header.",
-          why: "Spec nói nơi trung gian áp chính sách theo header nên kiểm `MCP-Protocol-Version` có thuộc bản bắt buộc kiểm header khớp body không; nếu không thì từ chối (https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/streamable-http). Nếu không, kẻ tấn công ghi header một đằng, body một nẻo để lách chính sách.",
+          why: "Spec nói nơi trung gian áp chính sách theo header nên kiểm `MCP-Protocol-Version` có thuộc bản bắt buộc kiểm header khớp body không; nếu không thì từ chối (https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/streamable-http). Thiếu bước này, kẻ tấn công ghi header một đằng, body một nẻo để lách chính sách.",
         },
         {
           t: "**Header không chứa bí mật** — tham số gắn `x-mcp-header` hiện rõ với mọi proxy trên đường đi.",
@@ -202,9 +180,12 @@ BK.topic({
     },
   ],
   tips: [
-    "Bài \"cho agent đọc CRM nội bộ\": vẽ host, gateway, MCP server, nêu OAuth theo user, tool chỉ đọc trước, tool ghi có key.",
     {
-      t: "Bị hỏi \"sao không đưa luôn token của user xuống API\": trả lời token passthrough bị cấm và lý do audience.",
+      t: "Gặp đề \"cho agent đọc CRM nội bộ\": vẽ host, gateway và MCP server, rồi nêu OAuth theo từng user.",
+      why: "Mở tool chỉ đọc trước. Tool ghi thì kèm idempotency key, vì stream đứt khiến client gửi lại request bằng ID mới.",
+    },
+    {
+      t: "Bị hỏi \"sao không đưa luôn token của user xuống API\": trả lời rằng spec cấm token passthrough, rồi giải thích audience của token.",
       why: "Token phải cấp riêng cho MCP server; API phía sau cần token riêng để rate limit, audit và ranh giới tin cậy còn đúng (https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices).",
     },
   ],

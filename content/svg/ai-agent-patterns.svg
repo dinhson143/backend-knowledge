@@ -1,0 +1,176 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 630" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Chọn kiến trúc LLM theo bậc: thử một lần gọi model, đo bằng eval, đạt thì dừng; chưa đạt mà đường đi đoán trước được thì viết workflow (prompt chaining, routing, parallelization, orchestrator–workers, evaluator–optimizer); số bước không đoán trước được thì dùng agent, kèm giới hạn lượt, sandbox và người duyệt</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .llm { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .code { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .ok { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .agt { fill: #fdf0f3; stroke: #e0a3b4; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .th { font-size: 11.5px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .c { font-size: 11px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11px; fill: #64748b; text-anchor: middle; }
+      .lb { font-size: 11px; fill: #475569; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="628" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="28">Chỉ lên bậc sau khi đo thấy bậc trước chưa đủ. Ô xanh lam là lần gọi LLM, ô vàng là code của bạn.</text>
+
+  <!-- Hàng trên: yêu cầu → một lần gọi → eval → dừng -->
+  <rect class="box" x="20" y="50" width="92" height="68" rx="8"/>
+  <text class="hc" x="66" y="80">Yêu cầu</text>
+  <text class="sc" x="66" y="98">việc cần làm</text>
+
+  <rect class="llm" x="150" y="50" width="190" height="68" rx="8"/>
+  <text class="hc" x="245" y="78">Một lần gọi model</text>
+  <text class="sc" x="245" y="98">retrieval · tool · ví dụ tốt</text>
+
+  <rect class="code" x="372" y="50" width="148" height="68" rx="8"/>
+  <text class="hc" x="446" y="78">Đo bằng eval</text>
+  <text class="sc" x="446" y="98">đạt tiêu chí chưa?</text>
+
+  <rect class="ok" x="560" y="50" width="180" height="68" rx="8"/>
+  <text class="hc" x="650" y="78">Dừng ở bậc này</text>
+  <text class="sc" x="650" y="98">rẻ, nhanh, dễ debug</text>
+
+  <!-- 1 -->
+  <path class="ln" d="M112,84 L148,84" marker-end="url(#a)"/>
+  <circle class="n" cx="130" cy="70" r="9"/><text class="nt" x="130" y="74">1</text>
+  <!-- 2 -->
+  <path class="ln" d="M340,84 L370,84" marker-end="url(#a)"/>
+  <circle class="n" cx="355" cy="70" r="9"/><text class="nt" x="355" y="74">2</text>
+  <!-- đạt → dừng -->
+  <path class="ln dash" d="M520,90 L558,90" marker-end="url(#a)"/>
+  <text class="lb" x="530" y="82">đạt</text>
+
+  <!-- 3: chưa đạt, đường đi đoán trước được → workflow -->
+  <path class="ln" d="M446,118 L446,158" marker-end="url(#a)"/>
+  <circle class="n" cx="432" cy="138" r="9"/><text class="nt" x="432" y="142">3</text>
+  <text class="lb" x="460" y="142">chưa đạt, đường đi đoán trước được</text>
+
+  <!-- Nhóm workflow -->
+  <rect class="grp" x="20" y="160" width="720" height="192" rx="12"/>
+  <text class="hl" x="32" y="180">Workflow: code của bạn định đường đi. Chọn một hình, hoặc ghép vài hình.</text>
+
+  <!-- T1 Prompt chaining -->
+  <rect class="box" x="32" y="192" width="132" height="148" rx="8"/>
+  <text class="th" x="98" y="210">Prompt chaining</text>
+  <rect class="llm" x="38" y="240" width="32" height="24" rx="5"/><text class="c" x="54" y="256">L1</text>
+  <path class="ln" d="M70,252 L84,252" marker-end="url(#a)"/>
+  <path class="code" d="M98,240 L110,252 L98,264 L86,252 z"/>
+  <path class="ln" d="M110,252 L124,252" marker-end="url(#a)"/>
+  <rect class="llm" x="126" y="240" width="32" height="24" rx="5"/><text class="c" x="142" y="256">L2</text>
+  <text class="sc" x="98" y="284">cổng kiểm</text>
+  <text class="sc" x="98" y="314">bước cố định,</text>
+  <text class="sc" x="98" y="329">nối tiếp</text>
+
+  <!-- T2 Routing -->
+  <rect class="box" x="173" y="192" width="132" height="148" rx="8"/>
+  <text class="th" x="239" y="210">Routing</text>
+  <rect class="llm" x="179" y="243" width="46" height="24" rx="5"/><text class="c" x="202" y="259">Router</text>
+  <rect class="llm" x="251" y="220" width="48" height="20" rx="5"/><text class="c" x="275" y="234">Nhánh A</text>
+  <rect class="llm" x="251" y="245" width="48" height="20" rx="5"/><text class="c" x="275" y="259">Nhánh B</text>
+  <rect class="llm" x="251" y="270" width="48" height="20" rx="5"/><text class="c" x="275" y="284">Nhánh C</text>
+  <path class="ln" d="M225,255 L249,230" marker-end="url(#a)"/>
+  <path class="ln" d="M225,255 L249,255" marker-end="url(#a)"/>
+  <path class="ln" d="M225,255 L249,280" marker-end="url(#a)"/>
+  <text class="sc" x="239" y="314">phân loại rồi gửi</text>
+  <text class="sc" x="239" y="329">đúng một nhánh</text>
+
+  <!-- T3 Parallelization -->
+  <rect class="box" x="314" y="192" width="132" height="148" rx="8"/>
+  <text class="th" x="380" y="210">Parallelization</text>
+  <circle cx="326" cy="255" r="4" fill="#64748b"/>
+  <rect class="llm" x="344" y="220" width="40" height="20" rx="5"/><text class="c" x="364" y="234">LLM</text>
+  <rect class="llm" x="344" y="245" width="40" height="20" rx="5"/><text class="c" x="364" y="259">LLM</text>
+  <rect class="llm" x="344" y="270" width="40" height="20" rx="5"/><text class="c" x="364" y="284">LLM</text>
+  <path class="ln" d="M330,255 L342,230" marker-end="url(#a)"/>
+  <path class="ln" d="M330,255 L342,255" marker-end="url(#a)"/>
+  <path class="ln" d="M330,255 L342,280" marker-end="url(#a)"/>
+  <rect class="code" x="402" y="243" width="38" height="24" rx="5"/><text class="c" x="421" y="259">Gộp</text>
+  <path class="ln" d="M384,230 L400,252" marker-end="url(#a)"/>
+  <path class="ln" d="M384,255 L400,255" marker-end="url(#a)"/>
+  <path class="ln" d="M384,280 L400,258" marker-end="url(#a)"/>
+  <text class="sc" x="380" y="314">chia phần độc lập</text>
+  <text class="sc" x="380" y="329">hoặc bỏ phiếu</text>
+
+  <!-- T4 Orchestrator–workers -->
+  <rect class="box" x="455" y="192" width="132" height="148" rx="8"/>
+  <text class="th" x="521" y="210">Orchestrator–workers</text>
+  <rect class="llm" x="476" y="218" width="90" height="20" rx="5"/><text class="c" x="521" y="232">Orchestrator</text>
+  <rect class="llm" x="465" y="252" width="34" height="18" rx="5"/><text class="c" x="482" y="265">W1</text>
+  <rect class="llm" x="504" y="252" width="34" height="18" rx="5"/><text class="c" x="521" y="265">W2</text>
+  <rect class="llm" x="543" y="252" width="34" height="18" rx="5"/><text class="c" x="560" y="265">W…</text>
+  <path class="ln" d="M500,238 L484,250" marker-end="url(#a)"/>
+  <path class="ln" d="M521,238 L521,250" marker-end="url(#a)"/>
+  <path class="ln" d="M542,238 L558,250" marker-end="url(#a)"/>
+  <rect class="llm" x="476" y="282" width="90" height="20" rx="5"/><text class="c" x="521" y="296">Tổng hợp</text>
+  <path class="ln" d="M482,270 L500,280" marker-end="url(#a)"/>
+  <path class="ln" d="M521,270 L521,280" marker-end="url(#a)"/>
+  <path class="ln" d="M560,270 L542,280" marker-end="url(#a)"/>
+  <text class="sc" x="521" y="318">LLM chia việc con</text>
+  <text class="sc" x="521" y="333">theo từng đầu vào</text>
+
+  <!-- T5 Evaluator–optimizer -->
+  <rect class="box" x="596" y="192" width="132" height="148" rx="8"/>
+  <text class="th" x="662" y="210">Evaluator–optimizer</text>
+  <rect class="llm" x="617" y="220" width="90" height="22" rx="5"/><text class="c" x="662" y="235">Generator</text>
+  <rect class="llm" x="617" y="276" width="90" height="22" rx="5"/><text class="c" x="662" y="291">Evaluator</text>
+  <path class="ln" d="M645,242 L645,274" marker-end="url(#a)"/>
+  <path class="ln" d="M679,276 L679,244" marker-end="url(#a)"/>
+  <text class="lb" x="641" y="262" text-anchor="end">nháp</text>
+  <text class="lb" x="684" y="262">góp ý</text>
+  <text class="sc" x="662" y="318">lặp tới khi</text>
+  <text class="sc" x="662" y="333">đạt tiêu chí</text>
+
+  <!-- 4: số bước không đoán trước được → agent -->
+  <path class="ln" d="M190,352 L190,388" marker-end="url(#a)"/>
+  <circle class="n" cx="176" cy="370" r="9"/><text class="nt" x="176" y="374">4</text>
+  <text class="lb" x="204" y="374">số bước không đoán trước được</text>
+
+  <!-- Agent -->
+  <rect class="agt" x="20" y="390" width="380" height="86" rx="12"/>
+  <text class="hl" x="32" y="408">Agent: model tự chọn bước</text>
+  <rect class="llm" x="36" y="420" width="130" height="40" rx="8"/>
+  <text class="c" x="101" y="444">LLM + tool</text>
+  <rect class="box" x="254" y="420" width="130" height="40" rx="8"/>
+  <text class="c" x="319" y="444">Môi trường</text>
+  <path class="ln" d="M166,430 L252,430" marker-end="url(#a)"/>
+  <text class="lb" x="210" y="425" text-anchor="middle">hành động</text>
+  <path class="ln" d="M254,450 L168,450" marker-end="url(#a)"/>
+  <text class="lb" x="210" y="468" text-anchor="middle">kết quả thật</text>
+
+  <!-- 5: rào chắn -->
+  <path class="ln" d="M400,433 L428,433" marker-end="url(#a)"/>
+  <circle class="n" cx="414" cy="419" r="9"/><text class="nt" x="414" y="423">5</text>
+  <rect class="code" x="430" y="390" width="310" height="86" rx="12"/>
+  <text class="hl" x="444" y="410">Rào chắn bắt buộc</text>
+  <text class="lb" x="444" y="430">giới hạn số lượt và điều kiện dừng</text>
+  <text class="lb" x="444" y="447">sandbox, quyền tối thiểu</text>
+  <text class="lb" x="444" y="464">checkpoint cho người duyệt</text>
+
+  <!-- Chú giải từng bước -->
+  <line x1="20" y1="494" x2="740" y2="494" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="512" r="8"/><text class="nt" x="28" y="516">1</text>
+  <text class="lg" x="42" y="516">Có yêu cầu: thử trước một lần gọi model, kèm retrieval, tool và ví dụ tốt.</text>
+  <circle class="n" cx="28" cy="534" r="8"/><text class="nt" x="28" y="538">2</text>
+  <text class="lg" x="42" y="538">Đo kết quả bằng eval có tiêu chí rõ; đạt thì dừng, không thêm bậc.</text>
+  <circle class="n" cx="28" cy="556" r="8"/><text class="nt" x="28" y="560">3</text>
+  <text class="lg" x="42" y="560">Chưa đạt mà đường đi đoán trước được: viết workflow, chọn một hình hoặc ghép vài hình.</text>
+  <circle class="n" cx="28" cy="578" r="8"/><text class="nt" x="28" y="582">4</text>
+  <text class="lg" x="42" y="582">Số bước phụ thuộc kết quả giữa chừng: dùng agent, model tự chọn bước theo phản hồi từ môi trường.</text>
+  <circle class="n" cx="28" cy="600" r="8"/><text class="nt" x="28" y="604">5</text>
+  <text class="lg" x="42" y="604">Agent luôn đi kèm giới hạn lượt, sandbox và chỗ cho người duyệt.</text>
+</svg>

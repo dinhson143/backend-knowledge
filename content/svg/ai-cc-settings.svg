@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 560" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Settings của Claude Code: năm tầng xếp từ user ở dưới tới managed ở trên; Claude Code đọc và kiểm tra các file, key đơn lấy tầng cao nhất, list thì gộp; flag và biến môi trường đè theo từng cặp key; sửa file là nạp lại, kiểm tra bằng /status và claude doctor</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="558" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="26">Cùng một key đặt ở nhiều nơi: tầng cao hơn thắng, list thì gộp, flag và biến môi trường xét riêng.</text>
+
+  <!-- Các tầng settings -->
+  <rect class="grp" x="16" y="40" width="300" height="340" rx="12"/>
+  <text class="hl" x="28" y="60">Các tầng (cao nhất ở trên)</text>
+  <rect class="ext" x="64" y="72" width="236" height="54" rx="8"/>
+  <text class="hc" x="182" y="93">Managed (tổ chức)</text>
+  <text class="sc" x="182" y="112">file hệ thống · MDM · server-managed</text>
+  <rect class="box" x="64" y="136" width="236" height="54" rx="8"/>
+  <text class="hc" x="182" y="157">Dòng lệnh --settings</text>
+  <text class="sc" x="182" y="176">chỉ một phiên, không ghi file</text>
+  <rect class="app" x="64" y="200" width="236" height="54" rx="8"/>
+  <text class="hc" x="182" y="221">Project local</text>
+  <text class="sc" x="182" y="240">.claude/settings.local.json</text>
+  <rect class="app" x="64" y="264" width="236" height="54" rx="8"/>
+  <text class="hc" x="182" y="285">Shared project</text>
+  <text class="sc" x="182" y="304">.claude/settings.json (commit)</text>
+  <rect class="app" x="64" y="328" width="236" height="44" rx="8"/>
+  <text class="hc" x="182" y="347">User</text>
+  <text class="sc" x="182" y="364">~/.claude/settings.json</text>
+
+  <!-- Bộ phân giải -->
+  <rect class="grp" x="336" y="40" width="408" height="340" rx="12"/>
+  <text class="hl" x="350" y="60">Claude Code ra giá trị cuối</text>
+  <rect class="srv" x="352" y="72" width="196" height="70" rx="8"/>
+  <text class="hc" x="450" y="94">Đọc và kiểm tra</text>
+  <text class="sc" x="450" y="113">JSON chặt: cấm // và phẩy thừa</text>
+  <text class="sc" x="450" y="130">file hỏng: bỏ qua và báo</text>
+  <rect class="srv" x="352" y="176" width="196" height="78" rx="8"/>
+  <text class="hc" x="450" y="198">Gộp theo tầng</text>
+  <text class="sc" x="450" y="218">key một giá trị: tầng cao nhất thắng</text>
+  <text class="sc" x="450" y="236">list như permissions.allow: gộp</text>
+  <rect class="box" x="352" y="296" width="196" height="64" rx="8"/>
+  <text class="hc" x="450" y="320">Giá trị hiệu lực</text>
+  <text class="sc" x="450" y="340">áp vào phiên đang chạy</text>
+  <rect class="ext" x="572" y="176" width="160" height="78" rx="8"/>
+  <text class="hc" x="652" y="198">Flag, biến môi trường</text>
+  <text class="sc" x="652" y="218">từng cặp key có luật riêng</text>
+  <text class="sc" x="652" y="236">ví dụ ANTHROPIC_MODEL</text>
+  <rect class="box" x="572" y="296" width="160" height="64" rx="8"/>
+  <text class="hc" x="652" y="320">Kiểm chứng</text>
+  <text class="sc" x="652" y="340">/status · claude doctor</text>
+
+  <!-- ① các file → đọc và kiểm tra -->
+  <path class="ln" d="M300,163 L308,163 M300,227 L308,227 M300,291 L308,291 M300,350 L308,350 M308,99 L308,350"/>
+  <path class="ln" d="M300,99 L350,99" marker-end="url(#a)"/>
+  <circle class="n" cx="326" cy="86" r="9"/><text class="nt" x="326" y="90">1</text>
+  <!-- ② user → project → local (đi lên) -->
+  <path class="ln" d="M40,350 L40,231 L62,231" marker-end="url(#a)"/>
+  <circle class="n" cx="40" cy="296" r="9"/><text class="nt" x="40" y="300">2</text>
+  <!-- ③ local → dòng lệnh -->
+  <path class="ln" d="M40,231 L40,163 L62,163" marker-end="url(#a)"/>
+  <circle class="n" cx="40" cy="196" r="9"/><text class="nt" x="40" y="200">3</text>
+  <!-- ④ dòng lệnh → managed -->
+  <path class="ln" d="M40,163 L40,99 L62,99" marker-end="url(#a)"/>
+  <circle class="n" cx="40" cy="130" r="9"/><text class="nt" x="40" y="134">4</text>
+  <!-- đọc → gộp -->
+  <path class="ln" d="M450,142 L450,174" marker-end="url(#a)"/>
+  <!-- ⑤ gộp → giá trị -->
+  <path class="ln" d="M450,254 L450,294" marker-end="url(#a)"/>
+  <circle class="n" cx="466" cy="274" r="9"/><text class="nt" x="466" y="278">5</text>
+  <!-- ⑥ flag, env → giá trị -->
+  <path class="ln" d="M612,254 L612,276 L520,276 L520,294" marker-end="url(#a)"/>
+  <circle class="n" cx="566" cy="276" r="9"/><text class="nt" x="566" y="280">6</text>
+  <!-- ⑦ giá trị → kiểm chứng; sửa file thì nạp lại -->
+  <path class="ln" d="M548,328 L570,328" marker-end="url(#a)"/>
+  <circle class="n" cx="559" cy="346" r="9"/><text class="nt" x="559" y="350">7</text>
+  <path class="ln dash" d="M182,372 L182,394 L450,394 L450,362" marker-end="url(#a)"/>
+  <text class="sc" x="316" y="410">sửa file: tự nạp lại, phần lớn key không cần mở lại phiên</text>
+
+  <!-- Chú giải từng bước -->
+  <line x1="20" y1="426" x2="740" y2="426" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="446" r="8"/><text class="nt" x="28" y="450">1</text>
+  <text class="lg" x="42" y="450">Claude Code đọc các file; file hỏng thì bỏ qua và báo.</text>
+  <circle class="n" cx="28" cy="468" r="8"/><text class="nt" x="28" y="472">2</text>
+  <text class="lg" x="42" y="472">Xếp tầng: user thấp nhất, rồi project, rồi local.</text>
+  <circle class="n" cx="28" cy="490" r="8"/><text class="nt" x="28" y="494">3</text>
+  <text class="lg" x="42" y="494">--settings đè ba file đó, chỉ trong một phiên.</text>
+  <circle class="n" cx="28" cy="512" r="8"/><text class="nt" x="28" y="516">4</text>
+  <text class="lg" x="42" y="516">Managed đè tất cả, trừ vài key an toàn.</text>
+  <circle class="n" cx="388" cy="446" r="8"/><text class="nt" x="388" y="450">5</text>
+  <text class="lg" x="402" y="450">Key một giá trị lấy tầng cao nhất; list thì gộp mọi tầng.</text>
+  <circle class="n" cx="388" cy="468" r="8"/><text class="nt" x="388" y="472">6</text>
+  <text class="lg" x="402" y="472">Flag và biến môi trường đè theo từng cặp key.</text>
+  <circle class="n" cx="388" cy="490" r="8"/><text class="nt" x="388" y="494">7</text>
+  <text class="lg" x="402" y="494">Kiểm tra bằng /status và claude doctor.</text>
+  <text class="lg" x="20" y="540">~/.claude.json không phải một tầng: nó giữ tài khoản, MCP server, trạng thái project.</text>
+</svg>

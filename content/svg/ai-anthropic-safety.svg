@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 466" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Constitutional AI theo bài báo 2022: pha supervised gồm trả lời nháp, tự phê bình theo nguyên tắc, tự sửa, fine-tune trên bản sửa; pha RL gồm sinh hai câu trả lời, AI chọn câu tốt hơn để dạy preference model, rồi reinforcement learning lấy preference model làm reward (RLAIF)</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .hc { font-size: 13px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="464" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="26">Con người chỉ viết nguyên tắc; model tự phê bình, tự sửa và tự chấm điểm (bài báo 2022).</text>
+
+  <!-- Hiến pháp -->
+  <rect class="ext" x="236" y="38" width="300" height="40" rx="8"/>
+  <text class="hc" x="386" y="56">Hiến pháp</text>
+  <text class="sc" x="386" y="71">danh sách nguyên tắc do người viết</text>
+  <path class="ln dash" d="M386,78 L386,122" marker-end="url(#a)"/>
+
+  <!-- Pha 1 -->
+  <rect class="grp" x="16" y="96" width="728" height="108" rx="12"/>
+  <text class="hl" x="28" y="114">Pha 1: supervised</text>
+  <rect class="box" x="36" y="124" width="108" height="60" rx="8"/>
+  <text class="hc" x="90" y="150">Model ban đầu</text>
+  <text class="sc" x="90" y="168">nhận prompt</text>
+  <rect class="app" x="184" y="124" width="108" height="60" rx="8"/>
+  <text class="hc" x="238" y="150">Bản nháp</text>
+  <text class="sc" x="238" y="168">có thể có hại</text>
+  <rect class="app" x="332" y="124" width="108" height="60" rx="8"/>
+  <text class="hc" x="386" y="150">Lời phê bình</text>
+  <text class="sc" x="386" y="168">theo nguyên tắc</text>
+  <rect class="app" x="480" y="124" width="108" height="60" rx="8"/>
+  <text class="hc" x="534" y="150">Bản sửa</text>
+  <text class="sc" x="534" y="168">không né tránh</text>
+  <rect class="srv" x="628" y="124" width="108" height="60" rx="8"/>
+  <text class="hc" x="682" y="144">Model đã</text>
+  <text class="hc" x="682" y="160">fine-tune</text>
+  <text class="sc" x="682" y="176">từ bản sửa</text>
+
+  <!-- Pha 2 -->
+  <rect class="grp" x="16" y="222" width="728" height="108" rx="12"/>
+  <text class="hl" x="28" y="240">Pha 2: RL từ phản hồi AI (RLAIF)</text>
+  <rect class="app" x="628" y="250" width="108" height="60" rx="8"/>
+  <text class="hc" x="682" y="276">Cặp câu A, B</text>
+  <text class="sc" x="682" y="294">cùng một prompt</text>
+  <rect class="app" x="480" y="250" width="108" height="60" rx="8"/>
+  <text class="hc" x="534" y="276">AI chấm</text>
+  <text class="sc" x="534" y="294">theo hiến pháp</text>
+  <rect class="box" x="332" y="250" width="108" height="60" rx="8"/>
+  <text class="hc" x="386" y="276">Preference</text>
+  <text class="hc" x="386" y="294">model</text>
+  <rect class="srv" x="36" y="250" width="256" height="60" rx="8"/>
+  <text class="hc" x="164" y="276">Model sau RL</text>
+  <text class="sc" x="164" y="294">reward = điểm của preference model</text>
+
+  <!-- 1..4 pha 1 -->
+  <path class="ln" d="M144,154 L182,154" marker-end="url(#a)"/>
+  <circle class="n" cx="164" cy="140" r="9"/><text class="nt" x="164" y="144">1</text>
+  <path class="ln" d="M292,154 L330,154" marker-end="url(#a)"/>
+  <circle class="n" cx="312" cy="140" r="9"/><text class="nt" x="312" y="144">2</text>
+  <path class="ln" d="M440,154 L478,154" marker-end="url(#a)"/>
+  <circle class="n" cx="460" cy="140" r="9"/><text class="nt" x="460" y="144">3</text>
+  <path class="ln" d="M588,154 L626,154" marker-end="url(#a)"/>
+  <circle class="n" cx="608" cy="140" r="9"/><text class="nt" x="608" y="144">4</text>
+  <!-- 5..7 pha 2 -->
+  <path class="ln" d="M682,184 L682,248" marker-end="url(#a)"/>
+  <circle class="n" cx="698" cy="216" r="9"/><text class="nt" x="698" y="220">5</text>
+  <path class="ln" d="M628,280 L590,280" marker-end="url(#a)"/>
+  <circle class="n" cx="608" cy="266" r="9"/><text class="nt" x="608" y="270">6</text>
+  <path class="ln" d="M480,280 L442,280" marker-end="url(#a)"/>
+  <path class="ln" d="M332,280 L294,280" marker-end="url(#a)"/>
+  <circle class="n" cx="312" cy="266" r="9"/><text class="nt" x="312" y="270">7</text>
+
+  <!-- Chú giải từng bước -->
+  <line x1="20" y1="348" x2="740" y2="348" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="368" r="8"/><text class="nt" x="28" y="372">1</text>
+  <text class="lg" x="42" y="372">Model ban đầu trả lời nháp cho prompt.</text>
+  <circle class="n" cx="28" cy="390" r="8"/><text class="nt" x="28" y="394">2</text>
+  <text class="lg" x="42" y="394">Model tự phê bình bản nháp theo nguyên tắc.</text>
+  <circle class="n" cx="28" cy="412" r="8"/><text class="nt" x="28" y="416">3</text>
+  <text class="lg" x="42" y="416">Model tự viết lại câu trả lời theo lời phê bình.</text>
+  <circle class="n" cx="28" cy="434" r="8"/><text class="nt" x="28" y="438">4</text>
+  <text class="lg" x="42" y="438">Fine-tune model gốc trên các bản sửa.</text>
+  <circle class="n" cx="388" cy="368" r="8"/><text class="nt" x="388" y="372">5</text>
+  <text class="lg" x="402" y="372">Model đã fine-tune sinh hai câu trả lời mỗi prompt.</text>
+  <circle class="n" cx="388" cy="390" r="8"/><text class="nt" x="388" y="394">6</text>
+  <text class="lg" x="402" y="394">AI chọn câu tốt hơn; nhãn đó dạy preference model.</text>
+  <circle class="n" cx="388" cy="412" r="8"/><text class="nt" x="388" y="416">7</text>
+  <text class="lg" x="402" y="416">RL lấy điểm preference model làm reward.</text>
+</svg>

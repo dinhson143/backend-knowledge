@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 440" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Một lần agent dừng chờ người: agent gọi tool cần người, luật quyền lọc trước rồi session tạm dừng, app đưa câu hỏi hoặc bản bàn giao tới người, người quyết, app trả kết quả về agent, agent làm tiếp, đổi hướng hoặc dừng</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="438" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="28">Agent dừng ở một tool call; người quyết qua app của bạn, kết quả quay lại như tool result.</text>
+
+  <!-- Agent -->
+  <rect class="grp" x="20" y="44" width="200" height="160" rx="12"/>
+  <text class="hc" x="120" y="66">Agent (Claude)</text>
+  <rect class="app" x="32" y="78" width="176" height="34" rx="7"/>
+  <text class="c" x="120" y="93">AskUserQuestion</text>
+  <text class="sc" x="120" y="107">khi yêu cầu mơ hồ</text>
+  <rect class="app" x="32" y="118" width="176" height="34" rx="7"/>
+  <text class="c" x="120" y="133">Tool rủi ro</text>
+  <text class="sc" x="120" y="147">hoàn tiền · xoá · ghi</text>
+  <rect class="app" x="32" y="158" width="176" height="34" rx="7"/>
+  <text class="c" x="120" y="173">Tool escalate</text>
+  <text class="sc" x="120" y="187">chuyển ca cho người</text>
+
+  <!-- App -->
+  <rect class="grp" x="280" y="44" width="200" height="160" rx="12"/>
+  <text class="hc" x="380" y="66">App của bạn</text>
+  <rect class="srv" x="292" y="78" width="176" height="52" rx="7"/>
+  <text class="c" x="380" y="98">Luật quyền</text>
+  <text class="sc" x="380" y="116">deny · mode · allow</text>
+  <rect class="srv" x="292" y="140" width="176" height="52" rx="7"/>
+  <text class="c" x="380" y="160">canUseTool · always_ask</text>
+  <text class="sc" x="380" y="178">call chưa ai quyết</text>
+
+  <!-- Người -->
+  <rect class="grp" x="540" y="44" width="200" height="160" rx="12"/>
+  <text class="hc" x="640" y="66">Người</text>
+  <rect class="ext" x="552" y="78" width="176" height="52" rx="7"/>
+  <text class="c" x="640" y="98">Khách</text>
+  <text class="sc" x="640" y="116">trả lời câu hỏi làm rõ</text>
+  <rect class="ext" x="552" y="140" width="176" height="52" rx="7"/>
+  <text class="c" x="640" y="160">Reviewer · nhân viên</text>
+  <text class="sc" x="640" y="178">duyệt call · nhận ca</text>
+
+  <!-- Hộp dưới -->
+  <rect class="box" x="20" y="240" width="200" height="60" rx="8"/>
+  <text class="c" x="120" y="264">Làm tiếp · đổi hướng · dừng</text>
+  <text class="sc" x="120" y="284">đọc answers hoặc lý do từ chối</text>
+  <rect class="box" x="280" y="240" width="200" height="60" rx="8"/>
+  <text class="c" x="380" y="264">Session tạm dừng</text>
+  <text class="sc" x="380" y="284">callback chờ · defer · idle</text>
+  <rect class="box" x="540" y="240" width="200" height="60" rx="8"/>
+  <text class="c" x="640" y="264">Bản bàn giao</text>
+  <text class="sc" x="640" y="284">lý do · dữ kiện · câu hỏi</text>
+
+  <!-- 1 Agent → App -->
+  <path class="ln" d="M220,104 L278,104" marker-end="url(#a)"/>
+  <circle class="n" cx="249" cy="90" r="9"/><text class="nt" x="249" y="94">1</text>
+  <!-- 2 App → tạm dừng -->
+  <path class="ln" d="M380,204 L380,238" marker-end="url(#a)"/>
+  <circle class="n" cx="396" cy="221" r="9"/><text class="nt" x="396" y="225">2</text>
+  <!-- 3 App → Người -->
+  <path class="ln" d="M480,104 L538,104" marker-end="url(#a)"/>
+  <circle class="n" cx="509" cy="90" r="9"/><text class="nt" x="509" y="94">3</text>
+  <!-- Bản bàn giao đi kèm bước 3 -->
+  <path class="ln dash" d="M640,238 L640,206"/>
+  <!-- 4 Người → App -->
+  <path class="ln" d="M538,166 L482,166" marker-end="url(#a)"/>
+  <circle class="n" cx="509" cy="180" r="9"/><text class="nt" x="509" y="184">4</text>
+  <!-- 5 App → Agent -->
+  <path class="ln" d="M278,166 L222,166" marker-end="url(#a)"/>
+  <circle class="n" cx="249" cy="180" r="9"/><text class="nt" x="249" y="184">5</text>
+  <!-- 6 Agent → kết quả -->
+  <path class="ln" d="M120,204 L120,238" marker-end="url(#a)"/>
+  <circle class="n" cx="136" cy="221" r="9"/><text class="nt" x="136" y="225">6</text>
+
+  <!-- Chú giải từng bước -->
+  <line x1="20" y1="320" x2="740" y2="320" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="340" r="8"/><text class="nt" x="28" y="344">1</text>
+  <text class="lg" x="42" y="344">Agent gọi tool cần người: hỏi, việc rủi ro, escalate.</text>
+  <circle class="n" cx="28" cy="364" r="8"/><text class="nt" x="28" y="368">2</text>
+  <text class="lg" x="42" y="368">Luật quyền xét trước; call còn lại làm session dừng.</text>
+  <circle class="n" cx="28" cy="388" r="8"/><text class="nt" x="28" y="392">3</text>
+  <text class="lg" x="42" y="392">App đưa câu hỏi hoặc bản bàn giao tới người.</text>
+  <circle class="n" cx="388" cy="340" r="8"/><text class="nt" x="388" y="344">4</text>
+  <text class="lg" x="402" y="344">Chờ người quyết: cho phép, từ chối kèm lý do, trả lời.</text>
+  <circle class="n" cx="388" cy="364" r="8"/><text class="nt" x="388" y="368">5</text>
+  <text class="lg" x="402" y="368">App trả quyết định về agent như một tool result.</text>
+  <circle class="n" cx="388" cy="388" r="8"/><text class="nt" x="388" y="392">6</text>
+  <text class="lg" x="402" y="392">Agent làm tiếp, đổi hướng theo lý do, hoặc dừng.</text>
+  <line x1="28" y1="416" x2="52" y2="416" class="ln dash"/>
+  <text class="lg" x="60" y="420">Nét đứt: nội dung đi kèm bước 3, không phải một bước riêng.</text>
+</svg>

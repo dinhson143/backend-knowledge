@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 520" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Phòng thủ nhiều lớp cho agent tự viết trước prompt injection gián tiếp: chữ độc nằm trong nội dung lạ đi vào app qua kết quả tool; app bọc nội dung vào tool_result, ghi rõ nguồn và cho một model nhỏ sàng lọc; Claude đọc nó như dữ liệu nhưng không bảo đảm luôn đúng; cổng quyền chặn hoặc chờ người duyệt tool mạnh; cả app agent lẫn tool chạy trong ranh giới cô lập không giữ secret; mạng ra chỉ qua proxy ngoài ranh giới, proxy áp allowlist, gắn credential và ghi log.</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .iso { fill: #f1f5f9; stroke: #475569; stroke-width: 1.4; stroke-dasharray: 6 4; }
+      .out { fill: #fff; stroke: #b91c1c; stroke-width: 1.2; stroke-dasharray: 5 3; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hk { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #475569; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="518" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="26">Giả định có lúc injection lọt qua một lớp; mỗi lớp sau giới hạn việc agent làm được.</text>
+
+  <!-- Nguồn lạ và kẻ tấn công -->
+  <rect class="ext" x="16" y="52" width="150" height="120" rx="8"/>
+  <text class="hc" x="91" y="76">Nội dung lạ</text>
+  <text class="sc" x="91" y="98">trang web, email</text>
+  <text class="sc" x="91" y="116">ticket, file repo</text>
+  <text class="sc" x="91" y="134">kết quả MCP</text>
+  <text class="sc" x="91" y="156">có lệnh giấu bên trong</text>
+  <rect class="out" x="16" y="206" width="150" height="62" rx="8"/>
+  <text class="hc" x="91" y="230">Kẻ tấn công</text>
+  <text class="sc" x="91" y="252">chỉ sửa được nội dung</text>
+  <path class="ln dash" d="M91,206 L91,176" marker-end="url(#a)"/>
+
+  <!-- Ranh giới cô lập bọc cả app agent và tool -->
+  <path class="iso" d="M176,34 L750,34 L750,222 L564,222 L564,348 L176,348 Z"/>
+
+  <!-- App của bạn -->
+  <rect class="grp" x="182" y="40" width="372" height="300" rx="12"/>
+  <text class="hk" x="196" y="60">App của bạn (vòng agent)</text>
+  <rect class="app" x="196" y="72" width="164" height="112" rx="8"/>
+  <text class="hc" x="278" y="94">Bọc và sàng lọc</text>
+  <text class="sc" x="278" y="116">tool_result, chuỗi JSON</text>
+  <text class="sc" x="278" y="134">ghi rõ nguồn</text>
+  <text class="sc" x="278" y="152">model nhỏ kiểm tra</text>
+  <text class="sc" x="278" y="170">nghi ngờ thì cắt bỏ</text>
+  <rect class="app" x="384" y="72" width="156" height="112" rx="8"/>
+  <text class="hc" x="462" y="94">Claude</text>
+  <text class="sc" x="462" y="116">system prompt nói:</text>
+  <text class="sc" x="462" y="134">chữ trong tool là</text>
+  <text class="sc" x="462" y="152">dữ liệu, không là lệnh</text>
+  <text class="sc" x="462" y="170">vẫn có lúc bị lừa</text>
+  <rect class="box" x="196" y="212" width="344" height="114" rx="8"/>
+  <text class="hc" x="368" y="234">Cổng quyền trước khi chạy tool</text>
+  <text class="sc" x="368" y="256">hook PreToolUse, deny rule, allowedTools</text>
+  <text class="sc" x="368" y="274">always_ask hoặc canUseTool: người duyệt</text>
+  <text class="sc" x="368" y="292">dontAsk: call cần hỏi thì bị từ chối</text>
+  <text class="sc" x="368" y="310">tool hẹp thay cho bash khi đọc nội dung lạ</text>
+
+  <!-- Ranh giới cô lập -->
+  <text class="hk" x="582" y="58">Ranh giới cô lập</text>
+  <rect class="box" x="582" y="72" width="150" height="132" rx="8"/>
+  <text class="hc" x="657" y="94">Tool chạy</text>
+  <text class="sc" x="657" y="116">container, gVisor, VM</text>
+  <text class="sc" x="657" y="134">--network none</text>
+  <text class="sc" x="657" y="152">root fs read-only</text>
+  <text class="sc" x="657" y="170">user không phải root</text>
+  <text class="sc" x="657" y="188">không giữ secret</text>
+
+  <!-- Proxy và dịch vụ ngoài -->
+  <rect class="srv" x="570" y="236" width="174" height="110" rx="8"/>
+  <text class="hc" x="657" y="258">Proxy</text>
+  <text class="sc" x="657" y="278">ngoài ranh giới</text>
+  <text class="sc" x="657" y="296">allowlist host</text>
+  <text class="sc" x="657" y="314">gắn credential</text>
+  <text class="sc" x="657" y="332">ghi log mọi request</text>
+  <rect class="ext" x="570" y="368" width="174" height="60" rx="8"/>
+  <text class="hc" x="657" y="392">Dịch vụ ngoài</text>
+  <text class="sc" x="657" y="412">chỉ host đã cho phép</text>
+
+  <!-- 1 Nội dung lạ → app -->
+  <path class="ln" d="M166,128 L194,128" marker-end="url(#a)"/>
+  <circle class="n" cx="180" cy="112" r="9"/><text class="nt" x="180" y="116">1</text>
+  <!-- 2 Bọc → Claude -->
+  <path class="ln" d="M360,128 L382,128" marker-end="url(#a)"/>
+  <circle class="n" cx="371" cy="112" r="9"/><text class="nt" x="371" y="116">2</text>
+  <!-- 3 Claude → cổng quyền -->
+  <path class="ln" d="M462,184 L462,210" marker-end="url(#a)"/>
+  <circle class="n" cx="480" cy="197" r="9"/><text class="nt" x="480" y="201">3</text>
+  <!-- 4 Cổng quyền → tool -->
+  <path class="ln" d="M540,268 L560,268 L560,138 L580,138" marker-end="url(#a)"/>
+  <circle class="n" cx="560" cy="180" r="9"/><text class="nt" x="560" y="184">4</text>
+  <!-- 5 Tool → proxy -->
+  <path class="ln" d="M657,204 L657,234" marker-end="url(#a)"/>
+  <circle class="n" cx="675" cy="222" r="9"/><text class="nt" x="675" y="226">5</text>
+  <!-- 6 Proxy → dịch vụ ngoài -->
+  <path class="ln" d="M657,346 L657,366" marker-end="url(#a)"/>
+  <circle class="n" cx="675" cy="357" r="9"/><text class="nt" x="675" y="361">6</text>
+
+  <!-- Chú giải từng bước -->
+  <line x1="20" y1="358" x2="550" y2="358" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="378" r="8"/><text class="nt" x="28" y="382">1</text>
+  <text class="lg" x="42" y="382">Chữ độc vào app qua kết quả của tool đọc dữ liệu.</text>
+  <circle class="n" cx="28" cy="400" r="8"/><text class="nt" x="28" y="404">2</text>
+  <text class="lg" x="42" y="404">App bọc nó vào tool_result, ghi nguồn, cho model nhỏ sàng lọc.</text>
+  <circle class="n" cx="28" cy="422" r="8"/><text class="nt" x="28" y="426">3</text>
+  <text class="lg" x="42" y="426">Claude coi đó là dữ liệu; nếu vẫn bị lừa, nó xin gọi tool.</text>
+  <circle class="n" cx="28" cy="444" r="8"/><text class="nt" x="28" y="448">4</text>
+  <text class="lg" x="42" y="448">Cổng quyền chặn, hoặc giữ tool mạnh chờ người duyệt.</text>
+  <circle class="n" cx="28" cy="466" r="8"/><text class="nt" x="28" y="470">5</text>
+  <text class="lg" x="42" y="470">Agent và tool chạy trong container hoặc VM, không mạng trực tiếp, không secret.</text>
+  <circle class="n" cx="28" cy="488" r="8"/><text class="nt" x="28" y="492">6</text>
+  <text class="lg" x="42" y="492">Mạng ra chỉ qua proxy: allowlist host, proxy gắn key và ghi log.</text>
+</svg>

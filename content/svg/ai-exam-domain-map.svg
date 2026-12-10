@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 530" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Đường tới chứng chỉ Claude Certified Architect: Foundations theo trang thi và exam guide: tham gia Claude Partner Network, đọc exam guide, học khoá ôn và tự làm, đăng ký qua Pearson VUE, thi có giám thị, nhận badge Credly; bên phải là năm domain trong exam guide nối với các nhóm topic của track, và phần exam guide ghi là không thi</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; stroke-dasharray: 5 3; }
+      .hc { font-size: 13px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12px; font-weight: 600; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11px; fill: #475569; text-anchor: middle; }
+      .s { font-size: 11.5px; fill: #1f2937; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="528" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="26">Domain, task statement và scenario đều lấy từ exam guide chính thức trên trang thi.</text>
+
+  <!-- Đường tới chứng chỉ -->
+  <rect class="grp" x="16" y="40" width="304" height="368" rx="12"/>
+  <text class="hl" x="28" y="60">Đường tới chứng chỉ (trang thi, exam guide)</text>
+
+  <rect class="app" x="48" y="72" width="256" height="42" rx="8"/>
+  <text class="hc" x="176" y="89">Claude Partner Network</text>
+  <text class="sc" x="176" y="105">tổ chức tham gia; chỉ thành viên được thi</text>
+  <circle class="n" cx="32" cy="93" r="9"/><text class="nt" x="32" y="97">1</text>
+
+  <rect class="app" x="48" y="128" width="256" height="42" rx="8"/>
+  <text class="hc" x="176" y="145">Exam guide trên trang thi</text>
+  <text class="sc" x="176" y="161">domain · task statement · scenario</text>
+  <circle class="n" cx="32" cy="149" r="9"/><text class="nt" x="32" y="153">2</text>
+
+  <rect class="app" x="48" y="184" width="256" height="42" rx="8"/>
+  <text class="hc" x="176" y="201">Khoá ôn và tự làm</text>
+  <text class="sc" x="176" y="217">khoá Academy · dựng agent · MCP tool</text>
+  <circle class="n" cx="32" cy="205" r="9"/><text class="nt" x="32" y="209">3</text>
+
+  <rect class="app" x="48" y="240" width="256" height="42" rx="8"/>
+  <text class="hc" x="176" y="257">Đăng ký thi</text>
+  <text class="sc" x="176" y="273">đặt lịch qua tài khoản Pearson VUE</text>
+  <circle class="n" cx="32" cy="261" r="9"/><text class="nt" x="32" y="265">4</text>
+
+  <rect class="app" x="48" y="296" width="256" height="42" rx="8"/>
+  <text class="hc" x="176" y="313">Thi có giám thị</text>
+  <text class="sc" x="176" y="329">giấy tờ có ảnh · thoả thuận bảo mật</text>
+  <circle class="n" cx="32" cy="317" r="9"/><text class="nt" x="32" y="321">5</text>
+
+  <rect class="srv" x="48" y="352" width="256" height="42" rx="8"/>
+  <text class="hc" x="176" y="369">Badge qua Credly</text>
+  <text class="sc" x="176" y="385">có thời hạn, phải gia hạn</text>
+  <circle class="n" cx="32" cy="373" r="9"/><text class="nt" x="32" y="377">6</text>
+
+  <path class="ln" d="M176,114 L176,126" marker-end="url(#a)"/>
+  <path class="ln" d="M176,170 L176,182" marker-end="url(#a)"/>
+  <path class="ln" d="M176,226 L176,238" marker-end="url(#a)"/>
+  <path class="ln" d="M176,282 L176,294" marker-end="url(#a)"/>
+  <path class="ln" d="M176,338 L176,350" marker-end="url(#a)"/>
+
+  <!-- Năm domain -->
+  <rect class="grp" x="336" y="40" width="408" height="368" rx="12"/>
+  <text class="hl" x="348" y="60">Năm domain trong exam guide (thứ tự không theo trọng số)</text>
+  <text class="hl" x="590" y="80">Ôn ở nhóm topic</text>
+
+  <rect class="srv" x="348" y="88" width="214" height="44" rx="8"/>
+  <text class="c" x="455" y="106">Agentic Architecture</text>
+  <text class="c" x="455" y="123">&amp; Orchestration</text>
+  <rect class="box" x="580" y="88" width="152" height="44" rx="8"/>
+  <text class="sc" x="656" y="106">agent loop, multi-agent</text>
+  <text class="sc" x="656" y="122">subagent, hook, session</text>
+
+  <rect class="srv" x="348" y="142" width="214" height="44" rx="8"/>
+  <text class="c" x="455" y="160">Tool Design</text>
+  <text class="c" x="455" y="177">&amp; MCP Integration</text>
+  <rect class="box" x="580" y="142" width="152" height="44" rx="8"/>
+  <text class="sc" x="656" y="160">tool use, MCP</text>
+  <text class="sc" x="656" y="176">quyền, bảo mật agent</text>
+
+  <rect class="srv" x="348" y="196" width="214" height="44" rx="8"/>
+  <text class="c" x="455" y="214">Claude Code Configuration</text>
+  <text class="c" x="455" y="231">&amp; Workflows</text>
+  <rect class="box" x="580" y="196" width="152" height="44" rx="8"/>
+  <text class="sc" x="656" y="214">CLAUDE.md, skill, quyền</text>
+  <text class="sc" x="656" y="230">settings, CLI, CI</text>
+
+  <rect class="srv" x="348" y="250" width="214" height="44" rx="8"/>
+  <text class="c" x="455" y="268">Prompt Engineering</text>
+  <text class="c" x="455" y="285">&amp; Structured Output</text>
+  <rect class="box" x="580" y="250" width="152" height="44" rx="8"/>
+  <text class="sc" x="656" y="268">prompt, JSON schema</text>
+  <text class="sc" x="656" y="284">thinking, batch</text>
+
+  <rect class="srv" x="348" y="304" width="214" height="44" rx="8"/>
+  <text class="c" x="455" y="322">Context Management</text>
+  <text class="c" x="455" y="339">&amp; Reliability</text>
+  <rect class="box" x="580" y="304" width="152" height="44" rx="8"/>
+  <text class="sc" x="656" y="322">context, retry, citations</text>
+  <text class="sc" x="656" y="338">escalation, eval</text>
+
+  <path class="ln" d="M562,110 L578,110" marker-end="url(#a)"/>
+  <path class="ln" d="M562,164 L578,164" marker-end="url(#a)"/>
+  <path class="ln" d="M562,218 L578,218" marker-end="url(#a)"/>
+  <path class="ln" d="M562,272 L578,272" marker-end="url(#a)"/>
+  <path class="ln" d="M562,326 L578,326" marker-end="url(#a)"/>
+
+  <rect class="ext" x="348" y="358" width="384" height="40" rx="8"/>
+  <text class="sc" x="540" y="374">Exam guide ghi là không thi: Constitutional AI, streaming,</text>
+  <text class="sc" x="540" y="390">rate limit, cloud provider, host MCP server, vision</text>
+
+  <!-- Trang thi (2) → danh sách domain -->
+  <path class="ln dash" d="M304,149 L326,149 L326,110 L346,110" marker-end="url(#a)"/>
+
+  <!-- Chú giải từng bước -->
+  <line x1="20" y1="424" x2="740" y2="424" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="446" r="8"/><text class="nt" x="28" y="450">1</text>
+  <text class="lg" x="42" y="450">Tổ chức của bạn tham gia Claude Partner Network.</text>
+  <circle class="n" cx="28" cy="472" r="8"/><text class="nt" x="28" y="476">2</text>
+  <text class="lg" x="42" y="476">Tải exam guide từ trang thi và đọc hết trước khi đặt lịch.</text>
+  <circle class="n" cx="28" cy="498" r="8"/><text class="nt" x="28" y="502">3</text>
+  <text class="lg" x="42" y="502">Học khoá ôn, tự dựng agent và cấu hình Claude Code.</text>
+  <circle class="n" cx="388" cy="446" r="8"/><text class="nt" x="388" y="450">4</text>
+  <text class="lg" x="402" y="450">Đăng ký trên trang thi; đặt lịch qua Pearson VUE.</text>
+  <circle class="n" cx="388" cy="472" r="8"/><text class="nt" x="388" y="476">5</text>
+  <text class="lg" x="402" y="476">Xuất trình giấy tờ, chấp nhận thoả thuận bảo mật, rồi thi.</text>
+  <circle class="n" cx="388" cy="498" r="8"/><text class="nt" x="388" y="502">6</text>
+  <text class="lg" x="402" y="502">Đỗ thì nhận badge Credly; gia hạn trước khi hết hạn.</text>
+</svg>

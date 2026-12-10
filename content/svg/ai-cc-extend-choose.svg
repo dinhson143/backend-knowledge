@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 512" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Chọn cơ chế mở rộng Claude Code theo dấu hiệu: lỗi quy ước lặp lại thì CLAUDE.md và rule, muốn đổi giọng thì output style, quy trình gõ lại thì skill, dữ liệu ngoài thì MCP server, việc phụ làm ngập context thì subagent, việc phải chạy mọi lần thì hook, repo thứ hai cần cùng bộ thì plugin; màu ô cho biết cơ chế nạp vào context ra sao</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .iso { fill: #f3effd; stroke: #8b6fd6; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .s { font-size: 12.5px; fill: #1f2937; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #475569; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="510" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="26">Thêm từng cơ chế khi gặp đúng dấu hiệu của nó. Màu ô cho biết cơ chế nạp vào context ra sao.</text>
+  <text class="hl" x="20" y="50">Dấu hiệu bạn gặp</text>
+  <text class="hl" x="368" y="50">Cơ chế nên thêm</text>
+  <text class="hl" x="648" y="50">Đóng gói</text>
+
+  <!-- Hàng 1: CLAUDE.md và rule -->
+  <rect class="box" x="20" y="60" width="270" height="42" rx="8"/>
+  <text class="s" x="32" y="85">Claude sai cùng một quy ước hai lần</text>
+  <rect class="app" x="368" y="60" width="220" height="42" rx="8"/>
+  <text class="hc" x="478" y="78">CLAUDE.md · rule</text>
+  <text class="sc" x="478" y="94">luôn nạp; rule có paths: theo file</text>
+
+  <!-- Hàng 2: output style -->
+  <rect class="box" x="20" y="112" width="270" height="42" rx="8"/>
+  <text class="s" x="32" y="137">Cứ phải nhắc: ngắn hơn, đổi định dạng</text>
+  <rect class="app" x="368" y="112" width="220" height="42" rx="8"/>
+  <text class="hc" x="478" y="130">Output style</text>
+  <text class="sc" x="478" y="146">luôn nạp, áp cho mọi câu trả lời</text>
+
+  <!-- Hàng 3: skill -->
+  <rect class="box" x="20" y="164" width="270" height="42" rx="8"/>
+  <text class="s" x="32" y="189">Dán lại cùng một quy trình lần thứ ba</text>
+  <rect class="srv" x="368" y="164" width="220" height="42" rx="8"/>
+  <text class="hc" x="478" y="182">Skill</text>
+  <text class="sc" x="478" y="198">description luôn nạp; thân khi dùng</text>
+
+  <!-- Hàng 4: MCP -->
+  <rect class="box" x="20" y="216" width="270" height="42" rx="8"/>
+  <text class="s" x="32" y="241">Chép dữ liệu từ tab Claude không thấy</text>
+  <rect class="srv" x="368" y="216" width="220" height="42" rx="8"/>
+  <text class="hc" x="478" y="234">MCP server</text>
+  <text class="sc" x="478" y="250">tên tool trước, schema khi cần</text>
+
+  <!-- Hàng 5: subagent -->
+  <rect class="box" x="20" y="268" width="270" height="42" rx="8"/>
+  <text class="s" x="32" y="293">Việc phụ đổ đầy output vào hội thoại</text>
+  <rect class="iso" x="368" y="268" width="220" height="42" rx="8"/>
+  <text class="hc" x="478" y="286">Subagent</text>
+  <text class="sc" x="478" y="302">context riêng, trả về bản tóm tắt</text>
+
+  <!-- Hàng 6: hook -->
+  <rect class="box" x="20" y="320" width="270" height="42" rx="8"/>
+  <text class="s" x="32" y="345">Việc phải xảy ra mọi lần, không nhắc</text>
+  <rect class="ext" x="368" y="320" width="220" height="42" rx="8"/>
+  <text class="hc" x="478" y="338">Hook</text>
+  <text class="sc" x="478" y="354">chạy ngoài context, tốn khi trả output</text>
+
+  <!-- Plugin -->
+  <rect class="grp" x="640" y="60" width="104" height="302" rx="12"/>
+  <text class="hc" x="692" y="186">Plugin</text>
+  <text class="sc" x="692" y="206">gói skill, agent,</text>
+  <text class="sc" x="692" y="222">hook, MCP,</text>
+  <text class="sc" x="692" y="238">output style</text>
+  <text class="sc" x="692" y="258">cho repo khác</text>
+
+  <!-- ①–⑥ dấu hiệu → cơ chế -->
+  <path class="ln" d="M290,81 L366,81" marker-end="url(#a)"/>
+  <circle class="n" cx="328" cy="81" r="9"/><text class="nt" x="328" y="85">1</text>
+  <path class="ln" d="M290,133 L366,133" marker-end="url(#a)"/>
+  <circle class="n" cx="328" cy="133" r="9"/><text class="nt" x="328" y="137">2</text>
+  <path class="ln" d="M290,185 L366,185" marker-end="url(#a)"/>
+  <circle class="n" cx="328" cy="185" r="9"/><text class="nt" x="328" y="189">3</text>
+  <path class="ln" d="M290,237 L366,237" marker-end="url(#a)"/>
+  <circle class="n" cx="328" cy="237" r="9"/><text class="nt" x="328" y="241">4</text>
+  <path class="ln" d="M290,289 L366,289" marker-end="url(#a)"/>
+  <circle class="n" cx="328" cy="289" r="9"/><text class="nt" x="328" y="293">5</text>
+  <path class="ln" d="M290,341 L366,341" marker-end="url(#a)"/>
+  <circle class="n" cx="328" cy="341" r="9"/><text class="nt" x="328" y="345">6</text>
+
+  <!-- ⑦ các cơ chế → plugin -->
+  <path class="ln" d="M588,81 L604,81 M588,133 L604,133 M588,185 L604,185 M588,237 L604,237 M588,289 L604,289 M588,341 L604,341 M604,81 L604,341"/>
+  <path class="ln" d="M604,211 L638,211" marker-end="url(#a)"/>
+  <circle class="n" cx="621" cy="211" r="9"/><text class="nt" x="621" y="215">7</text>
+
+  <!-- Chú giải màu -->
+  <rect class="app" x="20" y="376" width="16" height="12" rx="3"/>
+  <text class="lg" x="42" y="386">Luôn nạp, tốn ở mọi request</text>
+  <rect class="srv" x="216" y="376" width="16" height="12" rx="3"/>
+  <text class="lg" x="238" y="386">Nạp phần nhỏ trước, phần đầy đủ khi cần</text>
+  <rect class="iso" x="478" y="376" width="16" height="12" rx="3"/>
+  <text class="lg" x="500" y="386">Context riêng</text>
+  <rect class="ext" x="600" y="376" width="16" height="12" rx="3"/>
+  <text class="lg" x="622" y="386">Chạy ngoài context</text>
+
+  <!-- Chú giải từng bước -->
+  <line x1="20" y1="402" x2="740" y2="402" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="422" r="8"/><text class="nt" x="28" y="426">1</text>
+  <text class="lg" x="42" y="426">Lỗi quy ước lặp lại: ghi vào CLAUDE.md, dài thì tách rule.</text>
+  <circle class="n" cx="28" cy="444" r="8"/><text class="nt" x="28" y="448">2</text>
+  <text class="lg" x="42" y="448">Muốn đổi giọng mọi câu trả lời: chọn output style.</text>
+  <circle class="n" cx="28" cy="466" r="8"/><text class="nt" x="28" y="470">3</text>
+  <text class="lg" x="42" y="470">Prompt, quy trình phải gõ lại: lưu thành skill.</text>
+  <circle class="n" cx="28" cy="488" r="8"/><text class="nt" x="28" y="492">4</text>
+  <text class="lg" x="42" y="492">Cần dữ liệu ở hệ thống ngoài: nối MCP server.</text>
+  <circle class="n" cx="398" cy="422" r="8"/><text class="nt" x="398" y="426">5</text>
+  <text class="lg" x="412" y="426">Việc phụ làm ngập context: giao cho subagent.</text>
+  <circle class="n" cx="398" cy="444" r="8"/><text class="nt" x="398" y="448">6</text>
+  <text class="lg" x="412" y="448">Phải chạy mọi lần, không ngoại lệ: viết hook.</text>
+  <circle class="n" cx="398" cy="466" r="8"/><text class="nt" x="398" y="470">7</text>
+  <text class="lg" x="412" y="470">Repo thứ hai cần cùng bộ: đóng gói thành plugin.</text>
+</svg>

@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 540" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Một lần chạy claude -p: script gọi lệnh kèm cờ và stdin; Claude Code nạp cấu hình (hoặc bỏ tự dò khi có --bare), dựng context, chạy agent loop gọi model; mỗi tool call qua luật quyền và thiếu luật thì bị từ chối; loop dừng khi xong hoặc chạm giới hạn; kết quả ra stdout theo --output-format kèm exit code</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="538" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="26">Không có người gõ: quyền, giới hạn và định dạng output phải khai trước bằng cờ hoặc settings.</text>
+
+  <!-- Script của bạn -->
+  <rect class="grp" x="16" y="40" width="180" height="358" rx="12"/>
+  <text class="hl" x="28" y="60">Script · CI của bạn</text>
+  <rect class="app" x="28" y="76" width="156" height="64" rx="8"/>
+  <text class="hc" x="106" y="100">claude -p "…"</text>
+  <text class="sc" x="106" y="120">prompt + cờ</text>
+  <rect class="app" x="28" y="162" width="156" height="56" rx="8"/>
+  <text class="hc" x="106" y="184">stdin (pipe)</text>
+  <text class="sc" x="106" y="204">diff · log · tối đa 10MB</text>
+  <rect class="app" x="28" y="318" width="156" height="64" rx="8"/>
+  <text class="hc" x="106" y="342">Đọc kết quả</text>
+  <text class="sc" x="106" y="362">jq · exit code</text>
+
+  <!-- Process claude -p -->
+  <rect class="grp" x="212" y="40" width="388" height="358" rx="12"/>
+  <text class="hl" x="226" y="60">Process Claude Code (non-interactive)</text>
+  <rect class="srv" x="226" y="76" width="360" height="64" rx="8"/>
+  <text class="hc" x="406" y="98">Khởi động</text>
+  <text class="sc" x="406" y="116">settings · CLAUDE.md · hook · skill · MCP</text>
+  <text class="sc" x="406" y="132">--bare: bỏ tự dò, chỉ nạp thứ truyền bằng cờ</text>
+  <rect class="srv" x="226" y="162" width="360" height="64" rx="8"/>
+  <text class="hc" x="406" y="182">Dựng context</text>
+  <text class="sc" x="406" y="200">system prompt + prompt + nội dung stdin</text>
+  <text class="sc" x="406" y="216">--append-system-prompt hoặc --system-prompt</text>
+  <rect class="srv" x="226" y="248" width="360" height="64" rx="8"/>
+  <text class="hc" x="406" y="270">Agent loop</text>
+  <text class="sc" x="406" y="288">model → tool → kết quả, lặp tới khi xong</text>
+  <text class="sc" x="406" y="304">dừng sớm: --max-turns · --max-budget-usd</text>
+  <rect class="box" x="226" y="334" width="166" height="48" rx="8"/>
+  <text class="hc" x="309" y="354">stdout</text>
+  <text class="sc" x="309" y="372">text · json · stream-json</text>
+  <rect class="box" x="404" y="334" width="182" height="48" rx="8"/>
+  <text class="hc" x="495" y="354">Luật quyền</text>
+  <text class="sc" x="495" y="372">thiếu luật → từ chối</text>
+
+  <!-- Bên ngoài -->
+  <rect class="grp" x="616" y="232" width="128" height="166" rx="12"/>
+  <text class="hl" x="628" y="252">Bên ngoài</text>
+  <rect class="ext" x="628" y="262" width="104" height="50" rx="8"/>
+  <text class="hc" x="680" y="284">Claude API</text>
+  <text class="sc" x="680" y="302">model</text>
+  <rect class="ext" x="628" y="334" width="104" height="48" rx="8"/>
+  <text class="hc" x="680" y="354">Repo, shell</text>
+  <text class="sc" x="680" y="372">file · lệnh</text>
+
+  <!-- 1 Script → Khởi động -->
+  <path class="ln" d="M184,108 L224,108" marker-end="url(#a)"/>
+  <circle class="n" cx="204" cy="94" r="9"/><text class="nt" x="204" y="98">1</text>
+  <!-- 2 Khởi động → Dựng context -->
+  <path class="ln" d="M500,140 L500,160" marker-end="url(#a)"/>
+  <circle class="n" cx="516" cy="151" r="9"/><text class="nt" x="516" y="155">2</text>
+  <!-- 3 stdin → Dựng context -->
+  <path class="ln" d="M184,190 L224,190" marker-end="url(#a)"/>
+  <circle class="n" cx="204" cy="176" r="9"/><text class="nt" x="204" y="180">3</text>
+  <!-- Dựng context → Agent loop -->
+  <path class="ln" d="M500,226 L500,246" marker-end="url(#a)"/>
+  <!-- 4 Agent loop ↔ Claude API -->
+  <path class="ln" d="M586,278 L626,278" marker-end="url(#a)"/>
+  <path class="ln dash" d="M626,300 L588,300" marker-end="url(#a)"/>
+  <circle class="n" cx="606" cy="264" r="9"/><text class="nt" x="606" y="268">4</text>
+  <!-- 5 Agent loop → Luật quyền → Repo -->
+  <path class="ln" d="M495,312 L495,332" marker-end="url(#a)"/>
+  <path class="ln" d="M586,358 L626,358" marker-end="url(#a)"/>
+  <circle class="n" cx="511" cy="323" r="9"/><text class="nt" x="511" y="327">5</text>
+  <!-- 6 Agent loop → stdout -->
+  <path class="ln" d="M309,312 L309,332" marker-end="url(#a)"/>
+  <circle class="n" cx="325" cy="323" r="9"/><text class="nt" x="325" y="327">6</text>
+  <!-- 7 stdout → Script -->
+  <path class="ln" d="M226,358 L186,358" marker-end="url(#a)"/>
+  <circle class="n" cx="206" cy="344" r="9"/><text class="nt" x="206" y="348">7</text>
+
+  <!-- Chú giải từng bước -->
+  <line x1="20" y1="418" x2="740" y2="418" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="440" r="8"/><text class="nt" x="28" y="444">1</text>
+  <text class="lg" x="42" y="444">Script gọi claude -p với prompt và các cờ.</text>
+  <circle class="n" cx="28" cy="464" r="8"/><text class="nt" x="28" y="468">2</text>
+  <text class="lg" x="42" y="468">Nạp settings, CLAUDE.md, hook, MCP; --bare bỏ tự dò.</text>
+  <circle class="n" cx="28" cy="488" r="8"/><text class="nt" x="28" y="492">3</text>
+  <text class="lg" x="42" y="492">Ghép system prompt, prompt và stdin thành context.</text>
+  <circle class="n" cx="28" cy="512" r="8"/><text class="nt" x="28" y="516">4</text>
+  <text class="lg" x="42" y="516">Loop gọi model; model trả lời hoặc xin gọi tool.</text>
+  <circle class="n" cx="388" cy="440" r="8"/><text class="nt" x="388" y="444">5</text>
+  <text class="lg" x="402" y="444">Mỗi tool call qua luật quyền; không ai duyệt thì từ chối.</text>
+  <circle class="n" cx="388" cy="464" r="8"/><text class="nt" x="388" y="468">6</text>
+  <text class="lg" x="402" y="468">Loop dừng khi xong, hoặc chạm giới hạn lượt, ngân sách.</text>
+  <circle class="n" cx="388" cy="488" r="8"/><text class="nt" x="388" y="492">7</text>
+  <text class="lg" x="402" y="492">Kết quả ra stdout; script đọc JSON và exit code.</text>
+</svg>

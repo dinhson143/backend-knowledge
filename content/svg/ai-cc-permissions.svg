@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 588" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Claude Code xét một tool call theo bảy bước: Claude yêu cầu tool; PreToolUse hook có thể chặn; luật deny chặn ở mọi mode; luật ask buộc hỏi người; permission mode có thể duyệt thẳng; luật allow hoặc việc vốn không cần duyệt thì chạy; còn lại thì mode quyết: Manual hỏi bạn, auto để classifier xét, dontAsk từ chối, Agent SDK gọi canUseTool</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .ok { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ask { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .blk { fill: #fdecec; stroke: #dc2626; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #475569; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="586" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="28">Claude Code xét từ trên xuống; bước đầu tiên đưa ra quyết định thì dừng ở đó.</text>
+
+  <!-- 1. Claude yêu cầu tool -->
+  <circle class="n" cx="28" cy="69" r="9"/><text class="nt" x="28" y="73">1</text>
+  <rect class="app" x="48" y="48" width="290" height="42" rx="8"/>
+  <text class="hc" x="193" y="66">Claude yêu cầu gọi tool</text>
+  <text class="sc" x="193" y="83">Bash, Edit, Read, WebFetch, mcp__…</text>
+  <path class="ln" d="M193,90 L193,106" marker-end="url(#a)"/>
+
+  <!-- 2. PreToolUse hook -->
+  <circle class="n" cx="28" cy="129" r="9"/><text class="nt" x="28" y="133">2</text>
+  <rect class="box" x="48" y="108" width="290" height="42" rx="8"/>
+  <text class="hc" x="193" y="126">PreToolUse hook</text>
+  <text class="sc" x="193" y="143">chặn được; "allow" không vượt deny, ask</text>
+  <path class="ln" d="M338,129 L376,129" marker-end="url(#a)"/>
+  <rect class="blk" x="380" y="114" width="360" height="30" rx="15"/>
+  <text class="c" x="560" y="133">Hook chặn: dừng ngay, ở mọi mode</text>
+  <path class="ln" d="M193,150 L193,166" marker-end="url(#a)"/>
+
+  <!-- 3. Deny -->
+  <circle class="n" cx="28" cy="189" r="9"/><text class="nt" x="28" y="193">3</text>
+  <rect class="box" x="48" y="168" width="290" height="42" rx="8"/>
+  <text class="hc" x="193" y="186">Luật deny</text>
+  <text class="sc" x="193" y="203">từ bất kỳ file settings nào hoặc cờ CLI</text>
+  <path class="ln" d="M338,189 L376,189" marker-end="url(#a)"/>
+  <rect class="blk" x="380" y="174" width="360" height="30" rx="15"/>
+  <text class="c" x="560" y="193">Chặn ở mọi mode; luật allow không mở lại được</text>
+  <path class="ln" d="M193,210 L193,226" marker-end="url(#a)"/>
+
+  <!-- 4. Ask -->
+  <circle class="n" cx="28" cy="249" r="9"/><text class="nt" x="28" y="253">4</text>
+  <rect class="box" x="48" y="228" width="290" height="42" rx="8"/>
+  <text class="hc" x="193" y="246">Luật ask</text>
+  <text class="sc" x="193" y="263">ví dụ Bash(git push *)</text>
+  <path class="ln" d="M338,249 L376,249" marker-end="url(#a)"/>
+  <rect class="ask" x="380" y="234" width="360" height="30" rx="15"/>
+  <text class="c" x="560" y="253">Hỏi bạn, kể cả khi đang ở bypassPermissions</text>
+  <path class="ln" d="M193,270 L193,286" marker-end="url(#a)"/>
+
+  <!-- 5. Permission mode -->
+  <circle class="n" cx="28" cy="309" r="9"/><text class="nt" x="28" y="313">5</text>
+  <rect class="box" x="48" y="288" width="290" height="42" rx="8"/>
+  <text class="hc" x="193" y="306">Permission mode</text>
+  <text class="sc" x="193" y="323">bypassPermissions, acceptEdits, plan…</text>
+  <path class="ln" d="M338,309 L376,309" marker-end="url(#a)"/>
+  <rect class="ok" x="380" y="294" width="360" height="30" rx="15"/>
+  <text class="c" x="560" y="313">bypass duyệt gần hết; acceptEdits duyệt sửa file</text>
+  <path class="ln" d="M193,330 L193,346" marker-end="url(#a)"/>
+
+  <!-- 6. Allow -->
+  <circle class="n" cx="28" cy="369" r="9"/><text class="nt" x="28" y="373">6</text>
+  <rect class="box" x="48" y="348" width="290" height="42" rx="8"/>
+  <text class="hc" x="193" y="366">Luật allow, việc không cần duyệt</text>
+  <text class="sc" x="193" y="383">đọc file trong thư mục, lệnh read-only</text>
+  <path class="ln" d="M338,369 L376,369" marker-end="url(#a)"/>
+  <rect class="ok" x="380" y="354" width="360" height="30" rx="15"/>
+  <text class="c" x="560" y="373">Chạy, không hỏi</text>
+  <path class="ln" d="M193,390 L193,406" marker-end="url(#a)"/>
+
+  <!-- 7. Chưa ai quyết -->
+  <circle class="n" cx="28" cy="437" r="9"/><text class="nt" x="28" y="441">7</text>
+  <rect class="box" x="48" y="408" width="290" height="58" rx="8"/>
+  <text class="hc" x="193" y="432">Chưa bước nào quyết</text>
+  <text class="sc" x="193" y="450">mode chọn cách xử lý phần còn lại</text>
+  <path class="ln" d="M338,437 L376,437" marker-end="url(#a)"/>
+  <rect class="ask" x="380" y="410" width="176" height="24" rx="12"/>
+  <text class="c" x="468" y="426">Manual: hỏi bạn</text>
+  <rect class="app" x="564" y="410" width="176" height="24" rx="12"/>
+  <text class="c" x="652" y="426">auto: classifier xét</text>
+  <rect class="blk" x="380" y="440" width="176" height="24" rx="12"/>
+  <text class="c" x="468" y="456">dontAsk: từ chối</text>
+  <rect class="app" x="564" y="440" width="176" height="24" rx="12"/>
+  <text class="c" x="652" y="456">Agent SDK: canUseTool</text>
+
+  <!-- Chú giải từng bước -->
+  <line x1="20" y1="484" x2="740" y2="484" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="504" r="8"/><text class="nt" x="28" y="508">1</text>
+  <text class="lg" x="42" y="508">Model chỉ đề xuất; Claude Code là bên kiểm.</text>
+  <circle class="n" cx="28" cy="524" r="8"/><text class="nt" x="28" y="528">2</text>
+  <text class="lg" x="42" y="528">Hook chạy trước luật, chặn được ngay.</text>
+  <circle class="n" cx="28" cy="544" r="8"/><text class="nt" x="28" y="548">3</text>
+  <text class="lg" x="42" y="548">Deny thắng mode, hook "allow" và luật allow.</text>
+  <circle class="n" cx="28" cy="564" r="8"/><text class="nt" x="28" y="568">4</text>
+  <text class="lg" x="42" y="568">Ask buộc hỏi người, kể cả trong auto mode.</text>
+  <circle class="n" cx="398" cy="504" r="8"/><text class="nt" x="398" y="508">5</text>
+  <text class="lg" x="412" y="508">Mode có thể duyệt thẳng; plan giữ việc sửa file lại.</text>
+  <circle class="n" cx="398" cy="524" r="8"/><text class="nt" x="398" y="528">6</text>
+  <text class="lg" x="412" y="528">Allow khớp, hoặc việc vốn miễn duyệt, thì chạy.</text>
+  <circle class="n" cx="398" cy="544" r="8"/><text class="nt" x="398" y="548">7</text>
+  <text class="lg" x="412" y="548">Phần còn lại: hỏi, classifier, từ chối hay callback.</text>
+  <text class="lg" x="398" y="568">Vài việc không mode nào tự duyệt, ví dụ rm -rf ~.</text>
+</svg>

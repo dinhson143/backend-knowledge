@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 540" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Chạy nhiều session Claude Code song song: bạn tách việc, mở một session trong worktree và giao các phần khác cho session nền từ agent view; mỗi session sửa file trong worktree riêng còn commit ghi vào thư mục .git chung; các session báo phát hiện cho nhau bằng tin nhắn; bạn review, merge từng branch rồi dọn worktree</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="538" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="26">Mỗi session một worktree: file riêng, .git chung. Bạn giao việc, theo dõi, rồi merge.</text>
+
+  <!-- Bạn -->
+  <rect class="grp" x="16" y="40" width="168" height="360" rx="12"/>
+  <text class="hl" x="28" y="60">Bạn</text>
+  <rect class="ext" x="28" y="70" width="144" height="76" rx="8"/>
+  <text class="hc" x="100" y="94">Việc lớn</text>
+  <text class="sc" x="100" y="114">tách theo nhóm file</text>
+  <text class="sc" x="100" y="132">không chồng nhau</text>
+  <rect class="app" x="28" y="200" width="144" height="80" rx="8"/>
+  <text class="hc" x="100" y="224">Agent view</text>
+  <text class="sc" x="100" y="244">claude agents</text>
+  <text class="sc" x="100" y="262">giao việc, attach</text>
+
+  <!-- Session song song -->
+  <rect class="grp" x="204" y="40" width="312" height="360" rx="12"/>
+  <text class="hl" x="216" y="60">Session song song, mỗi cái một worktree</text>
+  <rect class="box" x="216" y="70" width="284" height="80" rx="8"/>
+  <text class="hc" x="358" y="94">A · claude --worktree auth</text>
+  <text class="sc" x="358" y="114">.claude/worktrees/auth/</text>
+  <text class="sc" x="358" y="132">branch worktree-auth · context riêng</text>
+  <rect class="box" x="216" y="170" width="284" height="80" rx="8"/>
+  <text class="hc" x="358" y="194">B · session nền (--bg)</text>
+  <text class="sc" x="358" y="214">tự vào worktree trước khi sửa file</text>
+  <text class="sc" x="358" y="232">Needs input thì bạn attach</text>
+  <rect class="box" x="216" y="270" width="284" height="80" rx="8"/>
+  <text class="hc" x="358" y="294">C · session nền khác</text>
+  <text class="sc" x="358" y="314">worktree riêng, branch riêng</text>
+  <text class="sc" x="358" y="332">tin nhắn đến chỉ là text</text>
+
+  <!-- Repo chung -->
+  <rect class="grp" x="544" y="40" width="200" height="360" rx="12"/>
+  <text class="hl" x="556" y="60">Repo chung</text>
+  <rect class="srv" x="554" y="70" width="180" height="80" rx="8"/>
+  <text class="hc" x="644" y="94">Thư mục .git chung</text>
+  <text class="sc" x="644" y="114">commit của mọi worktree</text>
+  <text class="sc" x="644" y="132">history, remote dùng chung</text>
+  <rect class="box" x="554" y="170" width="180" height="80" rx="8"/>
+  <text class="hc" x="644" y="194">Review &amp; merge</text>
+  <text class="sc" x="644" y="214">bạn xem từng branch</text>
+  <text class="sc" x="644" y="232">PR hoặc git merge</text>
+  <rect class="box" x="554" y="270" width="180" height="80" rx="8"/>
+  <text class="hc" x="644" y="294">Dọn worktree</text>
+  <text class="sc" x="644" y="314">thoát: giữ hoặc xoá</text>
+  <text class="sc" x="644" y="332">dọn định kỳ: cleanupPeriodDays</text>
+
+  <!-- 1 Việc lớn → A -->
+  <path class="ln" d="M172,108 L214,108" marker-end="url(#a)"/>
+  <circle class="n" cx="194" cy="94" r="9"/><text class="nt" x="194" y="98">1</text>
+  <!-- 2 Agent view → B, C -->
+  <path class="ln" d="M172,240 L214,240" marker-end="url(#a)"/>
+  <path class="ln" d="M194,240 L194,310 L214,310" marker-end="url(#a)"/>
+  <circle class="n" cx="194" cy="224" r="9"/><text class="nt" x="194" y="228">2</text>
+  <!-- 3 A, B, C → .git chung -->
+  <path class="ln" d="M500,110 L552,110" marker-end="url(#a)"/>
+  <path class="ln" d="M500,210 L530,210 L530,110"/>
+  <path class="ln" d="M500,310 L530,310 L530,210"/>
+  <circle class="n" cx="530" cy="160" r="9"/><text class="nt" x="530" y="164">3</text>
+  <!-- 4 A ⇢ B ⇢ C: tin nhắn giữa session -->
+  <path class="ln dash" d="M450,150 L450,168" marker-end="url(#a)"/>
+  <path class="ln dash" d="M450,250 L450,268" marker-end="url(#a)"/>
+  <circle class="n" cx="470" cy="160" r="9"/><text class="nt" x="470" y="164">4</text>
+  <!-- 5 .git → Review -->
+  <path class="ln" d="M644,150 L644,168" marker-end="url(#a)"/>
+  <circle class="n" cx="664" cy="160" r="9"/><text class="nt" x="664" y="164">5</text>
+  <!-- 6 Review → Dọn -->
+  <path class="ln" d="M644,250 L644,268" marker-end="url(#a)"/>
+  <circle class="n" cx="664" cy="260" r="9"/><text class="nt" x="664" y="264">6</text>
+
+  <!-- Chú giải từng bước -->
+  <line x1="20" y1="426" x2="740" y2="426" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="450" r="8"/><text class="nt" x="28" y="454">1</text>
+  <text class="lg" x="42" y="454">Bạn tách việc; phần A chạy tương tác trong worktree.</text>
+  <circle class="n" cx="28" cy="476" r="8"/><text class="nt" x="28" y="480">2</text>
+  <text class="lg" x="42" y="480">Phần B, C giao cho session nền từ agent view.</text>
+  <circle class="n" cx="28" cy="502" r="8"/><text class="nt" x="28" y="506">3</text>
+  <text class="lg" x="42" y="506">Mỗi session sửa file riêng; commit vào .git chung.</text>
+  <circle class="n" cx="388" cy="450" r="8"/><text class="nt" x="388" y="454">4</text>
+  <text class="lg" x="402" y="454">Session báo phát hiện cho nhau bằng tin nhắn text.</text>
+  <circle class="n" cx="388" cy="476" r="8"/><text class="nt" x="388" y="480">5</text>
+  <text class="lg" x="402" y="480">Bạn review từng branch rồi mới merge.</text>
+  <circle class="n" cx="388" cy="502" r="8"/><text class="nt" x="388" y="506">6</text>
+  <text class="lg" x="402" y="506">Thoát thì giữ hoặc xoá; worktree nền được dọn định kỳ.</text>
+</svg>

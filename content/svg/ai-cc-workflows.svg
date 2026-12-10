@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 500" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Một vòng việc với Claude Code: bạn viết prompt cụ thể; Claude khám phá trong plan mode, có thể giao tìm kiếm rộng cho subagent Explore; bạn sửa và duyệt kế hoạch; Claude code rồi chạy check tới khi qua; bạn đòi bằng chứng và cho reviewer mới so với spec; cuối cùng commit và mở PR. Lệch hướng ở bước nào thì Esc, rewind hoặc clear rồi viết prompt mới</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .you { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .cc { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .sub { fill: #f8fafc; stroke: #94a3b8; stroke-width: 1.2; stroke-dasharray: 5 3; }
+      .warn { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .sc { font-size: 11.5px; fill: #475569; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="498" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="28">Bạn đặt đích và cách kiểm; Claude lặp tới khi check qua. Xanh dương: bạn làm. Xanh lá: Claude làm.</text>
+
+  <!-- Hàng 1 -->
+  <rect class="you" x="40" y="48" width="190" height="100" rx="8"/>
+  <text class="hc" x="135" y="72">Prompt cụ thể</text>
+  <text class="sc" x="135" y="94">file, triệu chứng</text>
+  <text class="sc" x="135" y="112">thế nào là xong</text>
+  <text class="sc" x="135" y="130">@file, ảnh, log</text>
+
+  <rect class="cc" x="290" y="48" width="190" height="100" rx="8"/>
+  <text class="hc" x="385" y="72">Khám phá</text>
+  <text class="sc" x="385" y="94">plan mode: chưa sửa file</text>
+  <text class="sc" x="385" y="112">tìm file, đọc file</text>
+  <text class="sc" x="385" y="130">lần theo luồng xử lý</text>
+
+  <rect class="you" x="540" y="48" width="190" height="100" rx="8"/>
+  <text class="hc" x="635" y="72">Duyệt kế hoạch</text>
+  <text class="sc" x="635" y="94">Ctrl+G sửa plan</text>
+  <text class="sc" x="635" y="112">duyệt thì Claude bắt đầu sửa</text>
+  <text class="sc" x="635" y="130">plan nằm trong một file</text>
+
+  <!-- Subagent Explore -->
+  <rect class="sub" x="300" y="170" width="170" height="44" rx="8"/>
+  <text class="c" x="385" y="189">Subagent Explore</text>
+  <text class="sc" x="385" y="206">tìm rộng, trả tóm tắt</text>
+
+  <!-- Hàng 2 -->
+  <rect class="you" x="40" y="236" width="190" height="100" rx="8"/>
+  <text class="hc" x="135" y="260">Commit, mở PR</text>
+  <text class="sc" x="135" y="282">"tạo PR cho thay đổi này"</text>
+  <text class="sc" x="135" y="300">đọc lại PR trước khi gửi</text>
+  <text class="sc" x="135" y="318">/clear trước việc khác</text>
+
+  <rect class="you" x="290" y="236" width="190" height="100" rx="8"/>
+  <text class="hc" x="385" y="260">Review độc lập</text>
+  <text class="sc" x="385" y="282">đòi lệnh đã chạy + output</text>
+  <text class="sc" x="385" y="300">reviewer chưa thấy hội thoại</text>
+  <text class="sc" x="385" y="318">so diff với SPEC.md</text>
+
+  <rect class="cc" x="540" y="236" width="190" height="100" rx="8"/>
+  <text class="hc" x="635" y="260">Code + chạy check</text>
+  <text class="sc" x="635" y="282">test, build, lint, ảnh chụp</text>
+  <text class="sc" x="635" y="300">fail: đọc lỗi rồi sửa</text>
+  <text class="sc" x="635" y="318">lặp tới khi check qua</text>
+
+  <!-- Dải sửa hướng -->
+  <rect class="warn" x="40" y="356" width="690" height="44" rx="8"/>
+  <text class="c" x="385" y="374">Lệch hướng ở bất kỳ bước nào: Esc dừng ngay, /rewind quay về prompt trước.</text>
+  <text class="c" x="385" y="392">Sửa hai lần vẫn sai: /clear rồi viết một prompt mới gộp điều đã học.</text>
+
+  <!-- Mũi tên -->
+  <path class="ln" d="M230,98 L288,98" marker-end="url(#a)"/>
+  <path class="ln" d="M480,98 L538,98" marker-end="url(#a)"/>
+  <path class="ln" d="M635,148 L635,234" marker-end="url(#a)"/>
+  <path class="ln" d="M540,286 L482,286" marker-end="url(#a)"/>
+  <path class="ln" d="M290,286 L232,286" marker-end="url(#a)"/>
+  <path class="ln dash" d="M385,150 L385,168" marker-start="url(#a)" marker-end="url(#a)"/>
+  <path class="ln dash" d="M40,378 L24,378 L24,98 L38,98" marker-end="url(#a)"/>
+
+  <!-- Số bước ở góc mỗi khung -->
+  <circle class="n" cx="40" cy="48" r="9"/><text class="nt" x="40" y="52">1</text>
+  <circle class="n" cx="290" cy="48" r="9"/><text class="nt" x="290" y="52">2</text>
+  <circle class="n" cx="540" cy="48" r="9"/><text class="nt" x="540" y="52">3</text>
+  <circle class="n" cx="540" cy="236" r="9"/><text class="nt" x="540" y="240">4</text>
+  <circle class="n" cx="290" cy="236" r="9"/><text class="nt" x="290" y="240">5</text>
+  <circle class="n" cx="40" cy="236" r="9"/><text class="nt" x="40" y="240">6</text>
+
+  <!-- Chú giải từng bước -->
+  <line x1="20" y1="414" x2="740" y2="414" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="434" r="8"/><text class="nt" x="28" y="438">1</text>
+  <text class="lg" x="42" y="438">Bạn nêu file, triệu chứng và thế nào là xong.</text>
+  <circle class="n" cx="28" cy="456" r="8"/><text class="nt" x="28" y="460">2</text>
+  <text class="lg" x="42" y="460">Plan mode: Claude tìm, đọc, lần luồng; chưa sửa.</text>
+  <circle class="n" cx="28" cy="478" r="8"/><text class="nt" x="28" y="482">3</text>
+  <text class="lg" x="42" y="482">Bạn sửa plan (Ctrl+G) rồi chọn cách duyệt.</text>
+  <circle class="n" cx="388" cy="434" r="8"/><text class="nt" x="388" y="438">4</text>
+  <text class="lg" x="402" y="438">Claude sửa code, chạy check, sửa tới khi qua.</text>
+  <circle class="n" cx="388" cy="456" r="8"/><text class="nt" x="388" y="460">5</text>
+  <text class="lg" x="402" y="460">Đòi bằng chứng; reviewer mới so diff với spec.</text>
+  <circle class="n" cx="388" cy="478" r="8"/><text class="nt" x="388" y="482">6</text>
+  <text class="lg" x="402" y="482">Commit, mở PR; việc không liên quan thì /clear.</text>
+</svg>

@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 570" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Triển khai Claude Code cho tổ chức: admin viết policy JSON và đưa qua một trong bốn kênh (server-managed, MDM, file hệ thống, HKCU); Claude Code trên máy developer đọc lúc khởi động, chọn nguồn cao nhất, đè lên cấu hình của developer, làm mới định kỳ và kiểm chứng bằng /status; khối env của policy quyết định proxy, gateway, provider và collector nhận telemetry</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="568" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="26">Một policy, bốn kênh tới máy; Claude Code chọn một nguồn và áp lên trên cấu hình của developer.</text>
+
+  <!-- Admin -->
+  <rect class="grp" x="16" y="40" width="196" height="280" rx="12"/>
+  <text class="hl" x="28" y="60">Admin của tổ chức</text>
+  <rect class="app" x="28" y="70" width="172" height="82" rx="8"/>
+  <text class="hc" x="114" y="94">Policy JSON</text>
+  <text class="sc" x="114" y="114">permissions · sandbox</text>
+  <text class="sc" x="114" y="132">env · allowedProviders</text>
+  <rect class="ext" x="28" y="226" width="172" height="80" rx="8"/>
+  <text class="hc" x="114" y="248">Provider đã chọn</text>
+  <text class="sc" x="114" y="268">claude.ai · Console</text>
+  <text class="sc" x="114" y="286">Bedrock · Google · Foundry</text>
+
+  <!-- Kênh đưa policy -->
+  <rect class="grp" x="226" y="40" width="226" height="280" rx="12"/>
+  <text class="hl" x="238" y="60">Kênh đưa policy (cao → thấp)</text>
+  <rect class="srv" x="238" y="70" width="200" height="44" rx="8"/>
+  <text class="hc" x="338" y="88">Server-managed</text>
+  <text class="sc" x="338" y="105">console claude.ai · gateway</text>
+  <rect class="box" x="238" y="134" width="200" height="44" rx="8"/>
+  <text class="hc" x="338" y="152">MDM / OS policy</text>
+  <text class="sc" x="338" y="169">plist macOS · HKLM</text>
+  <rect class="box" x="238" y="198" width="200" height="44" rx="8"/>
+  <text class="hc" x="338" y="216">managed-settings.json</text>
+  <text class="sc" x="338" y="233">kèm managed-settings.d/</text>
+  <rect class="ext" x="238" y="262" width="200" height="44" rx="8"/>
+  <text class="hc" x="338" y="280">HKCU (Windows)</text>
+  <text class="sc" x="338" y="297">user tự ghi được, không ép</text>
+
+  <!-- Claude Code trên máy developer -->
+  <rect class="grp" x="472" y="40" width="272" height="280" rx="12"/>
+  <text class="hl" x="486" y="60">Claude Code trên máy developer</text>
+  <rect class="box" x="486" y="70" width="244" height="44" rx="8"/>
+  <text class="hc" x="608" y="88">Đọc lúc khởi động</text>
+  <text class="sc" x="608" y="105">file, MDM; tải server-managed, có cache</text>
+  <rect class="srv" x="486" y="134" width="244" height="44" rx="8"/>
+  <text class="hc" x="608" y="152">Chọn một nguồn</text>
+  <text class="sc" x="608" y="169">mặc định nguồn cao nhất thắng; merge nếu bật</text>
+  <rect class="srv" x="486" y="198" width="244" height="44" rx="8"/>
+  <text class="hc" x="608" y="216">Managed đè tầng dưới</text>
+  <text class="sc" x="608" y="233">list gộp: developer chỉ thêm được</text>
+  <rect class="box" x="486" y="262" width="244" height="44" rx="8"/>
+  <text class="hc" x="608" y="280">Kiểm chứng</text>
+  <text class="sc" x="608" y="297">/status · Setting sources</text>
+
+  <!-- Mạng: request và telemetry -->
+  <rect class="grp" x="16" y="334" width="728" height="90" rx="12"/>
+  <rect class="ext" x="28" y="350" width="200" height="58" rx="8"/>
+  <text class="hc" x="128" y="373">Provider</text>
+  <text class="sc" x="128" y="392">Anthropic · cloud provider</text>
+  <rect class="box" x="248" y="350" width="170" height="58" rx="8"/>
+  <text class="hc" x="333" y="373">Gateway (tuỳ chọn)</text>
+  <text class="sc" x="333" y="392">SSO · quota · audit log</text>
+  <rect class="box" x="438" y="350" width="160" height="58" rx="8"/>
+  <text class="hc" x="518" y="373">Proxy công ty</text>
+  <text class="sc" x="518" y="392">HTTPS_PROXY · CA · mTLS</text>
+  <rect class="srv" x="614" y="350" width="118" height="58" rx="8"/>
+  <text class="hc" x="673" y="373">Collector</text>
+  <text class="sc" x="673" y="392">OTLP của tổ chức</text>
+
+  <!-- ① policy → các kênh -->
+  <path class="ln" d="M200,92 L236,92" marker-end="url(#a)"/>
+  <path class="ln" d="M219,92 L219,284"/>
+  <path class="ln" d="M219,156 L236,156" marker-end="url(#a)"/>
+  <path class="ln" d="M219,220 L236,220" marker-end="url(#a)"/>
+  <path class="ln" d="M219,284 L236,284" marker-end="url(#a)"/>
+  <circle class="n" cx="219" cy="78" r="9"/><text class="nt" x="219" y="82">1</text>
+  <!-- bus phía phải các kênh -->
+  <path class="ln" d="M438,92 L456,92 M438,156 L456,156 M438,220 L456,220 M438,284 L456,284 M456,92 L456,284"/>
+  <!-- ② kênh → đọc lúc khởi động -->
+  <path class="ln" d="M456,92 L484,92" marker-end="url(#a)"/>
+  <circle class="n" cx="464" cy="76" r="9"/><text class="nt" x="464" y="80">2</text>
+  <!-- ③ đọc → chọn nguồn -->
+  <path class="ln" d="M560,114 L560,132" marker-end="url(#a)"/>
+  <circle class="n" cx="580" cy="124" r="9"/><text class="nt" x="580" y="128">3</text>
+  <!-- ④ chọn nguồn → đè tầng dưới -->
+  <path class="ln" d="M560,178 L560,196" marker-end="url(#a)"/>
+  <circle class="n" cx="580" cy="188" r="9"/><text class="nt" x="580" y="192">4</text>
+  <!-- ⑤ làm mới định kỳ -->
+  <path class="ln dash" d="M456,232 L484,232" marker-end="url(#a)"/>
+  <circle class="n" cx="468" cy="248" r="9"/><text class="nt" x="468" y="252">5</text>
+  <!-- ⑥ đè tầng dưới → kiểm chứng -->
+  <path class="ln" d="M560,242 L560,260" marker-end="url(#a)"/>
+  <circle class="n" cx="580" cy="252" r="9"/><text class="nt" x="580" y="256">6</text>
+  <!-- ⑦ request ra mạng: proxy → gateway → provider; telemetry → collector -->
+  <path class="ln" d="M518,320 L518,348" marker-end="url(#a)"/>
+  <circle class="n" cx="536" cy="334" r="9"/><text class="nt" x="536" y="338">7</text>
+  <path class="ln" d="M438,379 L420,379" marker-end="url(#a)"/>
+  <path class="ln" d="M248,379 L230,379" marker-end="url(#a)"/>
+  <path class="ln dash" d="M673,320 L673,348" marker-end="url(#a)"/>
+  <!-- provider đã chọn → provider thật -->
+  <path class="ln dash" d="M114,306 L114,348" marker-end="url(#a)"/>
+
+  <!-- Chú giải từng bước -->
+  <line x1="20" y1="440" x2="740" y2="440" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="460" r="8"/><text class="nt" x="28" y="464">1</text>
+  <text class="lg" x="42" y="464">Admin viết policy JSON, đưa qua một kênh.</text>
+  <circle class="n" cx="28" cy="482" r="8"/><text class="nt" x="28" y="486">2</text>
+  <text class="lg" x="42" y="486">Claude Code đọc hoặc tải policy lúc khởi động.</text>
+  <circle class="n" cx="28" cy="504" r="8"/><text class="nt" x="28" y="508">3</text>
+  <text class="lg" x="42" y="508">Mặc định chỉ dùng nguồn cao nhất có key policy.</text>
+  <circle class="n" cx="28" cy="526" r="8"/><text class="nt" x="28" y="530">4</text>
+  <text class="lg" x="42" y="530">Managed đè file user và project; list thì gộp.</text>
+  <circle class="n" cx="388" cy="460" r="8"/><text class="nt" x="388" y="464">5</text>
+  <text class="lg" x="402" y="464">Làm mới: server mỗi giờ, MDM 30 phút, file khi đổi.</text>
+  <circle class="n" cx="388" cy="482" r="8"/><text class="nt" x="388" y="486">6</text>
+  <text class="lg" x="402" y="486">/status cho biết nguồn managed nào đã thắng.</text>
+  <circle class="n" cx="388" cy="504" r="8"/><text class="nt" x="388" y="508">7</text>
+  <text class="lg" x="402" y="508">env của policy chọn proxy, gateway, provider, collector.</text>
+  <text class="lg" x="20" y="556">Nét đứt: làm mới policy, telemetry OTLP, và provider admin đã chọn.</text>
+</svg>

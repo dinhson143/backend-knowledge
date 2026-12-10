@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 548" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Subagent trong Claude Code: Claude chọn subagent theo description, tool Agent mở context mới với tin giao việc, thân file định nghĩa thành system prompt và tool bị lọc, subagent làm việc trong context riêng, chỉ báo cáo cuối quay về hội thoại chính, và SendMessage gọi lại subagent với nguyên lịch sử</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="546" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="26">Subagent làm việc trong context riêng; hội thoại chính chỉ nhận báo cáo cuối.</text>
+
+  <!-- Hội thoại chính -->
+  <rect class="grp" x="16" y="40" width="192" height="356" rx="12"/>
+  <text class="hl" x="28" y="60">Hội thoại chính</text>
+  <rect class="app" x="28" y="76" width="168" height="64" rx="8"/>
+  <text class="hc" x="112" y="100">Hội thoại của bạn</text>
+  <text class="sc" x="112" y="120">lịch sử · file đã đọc</text>
+  <rect class="app" x="28" y="168" width="168" height="72" rx="8"/>
+  <text class="hc" x="112" y="192">Description</text>
+  <text class="sc" x="112" y="210">của mọi subagent</text>
+  <text class="sc" x="112" y="226">Explore · Plan · reviewer</text>
+  <rect class="app" x="28" y="300" width="168" height="76" rx="8"/>
+  <text class="hc" x="112" y="324">Kết quả trả về</text>
+  <text class="sc" x="112" y="344">chỉ báo cáo cuối</text>
+  <text class="sc" x="112" y="360">kèm agent ID</text>
+
+  <!-- Subagent -->
+  <rect class="grp" x="236" y="40" width="288" height="356" rx="12"/>
+  <text class="hl" x="248" y="60">Subagent: context window riêng</text>
+  <rect class="srv" x="248" y="76" width="264" height="48" rx="8"/>
+  <text class="hc" x="380" y="96">System prompt</text>
+  <text class="sc" x="380" y="114">thân file + thông tin môi trường</text>
+  <rect class="srv" x="248" y="136" width="264" height="48" rx="8"/>
+  <text class="hc" x="380" y="156">Tin giao việc</text>
+  <text class="sc" x="380" y="174">CLAUDE.md · git status · skill preload</text>
+  <rect class="srv" x="248" y="196" width="264" height="48" rx="8"/>
+  <text class="hc" x="380" y="216">Tool và quyền đã lọc</text>
+  <text class="sc" x="380" y="234">tools · disallowedTools · mode</text>
+  <rect class="box" x="248" y="256" width="264" height="124" rx="8"/>
+  <text class="hc" x="380" y="280">Vòng làm việc</text>
+  <text class="sc" x="380" y="302">đọc file, chạy lệnh, gọi MCP</text>
+  <text class="sc" x="380" y="322">output dài nằm lại ở đây</text>
+  <text class="sc" x="380" y="342">tự compact khi context gần đầy</text>
+  <text class="sc" x="380" y="362">nền: hỏi quyền ở session chính</text>
+
+  <!-- Trên đĩa và bên ngoài -->
+  <rect class="grp" x="552" y="40" width="192" height="356" rx="12"/>
+  <text class="hl" x="564" y="60">Trên đĩa · bên ngoài</text>
+  <rect class="box" x="564" y="76" width="168" height="64" rx="8"/>
+  <text class="hc" x="648" y="100">.claude/agents/</text>
+  <text class="sc" x="648" y="120">file .md: frontmatter + thân</text>
+  <rect class="ext" x="564" y="156" width="168" height="144" rx="8"/>
+  <text class="hc" x="648" y="216">Codebase · MCP</text>
+  <text class="sc" x="648" y="236">file, lệnh shell, server</text>
+  <rect class="box" x="564" y="316" width="168" height="64" rx="8"/>
+  <text class="hc" x="648" y="340">Transcript</text>
+  <text class="sc" x="648" y="360">agent-{agentId}.jsonl</text>
+
+  <!-- ① Hội thoại → khớp description -->
+  <path class="ln" d="M112,140 L112,166" marker-end="url(#a)"/>
+  <circle class="n" cx="128" cy="153" r="9"/><text class="nt" x="128" y="157">1</text>
+  <!-- ② Tool Agent mở context mới, gửi tin giao việc -->
+  <path class="ln" d="M196,176 L246,176" marker-end="url(#a)"/>
+  <circle class="n" cx="222" cy="162" r="9"/><text class="nt" x="222" y="166">2</text>
+  <!-- ③ File định nghĩa → system prompt; tool bị lọc -->
+  <path class="ln" d="M564,100 L514,100" marker-end="url(#a)"/>
+  <circle class="n" cx="538" cy="86" r="9"/><text class="nt" x="538" y="90">3</text>
+  <path class="ln dash" d="M564,128 L538,128 L538,220 L514,220" marker-end="url(#a)"/>
+  <!-- ④ Subagent dùng tool trên codebase / MCP -->
+  <path class="ln" d="M512,280 L562,280" marker-end="url(#a)"/>
+  <circle class="n" cx="538" cy="266" r="9"/><text class="nt" x="538" y="270">4</text>
+  <!-- Lưu transcript -->
+  <path class="ln dash" d="M512,348 L562,348" marker-end="url(#a)"/>
+  <!-- ⑤ Báo cáo cuối về hội thoại chính -->
+  <path class="ln" d="M248,318 L198,318" marker-end="url(#a)"/>
+  <circle class="n" cx="222" cy="304" r="9"/><text class="nt" x="222" y="308">5</text>
+  <!-- ⑥ SendMessage gọi lại subagent -->
+  <path class="ln dash" d="M196,356 L246,356" marker-end="url(#a)"/>
+  <circle class="n" cx="222" cy="370" r="9"/><text class="nt" x="222" y="374">6</text>
+
+  <!-- Chú giải từng bước -->
+  <line x1="20" y1="420" x2="740" y2="420" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="442" r="8"/><text class="nt" x="28" y="446">1</text>
+  <text class="lg" x="42" y="446">Claude khớp việc với description, hoặc bạn @-mention.</text>
+  <circle class="n" cx="28" cy="470" r="8"/><text class="nt" x="28" y="474">2</text>
+  <text class="lg" x="42" y="474">Tool Agent mở context mới, gửi tin giao việc.</text>
+  <circle class="n" cx="28" cy="498" r="8"/><text class="nt" x="28" y="502">3</text>
+  <text class="lg" x="42" y="502">Thân file thành system prompt; tool và quyền bị lọc.</text>
+  <circle class="n" cx="388" cy="442" r="8"/><text class="nt" x="388" y="446">4</text>
+  <text class="lg" x="402" y="446">Subagent tự đọc, chạy lệnh; output dài ở lại đây.</text>
+  <circle class="n" cx="388" cy="470" r="8"/><text class="nt" x="388" y="474">5</text>
+  <text class="lg" x="402" y="474">Chỉ báo cáo cuối quay về hội thoại chính.</text>
+  <circle class="n" cx="388" cy="498" r="8"/><text class="nt" x="388" y="502">6</text>
+  <text class="lg" x="402" y="502">SendMessage gọi lại subagent với nguyên lịch sử.</text>
+  <text class="sc" x="380" y="530">Nét đứt: định nghĩa tool từ file · transcript được ghi ra đĩa · gọi lại subagent đã xong.</text>
+</svg>

@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 500" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Chọn và giữ một model Claude: tra Models API, chọn điểm xuất phát, chạy eval của bạn, ghim model ID vào config, gọi ID đó; khi model bị deprecated thì chạy lại eval với model thay thế và đổi ID trước khi model bị retire, nếu không request lỗi 404</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecec; stroke: #d46a6a; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .thin { stroke: #94a3b8; stroke-width: 1.1; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="498" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="26">Chọn bằng eval của bạn, ghim một model ID, rồi đổi ID trước khi model bị retire.</text>
+
+  <!-- Anthropic công bố -->
+  <rect class="grp" x="16" y="40" width="200" height="330" rx="12"/>
+  <text class="hl" x="28" y="60">Anthropic công bố</text>
+  <rect class="srv" x="28" y="76" width="176" height="104" rx="8"/>
+  <text class="hc" x="116" y="98">Models API</text>
+  <text class="sc" x="116" y="118">GET /v1/models</text>
+  <text class="sc" x="116" y="136">id, line, capabilities</text>
+  <text class="sc" x="116" y="154">lifecycle, retires_at</text>
+  <rect class="box" x="28" y="200" width="176" height="80" rx="8"/>
+  <text class="hc" x="116" y="222">Models overview</text>
+  <text class="sc" x="116" y="242">tầng, ID theo nền tảng</text>
+  <text class="sc" x="116" y="260">context, output tối đa</text>
+  <rect class="box" x="28" y="300" width="176" height="56" rx="8"/>
+  <text class="hc" x="116" y="322">Trang Deprecations</text>
+  <text class="sc" x="116" y="342">ngày retire, model thay thế</text>
+
+  <!-- Ứng dụng của bạn -->
+  <rect class="grp" x="232" y="40" width="280" height="330" rx="12"/>
+  <text class="hl" x="244" y="60">Ứng dụng của bạn</text>
+  <rect class="box" x="244" y="76" width="256" height="104" rx="8"/>
+  <text class="hc" x="372" y="98">Chọn điểm xuất phát</text>
+  <circle class="n" cx="482" cy="93" r="9"/><text class="nt" x="482" y="97">2</text>
+  <rect class="app" x="256" y="112" width="112" height="56" rx="7"/>
+  <text class="c" x="312" y="134">Hiệu quả trước</text>
+  <text class="sc" x="312" y="152">tầng nhỏ, nhanh</text>
+  <rect class="app" x="380" y="112" width="108" height="56" rx="7"/>
+  <text class="c" x="434" y="134">Năng lực trước</text>
+  <text class="sc" x="434" y="152">tầng mạnh</text>
+  <rect class="app" x="244" y="200" width="256" height="80" rx="8"/>
+  <text class="hc" x="372" y="222">Eval của bạn</text>
+  <text class="sc" x="372" y="242">prompt và dữ liệu thật</text>
+  <text class="sc" x="372" y="260">chưa đạt: chỉnh effort, rồi đổi tầng</text>
+  <rect class="app" x="244" y="300" width="256" height="56" rx="8"/>
+  <text class="hc" x="372" y="322">Config: model = ID đã ghim</text>
+  <text class="sc" x="372" y="342">một ID cố định cho mỗi môi trường</text>
+
+  <!-- Vòng đời một model ID -->
+  <rect class="grp" x="528" y="40" width="200" height="330" rx="12"/>
+  <text class="hl" x="540" y="60">Vòng đời một model ID</text>
+  <rect class="srv" x="540" y="76" width="176" height="52" rx="8"/>
+  <text class="hc" x="628" y="97">Active</text>
+  <text class="sc" x="628" y="116">hỗ trợ đầy đủ, nên dùng</text>
+  <rect class="box" x="540" y="146" width="176" height="52" rx="8"/>
+  <text class="hc" x="628" y="167">Legacy</text>
+  <text class="sc" x="628" y="186">không còn cập nhật</text>
+  <rect class="ext" x="540" y="216" width="176" height="64" rx="8"/>
+  <text class="hc" x="628" y="237">Deprecated</text>
+  <text class="sc" x="628" y="256">vẫn gọi được</text>
+  <text class="sc" x="628" y="272">đã có ngày retire</text>
+  <rect class="bad" x="540" y="298" width="176" height="58" rx="8"/>
+  <text class="hc" x="628" y="320">Retired</text>
+  <text class="sc" x="628" y="340">request lỗi 404</text>
+  <path class="thin" d="M628,128 L628,144" marker-end="url(#a)"/>
+  <path class="thin" d="M628,198 L628,214" marker-end="url(#a)"/>
+  <path class="thin" d="M628,280 L628,296" marker-end="url(#a)"/>
+
+  <!-- 1 Models API → chọn điểm xuất phát -->
+  <path class="ln" d="M204,128 L242,128" marker-end="url(#a)"/>
+  <circle class="n" cx="224" cy="114" r="9"/><text class="nt" x="224" y="118">1</text>
+  <!-- 3 chọn → eval -->
+  <path class="ln" d="M372,180 L372,198" marker-end="url(#a)"/>
+  <circle class="n" cx="388" cy="189" r="9"/><text class="nt" x="388" y="193">3</text>
+  <!-- 4 eval → config -->
+  <path class="ln" d="M372,280 L372,298" marker-end="url(#a)"/>
+  <circle class="n" cx="388" cy="289" r="9"/><text class="nt" x="388" y="293">4</text>
+  <!-- config → model Active (đi vòng dưới), không đánh số -->
+  <path class="ln" d="M372,356 L372,390 L744,390 L744,102 L718,102" marker-end="url(#a)"/>
+  <text class="sc" x="560" y="384">mọi request gọi ID đã ghim</text>
+  <!-- 5 deprecated → chạy lại eval -->
+  <path class="ln" d="M540,248 L502,248" marker-end="url(#a)"/>
+  <circle class="n" cx="520" cy="234" r="9"/><text class="nt" x="520" y="238">5</text>
+  <!-- 6 config không đổi kịp → retired -->
+  <path class="ln dash" d="M500,334 L538,334" marker-end="url(#a)"/>
+  <circle class="n" cx="520" cy="320" r="9"/><text class="nt" x="520" y="324">6</text>
+
+  <!-- Chú giải từng bước -->
+  <line x1="20" y1="412" x2="740" y2="412" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="432" r="8"/><text class="nt" x="28" y="436">1</text>
+  <text class="lg" x="42" y="436">Tra Models API: ID, tầng, capability, lifecycle.</text>
+  <circle class="n" cx="28" cy="454" r="8"/><text class="nt" x="28" y="458">2</text>
+  <text class="lg" x="42" y="458">Chọn điểm xuất phát: tầng nhỏ hoặc tầng mạnh.</text>
+  <circle class="n" cx="28" cy="476" r="8"/><text class="nt" x="28" y="480">3</text>
+  <text class="lg" x="42" y="480">Đo bằng eval của bạn; chưa đạt thì chỉnh effort.</text>
+  <circle class="n" cx="388" cy="432" r="8"/><text class="nt" x="388" y="436">4</text>
+  <text class="lg" x="402" y="436">Ghim ID vào config; mọi request gọi ID đó.</text>
+  <circle class="n" cx="388" cy="454" r="8"/><text class="nt" x="388" y="458">5</text>
+  <text class="lg" x="402" y="458">Deprecated: báo trước ≥ 60 ngày; eval model thay thế.</text>
+  <circle class="n" cx="388" cy="476" r="8"/><text class="nt" x="388" y="480">6</text>
+  <text class="lg" x="402" y="480">Không đổi ID kịp: model retired, request lỗi 404.</text>
+</svg>

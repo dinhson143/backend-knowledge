@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 540" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Một lượt gọi Messages API có stream: app gửi cả lịch sử hội thoại tới /v1/messages; API kiểm tra key, rate limit và request, lỗi thì trả mã HTTP; model sinh token và stream các sự kiện SSE message_start, content block, message_delta, message_stop; app rẽ nhánh theo stop_reason rồi nối content vào lịch sử; nét đứt là đường lỗi</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .m { font-size: 12px; fill: #1f2937; text-anchor: middle; font-family: 'JetBrains Mono', Consolas, monospace; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="538" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="26">API không nhớ hội thoại: mỗi lượt app gửi lại cả lịch sử, rồi đọc stop_reason để đi tiếp.</text>
+
+  <!-- Ứng dụng của bạn -->
+  <rect class="grp" x="16" y="40" width="200" height="360" rx="12"/>
+  <text class="hl" x="28" y="60">Ứng dụng của bạn</text>
+  <rect class="app" x="40" y="72" width="164" height="60" rx="8"/>
+  <text class="hc" x="122" y="96">Lịch sử hội thoại</text>
+  <text class="sc" x="122" y="116">app tự giữ messages[ ]</text>
+  <rect class="app" x="40" y="148" width="164" height="84" rx="8"/>
+  <text class="hc" x="122" y="170">Request</text>
+  <text class="sc" x="122" y="190">model · max_tokens</text>
+  <text class="sc" x="122" y="206">system · messages</text>
+  <text class="sc" x="122" y="222">stream: true</text>
+  <rect class="app" x="40" y="300" width="164" height="84" rx="8"/>
+  <text class="hc" x="122" y="322">Xử lý kết quả</text>
+  <text class="sc" x="122" y="342">rẽ nhánh theo stop_reason</text>
+  <text class="sc" x="122" y="358">nối content vào lịch sử</text>
+  <text class="sc" x="122" y="374">lỗi HTTP: retry có backoff</text>
+  <!-- lịch sử → request -->
+  <path class="ln" d="M122,132 L122,146" marker-end="url(#a)"/>
+
+  <!-- Claude API -->
+  <rect class="grp" x="236" y="40" width="220" height="360" rx="12"/>
+  <text class="hl" x="248" y="60">Claude API</text>
+  <rect class="srv" x="248" y="72" width="196" height="100" rx="8"/>
+  <text class="hc" x="346" y="94">POST /v1/messages</text>
+  <text class="sc" x="346" y="114">x-api-key · anthropic-version</text>
+  <text class="sc" x="346" y="132">rate limit: RPM · ITPM · OTPM</text>
+  <text class="sc" x="346" y="150">kiểm tra request hợp lệ</text>
+  <rect class="srv" x="290" y="200" width="154" height="80" rx="8"/>
+  <text class="hc" x="367" y="224">Model sinh token</text>
+  <text class="sc" x="367" y="244">text · tool_use · thinking</text>
+  <text class="sc" x="367" y="262">dừng → stop_reason</text>
+  <rect class="ext" x="248" y="304" width="196" height="80" rx="8"/>
+  <text class="hc" x="346" y="326">Lỗi HTTP 4xx · 5xx</text>
+  <text class="sc" x="346" y="346">400 · 401 · 413 · 429 · 529</text>
+  <text class="sc" x="346" y="364">error.type · request-id</text>
+
+  <!-- Stream SSE -->
+  <rect class="grp" x="476" y="40" width="268" height="360" rx="12"/>
+  <text class="hl" x="488" y="60">Sự kiện SSE (stream: true)</text>
+  <rect class="box" x="508" y="72" width="224" height="44" rx="8"/>
+  <text class="m" x="620" y="90">message_start</text>
+  <text class="sc" x="620" y="107">Message rỗng · usage đầu vào</text>
+  <rect class="box" x="508" y="126" width="224" height="72" rx="8"/>
+  <text class="m" x="620" y="144">content_block_start</text>
+  <text class="m" x="620" y="160">content_block_delta × n</text>
+  <text class="m" x="620" y="176">content_block_stop</text>
+  <text class="sc" x="620" y="191">text · input_json · thinking</text>
+  <rect class="box" x="508" y="208" width="224" height="48" rx="8"/>
+  <text class="m" x="620" y="228">message_delta</text>
+  <text class="sc" x="620" y="246">stop_reason · usage cộng dồn</text>
+  <rect class="box" x="508" y="266" width="224" height="36" rx="8"/>
+  <text class="m" x="620" y="288">message_stop</text>
+  <rect class="ext dash" x="508" y="314" width="224" height="50" rx="8"/>
+  <text class="m" x="620" y="334">event: error</text>
+  <text class="sc" x="620" y="352">giữa stream, HTTP vẫn là 200</text>
+  <text class="sc" x="610" y="386">ping có thể chen vào bất cứ lúc nào</text>
+
+  <!-- ① Request → API -->
+  <path class="ln" d="M204,160 L246,160" marker-end="url(#a)"/>
+  <circle class="n" cx="225" cy="146" r="9"/><text class="nt" x="225" y="150">1</text>
+  <!-- ② API kiểm tra xong → model -->
+  <path class="ln" d="M367,172 L367,198" marker-end="url(#a)"/>
+  <circle class="n" cx="383" cy="185" r="9"/><text class="nt" x="383" y="189">2</text>
+  <!-- Kiểm tra hỏng → lỗi HTTP (nét đứt) -->
+  <path class="ln dash" d="M262,172 L262,302" marker-end="url(#a)"/>
+  <!-- Lỗi HTTP → app (nét đứt) -->
+  <path class="ln dash" d="M248,344 L206,344" marker-end="url(#a)"/>
+  <!-- Model → sự kiện SSE -->
+  <path class="ln" d="M444,240 L474,240" marker-end="url(#a)"/>
+  <!-- ③–⑥ thứ tự sự kiện -->
+  <circle class="n" cx="492" cy="94" r="9"/><text class="nt" x="492" y="98">3</text>
+  <circle class="n" cx="492" cy="162" r="9"/><text class="nt" x="492" y="166">4</text>
+  <circle class="n" cx="492" cy="232" r="9"/><text class="nt" x="492" y="236">5</text>
+  <circle class="n" cx="492" cy="284" r="9"/><text class="nt" x="492" y="288">6</text>
+  <!-- Sự kiện về app -->
+  <path class="ln" d="M720,400 L720,418 L122,418 L122,386" marker-end="url(#a)"/>
+  <text class="sc" x="420" y="434">sự kiện về app; SDK có thể gom thành một Message</text>
+  <!-- ⑦ App xử lý, nối content vào lịch sử -->
+  <path class="ln" d="M40,330 L28,330 L28,102 L38,102" marker-end="url(#a)"/>
+  <circle class="n" cx="28" cy="266" r="9"/><text class="nt" x="28" y="270">7</text>
+
+  <!-- Chú giải từng bước -->
+  <line x1="20" y1="446" x2="740" y2="446" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="466" r="8"/><text class="nt" x="28" y="470">1</text>
+  <text class="lg" x="42" y="470">App POST /v1/messages kèm cả lịch sử hội thoại.</text>
+  <circle class="n" cx="28" cy="486" r="8"/><text class="nt" x="28" y="490">2</text>
+  <text class="lg" x="42" y="490">API kiểm tra key, rate limit, request; lỗi thì trả mã HTTP.</text>
+  <circle class="n" cx="28" cy="506" r="8"/><text class="nt" x="28" y="510">3</text>
+  <text class="lg" x="42" y="510">message_start: Message rỗng, usage đầu vào.</text>
+  <circle class="n" cx="28" cy="526" r="8"/><text class="nt" x="28" y="530">4</text>
+  <text class="lg" x="42" y="530">Mỗi content block: start, nhiều delta, rồi stop.</text>
+  <circle class="n" cx="388" cy="466" r="8"/><text class="nt" x="388" y="470">5</text>
+  <text class="lg" x="402" y="470">message_delta: stop_reason và usage cộng dồn.</text>
+  <circle class="n" cx="388" cy="486" r="8"/><text class="nt" x="388" y="490">6</text>
+  <text class="lg" x="402" y="490">message_stop: lúc này response mới trọn vẹn.</text>
+  <circle class="n" cx="388" cy="506" r="8"/><text class="nt" x="388" y="510">7</text>
+  <text class="lg" x="402" y="510">App xử lý stop_reason, nối content vào lịch sử.</text>
+  <path class="ln dash" d="M380,526 L396,526"/>
+  <text class="lg" x="402" y="530">Nét đứt: đường lỗi; SDK không retry lỗi giữa stream.</text>
+</svg>
