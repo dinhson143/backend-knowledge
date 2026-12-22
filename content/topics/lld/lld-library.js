@@ -60,7 +60,10 @@ BK.topic({
             cells: ["Loan", "Dataclass.", "Bản sao nào, ai mượn, hạn trả."],
             why: "Loan là object riêng thay vì field trên Copy, vì nó có dữ liệu của chính nó (hạn trả) và là đơn vị để tính phạt, thống kê, lịch sử.",
           },
-          ["Hàng chờ", "`deque` Member theo ISBN.", "Chỉ là thứ tự người chờ, chưa có hành vi riêng."],
+          {
+            cells: ["Hàng chờ", "`deque` Member theo ISBN.", "Chỉ là thứ tự người chờ, chưa có hành vi riêng."],
+            why: "Chọn `deque` thay vì `list` vì lấy người đầu hàng bằng `popleft` tốn O(1), còn `list.pop(0)` phải dời mọi phần tử nên tốn O(n) (https://docs.python.org/3/library/collections.html#collections.deque).",
+          },
           ["FinePolicy", "Class Strategy.", "Công thức phạt hay đổi; `Library` chỉ gọi `fine(days_late)`."],
         ],
       },
