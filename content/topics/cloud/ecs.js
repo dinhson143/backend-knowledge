@@ -110,6 +110,10 @@ BK.topic({
           why: "`minimumHealthyPercent: 50` cho tắt nửa task cũ trước, `maximumPercent: 200` cho chạy gấp đôi khi deploy. Circuit breaker đếm task mới không healthy rồi rollback.",
         },
         {
+          t: "**Dừng task êm**: ECS gửi `SIGTERM`, chờ `stopTimeout` (mặc định 30 giây, tối đa 120 giây) rồi mới `SIGKILL`.",
+          why: "App phải bắt `SIGTERM` để làm xong request dở và đóng kết nối trong khoảng chờ này; không bắt thì bị kill giữa chừng mỗi lần deploy hay scale in (https://docs.aws.amazon.com/AmazonECS/latest/APIReference/API_StopTask.html, https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task_definition_parameters.html).",
+        },
+        {
           t: "**Service Auto Scaling**: target tracking theo CPU, RAM hoặc request trên ALB; scheduled scaling cho cao điểm biết trước.",
           why: "Application Auto Scaling chỉnh `desiredCount` để giữ metric quanh mục tiêu (ví dụ CPU 60%). Scale theo metric luôn trễ vài phút nên cao điểm biết trước thì tăng sẵn.",
         },

@@ -116,6 +116,10 @@ BK.topic({
           t: "**`activeDeadlineSeconds` chặn init container treo** nhưng Kubernetes chỉ khuyên dùng cho Job.",
           why: "Deadline tính cả thời gian init container nhưng vẫn có hiệu lực sau khi init xong, nên giết cả pod đang chạy tốt (https://kubernetes.io/docs/concepts/workloads/pods/init-containers/).",
         },
+        {
+          t: "**App tắt chậm, sidecar bị giết** — sidecar chỉ nhận TERM sau khi app dừng, cùng một `terminationGracePeriodSeconds`.",
+          why: "Hết grace period mà chưa tắt xong thì pod bị ép tắt: mọi container còn lại bị dừng cùng lúc với grace ngắn, nên agent log có thể mất dòng cuối (https://kubernetes.io/docs/concepts/workloads/pods/pod-termination/#termination-with-sidecars). Đặt grace period đủ cho app cộng thời gian sidecar tắt.",
+        },
       ],
     },
   ],

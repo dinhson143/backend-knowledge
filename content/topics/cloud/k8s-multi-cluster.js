@@ -113,8 +113,8 @@ BK.topic({
       title: "Rollout an toàn ra nhiều cluster",
       points: [
         {
-          t: "**Progressive Syncs** là tính năng Beta từ v3.3.0, tắt mặc định; bật bằng `strategy.type: RollingSync`.",
-          why: "Khi bật, ApplicationSet sync app theo từng step và chờ nhóm trước Healthy rồi mới chạy nhóm sau (https://argo-cd.readthedocs.io/en/stable/operator-manual/applicationset/Progressive-Syncs/).",
+          t: "**Progressive Syncs** là tính năng Beta từ v3.3.0, tắt mặc định; bật cờ `--enable-progressive-syncs` ở controller rồi đặt `strategy.type: RollingSync`.",
+          why: "Cờ có thể đặt qua tham số của ApplicationSet controller, biến môi trường hoặc ConfigMap `argocd-cmd-params-cm`. Khi bật, ApplicationSet sync app theo từng step và chờ nhóm trước Healthy rồi mới chạy nhóm sau (https://argo-cd.readthedocs.io/en/stable/operator-manual/applicationset/Progressive-Syncs/).",
         },
         {
           t: "**RollingSync tắt auto-sync** của mọi Application được sinh; app không khớp step nào phải sync tay.",

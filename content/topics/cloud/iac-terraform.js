@@ -99,11 +99,11 @@ BK.topic({
       points: [
         {
           t: "**Module** đóng gói một nhóm resource dùng lại được, ví dụ VPC chuẩn của công ty, nhận input và trả output.",
-          why: "Module gọi bằng `source`; chỉ module trên registry mới dùng được tham số `version` (https://developer.hashicorp.com/terraform/language/modules/syntax). Module từ Git thì ghim bằng tham số `ref` trong `source`, ví dụ một tag (https://developer.hashicorp.com/terraform/language/modules/sources).",
+          why: "Module gọi bằng `source`; chỉ module trên registry mới dùng được tham số `version` (https://developer.hashicorp.com/terraform/language/block/module). Module từ Git thì ghim bằng tham số `ref` trong `source`, ví dụ một tag (https://developer.hashicorp.com/terraform/language/modules/configuration).",
         },
         {
           t: "**Ghim version** cho module và provider để plan hôm nay giống plan tuần sau.",
-          why: "HashiCorp khuyến nghị ràng buộc version module rõ ràng để tránh thay đổi ngoài ý muốn (https://developer.hashicorp.com/terraform/language/modules/syntax).",
+          why: "HashiCorp khuyến nghị ràng buộc version module rõ ràng để tránh thay đổi ngoài ý muốn (https://developer.hashicorp.com/terraform/language/block/module).",
         },
         {
           t: "**Commit `.terraform.lock.hcl`**: file này khoá phiên bản provider, không khoá module.",
@@ -167,7 +167,7 @@ BK.topic({
           },
           {
             cells: ["Policy-as-code trên plan JSON", "Sau plan, trước apply, như một cổng trong CI.", "Plan vi phạm policy thì không được apply."],
-            why: "`terraform show -json tfplan` đổi file plan sang JSON để công cụ policy đọc (https://developer.hashicorp.com/terraform/cli/commands/show). Ví dụ của Open Policy Agent đọc `resource_changes`, từ chối plan đổi IAM hoặc có quá nhiều thay đổi (https://www.openpolicyagent.org/docs/latest/terraform/). HCP Terraform chạy policy Sentinel, OPA hoặc Terraform policy trên plan của mỗi run (https://developer.hashicorp.com/terraform/cloud-docs/policy-enforcement).",
+            why: "`terraform show -json tfplan` đổi file plan sang JSON để công cụ policy đọc (https://developer.hashicorp.com/terraform/cli/commands/show). Ví dụ của Open Policy Agent đọc `resource_changes`, từ chối plan đổi IAM hoặc có quá nhiều thay đổi (https://www.openpolicyagent.org/docs/terraform). HCP Terraform chạy policy Sentinel, OPA hoặc Terraform policy trên plan của mỗi run (https://developer.hashicorp.com/terraform/cloud-docs/policy-enforcement).",
           },
         ],
       },
