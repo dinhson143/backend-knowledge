@@ -450,6 +450,7 @@
     "content/topics/cloud/aws-api-gateway.js",
     "content/topics/cloud/aws-service-quotas.js",
     "content/topics/cloud/gcp-foundations.js",
+    "content/topics/cloud/gcp-cloud-run.js",
     "content/topics/cloud/aws-iam.js",
     "content/topics/cloud/aws-multi-account.js",
     "content/topics/cloud/ec2-foundations.js",
