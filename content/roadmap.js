@@ -152,6 +152,7 @@ window.ROADMAP = [
       { id: "ai.api", title: "Claude API", topics: ["ai-claude-models", "ai-messages-api", "ai-prompt-engineering", "ai-structured-output", "llm-agent-tool-use", "ai-tool-use", "ai-thinking-effort", "ai-caching-batches", "ai-documents-citations", "ai-context-management", "ai-builtin-tools", "ai-async-tools", "ai-platform-admin"] },
       { id: "ai.agents", title: "Agent", topics: ["ai-agent-patterns", "ai-multi-agent", "ai-agent-sdk", "ai-managed-agents", "ai-human-in-loop", "ai-evals", "ai-agent-security"] },
       { id: "ai.agentic", title: "Agentic chung (không phụ thuộc Claude)", topics: ["agentic-harness-anatomy", "agentic-reasoning-loops", "agentic-search", "agentic-guardrails-budgets", "agentic-verification", "agentic-durable-state", "agentic-memory", "agentic-rag", "agentic-frameworks", "agentic-a2a", "agentic-identity", "agentic-ui-protocol", "agentic-computer-use", "agentic-voice", "agentic-benchmarks", "agentic-red-team", "agentic-owasp-top10", "agentic-tool-supply-chain", "agentic-governance", "agentic-cost-roi", "agentic-open-vs-hosted"] },
+      { id: "ai.sdlc", title: "Đưa agent vào quy trình phát triển", topics: ["ai-native-sdlc", "ai-context-engineering", "ai-spec-driven-dev", "ai-architecture-driven", "ai-quality-gates", "ai-aadd-method"] },
       { id: "ai.anthropic", title: "Anthropic", topics: ["ai-anthropic-safety", "ai-usage-policy-cards"] },
       { id: "ai.exam", title: "Ôn thi", topics: ["ai-exam-domain-map", "ai-exam-scenarios"] },
     ] },

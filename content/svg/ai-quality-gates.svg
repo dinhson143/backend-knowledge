@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 520" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Bảy lớp cổng cho code do agent viết: hook chặn lệnh, check cục bộ, gate script trong phiên agent; review độc lập, required check của CI, ruleset trên server và người merge</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .agt { fill: #f1f5f9; stroke: #64748b; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lb { font-size: 11px; fill: #64748b; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="518" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="26">Luật viết chỉ là context. Cổng do máy ép mới chặn được; càng về sau càng xa tay agent.</text>
+
+  <!-- Cột trái: agent và luật viết -->
+  <rect class="agt" x="16" y="78" width="140" height="64" rx="8"/>
+  <text class="hc" x="86" y="104">Agent</text>
+  <text class="sc" x="86" y="124">viết code, chạy lệnh</text>
+
+  <rect class="box dash" x="16" y="232" width="140" height="64" rx="8"/>
+  <text class="hc" x="86" y="258">Luật viết</text>
+  <text class="sc" x="86" y="278">CLAUDE.md, prompt</text>
+  <path class="ln dash" d="M60,232 L60,144" marker-end="url(#a)"/>
+  <text class="lb" x="66" y="192">chỉ là context</text>
+
+  <!-- Nhóm 1: trong phiên agent -->
+  <rect class="grp" x="176" y="44" width="568" height="116" rx="12"/>
+  <text class="hl" x="190" y="64">Trong phiên agent: chặn sớm và rẻ, nhưng chạy cùng máy với agent</text>
+
+  <rect class="srv" x="196" y="78" width="170" height="64" rx="8"/>
+  <text class="hc" x="281" y="104">Hook chặn lệnh</text>
+  <text class="sc" x="281" y="124">PreToolUse</text>
+
+  <rect class="ext" x="386" y="78" width="170" height="64" rx="8"/>
+  <text class="hc" x="471" y="104">Check cục bộ</text>
+  <text class="sc" x="471" y="124">lint, type, test → log</text>
+
+  <rect class="srv" x="576" y="78" width="160" height="64" rx="8"/>
+  <text class="hc" x="656" y="100">Gate script</text>
+  <text class="sc" x="656" y="118">plan đã duyệt</text>
+  <text class="sc" x="656" y="134">mỗi AC có bằng chứng</text>
+
+  <!-- Nhóm 2: trên server -->
+  <rect class="grp" x="176" y="200" width="568" height="150" rx="12"/>
+  <text class="hl" x="190" y="220">Trên server: agent không tự tắt hay sửa được</text>
+
+  <rect class="box" x="192" y="232" width="126" height="64" rx="8"/>
+  <text class="hc" x="255" y="258">Review độc lập</text>
+  <text class="sc" x="255" y="278">phiên khác, bot</text>
+
+  <rect class="srv" x="336" y="232" width="126" height="64" rx="8"/>
+  <text class="hc" x="399" y="258">Required check</text>
+  <text class="sc" x="399" y="278">CI phải xanh</text>
+
+  <rect class="srv" x="480" y="232" width="126" height="64" rx="8"/>
+  <text class="hc" x="543" y="258">Ruleset</text>
+  <text class="sc" x="543" y="278">branch protection</text>
+  <text class="sc" x="543" y="314">tường cứng nhất</text>
+
+  <rect class="app" x="624" y="232" width="110" height="64" rx="8"/>
+  <text class="hc" x="679" y="258">Người merge</text>
+  <text class="sc" x="679" y="278">duyệt cuối</text>
+
+  <!-- 1 Agent → Hook -->
+  <path class="ln" d="M156,110 L194,110" marker-end="url(#a)"/>
+  <circle class="n" cx="176" cy="94" r="9"/><text class="nt" x="176" y="98">1</text>
+  <!-- 2 Hook → Check cục bộ -->
+  <path class="ln" d="M366,110 L384,110" marker-end="url(#a)"/>
+  <circle class="n" cx="376" cy="94" r="9"/><text class="nt" x="376" y="98">2</text>
+  <!-- 3 Check → Gate script -->
+  <path class="ln" d="M556,110 L574,110" marker-end="url(#a)"/>
+  <circle class="n" cx="566" cy="94" r="9"/><text class="nt" x="566" y="98">3</text>
+  <!-- 4 Gate script → push, mở PR → Review -->
+  <path class="ln" d="M656,142 L656,180 L255,180 L255,230" marker-end="url(#a)"/>
+  <text class="lb" x="430" y="176">push, mở PR</text>
+  <circle class="n" cx="238" cy="206" r="9"/><text class="nt" x="238" y="210">4</text>
+  <!-- 5 Review → Required check -->
+  <path class="ln" d="M318,264 L334,264" marker-end="url(#a)"/>
+  <circle class="n" cx="326" cy="248" r="9"/><text class="nt" x="326" y="252">5</text>
+  <!-- 6 Required check → Ruleset -->
+  <path class="ln" d="M462,264 L478,264" marker-end="url(#a)"/>
+  <circle class="n" cx="470" cy="248" r="9"/><text class="nt" x="470" y="252">6</text>
+  <!-- 7 Ruleset → Người merge -->
+  <path class="ln" d="M606,264 L622,264" marker-end="url(#a)"/>
+  <circle class="n" cx="614" cy="248" r="9"/><text class="nt" x="614" y="252">7</text>
+  <!-- Đỏ ở cổng nào cũng trả về agent -->
+  <path class="ln dash" d="M255,296 L255,326 L166,326 L166,128 L158,128" marker-end="url(#a)"/>
+  <text class="lb" x="264" y="340">đỏ ở cổng nào thì lý do quay về agent sửa</text>
+
+  <!-- Chú giải màu -->
+  <line x1="20" y1="366" x2="740" y2="366" stroke="#e2e8f0"/>
+  <rect class="srv" x="20" y="378" width="16" height="12" rx="3"/>
+  <text class="lg" x="42" y="388">máy ép</text>
+  <rect class="ext" x="130" y="378" width="16" height="12" rx="3"/>
+  <text class="lg" x="152" y="388">agent tự chạy, ghi bằng chứng</text>
+  <rect class="box" x="352" y="378" width="16" height="12" rx="3"/>
+  <text class="lg" x="374" y="388">người chấm khác agent</text>
+  <rect class="app" x="540" y="378" width="16" height="12" rx="3"/>
+  <text class="lg" x="562" y="388">con người</text>
+
+  <!-- Chú giải từng bước -->
+  <circle class="n" cx="28" cy="414" r="8"/><text class="nt" x="28" y="418">1</text>
+  <text class="lg" x="42" y="418">Hook PreToolUse chặn lệnh nguy hiểm trước khi chạy.</text>
+  <circle class="n" cx="28" cy="438" r="8"/><text class="nt" x="28" y="442">2</text>
+  <text class="lg" x="42" y="442">Agent chạy lint, type, test; ghi kết quả ra file.</text>
+  <circle class="n" cx="28" cy="462" r="8"/><text class="nt" x="28" y="466">3</text>
+  <text class="lg" x="42" y="466">Script đọc trạng thái: plan đã duyệt, AC có bằng chứng.</text>
+  <circle class="n" cx="28" cy="486" r="8"/><text class="nt" x="28" y="490">4</text>
+  <text class="lg" x="42" y="490">Phiên khác, model khác hoặc bot CI review diff.</text>
+  <circle class="n" cx="392" cy="414" r="8"/><text class="nt" x="392" y="418">5</text>
+  <text class="lg" x="406" y="418">CI chạy lại check; required check đỏ thì không merge.</text>
+  <circle class="n" cx="392" cy="438" r="8"/><text class="nt" x="392" y="442">6</text>
+  <text class="lg" x="406" y="442">Ruleset ép PR, review, cấm force push trên server.</text>
+  <circle class="n" cx="392" cy="462" r="8"/><text class="nt" x="392" y="466">7</text>
+  <text class="lg" x="406" y="466">Người đọc bằng chứng rồi mới bấm merge.</text>
+</svg>

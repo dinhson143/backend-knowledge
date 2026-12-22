@@ -66,5 +66,6 @@ BK.section({ id: "ai-claude-code", track: "ai", title: "Claude Code" });
 BK.section({ id: "ai-claude-api", track: "ai", title: "Claude API" });
 BK.section({ id: "ai-agents", track: "ai", title: "Agent" });
 BK.section({ id: "ai-agentic", track: "ai", title: "Agentic chung" });
+BK.section({ id: "ai-sdlc", track: "ai", title: "AI trong quy trình phát triển" });
 BK.section({ id: "ai-anthropic", track: "ai", title: "Anthropic" });
 BK.section({ id: "ai-exam", track: "ai", title: "Ôn thi Claude Architect" });

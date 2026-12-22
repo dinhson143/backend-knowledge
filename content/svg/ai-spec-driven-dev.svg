@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 540" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Spec-driven development với agent: viết spec, người duyệt, lập plan kỹ thuật, chia task, agent làm, kiểm từng tiêu chí chấp nhận; lệch thì sửa spec trước rồi chạy lại</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lb { font-size: 11px; fill: #64748b; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="538" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="26">Spec là nguồn sự thật: agent làm theo file spec đã duyệt, không theo prompt rời rạc.</text>
+
+  <!-- Người -->
+  <rect class="app" x="16" y="52" width="150" height="64" rx="8"/>
+  <text class="hc" x="91" y="78">Người</text>
+  <text class="sc" x="91" y="98">ý định, duyệt</text>
+
+  <!-- Kho spec -->
+  <rect class="ext" x="16" y="232" width="150" height="96" rx="8"/>
+  <text class="hc" x="91" y="256">File spec</text>
+  <text class="sc" x="91" y="276">mục tiêu, phạm vi</text>
+  <text class="sc" x="91" y="292">tiêu chí chấp nhận</text>
+  <text class="sc" x="91" y="308">bất biến, câu hỏi mở</text>
+
+  <!-- Khung quy trình -->
+  <rect class="grp" x="186" y="44" width="558" height="350" rx="12"/>
+  <text class="hl" x="200" y="64">Quy trình: mỗi bước sinh một file, bước sau đọc file của bước trước</text>
+
+  <!-- Hàng trên: 1 2 3 -->
+  <rect class="srv" x="202" y="80" width="160" height="64" rx="8"/>
+  <text class="hc" x="282" y="106">Viết spec</text>
+  <text class="sc" x="282" y="126">cái gì và vì sao</text>
+
+  <rect class="box" x="392" y="80" width="160" height="64" rx="8" style="stroke:#1d4ed8;stroke-width:1.8"/>
+  <text class="hc" x="472" y="106">Duyệt spec</text>
+  <text class="sc" x="472" y="126">cổng trước khi có code</text>
+
+  <rect class="srv" x="582" y="80" width="150" height="64" rx="8"/>
+  <text class="hc" x="657" y="106">Plan kỹ thuật</text>
+  <text class="sc" x="657" y="126">làm thế nào</text>
+
+  <!-- Hàng dưới: 6 5 4 -->
+  <rect class="srv" x="582" y="214" width="150" height="64" rx="8"/>
+  <text class="hc" x="657" y="240">Chia task</text>
+  <text class="sc" x="657" y="260">nhỏ, kiểm riêng được</text>
+
+  <rect class="srv" x="392" y="214" width="160" height="64" rx="8"/>
+  <text class="hc" x="472" y="240">Agent làm</text>
+  <text class="sc" x="472" y="260">từng task, diff nhỏ</text>
+
+  <rect class="srv" x="202" y="214" width="160" height="64" rx="8"/>
+  <text class="hc" x="282" y="240">Kiểm theo spec</text>
+  <text class="sc" x="282" y="260">mỗi tiêu chí một test</text>
+
+  <!-- Kết quả -->
+  <rect class="app" x="202" y="318" width="160" height="56" rx="8"/>
+  <text class="hc" x="282" y="342">Merge</text>
+  <text class="sc" x="282" y="360">spec và code cùng PR</text>
+
+  <!-- 1 Người → Viết spec -->
+  <path class="ln" d="M166,96 L200,108" marker-end="url(#a)"/>
+  <circle class="n" cx="184" cy="88" r="9"/><text class="nt" x="184" y="92">1</text>
+  <!-- Viết spec ghi vào File spec -->
+  <path class="ln dash" d="M232,144 L232,180 L130,180 L130,230" marker-end="url(#a)"/>
+  <!-- 2 Viết spec → Duyệt -->
+  <path class="ln" d="M362,112 L390,112" marker-end="url(#a)"/>
+  <circle class="n" cx="376" cy="96" r="9"/><text class="nt" x="376" y="100">2</text>
+  <!-- 3 Duyệt → Plan -->
+  <path class="ln" d="M552,112 L580,112" marker-end="url(#a)"/>
+  <circle class="n" cx="566" cy="96" r="9"/><text class="nt" x="566" y="100">3</text>
+  <!-- 4 Plan → Chia task -->
+  <path class="ln" d="M657,144 L657,212" marker-end="url(#a)"/>
+  <circle class="n" cx="673" cy="178" r="9"/><text class="nt" x="673" y="182">4</text>
+  <!-- 5 Chia task → Agent làm -->
+  <path class="ln" d="M582,246 L554,246" marker-end="url(#a)"/>
+  <circle class="n" cx="567" cy="230" r="9"/><text class="nt" x="567" y="234">5</text>
+  <!-- 6 Agent làm → Kiểm -->
+  <path class="ln" d="M392,246 L364,246" marker-end="url(#a)"/>
+  <circle class="n" cx="377" cy="230" r="9"/><text class="nt" x="377" y="234">6</text>
+  <!-- Kiểm đọc File spec -->
+  <path class="ln dash" d="M202,262 L168,262" marker-end="url(#a)"/>  <!-- Đạt → Merge -->
+  <path class="ln" d="M282,278 L282,316" marker-end="url(#a)"/>
+  <text class="lb" x="290" y="302">đạt hết</text>
+  <!-- Lệch → sửa spec trước -->
+  <path class="ln dash" d="M318,214 L318,146" marker-end="url(#a)"/>
+  <text class="lb" x="326" y="184">lệch ý định: sửa spec trước</text>
+
+  <!-- Chú giải từng bước -->
+  <line x1="20" y1="412" x2="740" y2="412" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="432" r="8"/><text class="nt" x="28" y="436">1</text>
+  <text class="lg" x="42" y="436">Người nêu ý định; agent hỏi lại rồi viết spec ra file.</text>
+  <circle class="n" cx="28" cy="458" r="8"/><text class="nt" x="28" y="462">2</text>
+  <text class="lg" x="42" y="462">Người duyệt spec: hết câu hỏi mở mới qua cổng.</text>
+  <circle class="n" cx="28" cy="484" r="8"/><text class="nt" x="28" y="488">3</text>
+  <text class="lg" x="42" y="488">Plan chọn stack, kiến trúc, ràng buộc; spec vẫn không đổi.</text>
+  <circle class="n" cx="392" cy="432" r="8"/><text class="nt" x="392" y="436">4</text>
+  <text class="lg" x="406" y="436">Chia plan thành task nhỏ, mỗi task trỏ về tiêu chí.</text>
+  <circle class="n" cx="392" cy="458" r="8"/><text class="nt" x="392" y="462">5</text>
+  <text class="lg" x="406" y="462">Agent làm từng task; người xem diff nhỏ.</text>
+  <circle class="n" cx="392" cy="484" r="8"/><text class="nt" x="392" y="488">6</text>
+  <text class="lg" x="406" y="488">Mỗi tiêu chí có test hoặc bằng chứng; lệch thì sửa spec.</text>
+  <text class="lb" x="20" y="520">Nét đứt: đọc hoặc ghi file spec, và vòng quay lại khi kết quả lệch ý định.</text>
+</svg>
