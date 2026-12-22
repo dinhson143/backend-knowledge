@@ -18,7 +18,7 @@ BK.topic({
     {
       src: "content/svg/ai-aadd-method.svg",
       caption: "Sáu bước đánh số như mục Vòng đời một thay đổi: agent làm các bước, cổng máy chặn khi thiếu bằng chứng, người chỉ duyệt plan và merge; năm thành phần nền tảng chạy bên dưới.",
-      source: "https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents",
+      source: "https://www.anthropic.com/research/effective-harnesses-for-long-running-agents",
     },
   ],
   sections: [
@@ -29,7 +29,7 @@ BK.topic({
       points: [
         {
           t: "**Audit: hiểu việc** — Researcher đọc code và nguồn theo thứ tự tin cậy; yêu cầu chưa rõ thì Mentor hỏi tới khi rõ.",
-          why: "Thang nguồn: hệ thống đang chạy và code ở nhánh đã phát hành thắng tài liệu; ticket là việc cần làm, không chứng minh hệ thống đang làm gì. Hai nguồn có thẩm quyền trái nhau thì dừng và hỏi người. Anthropic định nghĩa context engineering là tìm tập token nhỏ nhất mà tín hiệu cao, và giao việc quét rộng cho subagent chỉ trả về bản tóm tắt ngắn (https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents).",
+          why: "Thang nguồn: hệ thống đang chạy và code ở nhánh đã phát hành thắng tài liệu; ticket là việc cần làm, không chứng minh hệ thống đang làm gì. Hai nguồn có thẩm quyền trái nhau thì dừng và hỏi người. Anthropic định nghĩa context engineering là tìm tập token nhỏ nhất mà tín hiệu cao, và giao việc quét rộng cho subagent chỉ trả về bản tóm tắt ngắn (https://www.anthropic.com/research/effective-context-engineering-for-ai-agents).",
         },
         {
           t: "**Plan có tiêu chí** — Architect viết bất biến, tiêu chí nghiệm thu, cách kiểm và rollback; Experimenter biến điều chưa chắc thành thí nghiệm nhỏ.",
@@ -37,15 +37,15 @@ BK.topic({
         },
         {
           t: "**Người duyệt plan** — chủ dự án duyệt plan; khi file của ticket có dòng duyệt thì cổng code mới mở.",
-          why: "Người duyệt ít điểm, đúng chỗ không đảo ngược: duyệt plan, merge, cho chạy trên môi trường dùng chung. Anthropic gợi ý agent dừng chờ người ở checkpoint hoặc khi bị chặn (https://www.anthropic.com/engineering/building-effective-agents). Giới hạn: dòng duyệt do agent ghi sau khi người đồng ý trong chat, nên cổng chỉ kiểm có dòng đó, không kiểm ai thật sự gật.",
+          why: "Người duyệt ít điểm, đúng chỗ không đảo ngược: duyệt plan, merge, cho chạy trên môi trường dùng chung. Anthropic gợi ý agent dừng chờ người ở checkpoint hoặc khi bị chặn (https://www.anthropic.com/research/building-effective-agents). Giới hạn: dòng duyệt do agent ghi sau khi người đồng ý trong chat, nên cổng chỉ kiểm có dòng đó, không kiểm ai thật sự gật.",
         },
         {
           t: "**Implement có bằng chứng** — Implementer làm từng lát nhỏ trong worktree; mỗi tiêu chí có một dòng gồm lệnh đã chạy, kết quả và commit.",
-          why: "Nguyên tắc: không có bằng chứng thì chưa xong. Anthropic thấy agent hay đánh dấu tính năng xong chỉ sau unit test hoặc `curl`, chưa thử đầu-cuối như người dùng (https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents). Cùng bài đó khuyên mỗi phiên làm một phần và kết thúc ở trạng thái sạch, có commit và cập nhật file tiến độ.",
+          why: "Nguyên tắc: không có bằng chứng thì chưa xong. Anthropic thấy agent hay đánh dấu tính năng xong chỉ sau unit test hoặc `curl`, chưa thử đầu-cuối như người dùng (https://www.anthropic.com/research/effective-harnesses-for-long-running-agents). Cùng bài đó khuyên mỗi phiên làm một phần và kết thúc ở trạng thái sạch, có commit và cập nhật file tiến độ.",
         },
         {
           t: "**Verify độc lập** — Critic và Evaluator ở phiên khác tìm cách bác bỏ; đỏ thì quay lại bước 4, tối đa ba vòng.",
-          why: "Một model đóng nhiều vai trong cùng phiên không tính là review độc lập; không tách được thì ghi kết quả là không độc lập. Mỗi phát hiện nhận một nhãn: sửa, giữ (kèm nguồn) hoặc hỏi người. Đây là mẫu evaluator–optimizer: một LLM sinh, LLM khác chấm và phản hồi, hợp khi tiêu chí rõ (https://www.anthropic.com/engineering/building-effective-agents).",
+          why: "Một model đóng nhiều vai trong cùng phiên không tính là review độc lập; không tách được thì ghi kết quả là không độc lập. Mỗi phát hiện nhận một nhãn: sửa, giữ (kèm nguồn) hoặc hỏi người. Đây là mẫu evaluator–optimizer: một LLM sinh, LLM khác chấm và phản hồi, hợp khi tiêu chí rõ (https://www.anthropic.com/research/building-effective-agents).",
         },
         {
           t: "**Release qua cổng máy** — hook chặn push và tạo PR khi cổng pr đỏ; người merge, rồi ghi việc tay và bài học.",
@@ -62,7 +62,7 @@ BK.topic({
           ["Agent tin nhầm nguồn, như tài liệu cũ hay nhánh chưa phát hành.", "Thang nguồn tin cậy và kho tri thức có con trỏ tới dòng code."],
           {
             cells: ["Trạng thái công việc mất giữa các phiên hoặc tài khoản.", "File trạng thái của ticket nằm trong workspace, không dựa vào lịch sử chat."],
-            why: "Anthropic dùng file tiến độ, lịch sử git và danh sách tính năng để phiên sau biết phiên trước đã làm gì (https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents).",
+            why: "Anthropic dùng file tiến độ, lịch sử git và danh sách tính năng để phiên sau biết phiên trước đã làm gì (https://www.anthropic.com/research/effective-harnesses-for-long-running-agents).",
           },
           {
             cells: ["Luật viết trong prompt không chặn được lệnh nguy hiểm.", "Hook và cổng chặn bằng máy."],
@@ -87,7 +87,7 @@ BK.topic({
         rows: [
           {
             cells: ["Agent Runtime", "Chạy agent: gọi tool, quản lý trạng thái, retry, memory và đánh giá kết quả.", "Phiên agent, subagent cho việc hẹp, skill nạp theo bước."],
-            why: "Khối nền của agent là LLM được gắn thêm retrieval, tool và memory (https://www.anthropic.com/engineering/building-effective-agents). Các bộ phận của runtime ở bài Harness agent: các bộ phận chung.",
+            why: "Khối nền của agent là LLM được gắn thêm retrieval, tool và memory (https://www.anthropic.com/research/building-effective-agents). Các bộ phận của runtime ở bài Harness agent: các bộ phận chung.",
           },
           {
             cells: ["Persistent Agent Memory", "Giữ ngữ cảnh, lịch sử và bài học qua nhiều phiên làm việc.", "Thư mục memory, file tiến độ và sổ quyết định nằm trong workspace."],
@@ -95,7 +95,7 @@ BK.topic({
           },
           {
             cells: ["Stateful Agent Orchestration", "Điều phối agent và việc có trạng thái để làm tiếp qua nhiều bước.", "Các bước workflow, cổng trong script, vòng tự chạy bước 4 tới 6."],
-            why: "Vòng tự chạy chỉ bắt đầu sau khi plan được duyệt. Phiên mới làm tiếp bằng cách đọc file tiến độ, không đọc lịch sử chat. Phiên gốc chia việc như mẫu orchestrator-workers (https://www.anthropic.com/engineering/building-effective-agents).",
+            why: "Vòng tự chạy chỉ bắt đầu sau khi plan được duyệt. Phiên mới làm tiếp bằng cách đọc file tiến độ, không đọc lịch sử chat. Phiên gốc chia việc như mẫu orchestrator-workers (https://www.anthropic.com/research/building-effective-agents).",
           },
           {
             cells: ["Knowledge Graph + LLM", "Nối tri thức dự án, phục vụ Architecture Navigator và Change Impact Analysis.", "Trang tri thức, mỗi khẳng định trỏ tới file và dòng code."],
@@ -228,7 +228,7 @@ BK.topic({
   tips: [
     {
       t: "Áp AADD từng phần: bắt đầu bằng file trạng thái ticket và hook chặn push, thêm bước khi có lỗi thật.",
-      why: "Anthropic khuyên tìm giải pháp đơn giản nhất và chỉ thêm phức tạp khi nó cải thiện kết quả rõ ràng (https://www.anthropic.com/engineering/building-effective-agents).",
+      why: "Anthropic khuyên tìm giải pháp đơn giản nhất và chỉ thêm phức tạp khi nó cải thiện kết quả rõ ràng (https://www.anthropic.com/research/building-effective-agents).",
     },
     "Phỏng vấn về agent trong SDLC: nói ba lớp context, orchestration, governance và mỗi lớp chặn lỗi nào.",
   ],

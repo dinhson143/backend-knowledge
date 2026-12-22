@@ -49,7 +49,7 @@ BK.topic({
         },
         {
           t: "**Lặp hoặc dừng** — `stop_reason` khác `tool_use` thì thoát; app cũng tự dừng khi chạm số bước hoặc ngân sách token.",
-          why: "Vòng client thoát khi gặp `end_turn`, `max_tokens`, `stop_sequence` hoặc `refusal` (https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works). Model có thể gọi lại tool sau mỗi lỗi, nên phải giới hạn số lần thử. Anthropic khuyên đặt điều kiện dừng như số vòng tối đa (https://www.anthropic.com/engineering/building-effective-agents).",
+          why: "Vòng client thoát khi gặp `end_turn`, `max_tokens`, `stop_sequence` hoặc `refusal` (https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works). Model có thể gọi lại tool sau mỗi lỗi, nên phải giới hạn số lần thử. Anthropic khuyên đặt điều kiện dừng như số vòng tối đa (https://www.anthropic.com/research/building-effective-agents).",
         },
       ],
     },
@@ -148,7 +148,7 @@ BK.topic({
       points: [
         {
           t: "Task có các bước cố định thì viết **workflow** bằng code, chỉ gọi model ở từng bước.",
-          why: "Anthropic phân biệt workflow (code định sẵn đường đi) với agent (model tự chọn bước tiếp theo) và khuyên bắt đầu bằng giải pháp đơn giản nhất (https://www.anthropic.com/engineering/building-effective-agents). Agent đổi latency và chi phí lấy khả năng xử lý task mở, và lỗi có thể cộng dồn qua các vòng. Các pattern ở giữa hai đầu này và cách chọn xem bài Workflow hay agent: các pattern.",
+          why: "Anthropic phân biệt workflow (code định sẵn đường đi) với agent (model tự chọn bước tiếp theo) và khuyên bắt đầu bằng giải pháp đơn giản nhất (https://www.anthropic.com/research/building-effective-agents). Agent đổi latency và chi phí lấy khả năng xử lý task mở, và lỗi có thể cộng dồn qua các vòng. Các pattern ở giữa hai đầu này và cách chọn xem bài Workflow hay agent: các pattern.",
         },
         {
           t: "Câu hỏi trả lời được từ văn bản, không có tác động phụ, thì không cần tool.",

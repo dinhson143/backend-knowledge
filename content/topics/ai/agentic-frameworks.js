@@ -7,7 +7,7 @@ BK.topic({
   needs: ["agentic-harness-anatomy"],
   tldr: {
     t: "Framework agent nào cũng có cùng vài khối: agent, giao việc, đường đi cố định, state, guardrail, tracing. Chỉ dùng framework khi hàm thường và gọi API trực tiếp không còn đủ.",
-    why: "Tên gọi khác nhau nhưng việc giống nhau: OpenAI Agents SDK gọi là handoff và guardrail, Microsoft Agent Framework gọi là workflow và middleware, LangGraph gọi là graph và checkpointer. Biết khối nào mình cần thì so framework theo khối đó, không theo độ nổi tiếng. Anthropic khuyên bắt đầu bằng gọi API trực tiếp vì framework thêm tầng che prompt và response (https://www.anthropic.com/engineering/building-effective-agents).",
+    why: "Tên gọi khác nhau nhưng việc giống nhau: OpenAI Agents SDK gọi là handoff và guardrail, Microsoft Agent Framework gọi là workflow và middleware, LangGraph gọi là graph và checkpointer. Biết khối nào mình cần thì so framework theo khối đó, không theo độ nổi tiếng. Anthropic khuyên bắt đầu bằng gọi API trực tiếp vì framework thêm tầng che prompt và response (https://www.anthropic.com/research/building-effective-agents).",
   },
   story: {
     problem: "Mỗi framework đặt tên riêng cho cùng một khái niệm, nên người mới so sai và chọn theo độ nổi tiếng.",
@@ -33,7 +33,7 @@ BK.topic({
         },
         {
           t: "**Gọi API model trực tiếp** — khi một lần gọi model, có thể kèm tool, là đủ, tự viết vài dòng gọi API.",
-          why: "Anthropic khuyên bắt đầu bằng gọi API LLM trực tiếp vì nhiều pattern chỉ cần vài dòng code (https://www.anthropic.com/engineering/building-effective-agents). Framework làm dễ việc gọi model, khai báo tool và nối các lần gọi, nhưng tầng trừu tượng của nó che prompt và response nên khó debug hơn. Bài viết cũng cảnh báo hiểu sai điều framework làm ngầm là nguồn lỗi hay gặp.",
+          why: "Anthropic khuyên bắt đầu bằng gọi API LLM trực tiếp vì nhiều pattern chỉ cần vài dòng code (https://www.anthropic.com/research/building-effective-agents). Framework làm dễ việc gọi model, khai báo tool và nối các lần gọi, nhưng tầng trừu tượng của nó che prompt và response nên khó debug hơn. Bài viết cũng cảnh báo hiểu sai điều framework làm ngầm là nguồn lỗi hay gặp.",
         },
         {
           t: "**Code điều phối bước cố định** — khi các bước biết trước, code quyết thứ tự, còn model chỉ làm việc trong từng bước.",
@@ -128,7 +128,7 @@ BK.topic({
       points: [
         {
           t: "**Không thấy prompt thật** — framework tự ghép prompt và parse response, nên lỗi nằm ở chỗ bạn không đọc tới.",
-          why: "Anthropic nêu tầng trừu tượng của framework che prompt và response bên dưới nên khó debug, và dễ khiến người dùng thêm độ phức tạp không cần (https://www.anthropic.com/engineering/building-effective-agents). Bật tracing và đọc request thật gửi tới model trước khi tin vào hành vi mặc định.",
+          why: "Anthropic nêu tầng trừu tượng của framework che prompt và response bên dưới nên khó debug, và dễ khiến người dùng thêm độ phức tạp không cần (https://www.anthropic.com/research/building-effective-agents). Bật tracing và đọc request thật gửi tới model trước khi tin vào hành vi mặc định.",
         },
         {
           t: "**Mặc định không như bạn nghĩ** — đọc kỹ guardrail chạy ở đâu và khi nào trước khi dựa vào nó.",

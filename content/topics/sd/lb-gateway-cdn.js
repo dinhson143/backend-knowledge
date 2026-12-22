@@ -38,7 +38,7 @@ BK.topic({
           },
           {
             cells: ["Ảnh, video, JS/CSS cho user ở xa", "CDN"],
-            why: "Ví dụ CloudFront, Cloudflare. Việt Nam đi Mỹ tốn ~150–250ms RTT vì ánh sáng trong cáp chỉ ~200km/ms; edge Singapore chỉ vài chục ms. Xem CDN: cache key, purge, poisoning và CDN: push vs pull & dynamic content.",
+            why: "Ví dụ CloudFront, Cloudflare. Ánh sáng trong cáp quang chỉ đi khoảng 2/3 tốc độ trong chân không, cỡ 200km mỗi ms (https://arxiv.org/abs/1811.10737). Cáp Việt Nam đi Mỹ dài trên 10.000km nên riêng lan truyền đi về đã hơn 100ms; edge ở gần cắt phần lớn quãng đó. Xem CDN: cache key, purge, poisoning và CDN: push vs pull & dynamic content.",
           },
           {
             cells: ["Service gọi nhau trong hệ thống", "Client-side load balancing hoặc service mesh"],

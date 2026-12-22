@@ -7,7 +7,7 @@ BK.topic({
   needs: ["ai-context-management", "ai-claude-md"],
   tldr: {
     t: "**Context engineering** là chọn tập token nhỏ nhất mà nhiều tín hiệu nhất cho mỗi lần gọi model. Với đội phần mềm, việc chính là chọn cái gì luôn nạp, cái gì nạp khi cần.",
-    why: "Anthropic coi context engineering là bước tiếp theo của prompt engineering: chọn lọc mọi thứ vào context mỗi lượt, gồm system prompt, tool, dữ liệu ngoài và lịch sử (https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents). Lý do là context có hạn: model có một ngân sách attention, mỗi token thêm vào đều tiêu bớt. Với n token, transformer phải theo dõi n² cặp quan hệ. Vì vậy context càng dài thì khả năng nhớ đúng càng giảm dần, hiện tượng gọi là context rot.",
+    why: "Anthropic coi context engineering là bước tiếp theo của prompt engineering: chọn lọc mọi thứ vào context mỗi lượt, gồm system prompt, tool, dữ liệu ngoài và lịch sử (https://www.anthropic.com/research/effective-context-engineering-for-ai-agents). Lý do là context có hạn: model có một ngân sách attention, mỗi token thêm vào đều tiêu bớt. Với n token, transformer phải theo dõi n² cặp quan hệ. Vì vậy context càng dài thì khả năng nhớ đúng càng giảm dần, hiện tượng gọi là context rot.",
   },
   story: {
     problem: "Nhồi hết quy ước và tài liệu vào prompt thì agent chậm, tốn và quên chỗ quan trọng; không nạp gì thì agent đoán sai.",
@@ -18,7 +18,7 @@ BK.topic({
     {
       src: "content/svg/ai-context-engineering.svg",
       caption: "Sáu bước đánh số như mục Một task đi qua các lớp context: nạp lõi luôn có, đọc ghi chú tiến độ, tìm file khi cần, nạp skill khi cần, giao việc rộng cho subagent, rồi ghi lại trước khi kết thúc phiên.",
-      source: "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents",
+      source: "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents",
     },
   ],
   sections: [
@@ -33,11 +33,11 @@ BK.topic({
         },
         {
           t: "**Đọc ghi chú tiến độ** — phiên mới đọc file tiến độ, git log và danh sách việc để biết lần trước dừng ở đâu.",
-          why: "Mỗi phiên bắt đầu với context trống. Trong thí nghiệm của Anthropic, agent đầu tiên tạo `claude-progress.txt`, một danh sách feature dạng JSON và commit đầu. Mỗi phiên sau đọc git log và file tiến độ, chọn feature chưa xong ưu tiên cao nhất, chạy thử app rồi mới làm tiếp (https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents). Không có ghi chú thì agent phải dò lại từ đầu hoặc làm trùng.",
+          why: "Mỗi phiên bắt đầu với context trống. Trong thí nghiệm của Anthropic, agent đầu tiên tạo `claude-progress.txt`, một danh sách feature dạng JSON và commit đầu. Mỗi phiên sau đọc git log và file tiến độ, chọn feature chưa xong ưu tiên cao nhất, chạy thử app rồi mới làm tiếp (https://www.anthropic.com/research/effective-harnesses-for-long-running-agents). Không có ghi chú thì agent phải dò lại từ đầu hoặc làm trùng.",
         },
         {
           t: "**Tìm đúng lúc** — agent giữ đường dẫn và mở file bằng glob, grep khi cần; rule theo `paths` nạp theo file được chạm.",
-          why: "Anthropic gọi đây là just-in-time: giữ tham chiếu nhẹ như đường dẫn, link, rồi nạp dữ liệu lúc chạy. Claude Code nạp `CLAUDE.md` từ đầu còn file thì tìm bằng glob, grep, nên không bị index cũ (https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents). Rule có `paths`, cùng `CLAUDE.md` của thư mục con, chỉ nạp khi Claude làm việc với file ở đó (https://code.claude.com/docs/en/memory). Đổi lại, cách này chậm hơn nạp sẵn và cần tên file, thư mục rõ để agent không lạc.",
+          why: "Anthropic gọi đây là just-in-time: giữ tham chiếu nhẹ như đường dẫn, link, rồi nạp dữ liệu lúc chạy. Claude Code nạp `CLAUDE.md` từ đầu còn file thì tìm bằng glob, grep, nên không bị index cũ (https://www.anthropic.com/research/effective-context-engineering-for-ai-agents). Rule có `paths`, cùng `CLAUDE.md` của thư mục con, chỉ nạp khi Claude làm việc với file ở đó (https://code.claude.com/docs/en/memory). Đổi lại, cách này chậm hơn nạp sẵn và cần tên file, thư mục rõ để agent không lạc.",
         },
         {
           t: "**Nạp skill khi cần** — thân `SKILL.md` chỉ vào context khi skill được gọi; file phụ chỉ được đọc khi thân skill trỏ tới.",
@@ -45,11 +45,11 @@ BK.topic({
         },
         {
           t: "**Giao việc rộng cho subagent** — dò codebase, chạy test, đọc log thì để subagent làm trong context riêng và chỉ trả bản tóm tắt.",
-          why: "Subagent chạy trong context window của riêng nó; kết quả tìm kiếm, log và nội dung file ở lại đó, chỉ bản tóm tắt quay về hội thoại chính (https://code.claude.com/docs/en/sub-agents). Anthropic mô tả subagent có thể tiêu hàng chục nghìn token nhưng thường chỉ trả khoảng 1.000–2.000 token (https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents). Việc cần trao đổi qua lại nhiều thì vẫn để ở agent chính; chi tiết ở bài Subagent trong Claude Code.",
+          why: "Subagent chạy trong context window của riêng nó; kết quả tìm kiếm, log và nội dung file ở lại đó, chỉ bản tóm tắt quay về hội thoại chính (https://code.claude.com/docs/en/sub-agents). Anthropic mô tả subagent có thể tiêu hàng chục nghìn token nhưng thường chỉ trả khoảng 1.000–2.000 token (https://www.anthropic.com/research/effective-context-engineering-for-ai-agents). Việc cần trao đổi qua lại nhiều thì vẫn để ở agent chính; chi tiết ở bài Subagent trong Claude Code.",
         },
         {
           t: "**Ghi lại trước khi quên** — cuối phiên, cập nhật file tiến độ, commit với message rõ, và đưa bài học bền vào file chỉ dẫn.",
-          why: "Chỉ dẫn chỉ nói trong hội thoại sẽ mất khi compaction; `CLAUDE.md` gốc thì được đọc lại từ đĩa và nạp lại sau `/compact` (https://code.claude.com/docs/en/memory). Ghi chú có cấu trúc ngoài context là một trong ba kỹ thuật cho task dài, cùng compaction và subagent (https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents). Các primitive API tương ứng ở bài Quản lý context cho agent tự viết.",
+          why: "Chỉ dẫn chỉ nói trong hội thoại sẽ mất khi compaction; `CLAUDE.md` gốc thì được đọc lại từ đĩa và nạp lại sau `/compact` (https://code.claude.com/docs/en/memory). Ghi chú có cấu trúc ngoài context là một trong ba kỹ thuật cho task dài, cùng compaction và subagent (https://www.anthropic.com/research/effective-context-engineering-for-ai-agents). Các primitive API tương ứng ở bài Quản lý context cho agent tự viết.",
         },
       ],
     },
@@ -73,11 +73,11 @@ BK.topic({
           },
           {
             cells: ["Tài liệu tham chiếu dài: API, schema, ADR", "File trong repo, được trỏ tới từ chỉ dẫn hoặc skill.", "Chỉ khi agent mở file."],
-            why: "Tên thư mục, quy ước đặt tên và thời gian sửa cũng là tín hiệu giúp agent đoán file nào liên quan trước khi mở (https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents). Khi tri thức quá lớn để tìm bằng grep, xem bài Agentic RAG & GraphRAG.",
+            why: "Tên thư mục, quy ước đặt tên và thời gian sửa cũng là tín hiệu giúp agent đoán file nào liên quan trước khi mở (https://www.anthropic.com/research/effective-context-engineering-for-ai-agents). Khi tri thức quá lớn để tìm bằng grep, xem bài Agentic RAG & GraphRAG.",
           },
           {
             cells: ["Tiến độ việc nhiều phiên", "File tiến độ, danh sách việc, git log.", "Khi phiên mới đọc để bắt nhịp."],
-            why: "Danh sách feature dạng JSON trong thí nghiệm của Anthropic bắt đầu với mọi mục `passes: false`, và agent chỉ được sửa trường đó (https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents). Nhờ vậy phiên sau biết chính xác việc nào còn dở mà không phải đọc lại cả lịch sử.",
+            why: "Danh sách feature dạng JSON trong thí nghiệm của Anthropic bắt đầu với mọi mục `passes: false`, và agent chỉ được sửa trường đó (https://www.anthropic.com/research/effective-harnesses-for-long-running-agents). Nhờ vậy phiên sau biết chính xác việc nào còn dở mà không phải đọc lại cả lịch sử.",
           },
           {
             cells: ["Bài học agent tự rút ra", "Auto memory: `MEMORY.md` làm mục lục, mỗi chủ đề một file.", "Mục lục: mọi phiên. File chủ đề: khi cần."],
@@ -106,7 +106,7 @@ BK.topic({
           },
           {
             cells: ["Confusion (rối)", "Tool hoặc thông tin thừa kéo model sang câu trả lời kém.", "Ít tool, mỗi tool một việc rõ; chỉ nạp thứ liên quan."],
-            why: "Breunig dẫn một nghiên cứu: model nhỏ thất bại khi được đưa 46 tool nhưng làm được với 19 tool, dù prompt vẫn vừa context (https://www.dbreunig.com/2025/06/22/how-contexts-fail-and-how-to-fix-them.html). Anthropic nói nếu kỹ sư không chọn chắc được nên dùng tool nào thì agent cũng không làm tốt hơn (https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents).",
+            why: "Breunig dẫn một nghiên cứu: model nhỏ thất bại khi được đưa 46 tool nhưng làm được với 19 tool, dù prompt vẫn vừa context (https://www.dbreunig.com/2025/06/22/how-contexts-fail-and-how-to-fix-them.html). Anthropic nói nếu kỹ sư không chọn chắc được nên dùng tool nào thì agent cũng không làm tốt hơn (https://www.anthropic.com/research/effective-context-engineering-for-ai-agents).",
           },
           {
             cells: ["Clash (mâu thuẫn)", "Hai phần context nói ngược nhau, hoặc lần thử sai cũ còn nằm lại.", "Gỡ chỉ dẫn mâu thuẫn; sửa hai lần không được thì làm lại phiên."],
@@ -121,7 +121,7 @@ BK.topic({
       points: [
         {
           t: "**Viết ở độ cao vừa** — chỉ dẫn đủ cụ thể để kiểm được, nhưng không biến thành chuỗi if-else cứng cho từng trường hợp.",
-          why: "Anthropic mô tả hai cực hỏng: logic cứng dễ gãy, và lời khuyên mơ hồ ngầm cho rằng model đã biết bối cảnh. Nên bắt đầu tối thiểu rồi thêm chỉ dẫn theo lỗi quan sát được (https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents). Vài ví dụ tiêu biểu, đa dạng tốt hơn một danh sách dài luật cho trường hợp biên.",
+          why: "Anthropic mô tả hai cực hỏng: logic cứng dễ gãy, và lời khuyên mơ hồ ngầm cho rằng model đã biết bối cảnh. Nên bắt đầu tối thiểu rồi thêm chỉ dẫn theo lỗi quan sát được (https://www.anthropic.com/research/effective-context-engineering-for-ai-agents). Vài ví dụ tiêu biểu, đa dạng tốt hơn một danh sách dài luật cho trường hợp biên.",
         },
         {
           t: "**Ghi thứ tự nguồn đúng** — nói rõ khi hai nguồn lệch nhau thì tin cái nào trước.",
@@ -129,7 +129,7 @@ BK.topic({
         },
         {
           t: "**Knowledge base trỏ vào code** — mỗi mục là một đoạn ngắn kèm đường dẫn file, để agent đọc mục lục rồi mở đúng chỗ.",
-          why: "Cách này theo đúng mẫu tham chiếu nhẹ cộng nạp đúng lúc (https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents). Bản thân Claude Code dùng mẫu đó: `MEMORY.md` mỗi dòng một mục, file chi tiết đọc khi cần (https://code.claude.com/docs/en/memory); `SKILL.md` trỏ tới file phụ thay vì chép vào (https://code.claude.com/docs/en/skills). Đường dẫn còn kiểm được bằng script, nên phát hiện được mục đã cũ.",
+          why: "Cách này theo đúng mẫu tham chiếu nhẹ cộng nạp đúng lúc (https://www.anthropic.com/research/effective-context-engineering-for-ai-agents). Bản thân Claude Code dùng mẫu đó: `MEMORY.md` mỗi dòng một mục, file chi tiết đọc khi cần (https://code.claude.com/docs/en/memory); `SKILL.md` trỏ tới file phụ thay vì chép vào (https://code.claude.com/docs/en/skills). Đường dẫn còn kiểm được bằng script, nên phát hiện được mục đã cũ.",
         },
         {
           t: "**Chỉ ghi thứ agent không thấy** —quy trình deploy trong đầu ai đó, file không được đọc, check phải qua; không chép lại điều đọc code là biết.",
@@ -141,7 +141,7 @@ BK.topic({
         },
         {
           t: "**Đo bằng tác dụng** —thêm một dòng khi thấy agent sai vì thiếu nó; gỡ một dòng khi bỏ đi không ai thấy khác.",
-          why: "Nguyên tắc chung của Anthropic là làm cách đơn giản nhất chạy được, và tối thiểu không có nghĩa là ngắn (https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents). Model mới thường không cần chữ IMPORTANT hay viết hoa; nhấn mạnh quá làm Claude áp luật quá tay (https://code.claude.com/docs/en/best-practices).",
+          why: "Nguyên tắc chung của Anthropic là làm cách đơn giản nhất chạy được, và tối thiểu không có nghĩa là ngắn (https://www.anthropic.com/research/effective-context-engineering-for-ai-agents). Model mới thường không cần chữ IMPORTANT hay viết hoa; nhấn mạnh quá làm Claude áp luật quá tay (https://code.claude.com/docs/en/best-practices).",
         },
       ],
     },

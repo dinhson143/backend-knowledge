@@ -204,7 +204,7 @@ BK.topic({
         rows: [
           {
             cells: ["Cả tài liệu trong prompt", "Kho tài liệu dưới khoảng 200.000 token và ít đổi.", "Mỗi request trả token cho cả kho, nên cần prompt caching."],
-            why: "Anthropic gợi ý kho dưới khoảng 200.000 token (chừng 500 trang) thì đưa cả vào prompt, không cần retrieval; prompt caching làm cách này nhanh và rẻ hơn (https://www.anthropic.com/engineering/contextual-retrieval). Citations hoạt động như nhau, chỉ là có nhiều tài liệu hơn để trỏ tới.",
+            why: "Anthropic gợi ý kho dưới khoảng 200.000 token (chừng 500 trang) thì đưa cả vào prompt, không cần retrieval; prompt caching làm cách này nhanh và rẻ hơn (https://www.anthropic.com/research/contextual-retrieval). Citations hoạt động như nhau, chỉ là có nhiều tài liệu hơn để trỏ tới.",
           },
           {
             cells: ["RAG trả về `search_result`", "Kho lớn, đổi thường xuyên, cần lọc theo quyền.", "Thêm pipeline retrieval; trả lời chỉ tốt bằng chunk tìm được."],
@@ -212,7 +212,7 @@ BK.topic({
           },
           {
             cells: ["Contextual retrieval", "RAG mà chunk tách rời mất ngữ cảnh như tên công ty, quý.", "Tốn một lần gọi model cho mỗi chunk lúc nạp."],
-            why: "Trước khi embed và lập chỉ mục BM25, Claude viết cho mỗi chunk một đoạn ngắn đặt nó vào ngữ cảnh tài liệu (https://www.anthropic.com/engineering/contextual-retrieval). Anthropic đo được số lần retrieval thất bại giảm khoảng 49%, và khoảng 67% khi thêm reranking.",
+            why: "Trước khi embed và lập chỉ mục BM25, Claude viết cho mỗi chunk một đoạn ngắn đặt nó vào ngữ cảnh tài liệu (https://www.anthropic.com/research/contextual-retrieval). Anthropic đo được số lần retrieval thất bại giảm khoảng 49%, và khoảng 67% khi thêm reranking.",
           },
         ],
       },

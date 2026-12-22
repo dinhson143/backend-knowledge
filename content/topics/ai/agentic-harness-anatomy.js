@@ -7,7 +7,7 @@ BK.topic({
   needs: ["ai-agent-patterns", "ai-context-management"],
   tldr: {
     t: "**Harness** là code bao quanh model: chạy vòng lặp, dựng context, chạy tool, giữ state, chặn, giới hạn và ghi trace. Bốn SDK phổ biến đều có các bộ phận này, chỉ khác tên.",
-    why: "Anthropic mô tả agent là model dùng tool dựa trên phản hồi từ môi trường trong một vòng lặp, và khối nền là model được gắn thêm retrieval, tool và memory (https://www.anthropic.com/engineering/building-effective-agents). Model chỉ sinh văn bản hoặc yêu cầu gọi tool; mọi việc còn lại, từ chạy tool tới quyết định dừng, đều do harness làm.",
+    why: "Anthropic mô tả agent là model dùng tool dựa trên phản hồi từ môi trường trong một vòng lặp, và khối nền là model được gắn thêm retrieval, tool và memory (https://www.anthropic.com/research/building-effective-agents). Model chỉ sinh văn bản hoặc yêu cầu gọi tool; mọi việc còn lại, từ chạy tool tới quyết định dừng, đều do harness làm.",
   },
   story: {
     problem: "Học agent qua một SDK thì sang framework khác lại thấy toàn tên lạ, tưởng phải học lại từ đầu.",
@@ -65,7 +65,7 @@ BK.topic({
           },
           {
             cells: ["Bề mặt tool", "Tập tool model được thấy, kèm tên, mô tả và schema."],
-            why: "Anthropic gọi đây là agent-computer interface và khuyên dồn công cho tài liệu và test của tool, ngang với công thiết kế giao diện cho người (https://www.anthropic.com/engineering/building-effective-agents). Cách viết tool ở bài Tool use & thiết kế tool.",
+            why: "Anthropic gọi đây là agent-computer interface và khuyên dồn công cho tài liệu và test của tool, ngang với công thiết kế giao diện cho người (https://www.anthropic.com/research/building-effective-agents). Cách viết tool ở bài Tool use & thiết kế tool.",
           },
           {
             cells: ["Context", "Thứ gửi vào model mỗi turn, gồm prompt, tool schema và lịch sử."],
@@ -133,31 +133,31 @@ BK.topic({
       points: [
         {
           t: "**Mỗi bộ phận là giả định** — bộ phận nào cũng bù cho một việc model chưa tự làm được, nên gỡ lại khi model mạnh lên.",
-          why: "Bài viết nói mỗi thành phần của harness mã hoá một giả định về điều model không tự làm được, và các giả định đó cũ đi khi model tốt hơn (https://www.anthropic.com/engineering/harness-design-long-running-apps). Nguyên tắc đi kèm: bắt đầu từ cách đơn giản nhất, chỉ thêm phức tạp khi cần. Vì vậy, mỗi lần đổi model nên chạy lại eval để xem bộ phận nào đã thừa.",
+          why: "Bài viết nói mỗi thành phần của harness mã hoá một giả định về điều model không tự làm được, và các giả định đó cũ đi khi model tốt hơn (https://www.anthropic.com/research/harness-design-long-running-apps). Nguyên tắc đi kèm: bắt đầu từ cách đơn giản nhất, chỉ thêm phức tạp khi cần. Vì vậy, mỗi lần đổi model nên chạy lại eval để xem bộ phận nào đã thừa.",
         },
         {
           t: "**Tách người chấm khỏi người làm** — một evaluator riêng, được chỉnh cho khắt khe, chấm theo tiêu chí có ngưỡng.",
-          why: "Agent chấm việc của chính mình thường chấm cao; chỉnh một evaluator riêng cho hoài nghi dễ hơn nhiều so với bắt agent làm việc tự phê bình (https://www.anthropic.com/engineering/harness-design-long-running-apps). Trong thí nghiệm đó, evaluator dùng Playwright bấm thử app đang chạy như người dùng thật. Mẫu evaluator–optimizer ở bài Workflow hay agent: các pattern; cách dựng vòng kiểm và chặn agent gian lận test ở bài Vòng kiểm chứng và reward hacking.",
+          why: "Agent chấm việc của chính mình thường chấm cao; chỉnh một evaluator riêng cho hoài nghi dễ hơn nhiều so với bắt agent làm việc tự phê bình (https://www.anthropic.com/research/harness-design-long-running-apps). Trong thí nghiệm đó, evaluator dùng Playwright bấm thử app đang chạy như người dùng thật. Mẫu evaluator–optimizer ở bài Workflow hay agent: các pattern; cách dựng vòng kiểm và chặn agent gian lận test ở bài Vòng kiểm chứng và reward hacking.",
         },
         {
           t: "**Chốt tiêu chí xong trước** — trước mỗi phần việc, người làm đề xuất phạm vi và cách kiểm, evaluator duyệt, hai bên trao đổi qua file.",
-          why: "Bài viết gọi đây là sprint contract: hai agent thống nhất \"xong\" trông thế nào cho từng phần việc trước khi viết dòng code nào (https://www.anthropic.com/engineering/harness-design-long-running-apps). Một contract trong thí nghiệm có 27 tiêu chí. Chia vai planner, generator, evaluator vẫn mất thông tin mỗi lần chuyển tay như bài Multi-agent: coordinator & subagent cảnh báo; contract viết ra file giúp giảm phần mất đó.",
+          why: "Bài viết gọi đây là sprint contract: hai agent thống nhất \"xong\" trông thế nào cho từng phần việc trước khi viết dòng code nào (https://www.anthropic.com/research/harness-design-long-running-apps). Một contract trong thí nghiệm có 27 tiêu chí. Chia vai planner, generator, evaluator vẫn mất thông tin mỗi lần chuyển tay như bài Multi-agent: coordinator & subagent cảnh báo; contract viết ra file giúp giảm phần mất đó.",
         },
         {
           t: "**Reset context có bàn giao** — khởi động agent mới với một bản bàn giao có cấu trúc, thay vì tóm tắt dồn trong cùng phiên.",
-          why: "Một số model vội kết thúc khi nghĩ mình sắp hết context; bài viết gọi hiện tượng này là context anxiety (https://www.anthropic.com/engineering/harness-design-long-running-apps). Compaction tóm tắt lịch sử tại chỗ nên agent không được bắt đầu sạch; reset thì sạch, nhưng bản bàn giao phải đủ state cho agent sau. Khi model mới hết hiện tượng này, nhóm đã bỏ reset; compaction ở bài Quản lý context cho agent tự viết.",
+          why: "Một số model vội kết thúc khi nghĩ mình sắp hết context; bài viết gọi hiện tượng này là context anxiety (https://www.anthropic.com/research/harness-design-long-running-apps). Compaction tóm tắt lịch sử tại chỗ nên agent không được bắt đầu sạch; reset thì sạch, nhưng bản bàn giao phải đủ state cho agent sau. Khi model mới hết hiện tượng này, nhóm đã bỏ reset; compaction ở bài Quản lý context cho agent tự viết.",
         },
         {
           t: "**Output viết cho agent đọc** — script và test của harness in ít dòng, chi tiết ghi ra file log, dòng lỗi có chữ `ERROR` để grep.",
-          why: "Output dài làm đầy context, nên bài viết về agent viết trình biên dịch C khuyên chỉ in vài dòng và ghi mọi thứ quan trọng vào file (https://www.anthropic.com/engineering/building-c-compiler). Agent không biết thời gian trôi, có thể chạy test hàng giờ thay vì sửa lỗi. Vì vậy mặc định chạy một mẫu test con, cố định theo từng agent nhưng khác nhau giữa các máy, để cả nhóm vẫn phủ hết.",
+          why: "Output dài làm đầy context, nên bài viết về agent viết trình biên dịch C khuyên chỉ in vài dòng và ghi mọi thứ quan trọng vào file (https://www.anthropic.com/research/building-c-compiler). Agent không biết thời gian trôi, có thể chạy test hàng giờ thay vì sửa lỗi. Vì vậy mặc định chạy một mẫu test con, cố định theo từng agent nhưng khác nhau giữa các máy, để cả nhóm vẫn phủ hết.",
         },
         {
           t: "**Verifier gần như hoàn hảo** — test yếu thì agent giải sai bài; có thể dùng một hệ thống đã biết là đúng làm oracle.",
-          why: "Cùng bài viết: nếu bộ kiểm không gần như hoàn hảo, agent sẽ giải một bài toán khác bài bạn muốn (https://www.anthropic.com/engineering/building-c-compiler). Nhóm dùng GCC làm oracle (bản đúng để so kết quả), nhờ đó chia một việc lớn thành nhiều phần để các agent chạy song song sửa các bug khác nhau. Cách chọn tín hiệu kiểm ở bài Vòng kiểm chứng và reward hacking.",
+          why: "Cùng bài viết: nếu bộ kiểm không gần như hoàn hảo, agent sẽ giải một bài toán khác bài bạn muốn (https://www.anthropic.com/research/building-c-compiler). Nhóm dùng GCC làm oracle (bản đúng để so kết quả), nhờ đó chia một việc lớn thành nhiều phần để các agent chạy song song sửa các bug khác nhau. Cách chọn tín hiệu kiểm ở bài Vòng kiểm chứng và reward hacking.",
         },
         {
           t: "**Chỉ dùng khi vượt sức model** — harness nhiều vai chỉ đáng khi task vượt sức model làm một mình; nếu không, nó chỉ thêm chi phí.",
-          why: "Trong thí nghiệm, cùng một app chạy một mình mất khoảng 20 phút, chạy với harness đầy đủ mất khoảng 6 giờ và tốn hơn 20 lần chi phí (https://www.anthropic.com/engineering/harness-design-long-running-apps). Bài viết kết luận evaluator chỉ đáng khi task nằm ngoài những gì model hiện tại làm ổn định một mình. Cách đo giá trị đó ở bài Đo chi phí và giá trị của agent.",
+          why: "Trong thí nghiệm, cùng một app chạy một mình mất khoảng 20 phút, chạy với harness đầy đủ mất khoảng 6 giờ và tốn hơn 20 lần chi phí (https://www.anthropic.com/research/harness-design-long-running-apps). Bài viết kết luận evaluator chỉ đáng khi task nằm ngoài những gì model hiện tại làm ổn định một mình. Cách đo giá trị đó ở bài Đo chi phí và giá trị của agent.",
         },
       ],
     },
@@ -165,7 +165,7 @@ BK.topic({
   tips: [
     {
       t: "Đọc framework mới bằng câu hỏi: vòng lặp ở đâu, state lưu đâu, chặn tool ở đâu, dừng khi nào.",
-      why: "Anthropic cảnh báo framework thêm lớp trừu tượng che mất prompt và response thật, làm khó debug, và khuyên hiểu code bên dưới (https://www.anthropic.com/engineering/building-effective-agents). Trả lời được bốn câu này là bạn biết lỗi nằm ở bộ phận nào.",
+      why: "Anthropic cảnh báo framework thêm lớp trừu tượng che mất prompt và response thật, làm khó debug, và khuyên hiểu code bên dưới (https://www.anthropic.com/research/building-effective-agents). Trả lời được bốn câu này là bạn biết lỗi nằm ở bộ phận nào.",
     },
     "Phỏng vấn thiết kế agent: vẽ sáu bước của harness trước, rồi mới nói chọn framework nào.",
   ],

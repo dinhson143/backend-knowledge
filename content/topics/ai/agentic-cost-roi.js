@@ -33,7 +33,7 @@ BK.topic({
         },
         {
           t: "**Cộng token của mọi lần thử** — tổng token của task gồm cả lần trượt, retry, subagent và lần chạy grader.",
-          why: "Anthropic đo được agent thường dùng khoảng 4 lần token so với chat, còn hệ nhiều agent khoảng 15 lần. Riêng lượng token đã giải thích 80% chênh lệch hiệu năng trong đánh giá của họ (https://www.anthropic.com/engineering/multi-agent-research-system). Token tăng theo mỗi lần thử, nên bỏ sót lần trượt làm agent trông rẻ hơn thật. Theo convention của OpenTelemetry, token đọc từ cache là một phần của token đầu vào chứ không cộng thêm, nên tách riêng để nhân đúng đơn giá mà không đếm hai lần (https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/client-inference.md).",
+          why: "Anthropic đo được agent thường dùng khoảng 4 lần token so với chat, còn hệ nhiều agent khoảng 15 lần. Riêng lượng token đã giải thích 80% chênh lệch hiệu năng trong đánh giá của họ (https://www.anthropic.com/research/multi-agent-research-system). Token tăng theo mỗi lần thử, nên bỏ sót lần trượt làm agent trông rẻ hơn thật. Theo convention của OpenTelemetry, token đọc từ cache là một phần của token đầu vào chứ không cộng thêm, nên tách riêng để nhân đúng đơn giá mà không đếm hai lần (https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/client-inference.md).",
         },
         {
           t: "**Ghi giờ người** — thời gian người giao việc, chờ, review và sửa output của agent cũng là chi phí của task.",
@@ -49,7 +49,7 @@ BK.topic({
         },
         {
           t: "**So với baseline cùng loại task** — tính cùng công thức cho cách làm cũ: người làm tay, script, hoặc một lần gọi LLM.",
-          why: "Anthropic khuyên chọn giải pháp đơn giản nhất và có khi không cần agent, vì agent đổi độ trễ và chi phí lấy chất lượng (https://www.anthropic.com/engineering/building-effective-agents). Trên HumanEval, các baseline đơn giản đạt độ chính xác ngang agent phức tạp, trong khi chi phí giữa các agent chênh nhau gần hai bậc độ lớn, tức gần 100 lần (https://arxiv.org/abs/2407.01502). Cách chia nhóm để so sánh công bằng nằm ở bảng ngay sau.",
+          why: "Anthropic khuyên chọn giải pháp đơn giản nhất và có khi không cần agent, vì agent đổi độ trễ và chi phí lấy chất lượng (https://www.anthropic.com/research/building-effective-agents). Trên HumanEval, các baseline đơn giản đạt độ chính xác ngang agent phức tạp, trong khi chi phí giữa các agent chênh nhau gần hai bậc độ lớn, tức gần 100 lần (https://arxiv.org/abs/2407.01502). Cách chia nhóm để so sánh công bằng nằm ở bảng ngay sau.",
         },
       ],
     },
@@ -133,7 +133,7 @@ BK.topic({
       points: [
         {
           t: "**Chỉ tính từng lượt gọi** — con số này bỏ qua retry, lần trượt và subagent, nên luôn đẹp hơn chi phí thật.",
-          why: "Một task có thể cần nhiều lần gọi model, và hệ nhiều agent tốn token gấp nhiều lần một cuộc chat (https://www.anthropic.com/engineering/multi-agent-research-system). Trần token và điểm dừng cho từng lượt chạy nằm ở bài \"Guardrail, ngân sách và điểm dừng\".",
+          why: "Một task có thể cần nhiều lần gọi model, và hệ nhiều agent tốn token gấp nhiều lần một cuộc chat (https://www.anthropic.com/research/multi-agent-research-system). Trần token và điểm dừng cho từng lượt chạy nằm ở bài \"Guardrail, ngân sách và điểm dừng\".",
         },
         {
           t: "**Bỏ quên độ ổn định** — PR merge nhanh hơn nhưng tỷ lệ thay đổi gây lỗi tăng thì giá trị có thể âm.",

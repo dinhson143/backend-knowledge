@@ -18,7 +18,7 @@ BK.topic({
     {
       src: "content/svg/schema-evolution-compat-rolling.svg",
       caption: "Khi rolling deploy, consumer cũ đọc message mới (forward) và consumer mới đọc message cũ (backward) trên cùng một topic.",
-      source: "https://avro.apache.org/docs/1.11.1/specification/",
+      source: "https://avro.apache.org/docs/1.12.0/specification/",
     },
   ],
   table: {
@@ -30,7 +30,7 @@ BK.topic({
       },
       {
         cells: ["Avro", "Tên trường, qua schema của writer và reader", "Trường thêm phải có giá trị mặc định"],
-        why: "Reader giải mã bằng cách đối chiếu schema writer với schema reader, nên phải có schema writer (thường qua schema registry). Trường chỉ có ở một phía được xử lý theo quy tắc resolution (https://avro.apache.org/docs/1.11.1/specification/).",
+        why: "Reader giải mã bằng cách đối chiếu schema writer với schema reader, nên phải có schema writer (thường qua schema registry). Trường chỉ có ở một phía được xử lý theo quy tắc resolution (https://avro.apache.org/docs/1.12.0/specification/).",
       },
       {
         cells: ["JSON", "Tên trường", "Reader bỏ qua trường lạ; chỉ đọc cái cần"],
@@ -71,7 +71,7 @@ BK.topic({
         },
         {
           t: "**Consumer v2 đọc message cũ** thiếu trường mới và gán giá trị mặc định: đây là backward compatible.",
-          why: "Message của producer v1 vẫn còn trong topic, và dòng cũ trong database còn sống nhiều năm. Avro dùng giá trị mặc định khi schema writer thiếu trường mà schema reader có (https://avro.apache.org/docs/1.11.1/specification/).",
+          why: "Message của producer v1 vẫn còn trong topic, và dòng cũ trong database còn sống nhiều năm. Avro dùng giá trị mặc định khi schema writer thiếu trường mà schema reader có (https://avro.apache.org/docs/1.12.0/specification/).",
         },
         {
           t: "**Consumer v1 ghi lại bản ghi** thì phải giữ trường nó không biết.",

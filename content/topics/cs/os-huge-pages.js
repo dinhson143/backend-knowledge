@@ -94,7 +94,7 @@ BK.topic({
         rows: [
           {
             cells: ["Redis", "Tắt THP.", "`echo never` vào `enabled`; từ 6.2 có `disable-thp yes` (mặc định) tắt riêng cho Redis."],
-            why: "Checklist latency của Redis ghi phải tắt THP rồi restart Redis (https://redis.io/docs/latest/operate/oss_and_stack/management/optimization/latency/). Theo `redis.conf` bản 6.2, khi hệ thống đặt `always`, `disable-thp yes` tắt THP riêng cho process Redis (https://github.com/redis/redis/blob/6.2.0/redis.conf).",
+            why: "Checklist latency của Redis ghi phải tắt THP rồi restart Redis (https://redis.io/docs/latest/operate/oss_and_stack/management/optimization/latency/). Theo `redis.conf` bản 6.2, khi hệ thống đặt `always`, `disable-thp yes` tắt THP riêng cho process Redis (https://github.com/redis/redis/blob/6.2.0/redis.conf). Release notes 6.2 ghi thay đổi này (https://raw.githubusercontent.com/redis/redis/6.2/00-RELEASENOTES).",
           },
           {
             cells: ["PostgreSQL", "Dùng explicit huge page cho shared memory.", "`huge_pages = try` (mặc định) hoặc `on`, đặt đủ `vm.nr_hugepages`."],

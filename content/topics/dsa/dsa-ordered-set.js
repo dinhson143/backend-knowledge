@@ -165,11 +165,11 @@ BK.topic({
       points: [
         {
           t: "**Cơ chế** — mỗi phần tử lên tầng trên với xác suất p; tìm bằng cách đi ngang ở tầng cao rồi xuống dần.",
-          why: "Mọi phần tử đều có ở tầng 1, còn mỗi node ở tầng i có xác suất p được lên thêm tầng i+1, nên tầng càng cao càng thưa và đi tắt được xa. Khi tìm, ta đi ngang ở tầng cao cho đến khi bước tiếp sẽ vượt quá key, rồi xuống một tầng. Pugh, người đề xuất skip list, chứng minh độ dài đường tìm kỳ vọng là O(log n); chèn và xoá chỉ là tìm rồi nối lại vài con trỏ quanh vị trí đó. Bài báo khuyên chọn p = 1/4, hoặc p = 1/2 nếu cần thời gian chạy ít dao động hơn (https://15721.courses.cs.cmu.edu/spring2018/papers/08-oltpindexes1/pugh-skiplists-cacm1990.pdf).",
+          why: "Mọi phần tử đều có ở tầng 1, còn mỗi node ở tầng i có xác suất p được lên thêm tầng i+1, nên tầng càng cao càng thưa và đi tắt được xa. Khi tìm, ta đi ngang ở tầng cao cho đến khi bước tiếp sẽ vượt quá key, rồi xuống một tầng. Pugh, người đề xuất skip list, chứng minh độ dài đường tìm kỳ vọng là O(log n); chèn và xoá chỉ là tìm rồi nối lại vài con trỏ quanh vị trí đó. Bài báo khuyên chọn p = 1/4, hoặc p = 1/2 nếu cần thời gian chạy ít dao động hơn (https://homepage.cs.uiowa.edu/~ghosh/skip.pdf).",
         },
         {
           t: "**Thay cho cây cân bằng** — code đơn giản hơn, và duyệt một khoảng chỉ là đi tiếp ở tầng dưới cùng.",
-          why: "Skip list cân bằng bằng số ngẫu nhiên thay vì xoay cây. Vì vậy chèn chỉ sửa vài con trỏ quanh vị trí mới, và tầng của node được chọn một lần lúc chèn rồi không đổi. Tầng dưới cùng chính là danh sách đã sắp xếp, nên khi tìm được điểm đầu thì chỉ việc đọc tuần tự. Cái giá là bảo đảm chỉ mang tính xác suất: trường hợp xấu nhất vẫn có thể chậm, nhưng không có chuỗi đầu vào nào luôn gây ra nó (https://15721.courses.cs.cmu.edu/spring2018/papers/08-oltpindexes1/pugh-skiplists-cacm1990.pdf).",
+          why: "Skip list cân bằng bằng số ngẫu nhiên thay vì xoay cây. Vì vậy chèn chỉ sửa vài con trỏ quanh vị trí mới, và tầng của node được chọn một lần lúc chèn rồi không đổi. Tầng dưới cùng chính là danh sách đã sắp xếp, nên khi tìm được điểm đầu thì chỉ việc đọc tuần tự. Cái giá là bảo đảm chỉ mang tính xác suất: trường hợp xấu nhất vẫn có thể chậm, nhưng không có chuỗi đầu vào nào luôn gây ra nó (https://homepage.cs.uiowa.edu/~ghosh/skip.pdf).",
         },
         {
           t: "**Redis sorted set** ghép skip list với hash table; lệnh và độ phức tạp có trong bài Redis chuyên sâu.",

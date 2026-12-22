@@ -7,7 +7,7 @@ BK.topic({
   needs: ["ai-agent-sdk"],
   tldr: {
     t: "Agent dừng chờ người tại một **tool call**: hỏi lại khi mơ hồ, xin duyệt việc rủi ro, **escalate** khi khách đòi, chính sách không phủ hoặc kẹt.",
-    why: "Quyết định chuyển dựa trên tín hiệu app đo được, không dựa vào cảm giác của model. Đặt điểm dừng ở tool call thì app chặn được bằng code, thay vì đọc câu trả lời của Claude để đoán nó muốn hỏi ai. Agent SDK gọi cùng một callback `canUseTool` cho cả xin quyền lẫn câu hỏi làm rõ (https://code.claude.com/docs/en/agent-sdk/user-input). Anthropic mô tả agent có thể dừng chờ phản hồi của người ở checkpoint hoặc khi gặp chỗ kẹt (https://www.anthropic.com/engineering/building-effective-agents).",
+    why: "Quyết định chuyển dựa trên tín hiệu app đo được, không dựa vào cảm giác của model. Đặt điểm dừng ở tool call thì app chặn được bằng code, thay vì đọc câu trả lời của Claude để đoán nó muốn hỏi ai. Agent SDK gọi cùng một callback `canUseTool` cho cả xin quyền lẫn câu hỏi làm rõ (https://code.claude.com/docs/en/agent-sdk/user-input). Anthropic mô tả agent có thể dừng chờ phản hồi của người ở checkpoint hoặc khi gặp chỗ kẹt (https://www.anthropic.com/research/building-effective-agents).",
   },
   story: {
     problem: "Agent hỗ trợ khách tự hoàn tiền ngoài chính sách, hoặc giữ một khách đang bực thêm mười lượt thay vì chuyển người.",
@@ -69,7 +69,7 @@ BK.topic({
           },
           {
             cells: ["Không tiến triển", "Cùng lỗi tool lặp lại, hoặc khách hỏi lại cùng ý nhiều lần.", "Dừng và bàn giao khi chạm ngưỡng đếm trong code."],
-            why: "Anthropic nêu agent có thể dừng chờ người khi gặp chỗ kẹt, và nên có điều kiện dừng, ví dụ số vòng tối đa (https://www.anthropic.com/engineering/building-effective-agents). App đếm số lần lỗi, số lượt; không hỏi model \"đã kẹt chưa\", vì model đang kẹt thường không nhận ra.",
+            why: "Anthropic nêu agent có thể dừng chờ người khi gặp chỗ kẹt, và nên có điều kiện dừng, ví dụ số vòng tối đa (https://www.anthropic.com/research/building-effective-agents). App đếm số lần lỗi, số lượt; không hỏi model \"đã kẹt chưa\", vì model đang kẹt thường không nhận ra.",
           },
           {
             cells: ["Việc không đảo ngược được", "Chuyển tiền, hoàn tiền, xoá dữ liệu, thay đổi ngoài sandbox.", "Dừng cho người duyệt từng call."],

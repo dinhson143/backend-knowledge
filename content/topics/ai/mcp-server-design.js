@@ -7,7 +7,7 @@ BK.topic({
   needs: ["ai-cc-mcp", "auth", "api-design"],
   tldr: {
     t: "**MCP server** đưa tool, resource, prompt của backend cho app AI qua JSON-RPC. Thiết kế nó như một API công khai: ít tool nhưng đúng việc, OAuth theo từng user, kết quả gọn.",
-    why: "MCP (Model Context Protocol) là giao thức mở để app LLM nối với nguồn dữ liệu và tool bên ngoài; bản hiện hành là 2026-07-28 (https://modelcontextprotocol.io/specification/versioning). Người gọi tool là model, nên input có thể sai hoặc bị thao túng. Vì vậy server phải tự kiểm quyền và kiểm input như với một client lạ.",
+    why: "MCP (Model Context Protocol) là giao thức mở để app LLM nối với nguồn dữ liệu và tool bên ngoài; bản hiện hành là 2026-07-28 (https://modelcontextprotocol.io/docs/2026-07-28/learn/versioning). Người gọi tool là model, nên input có thể sai hoặc bị thao túng. Vì vậy server phải tự kiểm quyền và kiểm input như với một client lạ.",
   },
   story: {
     problem: "Mỗi app AI tự viết connector riêng cho CRM; một connector dùng token admin chung nên user này đọc được khách của user khác.",

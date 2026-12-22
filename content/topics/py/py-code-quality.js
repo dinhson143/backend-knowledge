@@ -26,7 +26,7 @@ BK.topic({
     rows: [
       {
         cells: ["Ruff (linter)", "Bắt lỗi và vi phạm quy tắc", "`ruff check --fix`"],
-        why: "Ruff chỉ áp sửa an toàn theo mặc định; sửa không an toàn phải thêm `--unsafe-fixes` (https://docs.astral.sh/ruff/linter/).",
+        why: "Ruff chỉ áp sửa an toàn theo mặc định; sửa không an toàn phải thêm `--unsafe-fixes` (https://docs.astral.sh/ruff/linter/). Không cấu hình `select` thì Ruff chỉ bật bộ luật mặc định liệt kê trong docs (https://docs.astral.sh/ruff/default-rules/).",
       },
       {
         cells: ["Ruff (formatter)", "Định dạng code", "`ruff format`"],

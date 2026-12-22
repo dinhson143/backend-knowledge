@@ -18,7 +18,7 @@ BK.topic({
     {
       src: "content/svg/agentic-memory.svg",
       caption: "Sáu bước đánh số khớp mục Vòng đời một mẩu memory: ghi transcript, ghi note trong lượt, job nền đọc transcript, gộp và sửa note, phiên mới nạp chỉ mục, tìm phần còn lại theo điểm.",
-      source: "https://www.anthropic.com/engineering/components-of-agent-memory",
+      source: "https://www.anthropic.com/research/components-of-agent-memory",
     },
   ],
   sections: [
@@ -29,11 +29,11 @@ BK.topic({
       points: [
         {
           t: "**Ghi transcript** — mọi tin nhắn, tool call và kết quả của phiên được lưu nguyên vào một log sự kiện có thể tìm kiếm.",
-          why: "Bài của Anthropic về các thành phần memory xếp transcript ở tầng thấp nhất: đầy đủ nhất nhưng không nạp vào context (https://www.anthropic.com/engineering/components-of-agent-memory). Transcript là bằng chứng gốc để job nền đối chiếu ở bước 4; thiếu nó thì note sai không còn gì để sửa theo.",
+          why: "Bài của Anthropic về các thành phần memory xếp transcript ở tầng thấp nhất: đầy đủ nhất nhưng không nạp vào context (https://www.anthropic.com/research/components-of-agent-memory). Transcript là bằng chứng gốc để job nền đối chiếu ở bước 4; thiếu nó thì note sai không còn gì để sửa theo.",
         },
         {
           t: "**Ghi note ngay trong lượt** — agent gọi tool memory để lưu fact hoặc luật vừa kiểm chứng, ngay khi đang làm việc (hot path).",
-          why: "Ghi trong hot path giúp memory dùng được ngay và có thể báo cho người dùng biết đã lưu gì, nhưng làm tăng latency và agent phải cân giữa việc ghi memory với việc chính (https://docs.langchain.com/oss/python/concepts/memory). Bài của Anthropic thấy để model tự chọn điều đáng nhớ hiệu quả hơn ép luật cứng từ trước; luật \"chỉ ghi lỗi\" làm giảm phần lợi mà memory mang lại (https://www.anthropic.com/engineering/components-of-agent-memory).",
+          why: "Ghi trong hot path giúp memory dùng được ngay và có thể báo cho người dùng biết đã lưu gì, nhưng làm tăng latency và agent phải cân giữa việc ghi memory với việc chính (https://docs.langchain.com/oss/python/concepts/memory). Bài của Anthropic thấy để model tự chọn điều đáng nhớ hiệu quả hơn ép luật cứng từ trước; luật \"chỉ ghi lỗi\" làm giảm phần lợi mà memory mang lại (https://www.anthropic.com/research/components-of-agent-memory).",
         },
         {
           t: "**Job nền đọc transcript** — khi hết phiên hoặc theo lịch, một job chạy async đọc transcript để trích fact mới.",
@@ -41,11 +41,11 @@ BK.topic({
         },
         {
           t: "**Gộp và sửa memory** — job gộp note trùng, sửa note sai theo transcript, dựng hồ sơ hoặc wiki, và đẩy chi tiết xuống tầng dưới.",
-          why: "Anthropic gọi bước này là consolidation (\"dreaming\"): đối chiếu note với transcript, sửa lỗi, dựng wiki và vá link gãy (https://www.anthropic.com/engineering/components-of-agent-memory). Trong một thử nghiệm của bài, phiên dùng note đã sửa đi tới đích còn phiên giữ note sai thì không. Dịch vụ memory có quản lý như Memory Bank của Google cũng trích thông tin rồi hợp nhất với memory sẵn có (https://adk.dev/sessions/memory/).",
+          why: "Anthropic gọi bước này là consolidation (\"dreaming\"): đối chiếu note với transcript, sửa lỗi, dựng wiki và vá link gãy (https://www.anthropic.com/research/components-of-agent-memory). Trong một thử nghiệm của bài, phiên dùng note đã sửa đi tới đích còn phiên giữ note sai thì không. Dịch vụ memory có quản lý như Memory Bank của Google cũng trích thông tin rồi hợp nhất với memory sẵn có (https://adk.dev/sessions/memory/).",
         },
         {
           t: "**Nạp chỉ mục lúc mở phiên** — phiên mới chỉ đưa vào context một tầng nhỏ: hồ sơ ngắn hoặc chỉ mục có link xuống tầng dưới.",
-          why: "Tầng trên cùng được nạp mỗi phiên nên phải giữ tương đối nhỏ; chi tiết nằm ở tầng dưới, để lại link (https://www.anthropic.com/engineering/components-of-agent-memory). Google ADK có tool `preload_memory` cho kiểu nạp sẵn này, nhưng chạy ở đầu mỗi lượt chứ không chỉ đầu phiên (https://adk.dev/sessions/memory/). Giới hạn nạp của auto memory trong Claude Code nằm ở bài CLAUDE.md, rule & auto memory; memory tool của Claude API ở bài Quản lý context cho agent tự viết.",
+          why: "Tầng trên cùng được nạp mỗi phiên nên phải giữ tương đối nhỏ; chi tiết nằm ở tầng dưới, để lại link (https://www.anthropic.com/research/components-of-agent-memory). Google ADK có tool `preload_memory` cho kiểu nạp sẵn này, nhưng chạy ở đầu mỗi lượt chứ không chỉ đầu phiên (https://adk.dev/sessions/memory/). Giới hạn nạp của auto memory trong Claude Code nằm ở bài CLAUDE.md, rule & auto memory; memory tool của Claude API ở bài Quản lý context cho agent tự viết.",
         },
         {
           t: "**Tìm phần còn lại khi cần** — agent gọi tool tìm trong namespace của mình, rồi chỉ đưa vài memory điểm cao nhất (top-k) vào context.",
@@ -103,7 +103,7 @@ BK.topic({
         rows: [
           {
             cells: ["Nạp sẵn", "Harness chèn hồ sơ hoặc chỉ mục vào context đầu mỗi phiên.", "Memory nhỏ, lượt nào cũng cần."],
-            why: "Google ADK gọi đây là `preload_memory` và chạy nó tự động ở đầu mỗi lượt, không chỉ đầu phiên (https://adk.dev/sessions/memory/). Tầng này phải nhỏ vì nó chiếm context ở mọi lượt (https://www.anthropic.com/engineering/components-of-agent-memory).",
+            why: "Google ADK gọi đây là `preload_memory` và chạy nó tự động ở đầu mỗi lượt, không chỉ đầu phiên (https://adk.dev/sessions/memory/). Tầng này phải nhỏ vì nó chiếm context ở mọi lượt (https://www.anthropic.com/research/components-of-agent-memory).",
           },
           {
             cells: ["Agent gọi tool tìm", "Agent tự quyết lúc tìm và câu hỏi tìm.", "Memory lớn, chỉ một phần liên quan."],
@@ -142,23 +142,23 @@ BK.topic({
       points: [
         {
           t: "**Ghi quá nhiều** — agent lưu mọi thứ thấy được thì memory thành đống file khó tìm và không giúp tiến xa hơn.",
-          why: "Trong thử nghiệm của Anthropic, một model cũ ghi 413 file memory trong 225 thư mục, nhưng tiến được ít hơn model mới dùng ít file hơn hẳn (https://www.anthropic.com/engineering/components-of-agent-memory). Note là một dự đoán rằng điều đó sẽ quan trọng lần sau; ghi tràn lan nghĩa là dự đoán tệ.",
+          why: "Trong thử nghiệm của Anthropic, một model cũ ghi 413 file memory trong 225 thư mục, nhưng tiến được ít hơn model mới dùng ít file hơn hẳn (https://www.anthropic.com/research/components-of-agent-memory). Note là một dự đoán rằng điều đó sẽ quan trọng lần sau; ghi tràn lan nghĩa là dự đoán tệ.",
         },
         {
           t: "**Note sai vẫn được tin** — phiên sau đọc một note sai và hành động theo nó như theo một fact đã kiểm chứng.",
-          why: "Bài của Anthropic ghi nhận một note sai được tin và làm theo ở phiên sau; bước gộp đối chiếu với transcript đã sửa được lỗi này (https://www.anthropic.com/engineering/components-of-agent-memory). Ghi kèm cách đã kiểm chứng luật giúp phiên sau đánh giá note còn đáng tin không.",
+          why: "Bài của Anthropic ghi nhận một note sai được tin và làm theo ở phiên sau; bước gộp đối chiếu với transcript đã sửa được lỗi này (https://www.anthropic.com/research/components-of-agent-memory). Ghi kèm cách đã kiểm chứng luật giúp phiên sau đánh giá note còn đáng tin không.",
         },
         {
           t: "**Nhiều agent ghi đè một trang** — các agent đồng thời sửa một bảng chung làm rơi fact của nhau.",
-          why: "Khi nhiều agent cùng ghi một bảng, kết quả chỉ giữ 41 trên 57 fact (72%); khi mỗi hợp đồng có trang riêng do một agent viết, kết quả giữ đủ 57 trên 57 (https://www.anthropic.com/engineering/components-of-agent-memory). Đây cùng là bài toán lost update của ghi đồng thời, nên luật đơn giản nhất là mỗi trang một người ghi.",
+          why: "Khi nhiều agent cùng ghi một bảng, kết quả chỉ giữ 41 trên 57 fact (72%); khi mỗi hợp đồng có trang riêng do một agent viết, kết quả giữ đủ 57 trên 57 (https://www.anthropic.com/research/components-of-agent-memory). Đây cùng là bài toán lost update của ghi đồng thời, nên luật đơn giản nhất là mỗi trang một người ghi.",
         },
         {
           t: "**Tóm điều khoản vào bảng chung** — điều khoản quan trọng nên được trích nguyên văn vào trang riêng, không tóm thành ô trong bảng.",
-          why: "Cách sửa trong cùng thử nghiệm gồm hai luật đi cùng nhau: mỗi hợp đồng một trang do một agent viết, và trích nguyên văn điều khoản thay vì tóm vào bảng chung (https://www.anthropic.com/engineering/components-of-agent-memory).",
+          why: "Cách sửa trong cùng thử nghiệm gồm hai luật đi cùng nhau: mỗi hợp đồng một trang do một agent viết, và trích nguyên văn điều khoản thay vì tóm vào bảng chung (https://www.anthropic.com/research/components-of-agent-memory).",
         },
         {
           t: "**Memory phình to** — wiki do agent dựng có thể lớn hơn chính tài liệu gốc, và để lại link trỏ tới trang không có.",
-          why: "Ở một tác vụ, wiki lớn gấp 1,77 lần tài liệu nguồn (203 KB so với 115 KB); một lượt gộp thứ hai đã vá chín link trỏ tới trang không tồn tại (https://www.anthropic.com/engineering/components-of-agent-memory). Khi đó đọc wiki còn tốn hơn đọc thẳng tài liệu gốc, nên tầng tóm gọn mất lý do tồn tại.",
+          why: "Ở một tác vụ, wiki lớn gấp 1,77 lần tài liệu nguồn (203 KB so với 115 KB); một lượt gộp thứ hai đã vá chín link trỏ tới trang không tồn tại (https://www.anthropic.com/research/components-of-agent-memory). Khi đó đọc wiki còn tốn hơn đọc thẳng tài liệu gốc, nên tầng tóm gọn mất lý do tồn tại.",
         },
         {
           t: "**Memory bị đầu độc** — nội dung độc hại được ghi vào memory thì tiếp tục điều khiển agent ở mọi phiên sau.",
@@ -187,7 +187,7 @@ BK.topic({
     },
     {
       t: "Nói với model memory dùng để làm gì thay vì ép quy trình ghi từng bước; vẫn giữ luật cứng ở tầng lưu trữ.",
-      why: "Anthropic thấy để model tự đánh giá điều đáng nhớ hiệu quả hơn luật cố định; model cũ hơn thì cần nhắc rõ việc đọc memory và kiểm giả thuyết (https://www.anthropic.com/engineering/components-of-agent-memory). Namespace và quyền ghi là luật hệ thống, không phải lời dặn.",
+      why: "Anthropic thấy để model tự đánh giá điều đáng nhớ hiệu quả hơn luật cố định; model cũ hơn thì cần nhắc rõ việc đọc memory và kiểm giả thuyết (https://www.anthropic.com/research/components-of-agent-memory). Namespace và quyền ghi là luật hệ thống, không phải lời dặn.",
     },
   ],
   cards: [

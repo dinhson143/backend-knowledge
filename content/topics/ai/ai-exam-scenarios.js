@@ -7,12 +7,12 @@ BK.topic({
   needs: ["ai-exam-domain-map"],
   tldr: {
     t: "Tìm **nguyên nhân gốc**; việc phải luôn xảy ra thì chọn **cơ chế tất định**, không chọn lời dặn; rồi chọn **thay đổi nhỏ nhất**. Câu luyện do site tự soạn, không phải đề thật.",
-    why: "Docs Claude Code chia chỉ dẫn làm hai loại. Prompt, `CLAUDE.md`, skill là thứ model đọc rồi tự quyết; hook, deny rule, managed setting là thứ harness (phần chương trình bọc quanh model) phải chạy mọi lần (https://code.claude.com/docs/en/best-practices). Anthropic cũng khuyên tìm lời giải đơn giản nhất và chỉ thêm độ phức tạp khi cần (https://www.anthropic.com/engineering/building-effective-agents). Hai nguyên tắc này đủ để loại phần lớn đáp án nhiễu.",
+    why: "Docs Claude Code chia chỉ dẫn làm hai loại. Prompt, `CLAUDE.md`, skill là thứ model đọc rồi tự quyết; hook, deny rule, managed setting là thứ harness (phần chương trình bọc quanh model) phải chạy mọi lần (https://code.claude.com/docs/en/best-practices). Anthropic cũng khuyên tìm lời giải đơn giản nhất và chỉ thêm độ phức tạp khi cần (https://www.anthropic.com/research/building-effective-agents). Hai nguyên tắc này đủ để loại phần lớn đáp án nhiễu.",
   },
   story: {
     problem: "Biết từng tính năng nhưng gặp tình huống thật thì chọn đáp án nghe mạnh nhất, như đổi model hay thêm agent.",
     idea: "Đọc đề theo một quy trình cố định, rồi luyện trên câu có đáp án và lý do trỏ về docs.",
-    tradeoff: "Câu tự soạn chỉ mô phỏng dạng đề; danh sách tình huống lấy từ tài liệu bên thứ ba chưa xác minh.",
+    tradeoff: "Câu tự soạn chỉ mô phỏng dạng đề; sáu tình huống theo exam guide chính thức, còn câu hỏi và đáp án là của site.",
   },
   diagrams: [
     {
@@ -41,7 +41,7 @@ BK.topic({
         },
         {
           t: "**Chọn thay đổi nhỏ nhất** — giữ đáp án sửa đúng chỗ hỏng mà ít phải đổi nhất; loại đáp án đổi model hay viết lại kiến trúc.",
-          why: "Đổi sang model lớn hơn không biến lời dặn thành luật, và thêm agent làm tăng token và chỗ có thể hỏng. Anthropic khuyên chỉ tăng độ phức tạp khi cách đơn giản đã đo là không đủ (https://www.anthropic.com/engineering/building-effective-agents).",
+          why: "Đổi sang model lớn hơn không biến lời dặn thành luật, và thêm agent làm tăng token và chỗ có thể hỏng. Anthropic khuyên chỉ tăng độ phức tạp khi cách đơn giản đã đo là không đủ (https://www.anthropic.com/research/building-effective-agents).",
         },
         {
           t: "**Soát tác dụng phụ** — trước khi chốt, kiểm tra đáp án có làm hỏng một yêu cầu khác trong đề không.",
@@ -51,7 +51,7 @@ BK.topic({
     },
     {
       title: "S1 · Agent hỗ trợ khách hàng bằng Agent SDK",
-      intro: "Sáu nhóm S1–S6 lấy từ một tài liệu ôn thi bên thứ ba, chưa được Anthropic xác nhận; nguồn ở bài Bản đồ domain kỳ thi CCA-F.",
+      intro: "Sáu nhóm S1–S6 theo sáu scenario trong exam guide chính thức; mỗi lần thi gặp 4 trong 6 (https://anthropic-partners.skilljar.com/claude-certified-architect-foundations-certification). Câu hỏi do site tự soạn.",
       table: {
         head: ["Tình huống", "Đáp án", "Bẫy"],
         rows: [
@@ -127,7 +127,7 @@ BK.topic({
               "(A) Chỉ chuyển phần quan trọng hoặc tham chiếu về coordinator.",
               "(B) tăng độ dài câu trả lời, không giảm context đầu vào.",
             ],
-            why: "Trong hệ research của Anthropic, subagent nén phát hiện để coordinator chỉ nhận phần quan trọng; với kết quả lớn, subagent lưu vào hệ thống ngoài rồi gửi tham chiếu nhẹ (https://www.anthropic.com/engineering/multi-agent-research-system). Cách này vừa giảm token vừa tránh mất thông tin qua nhiều lần chuyển tay. Bớt subagent (C) bỏ luôn lợi ích tìm kiếm song song. Ôn lại: bài Multi-agent: coordinator & subagent.",
+            why: "Trong hệ research của Anthropic, subagent nén phát hiện để coordinator chỉ nhận phần quan trọng; với kết quả lớn, subagent lưu vào hệ thống ngoài rồi gửi tham chiếu nhẹ (https://www.anthropic.com/research/multi-agent-research-system). Cách này vừa giảm token vừa tránh mất thông tin qua nhiều lần chuyển tay. Bớt subagent (C) bỏ luôn lợi ích tìm kiếm song song. Ôn lại: bài Multi-agent: coordinator & subagent.",
           },
           {
             cells: [

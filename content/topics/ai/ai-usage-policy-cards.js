@@ -233,6 +233,7 @@ BK.topic({
           },
           {
             cells: ["Alignment assessment", "Model có trung thực, có lệch mục tiêu khi tự chạy không.", "Giao việc dài, ít người giám sát."],
+            why: "Card của Claude Opus 5.5 xét reward hacking lúc train, hành vi khi dùng nội bộ, hành động phá huỷ, xu hướng vượt sandbox, độ trung thực và hallucination (https://www.anthropic.com/claude-opus-5-5-system-card).",
           },
         ],
       },

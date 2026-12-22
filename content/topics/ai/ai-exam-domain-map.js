@@ -7,7 +7,7 @@ BK.topic({
   needs: ["ai-multi-agent", "ai-cc-extend-choose", "ai-structured-output"],
   tldr: {
     t: "Exam guide chính thức của Claude Certified Architect: Foundations liệt kê năm domain, các task statement, sáu scenario và phần ngoài phạm vi. Hãy ôn theo bản đó, đừng ôn theo blog chép lại.",
-    why: "Exam guide được tải từ trang thi trên Anthropic Partner Academy, xem được mà không cần đăng nhập (https://anthropic-partners.skilljar.com/claude-certified-architect-foundations-certification). Guide tự gọi mình là tài liệu tham chiếu chính thức cho người thi và ghi rằng nội dung có thể đổi mà không báo trước. CCA-F là cách site viết tắt; mã thi chính thức ghi trong exam guide.",
+    why: "Exam guide được tải từ trang thi trên Anthropic Partner Academy, xem được mà không cần đăng nhập (https://anthropic-partners.skilljar.com/claude-certified-architect-foundations-certification). Guide tự gọi mình là tài liệu tham chiếu chính thức cho người thi và ghi rằng nội dung có thể đổi mà không báo trước. CCA-F là cách site viết tắt; exam guide bản 1.0, hiệu lực từ tháng 7/2026, ghi mã thi chính thức là CCAR-F.",
   },
   story: {
     problem: "Bạn ôn theo một blog liệt kê domain và scenario; blog cũ hoặc chép sai thì bạn ôn lệch mà không biết.",
@@ -38,7 +38,7 @@ BK.topic({
           },
           {
             cells: ["Blog và study guide của bên thứ ba.", "Bản chép lại hoặc diễn giải exam guide, có thể đã cũ."],
-            why: "Ví dụ https://www.educative.io/blog/claude-certified-architect-certification-guide và https://ogkranthi.github.io/claude-certified-architect-domains.html. Tên domain và scenario trong hai bài khớp exam guide, nhưng phần diễn giải là của tác giả. Chỗ nào lệch thì tin exam guide.",
+            why: "Ví dụ https://www.educative.io/blog/claude-certified-architect-certification-guide và https://ogkranthi.github.io/claude-certified-architect-domains.html. Lúc site đọc, tên domain, trọng số và scenario trong hai bài khớp exam guide 1.0. Phần diễn giải là của tác giả, chưa được Anthropic xác nhận; chỗ nào lệch thì tin exam guide.",
           },
           {
             cells: ["Site này.", "Bảng task statement → topic trong bài."],
@@ -73,35 +73,35 @@ BK.topic({
           why: "\"Every exam is proctored\" và người thi phải xác minh danh tính trước khi bắt đầu (https://claude.com/resources/articles/four-role-based-claude-certifications). Exam guide yêu cầu tên trên giấy tờ khớp tên đăng ký, và nội dung đề, kể cả scenario trong đề, thuộc thoả thuận bảo mật.",
         },
         {
-          t: "**Nhận badge và duy trì** — đỗ thì nhận badge qua Credly; chứng chỉ có thời hạn và phải gia hạn, sau đó có thể lên bậc Professional.",
-          why: "Người đỗ nhận \"a digital badge through Credly by Pearson\"; bậc Professional phủ \"integration architecture, governance, and evaluation\" (https://claude.com/resources/articles/four-role-based-claude-certifications). Exam guide giải thích chứng chỉ có hạn vì công nghệ đổi nhanh; gia hạn đúng hạn qua một bài đánh giá trên Partner Academy, để quá hạn thì thi lại.",
+          t: "**Nhận badge và duy trì** — đỗ thì nhận badge qua Credly; chứng chỉ có hạn 12 tháng, sau đó có thể lên bậc Professional.",
+          why: "Người đỗ nhận \"a digital badge through Credly by Pearson\"; bậc Professional phủ \"integration architecture, governance, and evaluation\" (https://claude.com/resources/articles/four-role-based-claude-certifications). Exam guide giải thích chứng chỉ có hạn vì công nghệ đổi nhanh và phải gia hạn; gia hạn đúng hạn qua một bài đánh giá trên Partner Academy, để quá hạn thì thi lại.",
         },
       ],
     },
     {
       title: "Năm domain và topic để ôn",
-      intro: "Tên và thứ tự domain theo exam guide; mỗi domain có các task statement, tóm tắt ở cột giữa. Thứ tự domain không phản ánh mức quan trọng.",
+      intro: "Tên, thứ tự và trọng số domain theo exam guide 1.0; trọng số là tỉ lệ gần đúng số câu tính điểm. Cột giữa tóm tắt task statement.",
       table: {
         head: ["Domain", "Task statement (tóm tắt)", "Topic chính"],
         rows: [
           {
-            cells: ["1. Agentic Architecture & Orchestration", "Vòng agent, coordinator–subagent, truyền context, ép luật và bàn giao, hook, chia việc, session.", "Multi-agent: coordinator & subagent; Claude Agent SDK."],
+            cells: ["1. Agentic Architecture & Orchestration (27%)", "Vòng agent, coordinator–subagent, truyền context, ép luật và bàn giao, hook, chia việc, session.", "Multi-agent: coordinator & subagent; Claude Agent SDK."],
             why: "Ôn thêm: Claude Code chạy thế nào; Workflow hay agent: các pattern; Subagent trong Claude Code; Hook: ép luật bằng code; Session, checkpoint & rewind. Task statement của domain này nhắc tới vòng agent theo `stop_reason`, hook của Agent SDK chặn tool call, resume và fork session (https://anthropic-partners.skilljar.com/claude-certified-architect-foundations-certification). Vòng lặp agent chung cho mọi nhà cung cấp nằm ở LLM Agent: tool use và vòng lặp.",
           },
           {
-            cells: ["2. Tool Design & MCP Integration", "Mô tả tool, lỗi có cấu trúc, chia tool, `tool_choice`, MCP, built-in tool.", "Tool use & thiết kế tool; MCP: nối Claude với hệ thống ngoài."],
+            cells: ["2. Tool Design & MCP Integration (18%)", "Mô tả tool, lỗi có cấu trúc, chia tool, `tool_choice`, MCP, built-in tool.", "Tool use & thiết kế tool; MCP: nối Claude với hệ thống ngoài."],
             why: "Ôn thêm: Claude Code chạy thế nào (các built-in tool Read, Write, Edit, Bash, Grep, Glob); Subagent trong Claude Code (giới hạn tool cho từng agent). Task statement của domain này nhắc tới cấu hình MCP theo scope project hay user và khai báo trong `.mcp.json`. Deploy và host MCP server thì không thi, nên MCP Server: tool cho agent chỉ cần phần thiết kế tool.",
           },
           {
-            cells: ["3. Claude Code Configuration & Workflows", "CLAUDE.md, command và skill, rule theo đường dẫn, plan mode, tinh chỉnh lặp, CI/CD.", "CLAUDE.md, rule & auto memory; Slash command & skill."],
+            cells: ["3. Claude Code Configuration & Workflows (20%)", "CLAUDE.md, command và skill, rule theo đường dẫn, plan mode, tinh chỉnh lặp, CI/CD.", "CLAUDE.md, rule & auto memory; Slash command & skill."],
             why: "Ôn thêm: Chọn cơ chế mở rộng nào; Quyền & permission mode (plan mode); Làm việc hiệu quả với Claude Code; Chạy không tương tác: CLI & -p; Claude Code trong CI & review PR. Exam guide nhắc cụ thể frontmatter của skill như `context: fork`, `allowed-tools`, `argument-hint`, và cờ `-p`, `--output-format json`, `--json-schema` cho CI.",
           },
           {
-            cells: ["4. Prompt Engineering & Structured Output", "Tiêu chí rõ, few-shot, structured output qua tool use, validate–retry, batch, review nhiều lượt.", "Prompt cho Claude; Structured output & JSON schema."],
+            cells: ["4. Prompt Engineering & Structured Output (20%)", "Tiêu chí rõ, few-shot, structured output qua tool use, validate–retry, batch, review nhiều lượt.", "Prompt cho Claude; Structured output & JSON schema."],
             why: "Ôn thêm: Prompt caching, batch & chi phí (phần Message Batches API và `custom_id`); Claude Code trong CI & review PR. Task statement của domain này nhắc tới thiết kế schema có trường nullable để model khỏi bịa, và vòng validate rồi retry kèm lỗi cụ thể. Review bằng nhiều phiên và nhiều lượt được dạy ở Prompt cho Claude.",
           },
           {
-            cells: ["5. Context Management & Reliability", "Fact trong phiên dài, escalation, lan lỗi, codebase lớn, người duyệt, nguồn gốc.", "Quản lý context cho agent tự viết; Escalation & người duyệt."],
+            cells: ["5. Context Management & Reliability (15%)", "Fact trong phiên dài, escalation, lan lỗi, codebase lớn, người duyệt, nguồn gốc.", "Quản lý context cho agent tự viết; Escalation & người duyệt."],
             why: "Ôn thêm: Context, model & chi phí phiên; Multi-agent: coordinator & subagent (lan lỗi, cặp claim–nguồn); File, PDF, ảnh & citations; Làm việc hiệu quả với Claude Code (khám phá codebase lớn). Task statement của domain này nhắc tới việc hiệu chỉnh độ tin cậy cho người duyệt bằng tập dữ liệu có nhãn, không dựa vào điểm model tự báo. Phần này có ở Eval cho prompt & agent Claude.",
           },
         ],
@@ -109,7 +109,7 @@ BK.topic({
     },
     {
       title: "Sáu scenario trong exam guide",
-      intro: "Mỗi lần thi chỉ gặp một phần trong sáu scenario, chọn ngẫu nhiên, nên phải ôn đủ cả sáu. Cách luyện ở Luyện câu hỏi tình huống.",
+      intro: "Mỗi lần thi gặp 4 trong 6 scenario, chọn ngẫu nhiên, nên phải ôn đủ cả sáu. Cách luyện ở Luyện câu hỏi tình huống.",
       table: {
         head: ["Scenario", "Domain chính", "Topic chính"],
         rows: [
@@ -184,7 +184,7 @@ BK.topic({
       points: [
         {
           t: "**Số liệu chép lại** — trọng số, số câu, thời lượng, điểm đỗ trong blog có thể đã cũ; chỉ tin exam guide lúc bạn đăng ký.",
-          why: "Site cố ý không ghi các con số này vì chúng đổi theo phiên bản exam guide. Guide tự ghi là có thể đổi mà không báo trước.",
+          why: "Exam guide 1.0 ghi 60 câu chọn một hoặc nhiều đáp án, 120 phút, điểm đỗ 720 trên thang 100–1.000 (https://anthropic-partners.skilljar.com/claude-certified-architect-foundations-certification). Guide tự ghi là có thể đổi mà không báo trước, nên kiểm lại số trong bản mới nhất.",
         },
         {
           t: "**Nhầm chứng chỉ** — Anthropic có nhiều chứng chỉ theo vai trò và bậc; mỗi chứng chỉ có domain riêng.",
