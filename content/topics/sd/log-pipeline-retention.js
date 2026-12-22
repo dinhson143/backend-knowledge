@@ -37,7 +37,7 @@ BK.topic({
         },
         {
           t: "**Agent đệm có giới hạn** — đệm RAM nhanh nhưng dễ mất; đệm đĩa chịu restart tốt hơn.",
-          why: "Fluent Bit: với đệm RAM, input chạm `mem_buf_limit` thì tạm dừng đọc; với `storage.type filesystem`, output chạm `storage.total_limit_size` thì bỏ chunk cũ nhất. Mặc định `mem_buf_limit` là 0, tức không giới hạn (https://docs.fluentbit.io/manual/administration/buffering-and-storage).",
+          why: "Fluent Bit: với đệm RAM, input chạm `mem_buf_limit` thì tạm dừng đọc; với `storage.type filesystem`, output chạm `storage.total_limit_size` thì bỏ chunk cũ nhất. Mặc định `mem_buf_limit` là 0, tức không giới hạn (https://docs.fluentbit.io/manual/data-pipeline/buffering).",
         },
         {
           t: "**Collector lọc và lấy mẫu** — bỏ log ít giá trị trước khi tốn tiền index và lưu.",

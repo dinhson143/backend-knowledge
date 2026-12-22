@@ -30,7 +30,7 @@ BK.topic({
       },
       {
         cells: ["ConfigMap gắn thành file", "Cập nhật dần, không khởi động lại", "Giới hạn 1 MiB, không mã hoá"],
-        why: "Khoá được cập nhật dần khi ConfigMap trong volume đổi; ConfigMap không bảo mật nên secret dùng Secret (https://kubernetes.io/docs/concepts/configuration/configmap/).",
+        why: "Khoá được cập nhật dần khi ConfigMap trong volume đổi; ngoại lệ là mount bằng `subPath` thì container không nhận cập nhật. ConfigMap không bảo mật nên secret dùng Secret (https://kubernetes.io/docs/concepts/configuration/configmap/).",
       },
       {
         cells: ["ConfigMap thành env var", "Phải khởi động lại pod", "Không tự cập nhật"],
@@ -62,6 +62,7 @@ BK.topic({
         },
         {
           t: "**Nền tảng gắn config** của từng deploy: biến môi trường hoặc ConfigMap; secret thì dùng Secret vì ConfigMap không mã hoá.",
+          why: "Secret cũng chưa an toàn sẵn: mặc định Kubernetes lưu Secret không mã hoá trong etcd, nên phải bật encryption at rest và giới hạn quyền đọc bằng RBAC (https://kubernetes.io/docs/concepts/configuration/secret/).",
         },
         {
           t: "**Process đọc config khi khởi động**; đổi env var thì phải khởi động lại.",

@@ -47,6 +47,10 @@ BK.topic({
       t: "**Mỗi node tự quyết định node khác sống hay chết** bằng Phi Accrual Failure Detector dựa trên heartbeat nhận được.",
       why: "Trạng thái UP/DOWN là quyết định cục bộ, không lan bằng gossip. Node bị coi là chết thì không nhận đọc, còn ghi được lưu thành hint cho tới khi nó quay lại.",
     },
+    {
+      t: "**Lifeguard** bổ sung cho SWIM: giảm báo nhầm khi chính node đi dò đang chậm vì cạn CPU hoặc mạng.",
+      why: "Thư viện memberlist của HashiCorp cài SWIM kèm Lifeguard (https://github.com/hashicorp/memberlist). Consul dùng gossip này trong mỗi datacenter và ghi rõ Lifeguard sửa lỗi báo hỏng sai khi node quá tải (https://developer.hashicorp.com/consul/docs/concept/gossip).",
+    },
   ],
   sections: [
     {

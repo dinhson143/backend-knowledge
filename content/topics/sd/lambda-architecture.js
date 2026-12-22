@@ -37,7 +37,7 @@ BK.topic({
         },
         {
           t: "**Serving layer đổi view** — nạp batch view mới rồi đổi nguyên khối, chỉ phục vụ đọc ngẫu nhiên.",
-          why: "Serving layer nhận cập nhật theo lô và không cần ghi ngẫu nhiên từng dòng, nên đơn giản và ít hỏng hơn database đọc ghi thông thường. Apache Pinot làm việc tương tự với offline table: đẩy segment dựng sẵn theo chu kỳ, ví dụ mỗi ngày (https://docs.pinot.apache.org/basics/components/table).",
+          why: "Serving layer nhận cập nhật theo lô và không cần ghi ngẫu nhiên từng dòng, nên đơn giản và ít hỏng hơn database đọc ghi thông thường. Apache Pinot làm việc tương tự với offline table: đẩy segment dựng sẵn theo chu kỳ, ví dụ mỗi ngày (https://docs.pinot.apache.org/architecture-and-concepts/components/table).",
         },
         {
           t: "**Speed layer cộng dồn** — job stream đọc Kafka, cập nhật realtime view cho event sau mốc T.",
@@ -49,7 +49,7 @@ BK.topic({
         },
         {
           t: "**Batch bắt kịp thì xoá** — batch view mới đủ tới T', phần realtime trước T' bị bỏ.",
-          why: "Phần đó đã có bản đúng trong batch view, giữ lại chỉ tốn chỗ và có nguy cơ đếm hai lần. Speed layer vì vậy luôn nhỏ, chỉ chứa vài giờ dữ liệu. Pinot cũng cho bảng realtime retention vài ngày, bảng offline giữ nhiều năm (https://docs.pinot.apache.org/basics/components/table).",
+          why: "Phần đó đã có bản đúng trong batch view, giữ lại chỉ tốn chỗ và có nguy cơ đếm hai lần. Speed layer vì vậy luôn nhỏ, chỉ chứa vài giờ dữ liệu. Pinot cũng cho bảng realtime retention vài ngày, bảng offline giữ nhiều năm (https://docs.pinot.apache.org/architecture-and-concepts/components/table).",
         },
       ],
     },
@@ -73,7 +73,7 @@ BK.topic({
           },
           {
             cells: ["Hybrid table của Pinot", "Broker tự giữ mốc thời gian, tách query sang offline và realtime.", "Gắn với một engine; vẫn cần job batch đẩy segment đúng hạn."],
-            why: "Hybrid table gồm một offline table và một realtime table cùng tên; khi segment offline phủ một khoảng thời gian, broker tự chuyển phần đó sang offline (https://docs.pinot.apache.org/basics/components/table). Ứng dụng không phải tự viết logic tách và gộp.",
+            why: "Hybrid table gồm một offline table và một realtime table cùng tên; khi segment offline phủ một khoảng thời gian, broker tự chuyển phần đó sang offline (https://docs.pinot.apache.org/architecture-and-concepts/components/table). Ứng dụng không phải tự viết logic tách và gộp.",
           },
         ],
       },

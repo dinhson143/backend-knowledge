@@ -91,7 +91,7 @@ BK.topic({
         },
         {
           t: "**Zoom ra xa thì đỉnh latency ngắn bị san phẳng** nếu mỗi điểm là trung bình. Hãy vẽ max hoặc percentile của từng khoảng.",
-          why: "Mỗi điểm trên biểu đồ đại diện cho một khoảng thời gian gọi là interval. Grafana tính interval theo độ rộng biểu đồ: zoom ra thì interval lớn lên, mỗi điểm phải gộp nhiều mẫu hơn bằng trung bình, max hoặc hàm khác (https://grafana.com/docs/grafana/latest/panels-visualizations/query-transform-data/). Nếu lấy trung bình, một đỉnh kéo dài 30 giây bị pha loãng với hơn 9 phút bình thường còn lại của khoảng 10 phút, nên trên biểu đồ gần như phẳng. Dùng `max_over_time(...[$__interval])` để giữ giá trị lớn nhất của mỗi khoảng (https://prometheus.io/docs/prometheus/latest/querying/functions/).",
+          why: "Mỗi điểm trên biểu đồ đại diện cho một khoảng thời gian gọi là interval. Grafana tính interval theo độ rộng biểu đồ: zoom ra thì interval lớn lên, mỗi điểm phải gộp nhiều mẫu hơn bằng trung bình, max hoặc hàm khác (https://grafana.com/docs/grafana/latest/visualizations/panels-visualizations/query-transform-data/). Nếu lấy trung bình, một đỉnh kéo dài 30 giây bị pha loãng với hơn 9 phút bình thường còn lại của khoảng 10 phút, nên trên biểu đồ gần như phẳng. Dùng `max_over_time(...[$__interval])` để giữ giá trị lớn nhất của mỗi khoảng (https://prometheus.io/docs/prometheus/latest/querying/functions/).",
         },
       ],
     },

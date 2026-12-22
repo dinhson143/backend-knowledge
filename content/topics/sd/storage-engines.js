@@ -18,7 +18,7 @@ BK.topic({
     {
       src: "content/svg/storage-engines.svg",
       caption: "B-Tree sửa page tại chỗ và split khi leaf đầy, còn LSM ghi vào memtable rồi xả thành SST file ở L0 và gộp dần xuống các level sau bằng compaction.",
-      source: "https://github.com/facebook/rocksdb/wiki/RocksDB-Overview",
+      source: "https://github.com/meta/rocksdb/wiki/RocksDB-Overview",
     },
   ],
   table: {
@@ -27,7 +27,7 @@ BK.topic({
       ["Ghi", "Sửa page tại chỗ, có khi split", "Append vào memtable, xả tuần tự"],
       {
         cells: ["Đọc một key", "Đi một đường từ root tới leaf", "Memtable rồi nhiều SSTable"],
-        why: "Bloom filter của mỗi SST file báo file chắc chắn không có key, nên bỏ qua được file đó. 10 bit mỗi key cho khoảng 1% dương tính giả (https://github.com/facebook/rocksdb/wiki/RocksDB-Bloom-Filter).",
+        why: "Bloom filter của mỗi SST file báo file chắc chắn không có key, nên bỏ qua được file đó. 10 bit mỗi key cho khoảng 1% dương tính giả (https://github.com/meta/rocksdb/wiki/RocksDB-Bloom-Filter).",
       },
       {
         cells: ["Xoá", "Xoá trong page", "Ghi tombstone, dọn khi compaction"],
@@ -48,15 +48,15 @@ BK.topic({
     },
     {
       t: "**LSM** (RocksDB) — ghi vào **memtable** và WAL; memtable đầy thì xả thành SST file.",
-      why: "File mới ở L0, cũ dần xuống level cao hơn (https://github.com/facebook/rocksdb/wiki/RocksDB-Overview). SST file đã sắp xếp và bất biến, nên xả ra là một lần ghi tuần tự lớn. Cassandra cũng vậy: commit log cộng memtable (https://cassandra.apache.org/doc/latest/cassandra/architecture/storage-engine.html).",
+      why: "File mới ở L0, cũ dần xuống level cao hơn (https://github.com/meta/rocksdb/wiki/RocksDB-Overview). SST file đã sắp xếp và bất biến, nên xả ra là một lần ghi tuần tự lớn. Cassandra cũng vậy: commit log cộng memtable (https://cassandra.apache.org/doc/latest/cassandra/architecture/storage-engine.html).",
     },
     {
       t: "**Compaction** — gộp file, bỏ key cũ hoặc đã xoá; có kiểu size-tiered và leveled.",
-      why: "Leveled giữ mỗi level một dãy đã sắp xếp (https://github.com/facebook/rocksdb/wiki/Leveled-Compaction). Không compaction thì số file tăng mãi và mỗi lần đọc phải xem thêm file. Cassandra khuyên leveled cho tải đọc nhiều hoặc update, xoá nhiều (https://cassandra.apache.org/doc/latest/cassandra/managing/operating/compaction/overview.html).",
+      why: "Leveled giữ mỗi level một dãy đã sắp xếp (https://github.com/meta/rocksdb/wiki/Leveled-Compaction). Không compaction thì số file tăng mãi và mỗi lần đọc phải xem thêm file. Cassandra khuyên leveled cho tải đọc nhiều hoặc update, xoá nhiều (https://cassandra.apache.org/doc/latest/cassandra/managing/operating/compaction/overview.html).",
     },
     {
       t: "**Ba loại amplification** — write (byte ghi thật so với dữ liệu logic), read (lượng phải đọc), space (dung lượng đĩa so với dữ liệu logic).",
-      why: "Giảm một loại thường tăng loại khác: RocksDB leveled tối ưu space, universal tối ưu write (https://github.com/facebook/rocksdb/wiki/RocksDB-Overview).",
+      why: "Giảm một loại thường tăng loại khác: RocksDB leveled tối ưu space, universal tối ưu write (https://github.com/meta/rocksdb/wiki/RocksDB-Overview).",
     },
     {
       t: "**Bitcask** (Riak) — log append-only kèm **hash index trong RAM** (keydir) trỏ mỗi key tới bản ghi mới nhất.",
@@ -73,7 +73,7 @@ BK.topic({
       points: [
         {
           t: "**Compaction không theo kịp** — khi flush và compaction chạy chậm hơn tốc độ ghi, RocksDB làm chậm rồi chặn hẳn lệnh ghi (write stall).",
-          why: "Hai ngưỡng chính là số SST file ở L0 (`level0_slowdown_writes_trigger`, `level0_stop_writes_trigger`) và số byte đang chờ compaction (https://github.com/facebook/rocksdb/wiki/Write-Stalls). Nếu không chặn, space amplification (dung lượng đĩa bị chiếm so với dữ liệu thật) cứ tăng cho tới khi hết đĩa. Compaction còn tranh băng thông đĩa với lệnh đọc. RocksDB có rate limiter để giới hạn tốc độ ghi của flush và compaction, vì ghi flash vượt một ngưỡng làm latency đọc tăng vọt (https://github.com/facebook/rocksdb/wiki/Rate-Limiter). Vì thế p99 của DB dạng LSM hay vọt lên đúng lúc compaction chạy; xem thêm topic Tail Latency & Hedged Request.",
+          why: "Hai ngưỡng chính là số SST file ở L0 (`level0_slowdown_writes_trigger`, `level0_stop_writes_trigger`) và số byte đang chờ compaction (https://github.com/meta/rocksdb/wiki/Write-Stalls). Nếu không chặn, space amplification (dung lượng đĩa bị chiếm so với dữ liệu thật) cứ tăng cho tới khi hết đĩa. Compaction còn tranh băng thông đĩa với lệnh đọc. RocksDB có rate limiter để giới hạn tốc độ ghi của flush và compaction, vì ghi flash vượt một ngưỡng làm latency đọc tăng vọt (https://github.com/meta/rocksdb/wiki/Rate-Limiter). Vì thế p99 của DB dạng LSM hay vọt lên đúng lúc compaction chạy; xem thêm topic Tail Latency & Hedged Request.",
         },
         {
           t: "**DB in-memory** — nhanh chủ yếu nhờ bỏ buffer pool, latch, khoá và page dành cho đĩa, không chỉ nhờ khỏi đọc đĩa.",

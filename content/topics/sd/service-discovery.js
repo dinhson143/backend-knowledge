@@ -37,7 +37,10 @@ BK.topic({
         why: "gRPC gọi đây là client-side load balancing; client phức tạp hơn, cài cho từng ngôn ngữ (https://grpc.io/blog/grpc-load-balancing/).",
       },
       ["Ràng buộc", "Gắn với registry; thư viện mỗi ngôn ngữ", "Router phải hiểu giao thức, phải scale"],
-      ["Ví dụ", "Eureka + Ribbon, gRPC với headless Service", "AWS ELB, Kubernetes Service (kube-proxy)"],
+      {
+        cells: ["Ví dụ", "Eureka + Spring Cloud LoadBalancer, gRPC với headless Service", "AWS ELB, Kubernetes Service (kube-proxy)"],
+        why: "Spring Cloud LoadBalancer là bộ chia tải phía client của Spring, lấy danh sách instance từ discovery client như Eureka (https://docs.spring.io/spring-cloud-commons/reference/spring-cloud-commons/loadbalancer.html).",
+      },
     ],
   },
   points: [

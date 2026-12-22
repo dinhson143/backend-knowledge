@@ -52,7 +52,7 @@ BK.topic({
       points: [
         {
           t: "**Start và chờ startupProbe** — readiness, liveness chưa chạy trong lúc khởi động.",
-          why: "Kubernetes không chạy liveness và readiness tới khi startup probe thành công; startup probe thất bại quá ngưỡng thì kubelet kill container (https://kubernetes.io/docs/concepts/configuration/liveness-readiness-startup-probes/). Đặt ngưỡng đủ dài cho cả phần warm-up.",
+          why: "Kubernetes không chạy liveness và readiness tới khi startup probe thành công; startup probe thất bại quá ngưỡng thì kubelet kill container (https://kubernetes.io/docs/concepts/workloads/pods/probes/). Đặt ngưỡng đủ dài cho cả phần warm-up.",
         },
         {
           t: "**Làm ấm khi readiness còn fail**: gọi request mẫu, mở pool, nạp key nóng.",
@@ -60,7 +60,7 @@ BK.topic({
         },
         {
           t: "**Readiness pass**: pod được thêm vào EndpointSlice và bắt đầu nhận traffic.",
-          why: "Readiness chạy suốt vòng đời container; fail thì pod bị rút khỏi EndpointSlice của mọi Service nhưng không bị restart (https://kubernetes.io/docs/concepts/configuration/liveness-readiness-startup-probes/).",
+          why: "Readiness chạy suốt vòng đời container; fail thì pod bị rút khỏi EndpointSlice của mọi Service nhưng không bị restart (https://kubernetes.io/docs/concepts/workloads/pods/probes/).",
         },
         {
           t: "**Load balancer tăng traffic dần** cho instance mới trong cửa sổ slow start.",

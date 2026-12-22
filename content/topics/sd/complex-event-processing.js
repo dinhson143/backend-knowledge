@@ -7,7 +7,7 @@ BK.topic({
   needs: ["stream-windowing", "apache-flink"],
   tldr: {
     t: "**CEP** (complex event processing) lưu sẵn mẫu chuỗi sự kiện và báo khi luồng khớp đủ chuỗi. **Tìm kiếm trên luồng** lưu sẵn query; mỗi document mới được khớp ngược với các query đó.",
-    why: "Database thường lưu dữ liệu lâu dài, còn query tới rồi bị quên. Hai kỹ thuật này đảo vai: query hoặc pattern được giữ lâu dài, dữ liệu chảy qua chúng. Flink CEP làm việc này cho chuỗi nhiều event (https://nightlies.apache.org/flink/flink-docs-stable/docs/libs/cep/), percolator của Elasticsearch làm cho từng document (https://www.elastic.co/guide/en/elasticsearch/reference/current/query-dsl-percolate-query.html).",
+    why: "Database thường lưu dữ liệu lâu dài, còn query tới rồi bị quên. Hai kỹ thuật này đảo vai: query hoặc pattern được giữ lâu dài, dữ liệu chảy qua chúng. Flink CEP làm việc này cho chuỗi nhiều event (https://nightlies.apache.org/flink/flink-docs-stable/docs/libs/cep/), percolator của Elasticsearch làm cho từng document (https://www.elastic.co/docs/reference/query-languages/query-dsl/query-dsl-percolate-query).",
   },
   story: {
     problem: "Ba lần đăng nhập sai rồi một giao dịch lớn trong năm phút báo hiệu gian lận; đếm theo window không thấy thứ tự.",
@@ -111,11 +111,11 @@ BK.topic({
       points: [
         {
           t: "**Lưu query vào field percolator** — mỗi tiêu chí tìm là một document chứa query.",
-          why: "Field kiểu `percolator` parse query thành Lucene query và lưu dạng nhị phân; các term của query cũng được trích ra và đánh index (https://www.elastic.co/guide/en/elasticsearch/reference/current/query-dsl-percolate-query.html). Nhờ phần term này mà bước lọc ứng viên sau đó chạy được.",
+          why: "Field kiểu `percolator` parse query thành Lucene query và lưu dạng nhị phân; các term của query cũng được trích ra và đánh index (https://www.elastic.co/docs/reference/query-languages/query-dsl/query-dsl-percolate-query). Nhờ phần term này mà bước lọc ứng viên sau đó chạy được.",
         },
         {
           t: "**Gửi document mới vào percolate query** — tin mới đi kèm request, không cần index trước.",
-          why: "Truyền một document qua `document`, nhiều document qua `documents`, hoặc chỉ tới document có sẵn bằng `index` và `id`. Gửi nhiều document một lần giúp query chỉ cần parse và khớp một lần (https://www.elastic.co/guide/en/elasticsearch/reference/current/query-dsl-percolate-query.html).",
+          why: "Truyền một document qua `document`, nhiều document qua `documents`, hoặc chỉ tới document có sẵn bằng `index` và `id`. Gửi nhiều document một lần giúp query chỉ cần parse và khớp một lần (https://www.elastic.co/docs/reference/query-languages/query-dsl/query-dsl-percolate-query).",
         },
         {
           t: "**Lọc query ứng viên** — term của document chọn ra các query có thể khớp.",
@@ -123,7 +123,7 @@ BK.topic({
         },
         {
           t: "**Kiểm từng ứng viên** — mỗi query ứng viên chạy thật trên index tạm để xác nhận khớp.",
-          why: "Bước lọc chỉ dựa vào term nên có thể chọn dư. Query không trích được term, như `wildcard` hay `geo_shape`, được đánh dấu `extraction_result` là `failed` và có thể không được lọc trước (https://www.elastic.co/guide/en/elasticsearch/reference/current/query-dsl-percolate-query.html).",
+          why: "Bước lọc chỉ dựa vào term nên có thể chọn dư. Query không trích được term, như `wildcard` hay `geo_shape`, được đánh dấu `extraction_result` là `failed` và có thể không được lọc trước (https://www.elastic.co/docs/reference/query-languages/query-dsl/query-dsl-percolate-query).",
         },
         {
           t: "**Gửi thông báo** — ứng dụng đọc các query khớp và báo cho người sở hữu từng query.",
@@ -147,7 +147,7 @@ BK.topic({
     },
     {
       t: "**Percolator nên có index riêng** — query và document dùng field khác nhau và cần cấu hình shard khác nhau.",
-      why: "Elasticsearch khuyên tách index khi dùng nặng. Đặt percolate trong filter context để bỏ chấm điểm, vì chấm điểm buộc deserialize mọi query khớp; percolate cũng không bao giờ được query cache lưu (https://www.elastic.co/guide/en/elasticsearch/reference/current/query-dsl-percolate-query.html).",
+      why: "Elasticsearch khuyên tách index khi dùng nặng. Đặt percolate trong filter context để bỏ chấm điểm, vì chấm điểm buộc deserialize mọi query khớp; percolate cũng không bao giờ được query cache lưu (https://www.elastic.co/docs/reference/query-languages/query-dsl/query-dsl-percolate-query).",
     },
     {
       t: "**Không cần CEP** — luật chỉ xét một event thì dùng filter; đếm trong khoảng thời gian thì dùng window.",

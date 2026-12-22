@@ -108,15 +108,15 @@ BK.topic({
         rows: [
           {
             cells: ["View thường", "Không lưu; mỗi lần truy cập đều tính lại từ đầu.", "Chỉ cần đặt tên cho một logic dùng chung."],
-            why: "View thường không gắn với cluster nào nên tham chiếu được từ mọi cluster (https://materialize.com/docs/concepts/views/).",
+            why: "View thường không gắn với cluster nào nên tham chiếu được từ mọi cluster (https://materialize.com/docs/fundamentals/concepts/views/).",
           },
           {
             cells: ["Indexed view", "Trong bộ nhớ của một cluster, được cập nhật dần.", "Cần đọc nhanh nhất từ chính cluster giữ index."],
-            why: "Tạo index trên view sẽ chạy query của view và giữ kết quả trong bộ nhớ của cluster đó; index chỉ phục vụ cluster nơi nó nằm (https://materialize.com/docs/concepts/views/).",
+            why: "Tạo index trên view sẽ chạy query của view và giữ kết quả trong bộ nhớ của cluster đó; index chỉ phục vụ cluster nơi nó nằm (https://materialize.com/docs/fundamentals/concepts/views/).",
           },
           {
             cells: ["Materialized view", "Lưu bền trong storage, được cập nhật dần khi có dữ liệu mới.", "Nhiều cluster cùng đọc kết quả."],
-            why: "Materialized view phải hydrate khi được tạo hoặc khi cluster của nó khởi động lại, và lúc hydrate cần bộ nhớ tỉ lệ với cả đầu vào lẫn đầu ra (https://materialize.com/docs/concepts/views/). View lớn vì thế có thể làm cluster thiếu bộ nhớ ngay sau khi restart dù lúc chạy ổn định vẫn đủ.",
+            why: "Materialized view phải hydrate khi được tạo hoặc khi cluster của nó khởi động lại, và lúc hydrate cần bộ nhớ tỉ lệ với cả đầu vào lẫn đầu ra (https://materialize.com/docs/fundamentals/concepts/views/). View lớn vì thế có thể làm cluster thiếu bộ nhớ ngay sau khi restart dù lúc chạy ổn định vẫn đủ.",
           },
         ],
       },

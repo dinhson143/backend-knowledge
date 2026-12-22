@@ -18,7 +18,7 @@ BK.topic({
     {
       src: "content/svg/pattern-long-tasks-async-job.svg",
       caption: "API trả 202 kèm Location rồi đẩy job vào queue; worker heartbeat, ghi tiến độ vào bảng job, client hỏi trạng thái và nhận 303 sang kết quả khi xong.",
-      source: "https://learn.microsoft.com/en-us/azure/architecture/patterns/async-request-reply",
+      source: "https://learn.microsoft.com/en-us/azure/architecture/patterns/asynchronous-request-reply",
     },
   ],
   sections: [
@@ -29,7 +29,7 @@ BK.topic({
       points: [
         {
           t: "**Nhận việc** — validate, ghi job rồi trả `202` kèm header `Location` trỏ tới endpoint trạng thái.",
-          why: "Request sai thì trả `400` ngay, không đưa vào queue. `Retry-After` gợi ý client hỏi lại sau bao lâu (https://learn.microsoft.com/en-us/azure/architecture/patterns/async-request-reply).",
+          why: "Request sai thì trả `400` ngay, không đưa vào queue. `Retry-After` gợi ý client hỏi lại sau bao lâu (https://learn.microsoft.com/en-us/azure/architecture/patterns/asynchronous-request-reply).",
         },
         {
           t: "**Queue** — giữ job tới khi có worker rảnh (chi tiết ở bài Message Queue).",
@@ -41,7 +41,7 @@ BK.topic({
         },
         {
           t: "**Báo trạng thái** — client theo dõi qua poll, SSE hoặc webhook; xong thì `303` sang kết quả.",
-          why: "`303` bắt client đổi sang `GET`, còn `302` có client gửi lại `POST` và tạo job trùng (https://learn.microsoft.com/en-us/azure/architecture/patterns/async-request-reply).",
+          why: "`303` bắt client đổi sang `GET`, còn `302` có client gửi lại `POST` và tạo job trùng (https://learn.microsoft.com/en-us/azure/architecture/patterns/asynchronous-request-reply).",
         },
         {
           t: "**Lỗi** — retry có giới hạn theo `maxReceiveCount` của redrive policy, quá thì sang DLQ.",

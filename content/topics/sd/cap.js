@@ -90,6 +90,10 @@ BK.topic({
           why: "Muốn đọc luôn thấy bản mới thì mỗi lần ghi phải chờ replica xác nhận, tức thêm round-trip mạng. CAP chỉ nói lúc có sự cố; PACELC chỉ ra rằng phần lớn thời gian còn lại bạn vẫn đang đổi latency lấy consistency.",
         },
         {
+          t: "+ **C và A trong CAP** — C là linearizability; A là mọi request tới node còn sống cuối cùng đều nhận phản hồi.",
+          why: "Gilbert và Lynch định nghĩa C là dịch vụ atomic: mỗi thao tác như xảy ra tại một thời điểm giữa request và response (https://groups.csail.mit.edu/tds/papers/Gilbert/Brewer2.pdf). Vì vậy C của CAP khác C của ACID, vốn nói về ràng buộc dữ liệu hợp lệ.",
+        },
+        {
           t: "+ **Linearizability** — áp dụng cho một object và đòi đúng thứ tự thời gian thực.",
           why: "Mọi lần đọc thấy lần ghi gần nhất theo thời gian thật, như thể chỉ có một bản dữ liệu.",
         },

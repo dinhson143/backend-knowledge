@@ -23,8 +23,8 @@ BK.topic({
   ],
   sections: [
     {
-      title: "Bốn bước Pact",
-      intro: "Bốn bước nối tiếp từ consumer test tới chặn deploy.",
+      title: "Năm bước Pact",
+      intro: "Năm bước nối tiếp từ consumer test tới chặn deploy, rồi báo broker bản nào đang chạy.",
       flow: true,
       points: [
         {
@@ -39,6 +39,10 @@ BK.topic({
         {
           t: "**`can-i-deploy` trước deploy** — pipeline deploy hỏi broker, exit 0 mới được deploy.",
           why: "Kiểm phiên bản sắp deploy đã được xác minh với các phiên bản đang chạy ở môi trường đích (https://docs.pact.io/pact_broker/can_i_deploy).",
+        },
+        {
+          t: "**`record-deployment` sau deploy** — pipeline báo broker phiên bản nào vừa chạy ở môi trường nào.",
+          why: "Broker chỉ biết môi trường đích đang chạy gì nhờ bước này, nên thiếu nó thì `can-i-deploy` kiểm với dữ liệu sai. Gọi ở cuối khi bản cũ đã hết chạy; broker tự đánh dấu bản cũ là undeployed, còn rollback thì gọi lại với bản cũ. App mobile hay thư viện, nơi bản cũ vẫn còn dùng, thì dùng `record-release` (https://docs.pact.io/pact_broker/recording_deployments_and_releases).",
         },
       ],
     },
@@ -69,7 +73,7 @@ BK.topic({
     },
   ],
   tips: [
-    "Nói vị trí trong pipeline: consumer CI sinh contract, provider CI xác minh, `can-i-deploy` chặn trước khi deploy.",
+    "Nói vị trí trong pipeline: consumer CI sinh contract, provider CI xác minh, `can-i-deploy` chặn trước khi deploy, `record-deployment` ghi lại sau deploy.",
   ],
   cards: [
     [

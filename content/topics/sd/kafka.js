@@ -141,7 +141,7 @@ BK.topic({
               "Đủ số replica in-sync đã ghi xong.",
               "Bền nhất; ISR quá ít thì producer bị từ chối ghi.",
             ],
-            why: "RF=3 với min ISR=2 cho phép mất 1 broker mà vẫn ghi. Mất 2 thì ISR còn 1, broker trả `NotEnoughReplicas` thay vì ack message chỉ nằm trên một máy.",
+            why: "RF=3 với min ISR=2 cho phép mất 1 broker mà vẫn ghi. Mất 2 thì ISR còn 1, broker trả `NotEnoughReplicas` thay vì ack message chỉ nằm trên một máy. Producer hiện mặc định `acks=all`, và idempotent producer bắt buộc giá trị này (https://kafka.apache.org/44/configuration/producer-configs/).",
           },
         ],
       },
@@ -227,6 +227,10 @@ BK.topic({
         {
           t: "**Segment** — log chia thành các file segment; việc xoá và compact diễn ra theo segment.",
           why: "Segment mặc định 1GB. Kafka xoá nguyên file segment cũ, vì xoá từng message giữa một file lớn rất tốn. Segment đang ghi (active) không bị xoá hay compact, nên retention thực tế có thể dài hơn cấu hình một chút.",
+        },
+        {
+          t: "**Tiered storage** — segment đã đóng được đẩy sang kho ngoài như S3, đĩa broker chỉ giữ phần đuôi log.",
+          why: "Consumer thường đọc ở cuối log từ page cache; dữ liệu cũ chỉ đọc khi backfill hay phục hồi, nên để ở kho rẻ hơn mà retention vẫn dài. Tính năng tắt mặc định (`remote.log.storage.system.enable`) và chưa hỗ trợ topic compacted (https://kafka.apache.org/44/operations/tiered-storage/).",
         },
       ],
     },

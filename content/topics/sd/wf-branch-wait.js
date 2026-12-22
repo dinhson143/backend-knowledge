@@ -64,11 +64,11 @@ BK.topic({
       why: "Hệ thống ngoài lưu token theo từng lần chờ, không theo mã đơn. Token đủ để kết thúc task, nên đừng ghi nó vào log.",
     },
     {
-      t: "**Temporal: signal + wait condition** — signal là message async, ghi thành event `WorkflowExecutionSignaled`; wait condition nhận timeout tuỳ chọn (https://docs.temporal.io/develop/python/message-passing).",
+      t: "**Temporal: signal + wait condition** — signal là message async, ghi thành event `WorkflowExecutionSignaled`; wait condition nhận timeout tuỳ chọn (https://docs.temporal.io/develop/python/workflows/message-passing).",
       why: "Signal nằm trong history nên replay vẫn thấy người đã duyệt. **Signal-With-Start** gửi signal và khởi động workflow nếu chưa chạy (https://docs.temporal.io/sending-messages).",
     },
     {
-      t: "**Asynchronous Request-Reply** — API trả **202** kèm `Location` tới status endpoint và `Retry-After`; xong thì status trả 303 sang kết quả (https://learn.microsoft.com/en-us/azure/architecture/patterns/async-request-reply).",
+      t: "**Asynchronous Request-Reply** — API trả **202** kèm `Location` tới status endpoint và `Retry-After`; xong thì status trả 303 sang kết quả (https://learn.microsoft.com/en-us/azure/architecture/patterns/asynchronous-request-reply).",
       why: "303 buộc client dùng GET; 302 có thể khiến client gửi lại POST. Nhận `Idempotency-Key` ở request đầu để retry không tạo việc thứ hai.",
     },
     {

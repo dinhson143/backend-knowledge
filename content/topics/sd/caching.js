@@ -42,6 +42,10 @@ BK.topic({
             why: "Đây là cách đọc mặc định. Cache chỉ chứa thứ được đọc thật, và cache sập thì app vẫn đọc thẳng DB.",
           },
           {
+            cells: ["Read-through", "App chỉ hỏi cache; miss thì chính cache nạp từ DB rồi trả về."],
+            why: "Logic nạp nằm trong thư viện hay dịch vụ cache thay vì rải ở app. Cache không có sẵn tính năng này thì app tự làm bằng cache-aside (https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside).",
+          },
+          {
             cells: ["Eviction", "Khi RAM đầy, cache bỏ bớt mục theo LRU, LFU hoặc FIFO."],
             why: "LRU bỏ mục lâu chưa dùng (phổ biến nhất), LFU bỏ mục ít dùng, FIFO bỏ mục vào trước. Chọn dung lượng để ít phải evict: xem Định cỡ cache: working set & hit ratio. Chọn policy và chống scan: xem Cache Eviction: LRU, LFU, TinyLFU.",
           },

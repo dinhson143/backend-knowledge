@@ -138,7 +138,7 @@ BK.topic({
         },
         {
           t: "**Cruise Control tự lập plan** — công cụ của LinkedIn đề xuất reassign theo goal và tự chữa lỗi khi bật.",
-          why: "Goal gồm rack awareness, giới hạn CPU, đĩa, mạng và độ đều của replica, leader; có thao tác add, remove, demote broker (https://github.com/linkedin/cruise-control). Tự chữa lỗi (self-healing), ví dụ chuyển replica khỏi broker chết, phải bật riêng cho từng loại anomaly.",
+          why: "Goal gồm rack awareness, giới hạn CPU, đĩa, mạng và độ đều của replica, leader; có thao tác add, remove, demote broker (https://github.com/cruise-control-for-kafka/cruise-control). Tự chữa lỗi (self-healing), ví dụ chuyển replica khỏi broker chết, phải bật riêng cho từng loại anomaly.",
         },
       ],
     },

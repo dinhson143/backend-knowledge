@@ -37,8 +37,8 @@ BK.topic({
       why: "GET an toàn nên cache được, PUT/DELETE idempotent nên retry được, POST thì không. Path định danh, query param để lọc, body chứa dữ liệu tạo/sửa. Sửa một phần: xem Partial Update: PATCH & Update Mask.",
     },
     {
-      t: "**Status code** — 5xx (nhất là 503) retry được; 4xx không retry, trừ 408 và 429. Đừng trả `200` kèm `{\"error\": ...}`.",
-      why: "Client và proxy đọc status code để quyết định retry, nên lỗi bọc trong `200` sẽ bị coi là thành công. 429 và 503 thường kèm `Retry-After` (https://www.rfc-editor.org/rfc/rfc9110#section-15, RFC 6585 §4). 401 và 403: xem Authentication & Authorization.",
+      t: "**Status code** — 5xx (nhất là 503) retry được nếu request idempotent; 4xx không retry, trừ 408 và 429. Đừng trả `200` kèm `{\"error\": ...}`.",
+      why: "Client và proxy đọc status code để quyết định retry, nên lỗi bọc trong `200` sẽ bị coi là thành công. 429 và 503 thường kèm `Retry-After` (https://www.rfc-editor.org/rfc/rfc9110#section-15, RFC 6585 §4). Thân lỗi nên theo một dạng chung như `application/problem+json` của RFC 9457, có `type`, `title`, `status`, `detail` (https://www.rfc-editor.org/rfc/rfc9457.html); chi tiết ở Lỗi API chuẩn & tiến hoá API. 401 và 403: xem Authentication & Authorization.",
     },
     {
       t: "+ Việc dài trả **`202 Accepted`** kèm URL trạng thái để client poll. Sửa đồng thời dùng **ETag** + `If-Match`, bản đã đổi thì `412`.",

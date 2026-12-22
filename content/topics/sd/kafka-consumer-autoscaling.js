@@ -37,7 +37,7 @@ BK.topic({
         },
         {
           t: "**HPA tính số pod** — số pod bằng tổng lag chia `lagThreshold`, làm tròn lên.",
-          why: "`metricType` mặc định `AverageValue` (https://keda.sh/docs/2.18/reference/scaledobject-spec/), là mục tiêu cho trung bình metric trên mọi pod (https://kubernetes.io/docs/reference/kubernetes-api/workload-resources/horizontal-pod-autoscaler-v2/). Vậy tổng lag 1000 với ngưỡng 50 cho 20 pod, trước khi chạm trần.",
+          why: "`metricType` mặc định `AverageValue` (https://keda.sh/docs/2.18/reference/scaledobject-spec/), là mục tiêu cho trung bình metric trên mọi pod (https://kubernetes.io/docs/reference/kubernetes-api/autoscaling/horizontal-pod-autoscaler-v2/). Vậy tổng lag 1000 với ngưỡng 50 cho 20 pod, trước khi chạm trần.",
         },
         {
           t: "**Cắt ở trần** — số pod không vượt số partition của topic, cũng không vượt `maxReplicaCount`.",
@@ -82,15 +82,15 @@ BK.topic({
         },
         {
           t: "**Scale down chờ 300 giây** — HPA lấy số pod cao nhất đã tính trong cửa sổ ổn định.",
-          why: "Cửa sổ mặc định 300 giây xấp xỉ rolling maximum, tránh xoá pod rồi tạo lại ngay (https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale/). Mỗi lần bớt pod là một lần rebalance, nên consumer càng cần cửa sổ này.",
+          why: "Cửa sổ mặc định 300 giây xấp xỉ rolling maximum, tránh xoá pod rồi tạo lại ngay (https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/). Mỗi lần bớt pod là một lần rebalance, nên consumer càng cần cửa sổ này.",
         },
         {
           t: "**Scale up ngay** — mặc định không có cửa sổ, mỗi 15 giây tăng gấp đôi hoặc thêm 4 pod.",
-          why: "Policy mặc định là 100% hoặc 4 pod mỗi 15 giây, chọn mức lớn hơn (https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale/). Lag tăng vọt thì pod lên nhanh, nhưng mỗi pod mới vẫn kéo theo rebalance.",
+          why: "Policy mặc định là 100% hoặc 4 pod mỗi 15 giây, chọn mức lớn hơn (https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/). Lag tăng vọt thì pod lên nhanh, nhưng mỗi pod mới vẫn kéo theo rebalance.",
         },
         {
           t: "**Giảm giá rebalance** — dùng cooperative rebalancing hoặc protocol KIP-848 để pod cũ không dừng hết.",
-          why: "Protocol eager bắt mọi consumer nhả partition mỗi lần group đổi thành viên, nên scale liên tục làm cả group đứng. Chi tiết xem Kafka chuyên sâu.",
+          why: "Protocol eager bắt mọi consumer nhả partition mỗi lần group đổi thành viên, nên scale liên tục làm cả group đứng. Protocol mới GA từ Kafka 4.0, thiết kế tăng dần, không còn rào đồng bộ chung cho cả group; client phải đặt `group.protocol=consumer` vì mặc định chưa bật (https://kafka.apache.org/44/operations/consumer-rebalance-protocol/). Chi tiết xem Kafka chuyên sâu.",
         },
       ],
     },

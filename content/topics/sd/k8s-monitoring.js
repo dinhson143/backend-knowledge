@@ -79,7 +79,7 @@ BK.topic({
         },
         {
           t: "**Ticket cho lệch kéo dài** — rule có `for: 15m` để rollout bình thường không kêu.",
-          why: "Phần lớn rule apps của kubernetes-mixin có `for: 15m` (https://github.com/kubernetes-monitoring/kubernetes-mixin/blob/master/alerts/apps_alerts.libsonnet). Suy luận: rollout bình thường cũng làm replica lệch tạm thời, cửa sổ ngắn sẽ biến mỗi deploy thành một alert.",
+          why: "Phần lớn rule apps của kubernetes-mixin có `for: 15m` (https://github.com/kubernetes-sigs/kubernetes-mixin/blob/master/alerts/apps_alerts.libsonnet). Suy luận: rollout bình thường cũng làm replica lệch tạm thời, cửa sổ ngắn sẽ biến mỗi deploy thành một alert.",
         },
       ],
     },
@@ -91,15 +91,15 @@ BK.topic({
         rows: [
           {
             cells: ["`KubePodCrashLooping`", "Container ở trạng thái chờ `CrashLoopBackOff` liên tục 15 phút.", "`warning`"],
-            why: "Dựa trên `kube_pod_container_status_waiting_reason{reason=\"CrashLoopBackOff\"}` của KSM (https://github.com/kubernetes-monitoring/kubernetes-mixin/blob/master/alerts/apps_alerts.libsonnet). Cách chẩn đoán: xem Debugging pod trên Kubernetes.",
+            why: "Dựa trên `kube_pod_container_status_waiting_reason{reason=\"CrashLoopBackOff\"}` của KSM (https://github.com/kubernetes-sigs/kubernetes-mixin/blob/master/alerts/apps_alerts.libsonnet). Cách chẩn đoán: xem Debugging pod trên Kubernetes.",
           },
           {
             cells: ["`KubeDeploymentReplicasMismatch`", "Replica available ít hơn spec và rollout không tiến triển, kéo dài 15 phút.", "`warning`"],
-            why: "\"Không tiến triển\" nghĩa là số replica updated không đổi trong 10 phút, nên rollout đang chạy không bị tính. Cùng nhóm có `KubeDeploymentRolloutStuck`, `KubeStatefulSetReplicasMismatch`, `KubeHpaReplicasMismatch` (https://github.com/kubernetes-monitoring/kubernetes-mixin/blob/master/alerts/apps_alerts.libsonnet).",
+            why: "\"Không tiến triển\" nghĩa là số replica updated không đổi trong 10 phút, nên rollout đang chạy không bị tính. Cùng nhóm có `KubeDeploymentRolloutStuck`, `KubeStatefulSetReplicasMismatch`, `KubeHpaReplicasMismatch` (https://github.com/kubernetes-sigs/kubernetes-mixin/blob/master/alerts/apps_alerts.libsonnet).",
           },
           {
             cells: ["`KubeNodeNotReady`", "Node có điều kiện `Ready` khác true trong 15 phút, trừ node đã cordon.", "`warning`"],
-            why: "Điều kiện lấy từ `kube_node_status_condition` và loại node có `kube_node_spec_unschedulable` để bảo trì không gây alert (https://github.com/kubernetes-monitoring/kubernetes-mixin/blob/master/alerts/kubelet.libsonnet).",
+            why: "Điều kiện lấy từ `kube_node_status_condition` và loại node có `kube_node_spec_unschedulable` để bảo trì không gây alert (https://github.com/kubernetes-sigs/kubernetes-mixin/blob/master/alerts/kubelet.libsonnet).",
           },
           {
             cells: ["`KubeNodePressure`", "Node báo `MemoryPressure`, `DiskPressure` hoặc `PIDPressure` trong 10 phút.", "`info`"],
@@ -111,7 +111,7 @@ BK.topic({
           },
           {
             cells: ["`KubePersistentVolumeFillingUp`", "Volume còn dưới 15% và dự báo đầy trong 4 ngày.", "`warning`; `critical` khi còn dưới 3%."],
-            why: "Dựa trên `kubelet_volume_stats_available_bytes`, cửa sổ dự báo 6 giờ (https://github.com/kubernetes-monitoring/kubernetes-mixin/blob/master/alerts/storage_alerts.libsonnet). Suy luận, không phải câu trích: PV chứa database đầy thì ghi thất bại, nên cân nhắc nâng alert này lên page.",
+            why: "Dựa trên `kubelet_volume_stats_available_bytes`, cửa sổ dự báo 6 giờ (https://github.com/kubernetes-sigs/kubernetes-mixin/blob/master/alerts/storage_alerts.libsonnet). Suy luận, không phải câu trích: PV chứa database đầy thì ghi thất bại, nên cân nhắc nâng alert này lên page.",
           },
           {
             cells: ["`CPUThrottlingHigh`", "Container bị throttle trên 25% số chu kỳ CFS trong 15 phút.", "`info`"],

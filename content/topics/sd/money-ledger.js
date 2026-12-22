@@ -66,7 +66,7 @@ BK.topic({
         },
         {
           t: "**Phát phần dư** — cộng 1 minor unit cho từng phần có tỉ lệ khác 0, theo thứ tự cố định.",
-          why: "Thứ tự xác định (phần đầu tiên, hoặc theo id) để chạy lại ra đúng kết quả cũ. Dinero.js chia 1003 theo `[50, 50]` ra 502 và 501, và bỏ qua tỉ lệ 0 khi phát dư (https://www.dinerojs.com/docs/api/mutations/allocate).",
+          why: "Thứ tự xác định (phần đầu tiên, hoặc theo id) để chạy lại ra đúng kết quả cũ. Dinero.js chia 1003 theo `[50, 50]` ra 502 và 501, và bỏ qua tỉ lệ 0 khi phát dư (https://www.dinerojs.com/api/mutations/allocate).",
         },
         {
           t: "**Kiểm tổng** — tổng các phần phải bằng tổng gốc trước khi ghi entry.",

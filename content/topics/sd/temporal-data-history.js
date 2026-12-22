@@ -38,7 +38,7 @@ BK.topic({
           },
           {
             cells: ["Bitemporal", "Vào lúc t2, ta tin điều gì đúng ở lúc t1?", "Cả hai cùng lúc.", "Báo cáo cũ đã thấy gì trước lần sửa hồi tố."],
-            why: "MariaDB cho một bảng khai báo cả `PERIOD FOR system_time` và một application-time period (https://mariadb.com/kb/en/bitemporal-tables/). Chỉ cần khi phải tái hiện đúng quyết định đã đưa ra trên dữ liệu cũ, vì query và index phức tạp hơn hẳn.",
+            why: "MariaDB cho một bảng khai báo cả `PERIOD FOR system_time` và một application-time period (https://mariadb.com/docs/server/reference/sql-structure/temporal-tables/bitemporal-tables). Chỉ cần khi phải tái hiện đúng quyết định đã đưa ra trên dữ liệu cũ, vì query và index phức tạp hơn hẳn.",
           },
         ],
       },
@@ -112,7 +112,7 @@ BK.topic({
         },
         {
           t: "**Sửa một đoạn khoảng** — phải tự tách dòng; tài liệu PostgreSQL 19 chưa có `UPDATE ... FOR PORTION OF`.",
-          why: "Đổi giá cho riêng tháng 3 của một khoảng cả năm nghĩa là cắt một dòng thành ba trong cùng transaction (https://www.postgresql.org/docs/current/sql-update.html). MariaDB có sẵn `UPDATE ... FOR PORTION OF`, tự thu ngắn hoặc tách dòng (https://mariadb.com/kb/en/application-time-periods/).",
+          why: "Đổi giá cho riêng tháng 3 của một khoảng cả năm nghĩa là cắt một dòng thành ba trong cùng transaction (https://www.postgresql.org/docs/current/sql-update.html). MariaDB có sẵn `UPDATE ... FOR PORTION OF`, tự thu ngắn hoặc tách dòng (https://mariadb.com/docs/server/reference/sql-structure/temporal-tables/application-time-periods).",
         },
         {
           t: "**System time trong PostgreSQL** — chưa có sẵn; tài liệu gợi ý giả lập bằng trigger hoặc dùng extension bên ngoài.",

@@ -83,7 +83,7 @@ BK.topic({
           },
           {
             cells: ["Kubernetes Gateway API", "Filter `RequestMirror` trong HTTPRoute", "Gateway phải bỏ phản hồi của backend mirror."],
-            why: "Mirror là tính năng mức Extended (`HTTPRouteRequestMirror`), nên không phải implementation nào cũng có (https://gateway-api.sigs.k8s.io/guides/http-request-mirroring/).",
+            why: "Mirror là tính năng mức Extended (`HTTPRouteRequestMirror`), nên không phải implementation nào cũng có (https://gateway-api.sigs.k8s.io/guides/user-guides/http-request-mirroring/).",
           },
           {
             cells: ["nginx", "Directive `mirror` trỏ tới một location `internal`", "Phản hồi của subrequest mirror bị bỏ qua."],

@@ -48,6 +48,10 @@ BK.topic({
       why: "Không ghi hướng thì mẫu khớp cả hai chiều, có thể trả cùng một kết quả hai lần và ảnh hưởng hiệu năng.",
     },
     {
+      t: "**GQL** là chuẩn ISO cho truy vấn property graph, ra năm 2024, ngang hàng với SQL; Cypher là nguồn đầu vào chính.",
+      why: "Neo4j nêu GQL giống SQL ở kiểu dữ liệu và nhiều từ khoá, thêm cú pháp mẫu đồ thị, và Cypher bám sát chuẩn này (https://neo4j.com/blog/cypher-and-gql/gql-international-standard/). Học Cypher vì vậy không bị khoá vào một vendor.",
+    },
+    {
       t: "**`WITH RECURSIVE` trong SQL** đủ cho đồ thị nhỏ hoặc vài bậc.",
       why: "Phần không đệ quy tạo bảng làm việc, phần đệ quy chạy lặp tới khi không ra dòng mới (https://www.postgresql.org/docs/current/queries-with.html). Dữ liệu có vòng thì phải chặn bằng `CYCLE`, nếu không truy vấn lặp mãi.",
     },

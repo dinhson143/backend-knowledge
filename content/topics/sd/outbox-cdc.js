@@ -108,7 +108,7 @@ BK.topic({
           },
           {
             cells: ["MongoDB: change streams", "Resume token (`resumeAfter`, `startAfter`)", "Cửa sổ của oplog, tức log replication có kích thước giới hạn", "Token đã trôi khỏi oplog thì không resume được, phải đồng bộ lại từ đầu"],
-            why: "Change streams chỉ có trên replica set và sharded cluster. Muốn resume, oplog phải còn thao tác gắn với token; nếu không, phải mở change stream mới và đồng bộ lại toàn bộ dữ liệu. Resume phải dùng đúng pipeline và option như lúc tạo token, nếu không thì kết quả khó đoán, dữ liệu có thể sai lệch hoặc stream không resume được (https://www.mongodb.com/docs/manual/changeStreams/).",
+            why: "Change streams chỉ có trên replica set và sharded cluster. Muốn resume, oplog phải còn thao tác gắn với token; nếu không, phải mở change stream mới và đồng bộ lại toàn bộ dữ liệu. Resume phải dùng đúng pipeline và option như lúc tạo token, nếu không thì kết quả khó đoán, dữ liệu có thể sai lệch hoặc stream không resume được (https://www.mongodb.com/docs/manual/changestreams/).",
           },
           {
             cells: ["DynamoDB Streams", "Shard iterator trỏ tới sequence number của record", "24 giờ, không cấu hình được", "Record quá 24 giờ có thể bị xoá, thay đổi đó mất khỏi stream"],

@@ -60,6 +60,10 @@ BK.topic({
       why: "Hai header này là hop-by-hop nên không tự qua proxy. Server gửi ping định kỳ để giữ kết nối và phát hiện client chết (https://nginx.org/en/docs/http/websocket.html).",
     },
     {
+      t: "**SSE nên chạy trên HTTP/2** — trên HTTP/1.1 trình duyệt chỉ mở 6 kết nối cho mỗi domain, tính chung mọi tab.",
+      why: "Mỗi tab giữ một kết nối SSE thì tab thứ bảy không mở thêm được kết nối nào tới domain đó. Với HTTP/2, các luồng đi chung một kết nối và số luồng đồng thời do hai bên thương lượng, mặc định 100 (https://developer.mozilla.org/en-US/docs/Web/API/EventSource).",
+    },
+    {
       t: "Sau deploy hay scale-in, client reconnect với **backoff có jitter** để không cùng nối lại một lúc.",
       why: "Deploy hay scale-in làm rớt hàng loạt kết nối cùng lúc. Hàng chục nghìn client nối lại cùng giây sẽ đè server mới khởi động, giống retry storm. Cách rút kết nối dần, close code và resume có ở bài Realtime Gateway Ở Quy Mô Lớn.",
     },
