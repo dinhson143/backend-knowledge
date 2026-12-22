@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 500" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Các lớp rà lỗ hổng quanh Claude Code: Claude sửa file và pattern match bắt lệnh nguy hiểm; hết turn có reviewer riêng đọc diff; khi Claude commit hay push có review agentic; trước merge bạn gọi plugin Claude Security quét diff hoặc repo; patch được review độc lập và bạn tự git apply; trên PR có Code Review hoặc job GitHub Actions của plugin; CI vẫn chạy SAST và dependency scanner</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="498" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="26">Mỗi lớp bắt lỗi ở một thời điểm khác nhau; không lớp nào thay được lớp sau.</text>
+
+  <!-- Cột 1: security-guidance -->
+  <rect class="grp" x="16" y="40" width="220" height="316" rx="12"/>
+  <text class="hl" x="28" y="60">Plugin security-guidance</text>
+  <rect class="app" x="40" y="72" width="184" height="44" rx="8"/>
+  <text class="hc" x="132" y="91">Claude sửa code</text>
+  <text class="sc" x="132" y="107">Edit, Write, Bash, subagent</text>
+  <rect class="box" x="40" y="136" width="184" height="54" rx="8"/>
+  <text class="hc" x="132" y="157">Khớp pattern</text>
+  <text class="sc" x="132" y="177">mỗi lần sửa, không gọi model</text>
+  <rect class="box" x="40" y="210" width="184" height="54" rx="8"/>
+  <text class="hc" x="132" y="231">Review cuối turn</text>
+  <text class="sc" x="132" y="251">Claude call riêng, chạy nền</text>
+  <rect class="box" x="40" y="284" width="184" height="54" rx="8"/>
+  <text class="hc" x="132" y="305">Review khi commit/push</text>
+  <text class="sc" x="132" y="325">agentic, tối đa 20 lần/giờ</text>
+
+  <!-- Cột 2: Claude Security -->
+  <rect class="grp" x="262" y="40" width="236" height="316" rx="12"/>
+  <text class="hl" x="274" y="60">Plugin Claude Security</text>
+  <rect class="srv" x="274" y="72" width="212" height="84" rx="8"/>
+  <text class="hc" x="380" y="92">Quét sâu repo hoặc diff</text>
+  <text class="sc" x="380" y="111">agent map kiến trúc, săn lỗi</text>
+  <text class="sc" x="380" y="127">verifier độc lập lọc phát hiện</text>
+  <text class="sc" x="380" y="143">báo cáo MD, JSONL, SARIF</text>
+  <rect class="ext" x="274" y="196" width="212" height="84" rx="8"/>
+  <text class="hc" x="380" y="216">Patch trong patches/</text>
+  <text class="sc" x="380" y="235">agent khác review patch</text>
+  <text class="sc" x="380" y="251">không bao giờ tự áp</text>
+  <text class="sc" x="380" y="267">bạn git apply, mỗi patch một PR</text>
+
+  <!-- Cột 3: PR và CI -->
+  <rect class="grp" x="524" y="40" width="220" height="316" rx="12"/>
+  <text class="hl" x="536" y="60">Pull request và CI</text>
+  <rect class="box" x="536" y="72" width="196" height="84" rx="8"/>
+  <text class="hc" x="634" y="92">Review trên PR</text>
+  <text class="sc" x="634" y="111">Code Review (Team, Enterprise)</text>
+  <text class="sc" x="634" y="127">hoặc job Actions của plugin</text>
+  <text class="sc" x="634" y="143">job có thể chặn merge</text>
+  <rect class="box" x="536" y="196" width="196" height="84" rx="8"/>
+  <text class="hc" x="634" y="216">SAST, dependency scanner</text>
+  <text class="sc" x="634" y="235">rule theo ngôn ngữ</text>
+  <text class="sc" x="634" y="251">chuỗi cung ứng, policy</text>
+  <text class="sc" x="634" y="267">plugin không thay thế</text>
+
+  <!-- 1 Claude sửa → pattern -->
+  <path class="ln" d="M132,116 L132,134" marker-end="url(#a)"/>
+  <circle class="n" cx="150" cy="125" r="9"/><text class="nt" x="150" y="129">1</text>
+  <!-- 2 → review cuối turn -->
+  <path class="ln" d="M132,190 L132,208" marker-end="url(#a)"/>
+  <circle class="n" cx="150" cy="199" r="9"/><text class="nt" x="150" y="203">2</text>
+  <!-- 3 → review commit/push -->
+  <path class="ln" d="M132,264 L132,282" marker-end="url(#a)"/>
+  <circle class="n" cx="150" cy="273" r="9"/><text class="nt" x="150" y="277">3</text>
+  <!-- Phát hiện quay lại Claude -->
+  <path class="ln dash" d="M40,311 L28,311 L28,94 L38,94" marker-end="url(#a)"/>
+  <!-- 4 → quét sâu -->
+  <path class="ln" d="M224,311 L249,311 L249,110 L272,110" marker-end="url(#a)"/>
+  <circle class="n" cx="249" cy="210" r="9"/><text class="nt" x="249" y="214">4</text>
+  <!-- 5 → patch -->
+  <path class="ln" d="M380,156 L380,194" marker-end="url(#a)"/>
+  <circle class="n" cx="398" cy="175" r="9"/><text class="nt" x="398" y="179">5</text>
+  <!-- 6 → review trên PR -->
+  <path class="ln" d="M486,238 L511,238 L511,110 L534,110" marker-end="url(#a)"/>
+  <circle class="n" cx="511" cy="175" r="9"/><text class="nt" x="511" y="179">6</text>
+  <!-- 7 → CI -->
+  <path class="ln" d="M634,156 L634,194" marker-end="url(#a)"/>
+  <circle class="n" cx="652" cy="175" r="9"/><text class="nt" x="652" y="179">7</text>
+
+  <!-- Chú giải từng bước -->
+  <line x1="20" y1="374" x2="740" y2="374" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="394" r="8"/><text class="nt" x="28" y="398">1</text>
+  <text class="lg" x="42" y="398">Claude sửa file; pattern bắt eval, pickle, innerHTML.</text>
+  <circle class="n" cx="28" cy="416" r="8"/><text class="nt" x="28" y="420">2</text>
+  <text class="lg" x="42" y="420">Hết turn, một reviewer riêng đọc diff của cả turn.</text>
+  <circle class="n" cx="28" cy="438" r="8"/><text class="nt" x="28" y="442">3</text>
+  <text class="lg" x="42" y="442">Claude commit/push: review agentic đọc thêm caller.</text>
+  <circle class="n" cx="28" cy="460" r="8"/><text class="nt" x="28" y="464">4</text>
+  <text class="lg" x="42" y="464">Trước merge, bạn gọi /claude-security quét diff/repo.</text>
+  <circle class="n" cx="398" cy="394" r="8"/><text class="nt" x="398" y="398">5</text>
+  <text class="lg" x="412" y="398">Chọn phát hiện; patch được review, bạn tự git apply.</text>
+  <circle class="n" cx="398" cy="416" r="8"/><text class="nt" x="398" y="420">6</text>
+  <text class="lg" x="412" y="420">Trên PR: Code Review hoặc job Actions của plugin.</text>
+  <circle class="n" cx="398" cy="438" r="8"/><text class="nt" x="398" y="442">7</text>
+  <text class="lg" x="412" y="442">CI vẫn chạy SAST và dependency scanner sẵn có.</text>
+  <text class="sc" x="380" y="486">Nét đứt: phát hiện quay lại Claude để sửa ngay trong session; không lớp nào chặn ghi hay commit.</text>
+</svg>

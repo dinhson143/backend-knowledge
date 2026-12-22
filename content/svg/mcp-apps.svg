@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 540" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">MCP Apps: host đọc tool có _meta.ui.resourceUri và nạp trước HTML từ resource ui://, render HTML trong iframe sandbox, view bắt tay bằng ui/initialize, host đẩy input và kết quả tool vào view, view gọi tool qua host và cập nhật context cho model; view không bao giờ nói thẳng với server</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="538" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="26">Server gửi HTML, host render và chuyển mọi message. View không nói thẳng với server.</text>
+
+  <!-- Host -->
+  <rect class="grp" x="12" y="40" width="464" height="360" rx="12"/>
+  <text class="hl" x="24" y="60">Host: app chat (Claude, VS Code Copilot, Goose…)</text>
+
+  <rect class="app" x="24" y="76" width="170" height="308" rx="8"/>
+  <text class="hc" x="109" y="196">View (MCP App)</text>
+  <text class="sc" x="109" y="218">iframe sandbox</text>
+  <text class="sc" x="109" y="236">HTML lấy từ ui://</text>
+  <text class="sc" x="109" y="254">CSP chặn origin lạ</text>
+  <text class="sc" x="109" y="272">không đọc DOM, cookie,</text>
+  <text class="sc" x="109" y="288">storage của host</text>
+
+  <rect class="box" x="290" y="76" width="170" height="308" rx="8"/>
+  <text class="hc" x="375" y="196">Host + model</text>
+  <text class="sc" x="375" y="218">render view</text>
+  <text class="sc" x="375" y="236">proxy tool call</text>
+  <text class="sc" x="375" y="254">kiểm visibility của tool</text>
+  <text class="sc" x="375" y="272">ghi log RPC từ view</text>
+
+  <!-- MCP Server -->
+  <rect class="srv" x="580" y="76" width="164" height="308" rx="8"/>
+  <text class="hc" x="662" y="182">MCP Server</text>
+  <text class="sc" x="662" y="204">tool khai báo</text>
+  <text class="sc" x="662" y="220">_meta.ui.resourceUri</text>
+  <text class="sc" x="662" y="244">resource ui://</text>
+  <text class="sc" x="662" y="260">text/html;</text>
+  <text class="sc" x="662" y="276">profile=mcp-app</text>
+
+  <!-- 1: host đọc tool, nạp trước HTML -->
+  <path class="ln" d="M460,110 L578,110" marker-end="url(#a)"/>
+  <path class="ln dash" d="M580,134 L462,134" marker-end="url(#a)"/>
+  <circle class="n" cx="520" cy="98" r="9"/><text class="nt" x="520" y="102">1</text>
+  <!-- 2: render view -->
+  <path class="ln" d="M290,120 L196,120" marker-end="url(#a)"/>
+  <circle class="n" cx="242" cy="108" r="9"/><text class="nt" x="242" y="112">2</text>
+  <!-- 3: ui/initialize -->
+  <path class="ln" d="M194,170 L288,170" marker-end="url(#a)"/>
+  <circle class="n" cx="242" cy="158" r="9"/><text class="nt" x="242" y="162">3</text>
+  <!-- 4: model gọi tool -->
+  <path class="ln" d="M460,200 L578,200" marker-end="url(#a)"/>
+  <path class="ln dash" d="M580,224 L462,224" marker-end="url(#a)"/>
+  <circle class="n" cx="520" cy="188" r="9"/><text class="nt" x="520" y="192">4</text>
+  <!-- 5: đẩy input và kết quả vào view -->
+  <path class="ln" d="M290,230 L196,230" marker-end="url(#a)"/>
+  <circle class="n" cx="242" cy="218" r="9"/><text class="nt" x="242" y="222">5</text>
+  <!-- 6: view gọi tool qua host -->
+  <path class="ln" d="M194,300 L288,300" marker-end="url(#a)"/>
+  <path class="ln" d="M460,300 L578,300" marker-end="url(#a)"/>
+  <path class="ln dash" d="M580,324 L462,324" marker-end="url(#a)"/>
+  <path class="ln dash" d="M290,324 L196,324" marker-end="url(#a)"/>
+  <circle class="n" cx="242" cy="288" r="9"/><text class="nt" x="242" y="292">6</text>
+  <circle class="n" cx="520" cy="288" r="9"/><text class="nt" x="520" y="292">6</text>
+  <!-- 7: cập nhật context cho model -->
+  <path class="ln" d="M194,362 L288,362" marker-end="url(#a)"/>
+  <circle class="n" cx="242" cy="350" r="9"/><text class="nt" x="242" y="354">7</text>
+
+  <text class="sc" x="380" y="420">Nét liền: request. Nét đứt: kết quả trả về.</text>
+
+  <!-- Chú giải từng bước -->
+  <line x1="20" y1="446" x2="740" y2="446" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="466" r="8"/><text class="nt" x="28" y="470">1</text>
+  <text class="lg" x="42" y="470">Host đọc tool có _meta.ui, nạp trước HTML ui://.</text>
+  <circle class="n" cx="28" cy="486" r="8"/><text class="nt" x="28" y="490">2</text>
+  <text class="lg" x="42" y="490">Host render HTML trong iframe sandbox, áp CSP.</text>
+  <circle class="n" cx="28" cy="506" r="8"/><text class="nt" x="28" y="510">3</text>
+  <text class="lg" x="42" y="510">View gửi ui/initialize, nhận theme và kích thước.</text>
+  <circle class="n" cx="28" cy="526" r="8"/><text class="nt" x="28" y="530">4</text>
+  <text class="lg" x="42" y="530">Model gọi tools/call, server trả kết quả.</text>
+  <circle class="n" cx="388" cy="466" r="8"/><text class="nt" x="388" y="470">5</text>
+  <text class="lg" x="402" y="470">Host đẩy tool-input rồi tool-result vào view.</text>
+  <circle class="n" cx="388" cy="486" r="8"/><text class="nt" x="388" y="490">6</text>
+  <text class="lg" x="402" y="490">View gọi tools/call; host kiểm rồi chuyển tiếp.</text>
+  <circle class="n" cx="388" cy="506" r="8"/><text class="nt" x="388" y="510">7</text>
+  <text class="lg" x="402" y="510">View gửi ui/update-model-context cho model.</text>
+</svg>

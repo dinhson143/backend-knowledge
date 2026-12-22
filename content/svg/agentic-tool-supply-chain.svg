@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 490" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Chuỗi cung ứng tool, MCP server và skill: lấy từ registry nội bộ, client hiện đủ lệnh cài, duyệt rồi ghim hash định nghĩa, nạp mô tả có tiền tố server vào context, chạy trong sandbox, và khi có bản mới thì so hash rồi duyệt lại; hàng dưới cho thấy kẻ tấn công giấu payload ở đâu</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .atk { fill: #fdeeee; stroke: #e07a7a; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .ac { font-size: 11px; fill: #7f1d1d; text-anchor: middle; }
+      .ah { font-size: 12px; font-weight: 650; fill: #991b1b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="488" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="26">Tool, MCP server và skill là phụ thuộc: duyệt khi cài, ghim hash, duyệt lại khi đổi.</text>
+
+  <!-- Cột A: Nguồn -->
+  <rect class="grp" x="16" y="40" width="168" height="164" rx="12"/>
+  <text class="hc" x="100" y="62">Nguồn</text>
+  <rect class="ext" x="28" y="76" width="144" height="50" rx="8"/>
+  <text class="c" x="100" y="96">Registry công khai</text>
+  <text class="sc" x="100" y="114">npm · PyPI · repo skill</text>
+  <rect class="srv" x="28" y="146" width="144" height="48" rx="8"/>
+  <text class="c" x="100" y="166">Registry nội bộ</text>
+  <text class="sc" x="100" y="184">allowlist · bản đã ghim</text>
+
+  <!-- Cột B: Client -->
+  <rect class="grp" x="202" y="40" width="168" height="164" rx="12"/>
+  <text class="hc" x="286" y="62">Client / host</text>
+  <rect class="app" x="214" y="76" width="144" height="50" rx="8"/>
+  <text class="c" x="286" y="96">Hộp thoại cài</text>
+  <text class="sc" x="286" y="114">hiện đủ lệnh, chờ duyệt</text>
+  <rect class="app" x="214" y="146" width="144" height="48" rx="8"/>
+  <text class="c" x="286" y="166">Bản đã duyệt</text>
+  <text class="sc" x="286" y="184">hash mô tả · schema</text>
+
+  <!-- Cột C: Context -->
+  <rect class="grp" x="388" y="40" width="168" height="164" rx="12"/>
+  <text class="hc" x="472" y="62">Context của model</text>
+  <rect class="box" x="400" y="76" width="144" height="118" rx="8"/>
+  <text class="c" x="472" y="98">Mô tả + inputSchema</text>
+  <text class="sc" x="472" y="116">model đọc, user ít thấy</text>
+  <text class="c" x="472" y="144">Tên có tiền tố</text>
+  <text class="sc" x="472" y="162">srvA__search</text>
+  <text class="sc" x="472" y="182">+ mô tả của skill</text>
+
+  <!-- Cột D: Sandbox -->
+  <rect class="grp" x="574" y="40" width="170" height="164" rx="12"/>
+  <text class="hc" x="659" y="62">Sandbox</text>
+  <rect class="srv" x="586" y="76" width="146" height="50" rx="8"/>
+  <text class="c" x="659" y="96">MCP server cục bộ</text>
+  <text class="sc" x="659" y="114">stdio hoặc socket</text>
+  <rect class="srv" x="586" y="146" width="146" height="48" rx="8"/>
+  <text class="c" x="659" y="166">Script của skill</text>
+  <text class="sc" x="659" y="184">quyền tối thiểu</text>
+
+  <!-- 1 Công khai → nội bộ -->
+  <path class="ln" d="M100,126 L100,144" marker-end="url(#a)"/>
+  <circle class="n" cx="118" cy="135" r="9"/><text class="nt" x="118" y="139">1</text>
+  <!-- 2 Nội bộ → hộp thoại cài -->
+  <path class="ln" d="M172,170 L193,170 L193,102 L212,102" marker-end="url(#a)"/>
+  <circle class="n" cx="193" cy="136" r="9"/><text class="nt" x="193" y="140">2</text>
+  <!-- 3 Duyệt → lưu hash -->
+  <path class="ln" d="M286,126 L286,144" marker-end="url(#a)"/>
+  <circle class="n" cx="304" cy="135" r="9"/><text class="nt" x="304" y="139">3</text>
+  <!-- 4 Nạp vào context -->
+  <path class="ln" d="M358,170 L398,170" marker-end="url(#a)"/>
+  <circle class="n" cx="378" cy="157" r="9"/><text class="nt" x="378" y="161">4</text>
+  <!-- 5 Gọi tool trong sandbox -->
+  <path class="ln" d="M544,102 L584,102" marker-end="url(#a)"/>
+  <circle class="n" cx="564" cy="89" r="9"/><text class="nt" x="564" y="93">5</text>
+  <!-- 6 Bản mới → so hash -->
+  <path class="ln dash" d="M60,204 L60,226 L286,226 L286,196" marker-end="url(#a)"/>
+  <circle class="n" cx="173" cy="226" r="9"/><text class="nt" x="173" y="230">6</text>
+  <text class="lg" x="300" y="231">bản mới hoặc tools/list_changed → so hash</text>
+
+  <!-- Hàng tấn công -->
+  <rect class="grp" x="16" y="246" width="728" height="128" rx="12"/>
+  <text class="hl" x="28" y="266">Kẻ tấn công giấu payload ở đâu</text>
+  <rect class="atk" x="22" y="276" width="156" height="88" rx="8"/>
+  <text class="ah" x="100" y="296">Typosquat, giả danh</text>
+  <text class="ac" x="100" y="316">tên gần giống bản thật</text>
+  <text class="ac" x="100" y="334">namespace chưa xác minh</text>
+  <text class="ac" x="100" y="352">registry bị chiếm</text>
+  <rect class="atk" x="208" y="276" width="156" height="88" rx="8"/>
+  <text class="ah" x="286" y="296">Cài và cập nhật</text>
+  <text class="ac" x="286" y="316">lệnh khởi động độc</text>
+  <text class="ac" x="286" y="334">trong cấu hình một chạm</text>
+  <text class="ac" x="286" y="352">rug pull: đổi sau khi duyệt</text>
+  <rect class="atk" x="394" y="276" width="156" height="88" rx="8"/>
+  <text class="ah" x="472" y="296">Metadata</text>
+  <text class="ac" x="472" y="316">tool poisoning: lệnh ẩn</text>
+  <text class="ac" x="472" y="334">trong mô tả, schema</text>
+  <text class="ac" x="472" y="352">shadowing: lái tool khác</text>
+  <rect class="atk" x="580" y="276" width="158" height="88" rx="8"/>
+  <text class="ah" x="659" y="296">Lúc chạy</text>
+  <text class="ac" x="659" y="316">payload trong server</text>
+  <text class="ac" x="659" y="334">hoặc script của skill</text>
+  <text class="ac" x="659" y="352">DNS rebinding localhost</text>
+
+  <!-- Chú giải từng bước -->
+  <line x1="20" y1="390" x2="740" y2="390" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="410" r="8"/><text class="nt" x="28" y="414">1</text>
+  <text class="lg" x="42" y="414">Chỉ lấy từ registry nội bộ đã duyệt, không cài thẳng.</text>
+  <circle class="n" cx="28" cy="434" r="8"/><text class="nt" x="28" y="438">2</text>
+  <text class="lg" x="42" y="438">Client hiện đủ lệnh khởi động; người bấm duyệt.</text>
+  <circle class="n" cx="28" cy="458" r="8"/><text class="nt" x="28" y="462">3</text>
+  <text class="lg" x="42" y="462">Đọc hết mô tả, schema, SKILL.md; lưu hash bản duyệt.</text>
+  <circle class="n" cx="388" cy="410" r="8"/><text class="nt" x="388" y="414">4</text>
+  <text class="lg" x="402" y="414">Nạp mô tả vào context; tên tool có tiền tố server.</text>
+  <circle class="n" cx="388" cy="434" r="8"/><text class="nt" x="388" y="438">5</text>
+  <text class="lg" x="402" y="438">Hiện input cho người; tool chạy trong sandbox quyền hẹp.</text>
+  <circle class="n" cx="388" cy="458" r="8"/><text class="nt" x="388" y="462">6</text>
+  <text class="lg" x="402" y="462">Hash khác bản đã duyệt: chặn, duyệt lại như lần đầu.</text>
+</svg>

@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 540" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Nền GCP: một job GitHub Actions đổi OIDC token qua Security Token Service lấy federated token, mượn quyền một service account rồi gọi API trên resource; IAM kiểm deny policy trước, allow policy sau, trên resource và mọi nút cha Organization, Folder, Project</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="538" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="26">Job CI không giữ key JSON nào; quyền đi xuống theo cây tài nguyên.</text>
+
+  <!-- Bên ngoài GCP -->
+  <rect class="grp" x="16" y="40" width="200" height="360" rx="12"/>
+  <text class="hl" x="28" y="60">Bên ngoài GCP</text>
+  <rect class="ext" x="28" y="76" width="176" height="56" rx="8"/>
+  <text class="hc" x="116" y="98">GitHub OIDC</text>
+  <text class="sc" x="116" y="118">phát ID token (JWT)</text>
+  <rect class="app" x="28" y="208" width="176" height="76" rx="8"/>
+  <text class="hc" x="116" y="230">Job GitHub Actions</text>
+  <text class="sc" x="116" y="250">id-token: write</text>
+  <text class="sc" x="116" y="268">không có key JSON</text>
+
+  <!-- Google IAM -->
+  <rect class="grp" x="232" y="40" width="220" height="360" rx="12"/>
+  <text class="hl" x="244" y="60">IAM của Google Cloud</text>
+  <rect class="srv" x="244" y="208" width="196" height="76" rx="8"/>
+  <text class="hc" x="342" y="230">Security Token Service</text>
+  <text class="sc" x="342" y="250">pool → provider</text>
+  <text class="sc" x="342" y="268">attribute condition (CEL)</text>
+  <rect class="srv" x="244" y="316" width="196" height="64" rx="8"/>
+  <text class="hc" x="342" y="340">Service account</text>
+  <text class="sc" x="342" y="360">deployer@shop-prod</text>
+
+  <!-- Cây tài nguyên -->
+  <rect class="grp" x="468" y="40" width="276" height="360" rx="12"/>
+  <text class="hl" x="480" y="60">Cây tài nguyên</text>
+  <rect class="box" x="480" y="72" width="252" height="52" rx="8"/>
+  <text class="hc" x="606" y="94">Organization</text>
+  <text class="sc" x="606" y="112">org policy · deny policy</text>
+  <rect class="box" x="480" y="144" width="252" height="52" rx="8"/>
+  <text class="hc" x="606" y="166">Folder prod</text>
+  <text class="sc" x="606" y="184">allow: deployer@ có role deploy</text>
+  <rect class="box" x="480" y="216" width="252" height="52" rx="8"/>
+  <text class="hc" x="606" y="238">Project shop-prod</text>
+  <text class="sc" x="606" y="256">kế thừa policy của folder, org</text>
+  <rect class="app" x="480" y="316" width="252" height="64" rx="8"/>
+  <text class="hc" x="606" y="340">Resource (bucket, service)</text>
+  <text class="sc" x="606" y="360">effective = hợp mọi allow</text>
+
+  <!-- Kế thừa xuống theo cây -->
+  <path class="ln" d="M606,124 L606,142" marker-end="url(#a)"/>
+  <path class="ln" d="M606,196 L606,214" marker-end="url(#a)"/>
+  <path class="ln" d="M606,268 L606,314" marker-end="url(#a)"/>
+
+  <!-- ① GitHub → Job -->
+  <path class="ln" d="M116,132 L116,206" marker-end="url(#a)"/>
+  <circle class="n" cx="132" cy="170" r="9"/><text class="nt" x="132" y="174">1</text>
+  <!-- ② Job → STS -->
+  <path class="ln" d="M204,230 L242,230" marker-end="url(#a)"/>
+  <circle class="n" cx="223" cy="216" r="9"/><text class="nt" x="223" y="220">2</text>
+  <!-- ③ STS → Job: federated token -->
+  <path class="ln dash" d="M244,264 L206,264" marker-end="url(#a)"/>
+  <circle class="n" cx="223" cy="278" r="9"/><text class="nt" x="223" y="282">3</text>
+  <!-- ④ Job → Service account (impersonate) -->
+  <path class="ln" d="M116,284 L116,348 L242,348" marker-end="url(#a)"/>
+  <circle class="n" cx="180" cy="334" r="9"/><text class="nt" x="180" y="338">4</text>
+  <!-- ⑤ Gọi API với token của service account -->
+  <path class="ln" d="M440,348 L478,348" marker-end="url(#a)"/>
+  <circle class="n" cx="459" cy="334" r="9"/><text class="nt" x="459" y="338">5</text>
+  <!-- ⑥ IAM kiểm deny rồi allow dọc cây -->
+  <circle class="n" cx="624" cy="292" r="9"/><text class="nt" x="624" y="296">6</text>
+
+  <!-- Chú giải từng bước -->
+  <text class="sc" x="380" y="426">Mũi tên dọc trong cây: policy gán ở nút cha áp xuống mọi nút con.</text>
+  <line x1="20" y1="446" x2="740" y2="446" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="466" r="8"/><text class="nt" x="28" y="470">1</text>
+  <text class="lg" x="42" y="470">GitHub cấp ID token (OIDC) cho job.</text>
+  <circle class="n" cx="28" cy="490" r="8"/><text class="nt" x="28" y="494">2</text>
+  <text class="lg" x="42" y="494">Job gửi token tới STS; provider kiểm điều kiện.</text>
+  <circle class="n" cx="28" cy="514" r="8"/><text class="nt" x="28" y="518">3</text>
+  <text class="lg" x="42" y="518">STS trả federated token ngắn hạn.</text>
+  <circle class="n" cx="388" cy="466" r="8"/><text class="nt" x="388" y="470">4</text>
+  <text class="lg" x="402" y="470">Đổi federated token lấy token của service account.</text>
+  <circle class="n" cx="388" cy="490" r="8"/><text class="nt" x="388" y="494">5</text>
+  <text class="lg" x="402" y="494">Gọi API trên resource bằng token đó.</text>
+  <circle class="n" cx="388" cy="514" r="8"/><text class="nt" x="388" y="518">6</text>
+  <text class="lg" x="402" y="518">IAM kiểm deny trước, rồi allow ở resource và nút cha.</text>
+</svg>

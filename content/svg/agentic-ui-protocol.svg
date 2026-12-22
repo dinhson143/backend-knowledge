@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 600" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Một run AG-UI có bước chờ duyệt: UI gửi POST, agent stream event qua SSE gồm mở run, snapshot state, chữ, tiến độ và tool call; run đóng với outcome interrupt; UI hiện form duyệt rồi mở run mới mang resume; agent chạy tool, gửi kết quả, delta state và đóng run. Stream đứt thì không nối lại mà mở run mới và nhận snapshot</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .m { font-size: 12px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .life { stroke: #cbd5e1; stroke-width: 1.4; stroke-dasharray: 4 4; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="598" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="26">Một run là một POST và một stream event có kiểu; chờ duyệt thì run đóng, câu trả lời mở run mới.</text>
+
+  <!-- Hai bên -->
+  <rect class="app" x="40" y="40" width="200" height="44" rx="8"/>
+  <text class="hc" x="140" y="60">Ứng dụng (UI)</text>
+  <text class="sc" x="140" y="76">client AG-UI, giữ messages và state</text>
+  <rect class="srv" x="520" y="40" width="200" height="44" rx="8"/>
+  <text class="hc" x="620" y="60">Agent backend</text>
+  <text class="sc" x="620" y="76">framework bất kỳ, phát event</text>
+  <line class="life" x1="140" y1="84" x2="140" y2="466"/>
+  <line class="life" x1="620" y1="84" x2="620" y2="466"/>
+
+  <!-- 1 -->
+  <path class="ln" d="M142,118 L618,118" marker-end="url(#a)"/>
+  <circle class="n" cx="176" cy="104" r="9"/><text class="nt" x="176" y="108">1</text>
+  <text class="m" x="192" y="110">POST RunAgentInput: threadId, runId, messages, state</text>
+  <!-- 2 -->
+  <path class="ln" d="M618,158 L142,158" marker-end="url(#a)"/>
+  <circle class="n" cx="176" cy="144" r="9"/><text class="nt" x="176" y="148">2</text>
+  <text class="m" x="192" y="150">RUN_STARTED, STATE_SNAPSHOT</text>
+  <!-- 3 -->
+  <path class="ln" d="M618,198 L142,198" marker-end="url(#a)"/>
+  <circle class="n" cx="176" cy="184" r="9"/><text class="nt" x="176" y="188">3</text>
+  <text class="m" x="192" y="190">TEXT_MESSAGE_*, STEP_*, ACTIVITY_*: chữ và tiến độ</text>
+  <!-- 4 -->
+  <path class="ln" d="M618,238 L142,238" marker-end="url(#a)"/>
+  <circle class="n" cx="176" cy="224" r="9"/><text class="nt" x="176" y="228">4</text>
+  <text class="m" x="192" y="230">TOOL_CALL_START, ARGS, END: đề xuất sendEmail</text>
+  <!-- 5 -->
+  <path class="ln" d="M618,278 L142,278" marker-end="url(#a)"/>
+  <circle class="n" cx="176" cy="264" r="9"/><text class="nt" x="176" y="268">5</text>
+  <text class="m" x="192" y="270">RUN_FINISHED, outcome interrupt (reason tool_call)</text>
+
+  <!-- Form duyệt trên UI -->
+  <rect class="ext" x="40" y="290" width="200" height="40" rx="8"/>
+  <text class="c" x="140" y="308">Form duyệt: đồng ý, sửa, từ chối</text>
+  <text class="sc" x="140" y="323">run cũ đã đóng, agent không giữ kết nối</text>
+
+  <!-- 6 -->
+  <path class="ln" d="M142,358 L618,358" marker-end="url(#a)"/>
+  <circle class="n" cx="262" cy="344" r="9"/><text class="nt" x="262" y="348">6</text>
+  <text class="m" x="278" y="350">POST run mới, cùng threadId, kèm resume</text>
+
+  <!-- Agent chạy tool -->
+  <rect class="box" x="520" y="370" width="200" height="34" rx="8"/>
+  <text class="c" x="620" y="392">Chạy tool thật (gửi email)</text>
+
+  <!-- 7 -->
+  <path class="ln" d="M618,420 L142,420" marker-end="url(#a)"/>
+  <circle class="n" cx="176" cy="406" r="9"/><text class="nt" x="176" y="410">7</text>
+  <text class="m" x="192" y="412">TOOL_CALL_RESULT, STATE_DELTA, RUN_FINISHED</text>
+
+  <!-- Nhánh stream đứt -->
+  <path class="ln dash" d="M142,454 L618,454" marker-end="url(#a)"/>
+  <text class="m" x="192" y="446">Stream đứt giữa chừng: không nối lại, mở run mới</text>
+
+  <!-- Chú giải từng bước -->
+  <line x1="20" y1="476" x2="740" y2="476" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="496" r="8"/><text class="nt" x="28" y="500">1</text>
+  <text class="lg" x="42" y="500">UI gửi POST, nhận về stream SSE.</text>
+  <circle class="n" cx="28" cy="516" r="8"/><text class="nt" x="28" y="520">2</text>
+  <text class="lg" x="42" y="520">Mở run; snapshot đặt mốc state cho UI.</text>
+  <circle class="n" cx="28" cy="536" r="8"/><text class="nt" x="28" y="540">3</text>
+  <text class="lg" x="42" y="540">Chữ stream theo start, content, end; tiến độ riêng.</text>
+  <circle class="n" cx="28" cy="556" r="8"/><text class="nt" x="28" y="560">4</text>
+  <text class="lg" x="42" y="560">Tham số tool stream thành một đề xuất.</text>
+  <circle class="n" cx="388" cy="496" r="8"/><text class="nt" x="388" y="500">5</text>
+  <text class="lg" x="402" y="500">Run đóng ở trạng thái chờ người, có interrupt id.</text>
+  <circle class="n" cx="388" cy="516" r="8"/><text class="nt" x="388" y="520">6</text>
+  <text class="lg" x="402" y="520">Run mới trả lời mọi interrupt còn mở.</text>
+  <circle class="n" cx="388" cy="536" r="8"/><text class="nt" x="388" y="540">7</text>
+  <text class="lg" x="402" y="540">Agent chạy tool, gửi kết quả, delta rồi đóng run.</text>
+  <line class="ln dash" x1="380" y1="556" x2="398" y2="556"/>
+  <text class="lg" x="402" y="560">Đứt stream: run mới, nhận snapshot để đồng bộ lại.</text>
+  <text class="sc" x="380" y="588">Nguồn: docs.ag-ui.com (events, interrupts, transports)</text>
+</svg>

@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 690" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">MCP 2026-07-28: khung A là một vòng MRTR, server trả input_required, client hỏi user rồi gửi lại request gốc với id mới kèm inputResponses và requestState; khung B là vòng đời một task, server trả taskId, client poll tasks/get, trả input bằng tasks/update tới khi task ở trạng thái cuối</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .usr { fill: #ffffff; stroke: #94a3b8; stroke-width: 1.2; }
+      .hc { font-size: 13px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 13px; font-weight: 650; fill: #475569; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .m { font-size: 11.5px; fill: #1f2937; }
+      .mc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .lgn { font-size: 11.5px; fill: #64748b; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .life { stroke: #cbd5e1; stroke-width: 1.2; stroke-dasharray: 4 4; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="898" height="688" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="26">MCP 2026-07-28: server không tự gửi request; hỏi thêm bằng MRTR (A), việc dài trả task (B).</text>
+
+  <!-- ===== Khung A: MRTR ===== -->
+  <rect class="grp" x="16" y="40" width="868" height="300" rx="12"/>
+  <text class="hl" x="28" y="60">A. Hỏi lại giữa chừng (MRTR)</text>
+
+  <rect class="usr" x="30" y="70" width="80" height="28" rx="7"/>
+  <text class="hc" x="70" y="89">User</text>
+  <rect class="app" x="172" y="70" width="96" height="28" rx="7"/>
+  <text class="hc" x="220" y="89">Client</text>
+  <rect class="srv" x="422" y="70" width="96" height="28" rx="7"/>
+  <text class="hc" x="470" y="89">MCP server</text>
+  <line class="life" x1="70" y1="98" x2="70" y2="330"/>
+  <line class="life" x1="220" y1="98" x2="220" y2="330"/>
+  <line class="life" x1="470" y1="98" x2="470" y2="330"/>
+
+  <!-- A1 -->
+  <path class="ln" d="M220,128 L468,128" marker-end="url(#a)"/>
+  <circle class="n" cx="238" cy="116" r="9"/><text class="nt" x="238" y="120">1</text>
+  <text class="m" x="252" y="120">tools/call (id: 1)</text>
+  <!-- A2 -->
+  <path class="ln dash" d="M470,168 L222,168" marker-end="url(#a)"/>
+  <circle class="n" cx="238" cy="156" r="9"/><text class="nt" x="238" y="160">2</text>
+  <text class="m" x="252" y="160">input_required + requestState</text>
+  <!-- A3 -->
+  <path class="ln" d="M220,206 L72,206" marker-end="url(#a)"/>
+  <circle class="n" cx="88" cy="194" r="9"/><text class="nt" x="88" y="198">3</text>
+  <text class="m" x="102" y="198">form hoặc URL</text>
+  <path class="ln dash" d="M70,240 L218,240" marker-end="url(#a)"/>
+  <text class="m" x="102" y="232">accept + content</text>
+  <!-- A4 -->
+  <path class="ln" d="M220,276 L468,276" marker-end="url(#a)"/>
+  <circle class="n" cx="238" cy="264" r="9"/><text class="nt" x="238" y="268">4</text>
+  <text class="m" x="252" y="268">tools/call (id: 2)</text>
+  <text class="m" x="252" y="292">+ inputResponses, requestState</text>
+  <!-- A5 -->
+  <path class="ln dash" d="M470,320 L222,320" marker-end="url(#a)"/>
+  <circle class="n" cx="238" cy="308" r="9"/><text class="nt" x="238" y="312">5</text>
+  <text class="m" x="252" y="314">kết quả (complete)</text>
+
+  <line x1="534" y1="70" x2="534" y2="330" stroke="#e2e8f0"/>
+  <circle class="n" cx="556" cy="92" r="8"/><text class="nt" x="556" y="96">1</text>
+  <text class="lg" x="570" y="96">Client gửi request gốc, capability trong _meta.</text>
+  <circle class="n" cx="556" cy="120" r="8"/><text class="nt" x="556" y="124">2</text>
+  <text class="lg" x="570" y="124">Server trả input_required; request 1 kết thúc.</text>
+  <circle class="n" cx="556" cy="148" r="8"/><text class="nt" x="556" y="152">3</text>
+  <text class="lg" x="570" y="152">Client hỏi user, gom câu trả lời theo key.</text>
+  <circle class="n" cx="556" cy="176" r="8"/><text class="nt" x="556" y="180">4</text>
+  <text class="lg" x="570" y="180">Gửi lại với id mới, chép nguyên requestState.</text>
+  <circle class="n" cx="556" cy="204" r="8"/><text class="nt" x="556" y="208">5</text>
+  <text class="lg" x="570" y="208">Server kiểm state, trả kết quả hoặc hỏi tiếp.</text>
+  <text class="lgn" x="548" y="252">requestState: ký, gắn user, hạn dùng ngắn.</text>
+  <text class="lgn" x="548" y="276">Mỗi lượt độc lập: instance nào cũng xử lý được.</text>
+  <text class="lgn" x="548" y="300">Nét đứt: phản hồi của bên nhận.</text>
+
+  <!-- ===== Khung B: Tasks ===== -->
+  <rect class="grp" x="16" y="356" width="868" height="320" rx="12"/>
+  <text class="hl" x="28" y="376">B. Tác vụ dài (extension Tasks)</text>
+
+  <rect class="app" x="62" y="388" width="96" height="28" rx="7"/>
+  <text class="hc" x="110" y="407">Client</text>
+  <rect class="srv" x="282" y="388" width="96" height="28" rx="7"/>
+  <text class="hc" x="330" y="407">MCP server</text>
+  <rect class="ext" x="422" y="388" width="96" height="28" rx="7"/>
+  <text class="hc" x="470" y="407">Job nền</text>
+  <line class="life" x1="110" y1="416" x2="110" y2="664"/>
+  <line class="life" x1="330" y1="416" x2="330" y2="664"/>
+  <line class="life" x1="470" y1="416" x2="470" y2="664"/>
+
+  <!-- B1 -->
+  <path class="ln" d="M110,446 L328,446" marker-end="url(#a)"/>
+  <circle class="n" cx="126" cy="434" r="9"/><text class="nt" x="126" y="438">1</text>
+  <text class="m" x="140" y="438">tools/call + tasks</text>
+  <!-- B2 -->
+  <path class="ln" d="M330,470 L468,470" marker-end="url(#a)"/>
+  <text class="mc" x="400" y="462">chạy nền</text>
+  <path class="ln dash" d="M330,490 L112,490" marker-end="url(#a)"/>
+  <circle class="n" cx="126" cy="478" r="9"/><text class="nt" x="126" y="482">2</text>
+  <text class="m" x="140" y="482">resultType: task, taskId</text>
+  <!-- B3 -->
+  <path class="ln" d="M110,530 L328,530" marker-end="url(#a)"/>
+  <circle class="n" cx="126" cy="518" r="9"/><text class="nt" x="126" y="522">3</text>
+  <text class="m" x="140" y="522">tasks/get (lặp lại)</text>
+  <path class="ln dash" d="M330,556 L112,556" marker-end="url(#a)"/>
+  <text class="m" x="140" y="550">working / input_required</text>
+  <!-- B4 -->
+  <path class="ln" d="M110,594 L328,594" marker-end="url(#a)"/>
+  <circle class="n" cx="126" cy="582" r="9"/><text class="nt" x="126" y="586">4</text>
+  <text class="m" x="140" y="586">tasks/update + inputResponses</text>
+  <!-- job xong -->
+  <path class="ln dash" d="M470,614 L332,614" marker-end="url(#a)"/>
+  <text class="mc" x="400" y="608">xong</text>
+  <!-- B5 -->
+  <path class="ln" d="M110,634 L328,634" marker-end="url(#a)"/>
+  <circle class="n" cx="126" cy="622" r="9"/><text class="nt" x="126" y="626">5</text>
+  <text class="m" x="140" y="626">tasks/get</text>
+  <path class="ln dash" d="M330,658 L112,658" marker-end="url(#a)"/>
+  <text class="m" x="140" y="652">completed + result</text>
+
+  <line x1="534" y1="388" x2="534" y2="664" stroke="#e2e8f0"/>
+  <circle class="n" cx="556" cy="410" r="8"/><text class="nt" x="556" y="414">1</text>
+  <text class="lg" x="570" y="414">Client khai báo extension tasks trong _meta.</text>
+  <circle class="n" cx="556" cy="438" r="8"/><text class="nt" x="556" y="442">2</text>
+  <text class="lg" x="570" y="442">Server ghi task bền, trả taskId và ttlMs.</text>
+  <circle class="n" cx="556" cy="466" r="8"/><text class="nt" x="556" y="470">3</text>
+  <text class="lg" x="570" y="470">Client poll tasks/get theo pollIntervalMs.</text>
+  <circle class="n" cx="556" cy="494" r="8"/><text class="nt" x="556" y="498">4</text>
+  <text class="lg" x="570" y="498">input_required: trả lời bằng tasks/update.</text>
+  <circle class="n" cx="556" cy="522" r="8"/><text class="nt" x="556" y="526">5</text>
+  <text class="lg" x="570" y="526">Dừng ở completed, failed hoặc cancelled.</text>
+  <text class="lgn" x="548" y="570">tasks/cancel: huỷ hợp tác, có thể vẫn completed.</text>
+  <text class="lgn" x="548" y="594">Mỗi request về task phải kiểm quyền lại.</text>
+  <text class="lgn" x="548" y="618">Nét đứt: phản hồi hoặc tín hiệu báo xong.</text>
+</svg>

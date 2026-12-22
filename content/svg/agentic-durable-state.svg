@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 610" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Agent chạy bền: run mở theo thread id; mỗi bước ghi kết quả vào store bền; tool gọi dịch vụ ngoài kèm idempotency key; worker A chết, worker B nạp state và chỉ chạy lại phần dở; interrupt lưu checkpoint rồi chờ người duyệt; câu trả lời resume run; fork từ checkpoint cũ thành nhánh mới</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .dead { fill: #fdeeee; stroke: #d9534f; stroke-width: 1.2; stroke-dasharray: 5 3; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .rd { font-size: 11.5px; font-weight: 650; fill: #b42318; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="608" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="28">State nằm ở store bền theo thread id, không nằm trong RAM của worker.</text>
+
+  <!-- Client -->
+  <rect class="app" x="20" y="50" width="140" height="60" rx="8"/>
+  <text class="hc" x="90" y="74">Ứng dụng</text>
+  <text class="sc" x="90" y="94">bắt đầu run</text>
+
+  <!-- Store bền -->
+  <rect class="srv" x="20" y="150" width="140" height="240" rx="8"/>
+  <text class="hc" x="90" y="240">Store bền</text>
+  <text class="sc" x="90" y="262">Postgres, engine</text>
+  <text class="sc" x="90" y="280">checkpoint hoặc</text>
+  <text class="sc" x="90" y="296">journal theo</text>
+  <text class="sc" x="90" y="312">thread id</text>
+
+  <!-- Worker A -->
+  <rect class="dead" x="210" y="50" width="200" height="160" rx="10"/>
+  <text class="hl" x="222" y="70">Worker A</text>
+  <rect class="app" x="225" y="80" width="170" height="44" rx="7"/>
+  <text class="c" x="310" y="99">Gọi model</text>
+  <text class="sc" x="310" y="115">một bước được ghi</text>
+  <rect class="app" x="225" y="136" width="170" height="44" rx="7"/>
+  <text class="c" x="310" y="155">Gọi tool</text>
+  <text class="sc" x="310" y="171">kèm idempotency key</text>
+  <text class="rd" x="310" y="200">chết giữa bước 3</text>
+
+  <!-- Worker B -->
+  <rect class="grp" x="210" y="240" width="200" height="150" rx="10"/>
+  <text class="hl" x="222" y="260">Worker B (sau khi A chết)</text>
+  <rect class="app" x="225" y="270" width="170" height="44" rx="7"/>
+  <text class="c" x="310" y="289">Nạp state, chạy tiếp</text>
+  <text class="sc" x="310" y="305">bước đã ghi không chạy lại</text>
+  <rect class="app" x="225" y="330" width="170" height="44" rx="7"/>
+  <text class="c" x="310" y="349">interrupt: dừng chờ</text>
+  <text class="sc" x="310" y="365">lưu checkpoint, nhả worker</text>
+
+  <!-- Dịch vụ ngoài -->
+  <rect class="ext" x="480" y="126" width="200" height="64" rx="8"/>
+  <text class="hc" x="580" y="152">Dịch vụ ngoài</text>
+  <text class="sc" x="580" y="172">API, DB, email</text>
+
+  <!-- Người duyệt -->
+  <rect class="box" x="480" y="320" width="200" height="64" rx="8"/>
+  <text class="hc" x="580" y="346">Người duyệt</text>
+  <text class="sc" x="580" y="366">trả lời sau vài giờ</text>
+
+  <!-- Nhánh fork -->
+  <rect class="box" x="210" y="420" width="200" height="56" rx="8"/>
+  <text class="hc" x="310" y="443">Nhánh mới (fork)</text>
+  <text class="sc" x="310" y="462">lịch sử gốc giữ nguyên</text>
+
+  <!-- 1 Ứng dụng → Worker A -->
+  <path class="ln" d="M160,80 L208,80" marker-end="url(#a)"/>
+  <circle class="n" cx="184" cy="66" r="9"/><text class="nt" x="184" y="70">1</text>
+  <!-- 2 Gọi model → store -->
+  <path class="ln" d="M225,102 L186,102 L186,178 L162,178" marker-end="url(#a)"/>
+  <circle class="n" cx="198" cy="140" r="9"/><text class="nt" x="198" y="144">2</text>
+  <!-- 3 Gọi tool → dịch vụ ngoài -->
+  <path class="ln" d="M395,158 L478,158" marker-end="url(#a)"/>
+  <circle class="n" cx="436" cy="144" r="9"/><text class="nt" x="436" y="148">3</text>
+  <!-- 4 Store → Worker B -->
+  <path class="ln" d="M160,292 L223,292" marker-end="url(#a)"/>
+  <circle class="n" cx="192" cy="278" r="9"/><text class="nt" x="192" y="282">4</text>
+  <!-- retry bước dở, cùng key -->
+  <path class="ln dash" d="M395,286 L540,286 L540,192" marker-end="url(#a)"/>
+  <text class="sc" x="465" y="279">chạy lại, cùng key</text>
+  <!-- 5 interrupt → người duyệt -->
+  <path class="ln" d="M395,342 L478,342" marker-end="url(#a)"/>
+  <circle class="n" cx="436" cy="329" r="9"/><text class="nt" x="436" y="333">5</text>
+  <!-- 6 câu trả lời → resume -->
+  <path class="ln dash" d="M480,364 L397,364" marker-end="url(#a)"/>
+  <circle class="n" cx="436" cy="378" r="9"/><text class="nt" x="436" y="382">6</text>
+  <!-- 7 store → fork -->
+  <path class="ln" d="M90,390 L90,448 L208,448" marker-end="url(#a)"/>
+  <circle class="n" cx="150" cy="434" r="9"/><text class="nt" x="150" y="438">7</text>
+
+  <!-- Chú giải từng bước -->
+  <line x1="20" y1="500" x2="740" y2="500" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="522" r="8"/><text class="nt" x="28" y="526">1</text>
+  <text class="lg" x="42" y="526">Mở run theo thread id; state lưu theo id đó.</text>
+  <circle class="n" cx="28" cy="544" r="8"/><text class="nt" x="28" y="548">2</text>
+  <text class="lg" x="42" y="548">Mỗi bước xong thì kết quả được ghi vào store.</text>
+  <circle class="n" cx="28" cy="566" r="8"/><text class="nt" x="28" y="570">3</text>
+  <text class="lg" x="42" y="570">Tool gọi dịch vụ ngoài kèm idempotency key.</text>
+  <circle class="n" cx="28" cy="588" r="8"/><text class="nt" x="28" y="592">4</text>
+  <text class="lg" x="42" y="592">Worker B nạp state; chỉ phần đang dở chạy lại.</text>
+  <circle class="n" cx="388" cy="522" r="8"/><text class="nt" x="388" y="526">5</text>
+  <text class="lg" x="402" y="526">interrupt lưu checkpoint, nhả worker, chờ người.</text>
+  <circle class="n" cx="388" cy="544" r="8"/><text class="nt" x="388" y="548">6</text>
+  <text class="lg" x="402" y="548">Câu trả lời resume run từ chỗ đã dừng.</text>
+  <circle class="n" cx="388" cy="566" r="8"/><text class="nt" x="388" y="570">7</text>
+  <text class="lg" x="402" y="570">Fork từ checkpoint cũ thành nhánh mới để debug.</text>
+</svg>

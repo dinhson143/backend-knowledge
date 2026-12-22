@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 560" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Một lượt đi qua harness agent: kiểm đầu vào, dựng context từ state, gọi model, rẽ nhánh theo output, chạy tool qua hook, rồi ghi state và trace, kiểm ngân sách, lặp lại hoặc trả kết quả</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lb { font-size: 11px; fill: #64748b; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="558" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="26">Model chỉ đề xuất. Harness chạy vòng lặp, giữ state, chạy tool và quyết định khi nào dừng.</text>
+
+  <!-- Bên ngoài: model -->
+  <rect class="ext" x="576" y="44" width="160" height="52" rx="8"/>
+  <text class="hc" x="656" y="66">Model API</text>
+  <text class="sc" x="656" y="84">hãng nào cũng được</text>
+
+  <!-- Harness -->
+  <rect class="grp" x="180" y="108" width="564" height="268" rx="12"/>
+  <text class="hl" x="194" y="128">Harness: code bao quanh model (bạn viết hoặc framework)</text>
+
+  <rect class="srv" x="196" y="148" width="170" height="64" rx="8"/>
+  <text class="hc" x="281" y="174">Kiểm đầu vào</text>
+  <text class="sc" x="281" y="194">guardrail, hook</text>
+
+  <rect class="srv" x="386" y="148" width="170" height="64" rx="8"/>
+  <text class="hc" x="471" y="170">Dựng context</text>
+  <text class="sc" x="471" y="188">prompt, tool schema</text>
+  <text class="sc" x="471" y="204">lịch sử phiên</text>
+
+  <rect class="srv" x="576" y="148" width="160" height="64" rx="8"/>
+  <text class="hc" x="656" y="174">Gọi model</text>
+  <text class="sc" x="656" y="194">một turn</text>
+
+  <rect class="srv" x="576" y="280" width="160" height="64" rx="8"/>
+  <text class="hc" x="656" y="306">Rẽ nhánh output</text>
+  <text class="sc" x="656" y="326">xong, tool, handoff</text>
+
+  <rect class="srv" x="386" y="280" width="170" height="64" rx="8"/>
+  <text class="hc" x="471" y="306">Chạy tool</text>
+  <text class="sc" x="471" y="326">hook trước và sau</text>
+
+  <rect class="srv" x="196" y="280" width="170" height="64" rx="8"/>
+  <text class="hc" x="281" y="306">Ghi và kiểm dừng</text>
+  <text class="sc" x="281" y="326">state, trace, ngân sách</text>
+
+  <!-- Cột trái: ứng dụng, kho state, trace -->
+  <rect class="app" x="16" y="148" width="148" height="64" rx="8"/>
+  <text class="hc" x="90" y="174">Ứng dụng</text>
+  <text class="sc" x="90" y="194">input của user</text>
+
+  <rect class="box" x="16" y="266" width="148" height="44" rx="8"/>
+  <text class="hc" x="90" y="285">Kho state</text>
+  <text class="sc" x="90" y="302">session, checkpoint</text>
+
+  <rect class="box" x="16" y="318" width="148" height="44" rx="8"/>
+  <text class="hc" x="90" y="337">Trace</text>
+  <text class="sc" x="90" y="354">span mỗi bước</text>
+
+  <!-- Bên ngoài: tool và kết quả -->
+  <rect class="ext" x="386" y="392" width="170" height="52" rx="8"/>
+  <text class="hc" x="471" y="414">Tool, MCP, API</text>
+  <text class="sc" x="471" y="432">hệ thống thật</text>
+
+  <rect class="app" x="576" y="392" width="160" height="52" rx="8"/>
+  <text class="hc" x="656" y="414">Kết quả cuối</text>
+  <text class="sc" x="656" y="432">kèm lý do dừng</text>
+
+  <!-- 1 Ứng dụng → Kiểm đầu vào -->
+  <path class="ln" d="M164,186 L194,186" marker-end="url(#a)"/>
+  <circle class="n" cx="180" cy="168" r="9"/><text class="nt" x="180" y="172">1</text>
+  <!-- 2 Kiểm đầu vào → Dựng context -->
+  <path class="ln" d="M366,186 L384,186" marker-end="url(#a)"/>
+  <circle class="n" cx="376" cy="168" r="9"/><text class="nt" x="376" y="172">2</text>
+  <!-- 3 Dựng context → Gọi model ⇄ Model API -->
+  <path class="ln" d="M556,186 L574,186" marker-end="url(#a)"/>
+  <circle class="n" cx="566" cy="168" r="9"/><text class="nt" x="566" y="172">3</text>
+  <path class="ln" d="M636,148 L636,98" marker-end="url(#a)"/>
+  <path class="ln dash" d="M676,98 L676,146" marker-end="url(#a)"/>
+  <!-- 4 Gọi model → Rẽ nhánh; xong → Kết quả -->
+  <path class="ln" d="M656,212 L656,278" marker-end="url(#a)"/>
+  <circle class="n" cx="672" cy="246" r="9"/><text class="nt" x="672" y="250">4</text>
+  <path class="ln dash" d="M656,344 L656,390" marker-end="url(#a)"/>
+  <text class="lb" x="664" y="372">xong</text>
+  <!-- 5 Rẽ nhánh → Chạy tool ⇄ Tool -->
+  <path class="ln" d="M576,312 L558,312" marker-end="url(#a)"/>
+  <circle class="n" cx="566" cy="296" r="9"/><text class="nt" x="566" y="300">5</text>
+  <path class="ln" d="M451,344 L451,390" marker-end="url(#a)"/>
+  <path class="ln dash" d="M491,392 L491,346" marker-end="url(#a)"/>
+  <!-- 6 Chạy tool → Ghi và kiểm dừng → Kho state, Trace -->
+  <path class="ln" d="M386,312 L368,312" marker-end="url(#a)"/>
+  <circle class="n" cx="376" cy="296" r="9"/><text class="nt" x="376" y="300">6</text>
+  <path class="ln" d="M196,290 L166,290" marker-end="url(#a)"/>
+  <path class="ln dash" d="M196,334 L166,334" marker-end="url(#a)"/>
+  <!-- Lặp: Ghi và kiểm dừng → Dựng context -->
+  <path class="ln dash" d="M260,280 L260,246 L431,246 L431,214" marker-end="url(#a)"/>
+  <text class="lb" x="270" y="240">còn ngân sách: lặp lại</text>
+
+  <!-- Chú giải từng bước -->
+  <line x1="20" y1="462" x2="740" y2="462" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="482" r="8"/><text class="nt" x="28" y="486">1</text>
+  <text class="lg" x="42" y="486">Guardrail đầu vào chặn input xấu trước khi tốn model.</text>
+  <circle class="n" cx="28" cy="506" r="8"/><text class="nt" x="28" y="510">2</text>
+  <text class="lg" x="42" y="510">Nạp lịch sử từ kho state, ghép prompt và tool schema.</text>
+  <circle class="n" cx="28" cy="530" r="8"/><text class="nt" x="28" y="534">3</text>
+  <text class="lg" x="42" y="534">Gọi model; nét đứt là phản hồi trả về.</text>
+  <circle class="n" cx="392" cy="482" r="8"/><text class="nt" x="392" y="486">4</text>
+  <text class="lg" x="406" y="486">Không gọi tool: trả kết quả. Handoff: đổi agent.</text>
+  <circle class="n" cx="392" cy="506" r="8"/><text class="nt" x="392" y="510">5</text>
+  <text class="lg" x="406" y="510">Hook kiểm từng lần gọi tool, rồi tool chạy thật.</text>
+  <circle class="n" cx="392" cy="530" r="8"/><text class="nt" x="392" y="534">6</text>
+  <text class="lg" x="406" y="534">Ghi state và span, kiểm ngân sách rồi lặp hoặc dừng.</text>
+</svg>

@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 580" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Một lần giao việc qua A2A: client agent của bên A đọc Agent Card của remote agent bên B, lấy credential ngoài giao thức, gửi SendMessage để tạo Task, nhận cập nhật qua SSE, trả lời khi Task cần thêm input, rồi nhận artifact qua stream hoặc webhook; bên trong remote agent luôn ẩn với client</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .hid { fill: #f1f5f9; stroke: #94a3b8; stroke-width: 1.2; stroke-dasharray: 5 3; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .al { font-size: 11.5px; fill: #334155; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="578" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="26">Client chỉ thấy Agent Card, Task và Artifact. Model, memory, tool của bên B luôn ẩn.</text>
+
+  <!-- Bên A -->
+  <rect class="grp" x="16" y="40" width="200" height="340" rx="12"/>
+  <text class="hl" x="28" y="60">Bên A: client agent</text>
+  <rect class="app" x="28" y="76" width="176" height="150" rx="8"/>
+  <text class="hc" x="116" y="136">Agent giao việc</text>
+  <text class="sc" x="116" y="156">A2A client</text>
+  <text class="sc" x="116" y="174">giữ taskId, contextId</text>
+  <rect class="app" x="28" y="300" width="176" height="60" rx="8"/>
+  <text class="hc" x="116" y="324">Webhook receiver</text>
+  <text class="sc" x="116" y="344">URL do client đăng ký</text>
+
+  <!-- Ngoài A2A -->
+  <rect class="ext" x="300" y="248" width="160" height="56" rx="8"/>
+  <text class="hc" x="380" y="270">Authorization server</text>
+  <text class="sc" x="380" y="290">OAuth2 · OIDC · API key</text>
+
+  <!-- Bên B -->
+  <rect class="grp" x="544" y="40" width="200" height="340" rx="12"/>
+  <text class="hl" x="556" y="60">Bên B: remote agent</text>
+  <rect class="srv" x="556" y="76" width="176" height="52" rx="8"/>
+  <text class="hc" x="644" y="98">Agent Card</text>
+  <text class="sc" x="644" y="116">/.well-known/agent-card.json</text>
+  <rect class="srv" x="556" y="144" width="176" height="82" rx="8"/>
+  <text class="hc" x="644" y="168">A2A server</text>
+  <text class="sc" x="644" y="188">JSON-RPC · gRPC · HTTP+JSON</text>
+  <text class="sc" x="644" y="206">lưu Task, kiểm quyền</text>
+  <rect class="hid" x="556" y="244" width="176" height="80" rx="8"/>
+  <text class="hc" x="644" y="268">Bên trong (ẩn)</text>
+  <text class="sc" x="644" y="288">model · memory · prompt</text>
+  <text class="sc" x="644" y="306">tool riêng, ví dụ qua MCP</text>
+  <path class="ln dash" d="M644,226 L644,242"/>
+
+  <!-- ① đọc Agent Card -->
+  <path class="ln" d="M204,100 L554,100" marker-end="url(#a)"/>
+  <text class="al" x="390" y="93">GET Agent Card</text>
+  <circle class="n" cx="232" cy="100" r="9"/><text class="nt" x="232" y="104">1</text>
+  <!-- ② lấy credential -->
+  <path class="ln" d="M204,218 L270,218 L270,272 L298,272" marker-end="url(#a)"/>
+  <circle class="n" cx="236" cy="218" r="9"/><text class="nt" x="236" y="222">2</text>
+  <!-- ③ SendMessage -->
+  <path class="ln" d="M204,158 L554,158" marker-end="url(#a)"/>
+  <text class="al" x="390" y="151">SendMessage · A2A-Version · Bearer</text>
+  <circle class="n" cx="232" cy="158" r="9"/><text class="nt" x="232" y="162">3</text>
+  <!-- ④ SSE về client -->
+  <path class="ln dash" d="M554,200 L206,200" marker-end="url(#a)"/>
+  <text class="al" x="375" y="193">SSE: TaskStatusUpdate · TaskArtifactUpdate</text>
+  <circle class="n" cx="532" cy="200" r="9"/><text class="nt" x="532" y="204">4</text>
+  <!-- ⑤ trả lời khi INPUT_REQUIRED -->
+  <path class="ln" d="M204,179 L554,179" marker-end="url(#a)"/>
+  <text class="al" x="390" y="174">message mới, cùng taskId</text>
+  <circle class="n" cx="232" cy="179" r="9"/><text class="nt" x="232" y="183">5</text>
+  <!-- ⑥ push notification -->
+  <path class="ln" d="M644,324 L644,344 L206,344" marker-end="url(#a)"/>
+  <text class="al" x="420" y="337">push notification: POST tới webhook</text>
+  <circle class="n" cx="600" cy="344" r="9"/><text class="nt" x="600" y="348">6</text>
+
+  <!-- Vòng đời Task -->
+  <text class="hl" x="20" y="404">Vòng đời Task (remote agent đặt trạng thái)</text>
+  <text class="sc" x="580" y="404">kết thúc, không chạy lại</text>
+  <rect class="box" x="20" y="412" width="120" height="30" rx="7"/>
+  <text class="c" x="80" y="431">SUBMITTED</text>
+  <rect class="srv" x="180" y="412" width="120" height="30" rx="7"/>
+  <text class="c" x="240" y="431">WORKING</text>
+  <rect class="box" x="420" y="412" width="320" height="30" rx="7"/>
+  <text class="c" x="580" y="431">COMPLETED · FAILED · CANCELED · REJECTED</text>
+  <rect class="ext" x="130" y="458" width="280" height="28" rx="7"/>
+  <text class="c" x="270" y="476">INPUT_REQUIRED · AUTH_REQUIRED</text>
+  <text class="sc" x="422" y="476" text-anchor="start">tạm dừng, chờ client</text>
+  <path class="ln" d="M140,427 L178,427" marker-end="url(#a)"/>
+  <path class="ln" d="M300,427 L418,427" marker-end="url(#a)"/>
+  <path class="ln" d="M220,442 L220,456" marker-end="url(#a)"/>
+  <path class="ln dash" d="M262,458 L262,444" marker-end="url(#a)"/>
+
+  <!-- Chú giải từng bước -->
+  <line x1="20" y1="500" x2="740" y2="500" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="518" r="8"/><text class="nt" x="28" y="522">1</text>
+  <text class="lg" x="42" y="522">Đọc Agent Card: skill, endpoint, securitySchemes.</text>
+  <circle class="n" cx="28" cy="540" r="8"/><text class="nt" x="28" y="544">2</text>
+  <text class="lg" x="42" y="544">Lấy credential ngoài A2A theo scheme trên card.</text>
+  <circle class="n" cx="28" cy="562" r="8"/><text class="nt" x="28" y="566">3</text>
+  <text class="lg" x="42" y="566">Gửi SendMessage; server tạo Task và trả ngay.</text>
+  <circle class="n" cx="388" cy="518" r="8"/><text class="nt" x="388" y="522">4</text>
+  <text class="lg" x="402" y="522">Nhận trạng thái và artifact qua SSE, đúng thứ tự.</text>
+  <circle class="n" cx="388" cy="540" r="8"/><text class="nt" x="388" y="544">5</text>
+  <text class="lg" x="402" y="544">Task cần thêm input: gửi tiếp cùng taskId.</text>
+  <circle class="n" cx="388" cy="562" r="8"/><text class="nt" x="388" y="566">6</text>
+  <text class="lg" x="402" y="566">Client không giữ kết nối: agent POST tới webhook.</text>
+</svg>

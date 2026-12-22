@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 600" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Vòng đời quản trị một agent trong tổ chức: ghi vào sổ đăng ký, chấm rủi ro, giới hạn tool và chọn mức tự chủ, gán người chịu trách nhiệm và checkpoint duyệt, kiểm thử trước khi ra mắt, rollout dần kèm giám sát, rà lại khi có thay đổi; cảnh báo nặng dẫn tới tạm dừng hoặc tắt agent</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/></marker>
+    <style>
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .gov { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .stop { fill: #fff1ea; stroke: #c2410c; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .sl { font-size: 11.5px; fill: #64748b; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .bt { font-size: 12.5px; fill: #7c2d12; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .lr { stroke: #c2410c; stroke-width: 1.3; fill: none; stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nr { fill: #c2410c; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="598" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="26">Một agent đi từ đề xuất tới chạy thật; thay đổi lớn thì quay lại chấm rủi ro.</text>
+
+  <!-- Govern: xuyên suốt -->
+  <rect class="grp" x="20" y="40" width="720" height="34" rx="8"/>
+  <text class="hl" x="34" y="62">Govern (NIST AI RMF): chính sách, vai trò và sổ đăng ký bao trùm mọi bước dưới đây</text>
+
+  <!-- Hàng trên: bước 1 → 4 -->
+  <rect class="gov" x="20" y="100" width="150" height="70" rx="8"/>
+  <text class="hc" x="95" y="122">Sổ đăng ký</text>
+  <text class="sc" x="95" y="141">owner · mục đích</text>
+  <text class="sc" x="95" y="157">tool · dữ liệu</text>
+
+  <rect class="gov" x="210" y="100" width="150" height="70" rx="8"/>
+  <text class="hc" x="285" y="122">Chấm rủi ro</text>
+  <text class="sc" x="285" y="141">tác động × khả năng</text>
+  <text class="sc" x="285" y="157">NIST Map</text>
+
+  <rect class="gov" x="400" y="100" width="150" height="70" rx="8"/>
+  <text class="hc" x="475" y="122">Giới hạn agent</text>
+  <text class="sc" x="475" y="141">tool và quyền tối thiểu</text>
+  <text class="sc" x="475" y="157">mức tự chủ L1–L5</text>
+
+  <rect class="gov" x="590" y="100" width="150" height="70" rx="8"/>
+  <text class="hc" x="665" y="122">Trách nhiệm</text>
+  <text class="sc" x="665" y="141">người chịu rõ tên</text>
+  <text class="sc" x="665" y="157">checkpoint duyệt</text>
+
+  <!-- Hàng dưới: đề xuất, bước 7 ← 5 -->
+  <rect class="ext" x="20" y="250" width="150" height="70" rx="8"/>
+  <text class="hc" x="95" y="275">Đề xuất agent</text>
+  <text class="sc" x="95" y="295">một use case mới</text>
+
+  <rect class="app" x="210" y="250" width="150" height="70" rx="8"/>
+  <text class="hc" x="285" y="272">Rà thay đổi</text>
+  <text class="sc" x="285" y="291">model, tool, mức tự chủ</text>
+  <text class="sc" x="285" y="307">NIST Manage</text>
+
+  <rect class="app" x="400" y="250" width="150" height="70" rx="8"/>
+  <text class="hc" x="475" y="272">Rollout dần</text>
+  <text class="sc" x="475" y="291">người dùng, tool, hệ thống</text>
+  <text class="sc" x="475" y="307">giám sát, ngưỡng báo</text>
+
+  <rect class="app" x="590" y="250" width="150" height="70" rx="8"/>
+  <text class="hc" x="665" y="272">Kiểm thử</text>
+  <text class="sc" x="665" y="291">trước khi ra mắt</text>
+  <text class="sc" x="665" y="307">NIST Measure</text>
+
+  <!-- Dừng -->
+  <rect class="stop" x="20" y="370" width="720" height="36" rx="8"/>
+  <text class="bt" x="36" y="393">Tạm dừng hoặc tắt agent: công tắc tắt, phương án dự phòng, thu hồi quyền, gỡ khỏi sổ</text>
+
+  <!-- ① Đề xuất → sổ đăng ký -->
+  <path class="ln" d="M95,250 L95,172" marker-end="url(#a)"/>
+  <circle class="n" cx="109" cy="211" r="9"/><text class="nt" x="109" y="215">1</text>
+  <!-- ② Sổ → chấm rủi ro -->
+  <path class="ln" d="M170,135 L208,135" marker-end="url(#a)"/>
+  <circle class="n" cx="189" cy="122" r="9"/><text class="nt" x="189" y="126">2</text>
+  <!-- ③ Chấm rủi ro → giới hạn -->
+  <path class="ln" d="M360,135 L398,135" marker-end="url(#a)"/>
+  <circle class="n" cx="379" cy="122" r="9"/><text class="nt" x="379" y="126">3</text>
+  <!-- ④ Giới hạn → trách nhiệm -->
+  <path class="ln" d="M550,135 L588,135" marker-end="url(#a)"/>
+  <circle class="n" cx="569" cy="122" r="9"/><text class="nt" x="569" y="126">4</text>
+  <!-- ⑤ Trách nhiệm → kiểm thử -->
+  <path class="ln" d="M665,170 L665,248" marker-end="url(#a)"/>
+  <circle class="n" cx="651" cy="209" r="9"/><text class="nt" x="651" y="213">5</text>
+  <!-- ⑥ Kiểm thử → rollout -->
+  <path class="ln" d="M590,285 L552,285" marker-end="url(#a)"/>
+  <circle class="n" cx="571" cy="272" r="9"/><text class="nt" x="571" y="276">6</text>
+  <!-- ⑦ Rollout → rà thay đổi -->
+  <path class="ln" d="M400,285 L362,285" marker-end="url(#a)"/>
+  <circle class="n" cx="381" cy="272" r="9"/><text class="nt" x="381" y="276">7</text>
+  <!-- Rà thay đổi → chấm lại rủi ro -->
+  <path class="ln dash" d="M285,250 L285,172" marker-end="url(#a)"/>
+  <text class="sl" x="293" y="215">chấm lại</text>
+  <!-- Nhánh dừng -->
+  <path class="lr" d="M475,320 L475,368" marker-end="url(#r)"/>
+  <text class="sl" x="483" y="349">cảnh báo nặng</text>
+  <path class="lr" d="M285,320 L285,368" marker-end="url(#r)"/>
+  <text class="sl" x="293" y="349">hết dùng</text>
+
+  <!-- Chú giải từng bước -->
+  <line x1="20" y1="426" x2="740" y2="426" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="446" r="8"/><text class="nt" x="28" y="450">1</text>
+  <text class="lg" x="42" y="450">Ghi agent vào sổ: owner, mục đích, tool, dữ liệu.</text>
+  <circle class="n" cx="28" cy="470" r="8"/><text class="nt" x="28" y="474">2</text>
+  <text class="lg" x="42" y="474">Chấm rủi ro theo tác động và khả năng xảy ra.</text>
+  <circle class="n" cx="28" cy="494" r="8"/><text class="nt" x="28" y="498">3</text>
+  <text class="lg" x="42" y="498">Thu hẹp tool, quyền; chọn mức tự chủ theo rủi ro.</text>
+  <circle class="n" cx="28" cy="518" r="8"/><text class="nt" x="28" y="522">4</text>
+  <text class="lg" x="42" y="522">Gán người chịu trách nhiệm và checkpoint duyệt.</text>
+  <circle class="n" cx="400" cy="446" r="8"/><text class="nt" x="400" y="450">5</text>
+  <text class="lg" x="414" y="450">Kiểm thử an toàn, tuân thủ quy trình, dùng tool.</text>
+  <circle class="n" cx="400" cy="470" r="8"/><text class="nt" x="400" y="474">6</text>
+  <text class="lg" x="414" y="474">Mở rộng dần theo người dùng, tool, hệ thống.</text>
+  <circle class="n" cx="400" cy="494" r="8"/><text class="nt" x="400" y="498">7</text>
+  <text class="lg" x="414" y="498">Thay đổi lớn thì chấm lại rủi ro, hết dùng thì tắt.</text>
+  <circle class="nr" cx="400" cy="518" r="8"/><text class="nt" x="400" y="522">!</text>
+  <text class="lg" x="414" y="522">Cảnh báo nặng: tạm dừng chờ người; sự cố: tắt agent.</text>
+  <text class="sl" x="28" y="560">Nguồn: IMDA Model AI Governance Framework for Agentic AI v1.5 (2026);</text>
+  <text class="sl" x="28" y="578">NIST AI RMF 1.0 và NIST AI 600-1 (GOVERN 1.6, 1.7); Feng và cộng sự, Levels of Autonomy for AI Agents.</text>
+</svg>

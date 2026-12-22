@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 500" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Một tool call đi qua mod trong Claude Code: PreToolUse hook trong managed settings chạy trước; chuỗi middleware tool.call gồm guard và mod của tổ chức, mod bạn cài, mod appendPlugins, mod built-in; next cuối gọi PreToolUse hook khác; tool.check quyết định quyền; tool chạy; kết quả đi ngược chuỗi về Claude</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .hc { font-size: 13.5px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="498" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="26">Hook của mod là hàm JavaScript chạy trong Claude Code, xếp thành chuỗi quanh mỗi tool call.</text>
+
+  <!-- Cột trái -->
+  <rect class="app" x="16" y="48" width="170" height="62" rx="8"/>
+  <text class="hc" x="101" y="72">Claude muốn gọi tool</text>
+  <text class="sc" x="101" y="92">ví dụ Bash: rm -rf build</text>
+
+  <rect class="ext" x="16" y="150" width="170" height="80" rx="8"/>
+  <text class="hc" x="101" y="174">PreToolUse hook</text>
+  <text class="sc" x="101" y="194">trong managed settings</text>
+  <text class="sc" x="101" y="212">chặn thì mod không chạy</text>
+
+  <!-- Chuỗi mod -->
+  <rect class="grp" x="222" y="44" width="298" height="286" rx="12"/>
+  <text class="hl" x="236" y="64">Chuỗi middleware tool.call</text>
+  <rect class="srv" x="238" y="72" width="266" height="50" rx="8"/>
+  <text class="hc" x="371" y="93">Guard + mod của tổ chức</text>
+  <text class="sc" x="371" y="111">sec-default, prependPlugins</text>
+  <rect class="app" x="238" y="134" width="266" height="50" rx="8"/>
+  <text class="hc" x="371" y="155">Mod bạn cài</text>
+  <text class="sc" x="371" y="173">observe, rewrite hoặc answer</text>
+  <rect class="srv" x="238" y="196" width="266" height="50" rx="8"/>
+  <text class="hc" x="371" y="217">Mod trong appendPlugins</text>
+  <text class="sc" x="371" y="235">do tổ chức xếp cuối</text>
+  <rect class="box" x="238" y="258" width="266" height="50" rx="8"/>
+  <text class="hc" x="371" y="279">Mod built-in khác</text>
+  <text class="sc" x="371" y="297">ví dụ /diff, AGENTS.md</text>
+  <!-- next(e) giữa các mod -->
+  <path class="ln" d="M371,122 L371,132" marker-end="url(#a)"/>
+  <path class="ln" d="M371,184 L371,194" marker-end="url(#a)"/>
+  <path class="ln" d="M371,246 L371,256" marker-end="url(#a)"/>
+
+  <!-- Cột phải -->
+  <rect class="ext" x="556" y="48" width="188" height="72" rx="8"/>
+  <text class="hc" x="650" y="72">PreToolUse hook khác</text>
+  <text class="sc" x="650" y="92">settings của user, project</text>
+  <text class="sc" x="650" y="108">và hooks.json của plugin</text>
+
+  <rect class="box" x="556" y="150" width="188" height="90" rx="8"/>
+  <text class="hc" x="650" y="174">tool.check của mod</text>
+  <text class="sc" x="650" y="194">allow, ask hoặc deny</text>
+  <text class="sc" x="650" y="212">rồi luật deny/ask, hộp hỏi</text>
+  <text class="sc" x="650" y="228">hoặc classifier auto mode</text>
+
+  <rect class="srv" x="556" y="270" width="188" height="60" rx="8"/>
+  <text class="hc" x="650" y="296">Tool chạy</text>
+  <text class="sc" x="650" y="314">trả result hoặc isError</text>
+
+  <!-- ① Claude → PreToolUse managed -->
+  <path class="ln" d="M101,110 L101,148" marker-end="url(#a)"/>
+  <circle class="n" cx="117" cy="129" r="9"/><text class="nt" x="117" y="133">1</text>
+  <!-- ② managed → chuỗi mod -->
+  <path class="ln" d="M186,190 L204,190 L204,97 L236,97" marker-end="url(#a)"/>
+  <circle class="n" cx="204" cy="145" r="9"/><text class="nt" x="204" y="149">2</text>
+  <!-- ③ next cuối → PreToolUse khác -->
+  <path class="ln" d="M504,283 L536,283 L536,84 L554,84" marker-end="url(#a)"/>
+  <circle class="n" cx="536" cy="184" r="9"/><text class="nt" x="536" y="188">3</text>
+  <!-- ④ → tool.check -->
+  <path class="ln" d="M650,120 L650,148" marker-end="url(#a)"/>
+  <circle class="n" cx="666" cy="134" r="9"/><text class="nt" x="666" y="138">4</text>
+  <!-- ⑤ → tool chạy -->
+  <path class="ln" d="M650,240 L650,268" marker-end="url(#a)"/>
+  <circle class="n" cx="666" cy="254" r="9"/><text class="nt" x="666" y="258">5</text>
+  <!-- ⑥ kết quả đi ngược chuỗi về Claude -->
+  <path class="ln dash" d="M650,330 L650,358 L371,358 L371,332" marker-end="url(#a)"/>
+  <circle class="n" cx="510" cy="358" r="9"/><text class="nt" x="510" y="362">6</text>
+  <path class="ln dash" d="M222,70 L188,70" marker-end="url(#a)"/>
+
+  <!-- Chú giải từng bước -->
+  <line x1="20" y1="388" x2="740" y2="388" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="410" r="8"/><text class="nt" x="28" y="414">1</text>
+  <text class="lg" x="42" y="414">PreToolUse hook trong managed settings chạy đầu tiên.</text>
+  <circle class="n" cx="28" cy="436" r="8"/><text class="nt" x="28" y="440">2</text>
+  <text class="lg" x="42" y="440">Mỗi mod gọi next(e) để chuyển tiếp, hoặc tự trả lời.</text>
+  <circle class="n" cx="28" cy="462" r="8"/><text class="nt" x="28" y="466">3</text>
+  <text class="lg" x="42" y="466">next cuối gọi PreToolUse hook ở settings khác, plugin.</text>
+  <circle class="n" cx="398" cy="410" r="8"/><text class="nt" x="398" y="414">4</text>
+  <text class="lg" x="412" y="414">tool.check: mod duyệt hoặc chặn trước hộp hỏi.</text>
+  <circle class="n" cx="398" cy="436" r="8"/><text class="nt" x="398" y="440">5</text>
+  <text class="lg" x="412" y="440">Qua kiểm tra quyền thì tool mới chạy.</text>
+  <circle class="n" cx="398" cy="462" r="8"/><text class="nt" x="398" y="466">6</text>
+  <text class="lg" x="412" y="466">Kết quả đi ngược chuỗi; mod có thể retry hoặc giữ lại.</text>
+</svg>

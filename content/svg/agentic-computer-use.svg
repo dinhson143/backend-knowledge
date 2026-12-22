@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 480" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Vòng lặp computer use: harness gửi screenshot cho model, model trả action kèm toạ độ, harness hỏi người khi action có hậu quả, đổi toạ độ rồi thực thi trong sandbox, chụp màn hình mới và lặp lại; khi model báo xong, harness kiểm trạng thái thật</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="478" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="26">Model chỉ chọn action. Harness thực thi trong sandbox và giữ quyền dừng.</text>
+
+  <!-- Model và người -->
+  <rect class="ext" x="20" y="72" width="170" height="96" rx="8"/>
+  <text class="hc" x="105" y="96">Model</text>
+  <text class="sc" x="105" y="116">hãng nào cũng được</text>
+  <text class="sc" x="105" y="134">nhìn ảnh, chọn action</text>
+  <text class="sc" x="105" y="152">click x,y · type · scroll</text>
+
+  <rect class="ext" x="20" y="200" width="170" height="64" rx="8"/>
+  <text class="hc" x="105" y="224">Người duyệt</text>
+  <text class="sc" x="105" y="244">mua hàng · gửi dữ liệu</text>
+
+  <!-- Harness -->
+  <rect class="grp" x="230" y="44" width="280" height="320" rx="12"/>
+  <text class="hl" x="244" y="62">Harness của bạn</text>
+  <rect class="app" x="246" y="72" width="248" height="56" rx="8"/>
+  <text class="hc" x="370" y="94">Vòng lặp agent</text>
+  <text class="sc" x="370" y="114">gửi ảnh · nhận action · đếm bước</text>
+  <rect class="app" x="246" y="152" width="248" height="56" rx="8"/>
+  <text class="hc" x="370" y="174">Kiểm từng action</text>
+  <text class="sc" x="370" y="194">có hậu quả thật thì hỏi người</text>
+  <rect class="app" x="246" y="232" width="248" height="56" rx="8"/>
+  <text class="hc" x="370" y="254">Đổi toạ độ và thực thi</text>
+  <text class="sc" x="370" y="274">đúng thứ tự · lỗi thì dừng</text>
+  <rect class="app" x="246" y="304" width="248" height="48" rx="8"/>
+  <text class="hc" x="370" y="324">Kiểm trạng thái cuối</text>
+  <text class="sc" x="370" y="341">khi model báo xong</text>
+
+  <!-- Sandbox -->
+  <rect class="grp" x="550" y="44" width="194" height="320" rx="12"/>
+  <text class="hl" x="562" y="62">Sandbox: VM, container</text>
+  <rect class="srv" x="562" y="72" width="170" height="136" rx="8"/>
+  <text class="hc" x="647" y="96">Trình duyệt, desktop</text>
+  <text class="sc" x="647" y="122">profile riêng</text>
+  <text class="sc" x="647" y="142">không credential thật</text>
+  <text class="sc" x="647" y="162">allowlist domain</text>
+  <text class="sc" x="647" y="182">quyền tối thiểu</text>
+  <rect class="srv" x="562" y="232" width="170" height="56" rx="8"/>
+  <text class="hc" x="647" y="254">Màn hình</text>
+  <text class="sc" x="647" y="274">screenshot đã thu nhỏ</text>
+  <rect class="box" x="562" y="304" width="170" height="48" rx="8"/>
+  <text class="hc" x="647" y="324">Trạng thái thật</text>
+  <text class="sc" x="647" y="341">URL · dữ liệu backend</text>
+
+  <!-- Mũi tên nội bộ, không đánh số -->
+  <path class="ln" d="M370,128 L370,150" marker-end="url(#a)"/>
+  <path class="ln" d="M370,208 L370,230" marker-end="url(#a)"/>
+  <path class="ln" d="M647,208 L647,230" marker-end="url(#a)"/>
+
+  <!-- 1 Harness → Model -->
+  <path class="ln" d="M246,92 L192,92" marker-end="url(#a)"/>
+  <circle class="n" cx="219" cy="80" r="9"/><text class="nt" x="219" y="84">1</text>
+  <!-- 2 Model → Harness -->
+  <path class="ln" d="M190,116 L244,116" marker-end="url(#a)"/>
+  <circle class="n" cx="217" cy="130" r="9"/><text class="nt" x="217" y="134">2</text>
+  <!-- 3 Kiểm action → Người duyệt -->
+  <path class="ln dash" d="M246,192 L212,192 L212,226 L192,226" marker-end="url(#a)"/>
+  <circle class="n" cx="219" cy="179" r="9"/><text class="nt" x="219" y="183">3</text>
+  <!-- 4 Thực thi → Trình duyệt -->
+  <path class="ln" d="M494,250 L528,250 L528,160 L560,160" marker-end="url(#a)"/>
+  <circle class="n" cx="528" cy="205" r="9"/><text class="nt" x="528" y="209">4</text>
+  <!-- 5 Màn hình → Harness -->
+  <path class="ln" d="M562,272 L496,272" marker-end="url(#a)"/>
+  <circle class="n" cx="529" cy="286" r="9"/><text class="nt" x="529" y="290">5</text>
+  <!-- 6 Kiểm trạng thái cuối → Trạng thái thật -->
+  <path class="ln dash" d="M494,334 L560,334" marker-end="url(#a)"/>
+  <circle class="n" cx="527" cy="320" r="9"/><text class="nt" x="527" y="324">6</text>
+
+  <!-- Chú giải từng bước -->
+  <line x1="20" y1="384" x2="740" y2="384" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="404" r="8"/><text class="nt" x="28" y="408">1</text>
+  <text class="lg" x="42" y="408">Harness gửi task và screenshot hiện tại cho model.</text>
+  <circle class="n" cx="28" cy="426" r="8"/><text class="nt" x="28" y="430">2</text>
+  <text class="lg" x="42" y="430">Model trả một hoặc nhiều action kèm toạ độ trên ảnh.</text>
+  <circle class="n" cx="28" cy="448" r="8"/><text class="nt" x="28" y="452">3</text>
+  <text class="lg" x="42" y="452">Action có hậu quả thật thì dừng chờ người duyệt.</text>
+  <circle class="n" cx="388" cy="404" r="8"/><text class="nt" x="388" y="408">4</text>
+  <text class="lg" x="402" y="408">Đổi toạ độ về màn hình thật, thực thi trong sandbox.</text>
+  <circle class="n" cx="388" cy="426" r="8"/><text class="nt" x="388" y="430">5</text>
+  <text class="lg" x="402" y="430">Chụp màn hình mới gửi về harness, lặp lại từ bước 1.</text>
+  <circle class="n" cx="388" cy="448" r="8"/><text class="nt" x="388" y="452">6</text>
+  <text class="lg" x="402" y="452">Model báo xong: kiểm trạng thái thật rồi mới báo user.</text>
+</svg>

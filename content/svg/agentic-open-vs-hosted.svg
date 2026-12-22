@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 520" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Một lời gọi tool trên đường lai: harness gửi request kèm tools tới gateway; gateway chọn model mở tự host trên vLLM hoặc model qua API; trên vLLM, chat template ghép tools vào prompt và tool parser tách text thành tool_calls; harness kiểm args rồi mới chạy tool; cùng một bộ eval chấm cả hai nhánh</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="518" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="26">Agent gọi một endpoint; gateway chọn model mở tự host hay model qua API.</text>
+
+  <!-- Harness -->
+  <rect class="app" x="20" y="60" width="150" height="250" rx="10"/>
+  <text class="hc" x="95" y="84">Harness agent</text>
+  <text class="sc" x="95" y="104">vòng lặp agent</text>
+  <text class="sc" x="95" y="240">kiểm args theo schema</text>
+  <text class="sc" x="95" y="258">rồi mới chạy tool</text>
+
+  <!-- Gateway -->
+  <rect class="srv" x="210" y="60" width="140" height="250" rx="10"/>
+  <text class="hc" x="280" y="84">Gateway</text>
+  <text class="sc" x="280" y="104">model alias</text>
+  <text class="sc" x="280" y="240">luật route</text>
+  <text class="sc" x="280" y="258">một format API chung</text>
+
+  <!-- Tự host -->
+  <rect class="grp" x="382" y="44" width="362" height="170" rx="12"/>
+  <text class="hl" x="394" y="64">Tự host: vLLM trên GPU của bạn</text>
+  <rect class="box" x="394" y="90" width="96" height="80" rx="8"/>
+  <text class="c" x="442" y="114">Chat template</text>
+  <text class="sc" x="442" y="134">ghép tools</text>
+  <text class="sc" x="442" y="150">vào prompt</text>
+  <rect class="box" x="518" y="90" width="96" height="80" rx="8"/>
+  <text class="c" x="566" y="114">Model mở</text>
+  <text class="sc" x="566" y="134">weights có</text>
+  <text class="sc" x="566" y="150">license riêng</text>
+  <rect class="box" x="642" y="90" width="96" height="80" rx="8"/>
+  <text class="c" x="690" y="114">Tool parser</text>
+  <text class="sc" x="690" y="134">text thành</text>
+  <text class="sc" x="690" y="150">tool_calls</text>
+
+  <!-- Qua API -->
+  <rect class="ext" x="382" y="236" width="362" height="74" rx="12"/>
+  <text class="hc" x="563" y="262">Model qua API của nhà cung cấp</text>
+  <text class="sc" x="563" y="282">nhà cung cấp lo template và parser</text>
+  <text class="sc" x="563" y="298">dữ liệu rời hạ tầng của bạn</text>
+
+  <!-- Eval -->
+  <rect class="box" x="210" y="336" width="534" height="48" rx="10"/>
+  <text class="hc" x="477" y="357">Bộ eval của bạn</text>
+  <text class="sc" x="477" y="375">cùng task, cùng grader cho cả hai nhánh</text>
+
+  <!-- 1 Harness → Gateway -->
+  <path class="ln" d="M170,130 L208,130" marker-end="url(#a)"/>
+  <circle class="n" cx="189" cy="116" r="9"/><text class="nt" x="189" y="120">1</text>
+  <!-- 2 Gateway → vLLM, gateway → API (nét đứt) -->
+  <path class="ln" d="M350,130 L392,130" marker-end="url(#a)"/>
+  <circle class="n" cx="366" cy="116" r="9"/><text class="nt" x="366" y="120">2</text>
+  <path class="ln dash" d="M350,262 L380,262" marker-end="url(#a)"/>
+  <!-- 3 Template → model -->
+  <path class="ln" d="M490,130 L516,130" marker-end="url(#a)"/>
+  <circle class="n" cx="503" cy="80" r="9"/><text class="nt" x="503" y="84">3</text>
+  <!-- 4 Model → parser -->
+  <path class="ln" d="M614,130 L640,130" marker-end="url(#a)"/>
+  <circle class="n" cx="627" cy="80" r="9"/><text class="nt" x="627" y="84">4</text>
+  <!-- tool_calls quay về qua gateway -->
+  <path class="ln" d="M690,170 L690,194 L352,194" marker-end="url(#a)"/>
+  <path class="ln dash" d="M380,290 L352,290" marker-end="url(#a)"/>
+  <!-- 5 Gateway → Harness -->
+  <path class="ln" d="M208,194 L172,194" marker-end="url(#a)"/>
+  <circle class="n" cx="189" cy="180" r="9"/><text class="nt" x="189" y="184">5</text>
+  <!-- 6 Harness → eval -->
+  <path class="ln" d="M95,310 L95,360 L208,360" marker-end="url(#a)"/>
+  <circle class="n" cx="150" cy="360" r="9"/><text class="nt" x="150" y="364">6</text>
+
+  <!-- Chú giải từng bước -->
+  <line x1="20" y1="404" x2="740" y2="404" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="426" r="8"/><text class="nt" x="28" y="430">1</text>
+  <text class="lg" x="42" y="430">Harness gửi messages kèm tools tới gateway.</text>
+  <circle class="n" cx="28" cy="452" r="8"/><text class="nt" x="28" y="456">2</text>
+  <text class="lg" x="42" y="456">Gateway route: việc nhạy cảm sang vLLM, còn lại sang API.</text>
+  <circle class="n" cx="28" cy="478" r="8"/><text class="nt" x="28" y="482">3</text>
+  <text class="lg" x="42" y="482">Chat template của model ghép tools vào prompt.</text>
+  <circle class="n" cx="388" cy="426" r="8"/><text class="nt" x="388" y="430">4</text>
+  <text class="lg" x="402" y="430">Tool parser tách text model sinh ra thành tool_calls.</text>
+  <circle class="n" cx="388" cy="452" r="8"/><text class="nt" x="388" y="456">5</text>
+  <text class="lg" x="402" y="456">Harness kiểm args theo schema rồi mới chạy tool.</text>
+  <circle class="n" cx="388" cy="478" r="8"/><text class="nt" x="388" y="482">6</text>
+  <text class="lg" x="402" y="482">Cùng bộ eval chấm cả hai nhánh trước khi đổi route.</text>
+  <text class="sc" x="380" y="506">Nét đứt: nhánh model qua API, bước 3 và 4 do nhà cung cấp làm.</text>
+</svg>

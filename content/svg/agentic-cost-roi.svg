@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 480" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Đo chi phí mỗi task thành công của agent: mỗi lần thử, subagent và grader mang id task; cộng token của mọi lần thử, giờ người giao việc và review; eval chấm outcome để đếm task đạt; chia tổng chi phí cho số task đạt rồi so với baseline cùng loại task</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="478" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="26">Đơn vị đo là chi phí mỗi task đạt, gồm cả lần trượt và giờ người, rồi so với baseline.</text>
+
+  <!-- Một task chạy bằng agent -->
+  <rect class="grp" x="16" y="40" width="200" height="340" rx="12"/>
+  <text class="hl" x="28" y="60">Một task chạy bằng agent</text>
+  <rect class="app" x="26" y="70" width="176" height="46" rx="8"/>
+  <text class="c" x="114" y="89">Lần thử 1</text>
+  <text class="sc" x="114" y="106">trượt, vẫn tốn token</text>
+  <rect class="app" x="26" y="128" width="176" height="46" rx="8"/>
+  <text class="c" x="114" y="147">Lần thử 2 (retry)</text>
+  <text class="sc" x="114" y="164">xong việc</text>
+  <rect class="app" x="26" y="186" width="176" height="46" rx="8"/>
+  <text class="c" x="114" y="205">Subagent, tool, grader</text>
+  <text class="sc" x="114" y="222">cũng tính vào task</text>
+  <rect class="ext" x="26" y="318" width="176" height="46" rx="8"/>
+  <text class="c" x="114" y="337">Người</text>
+  <text class="sc" x="114" y="354">giao việc, review, sửa lại</text>
+
+  <!-- Đo theo task -->
+  <rect class="grp" x="240" y="40" width="260" height="340" rx="12"/>
+  <text class="hl" x="252" y="60">Đo theo task</text>
+  <rect class="box" x="254" y="70" width="232" height="70" rx="8"/>
+  <text class="hc" x="370" y="92">Telemetry</text>
+  <text class="sc" x="370" y="110">trace: id task trên mỗi span</text>
+  <text class="sc" x="370" y="127">metric: token theo tên agent</text>
+  <rect class="box" x="254" y="160" width="232" height="46" rx="8"/>
+  <text class="c" x="370" y="179">Token của task</text>
+  <text class="sc" x="370" y="196">input, cache, output của mọi lần</text>
+  <rect class="srv" x="254" y="236" width="232" height="46" rx="8"/>
+  <text class="c" x="370" y="255">Eval: task có đạt?</text>
+  <text class="sc" x="370" y="272">chấm outcome, không tin lời agent</text>
+  <rect class="box" x="254" y="318" width="232" height="46" rx="8"/>
+  <text class="c" x="370" y="337">Giờ người của task</text>
+  <text class="sc" x="370" y="354">quy đổi bằng đơn giá nội bộ</text>
+
+  <!-- So sánh và quyết định -->
+  <rect class="grp" x="524" y="40" width="220" height="340" rx="12"/>
+  <text class="hl" x="536" y="60">So sánh và quyết định</text>
+  <rect class="srv" x="536" y="70" width="196" height="220" rx="8"/>
+  <text class="hc" x="634" y="96">Chi phí mỗi task đạt</text>
+  <text class="c" x="634" y="128">(token mọi lần thử</text>
+  <text class="c" x="634" y="148">+ giờ người)</text>
+  <text class="c" x="634" y="168">÷ số task đạt eval</text>
+  <line x1="552" y1="188" x2="716" y2="188" stroke="#14a37f" stroke-width="0.8"/>
+  <text class="sc" x="634" y="210">chi phí cố định như dựng eval</text>
+  <text class="sc" x="634" y="227">chia đều cho số lần chạy</text>
+  <text class="sc" x="634" y="256">tính cùng công thức</text>
+  <text class="sc" x="634" y="273">cho cả hai bên</text>
+  <rect class="ext" x="536" y="318" width="196" height="46" rx="8"/>
+  <text class="c" x="634" y="337">Baseline cùng loại task</text>
+  <text class="sc" x="634" y="354">người, script, gọi LLM một lần</text>
+
+  <!-- ① mọi lần thử → telemetry -->
+  <path class="ln" d="M202,93 L212,93 M202,151 L212,151 M202,209 L212,209 M212,93 L212,259"/>
+  <path class="ln" d="M212,105 L252,105" marker-end="url(#a)"/>
+  <circle class="n" cx="230" cy="124" r="9"/><text class="nt" x="230" y="128">1</text>
+  <!-- ② telemetry → token của task -->
+  <path class="ln" d="M370,140 L370,158" marker-end="url(#a)"/>
+  <circle class="n" cx="386" cy="150" r="9"/><text class="nt" x="386" y="154">2</text>
+  <!-- ③ người → giờ người -->
+  <path class="ln" d="M202,341 L252,341" marker-end="url(#a)"/>
+  <circle class="n" cx="228" cy="326" r="9"/><text class="nt" x="228" y="330">3</text>
+  <!-- ④ outcome của lần thử → eval -->
+  <path class="ln" d="M212,259 L252,259" marker-end="url(#a)"/>
+  <circle class="n" cx="230" cy="244" r="9"/><text class="nt" x="230" y="248">4</text>
+  <!-- ⑤ token, eval, giờ người → công thức -->
+  <path class="ln" d="M486,183 L534,183" marker-end="url(#a)"/>
+  <path class="ln" d="M486,259 L534,259" marker-end="url(#a)"/>
+  <path class="ln" d="M486,341 L510,341 L510,272 L534,272" marker-end="url(#a)"/>
+  <circle class="n" cx="510" cy="166" r="9"/><text class="nt" x="510" y="170">5</text>
+  <!-- ⑥ so với baseline -->
+  <path class="ln" d="M634,294 L634,314" marker-start="url(#a)" marker-end="url(#a)"/>
+  <circle class="n" cx="652" cy="304" r="9"/><text class="nt" x="652" y="308">6</text>
+
+  <!-- Chú giải từng bước -->
+  <line x1="20" y1="396" x2="740" y2="396" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="416" r="8"/><text class="nt" x="28" y="420">1</text>
+  <text class="lg" x="42" y="420">Mỗi lần gọi model, tool, subagent mang id task.</text>
+  <circle class="n" cx="28" cy="436" r="8"/><text class="nt" x="28" y="440">2</text>
+  <text class="lg" x="42" y="440">Cộng token của mọi lần thử, kể cả lần trượt.</text>
+  <circle class="n" cx="28" cy="456" r="8"/><text class="nt" x="28" y="460">3</text>
+  <text class="lg" x="42" y="460">Ghi giờ người giao việc, review và sửa lại.</text>
+  <circle class="n" cx="388" cy="416" r="8"/><text class="nt" x="388" y="420">4</text>
+  <text class="lg" x="402" y="420">Eval chấm outcome: chỉ task đạt mới được đếm.</text>
+  <circle class="n" cx="388" cy="436" r="8"/><text class="nt" x="388" y="440">5</text>
+  <text class="lg" x="402" y="440">Chia tổng chi phí cho số task đạt.</text>
+  <circle class="n" cx="388" cy="456" r="8"/><text class="nt" x="388" y="460">6</text>
+  <text class="lg" x="402" y="460">So với baseline cùng loại task, chia nhóm ngẫu nhiên.</text>
+</svg>
