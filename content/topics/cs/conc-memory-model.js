@@ -37,7 +37,7 @@ BK.topic({
         why: "Có race là cả chương trình mất nghĩa (https://eel.is/c++draft/intro.races). Release/acquire và `seq_cst` ở https://eel.is/c++draft/atomics.order.",
       },
       {
-        cells: ["Python (CPython)", "Primitive `threading` và `queue.Queue`", "Đừng dựa vào GIL: 3.13 có bản free-threaded"],
+        cells: ["Python (CPython)", "Primitive `threading` và `queue.Queue`", "Đừng dựa vào GIL: bản free-threaded có từ 3.13, chính thức hỗ trợ từ 3.14"],
         why: "Bản free-threaded tắt được GIL, chưa bật mặc định (https://docs.python.org/3/library/threading.html). Code dùng primitive chạy đúng trên cả hai bản.",
       },
     ],

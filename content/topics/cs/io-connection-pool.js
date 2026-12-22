@@ -69,7 +69,7 @@ BK.topic({
     },
     {
       t: "**PgBouncer** khi nhiều instance: **transaction pooling** chỉ gán kết nối DB trong một transaction.",
-      why: "Đổi lại mất `SET`, `LISTEN`, `PREPARE`, advisory lock mức session (https://www.pgbouncer.org/features.html).",
+      why: "Đổi lại mất `SET`, `LISTEN`, `PREPARE` bằng SQL, advisory lock mức session. Prepared statement mức protocol vẫn chạy khi đặt `max_prepared_statements` khác 0 (https://www.pgbouncer.org/features.html).",
     },
   ],
   sections: [
@@ -163,6 +163,6 @@ BK.topic({
   cards: [
     ["Vì sao pool nhỏ thường nhanh hơn pool lớn?", "Kết nối vượt số core chỉ giành CPU và đĩa của nhau trên DB; thread chờ ở pool rẻ hơn."],
     ["Dấu hiệu connection leak?", "Kết nối đang dùng bằng tối đa, số lần chờ tăng, nhưng DB phần lớn idle."],
-    ["PgBouncer transaction pooling mất gì?", "Tính năng gắn với session: `SET`, `LISTEN`, `PREPARE`, advisory lock mức session."],
+    ["PgBouncer transaction pooling mất gì?", "Tính năng gắn với session: `SET`, `LISTEN`, `PREPARE` bằng SQL, advisory lock mức session."],
   ],
 });

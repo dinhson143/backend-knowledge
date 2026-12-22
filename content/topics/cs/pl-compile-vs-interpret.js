@@ -63,7 +63,7 @@ BK.topic({
         },
         {
           t: "**VM chạy bytecode**; lệnh chạy nhiều được thay bằng bản chuyên biệt.",
-          why: "**Specializing adaptive interpreter** từ 3.11 chuyên biệt hoá lệnh theo kiểu dữ liệu thật (https://peps.python.org/pep-0659/). **JIT copy-and-patch** từ 3.13 còn thử nghiệm, không bật trong bản build mặc định (https://peps.python.org/pep-0744/).",
+          why: "**Specializing adaptive interpreter** từ 3.11 chuyên biệt hoá lệnh theo kiểu dữ liệu thật (https://peps.python.org/pep-0659/). **JIT copy-and-patch** từ 3.13 vẫn còn thử nghiệm (https://peps.python.org/pep-0744/). Từ 3.14, bản cài chính thức cho Windows và macOS có sẵn JIT nhưng tắt; muốn thử thì đặt `PYTHON_JIT=1`, chưa nên dùng cho production (https://docs.python.org/3/whatsnew/3.14.html).",
         },
       ],
     },

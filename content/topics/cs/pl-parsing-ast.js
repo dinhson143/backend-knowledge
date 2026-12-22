@@ -43,6 +43,10 @@ BK.topic({
     },
     "**AST** chỉ giữ cấu trúc cần tính (toán tử, toán hạng); ngoặc và dấu câu đã được thể hiện bằng hình dạng cây.",
     {
+      t: "**Pratt parser** (top-down operator precedence) thay chuỗi hàm theo tầng bằng một bảng: mỗi token có hàm prefix, hàm infix và mức ưu tiên.",
+      why: "Một vòng lặp đọc toán hạng rồi còn gặp toán tử có ưu tiên đủ cao thì gom tiếp. Thêm toán tử hay thêm tầng ưu tiên chỉ là thêm một dòng bảng, nên hợp với ngôn ngữ có nhiều tầng (https://craftinginterpreters.com/compiling-expressions.html).",
+    },
+    {
       t: "Python có sẵn: `tokenize` là lexer, `ast.parse` trả AST của code Python (https://docs.python.org/3/library/ast.html).",
       why: "Dùng `ast.dump` để xem cây mẫu khi tự thiết kế node.",
     },

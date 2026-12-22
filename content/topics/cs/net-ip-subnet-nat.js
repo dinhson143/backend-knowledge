@@ -32,7 +32,7 @@ BK.topic({
   points: [
     {
       t: "**Địa chỉ host dùng được** ít hơn tổng: bỏ địa chỉ mạng và broadcast, trừ `/31` và `/32`.",
-      why: "Địa chỉ đầu định danh mạng, địa chỉ cuối là broadcast, nên /24 có 254 host. Trong Python, `num_addresses` đếm cả hai, `hosts()` bỏ chúng (https://docs.python.org/3/library/ipaddress.html). Nhà cung cấp cloud có thể giữ thêm địa chỉ.",
+      why: "Địa chỉ đầu định danh mạng, địa chỉ cuối là broadcast, nên /24 có 254 host. Trong Python, `num_addresses` đếm cả hai, `hosts()` bỏ chúng (https://docs.python.org/3/library/ipaddress.html). Cloud còn giữ thêm: AWS giữ 4 địa chỉ đầu và 1 địa chỉ cuối của mỗi subnet, nên /24 trong VPC chỉ còn 251 địa chỉ dùng được (https://docs.aws.amazon.com/vpc/latest/userguide/subnet-sizing.html).",
     },
     {
       t: "**Private range** (RFC 1918): `10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`; database đặt ở đây để không có đường vào từ Internet.",

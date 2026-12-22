@@ -47,6 +47,10 @@ BK.topic({
       t: "MySQL `utf8` là alias của **utf8mb3**, tối đa 3 byte, không lưu được emoji. Dùng **utf8mb4** (https://dev.mysql.com/doc/refman/8.4/en/charset-unicode-utf8mb3.html).",
       why: "Ký tự 4 byte nằm ngoài BMP, nên utf8mb3 không chứa được.",
     },
+    {
+      t: "**Từ chối byte UTF-8 không hợp lệ** trước khi kiểm bảo mật: chuỗi dài thừa như `C0 AE` không được hiểu thành dấu `.`.",
+      why: "RFC 3629 kể lỗi thật: bộ lọc chặn `/../` dạng chuẩn nhưng decoder lỏng lẻo nhận `2F C0 AE 2E 2F` là cùng đường dẫn đó. Decode chặt rồi mới kiểm, đừng kiểm trên byte (https://www.rfc-editor.org/rfc/rfc3629#section-10).",
+    },
   ],
   sections: [
     {
