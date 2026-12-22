@@ -115,7 +115,7 @@ BK.topic({
         },
         {
           t: "**DBMS dùng mmap thay buffer pool** dễ gặp lỗi correctness và giới hạn hiệu năng khó thấy trước; nhiều hệ đã phải đổi lại.",
-          why: "Nhóm CMU ghi nhận nhiều DBMS phổ biến ban đầu dùng mmap rồi chuyển sang tự quản lý file I/O, và kết luận mmap không thay được buffer pool (https://db.cs.cmu.edu/mmap-cidr2022/).",
+          why: "Crotty, Leis và Pavlo ghi nhận nhiều DBMS phổ biến ban đầu dùng mmap rồi chuyển sang tự quản lý file I/O, và kết luận mmap không thay được buffer pool (https://www.cidrdb.org/cidr2022/papers/p13-crotty.pdf).",
         },
       ],
     },

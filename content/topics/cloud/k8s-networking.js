@@ -60,7 +60,7 @@ BK.topic({
           },
           {
             cells: ["kube-proxy `ipvs`", "Bộ cân bằng tải IPVS trong kernel.", "Không chọn cho cluster mới."],
-            why: "Deprecated từ 1.35; từ 1.40 tắt mặc định sau feature gate `KubeProxyIPVS`, gỡ hẳn ở 1.43. Tài liệu khuyên chuyển sang `nftables`.",
+            why: "Deprecated từ 1.35. Theo kế hoạch, từ 1.40 sẽ tắt mặc định (bật lại bằng feature gate `KubeProxyIPVS`) và gỡ hẳn ở 1.43. Tài liệu khuyên chuyển sang `nftables` (https://kubernetes.io/docs/reference/networking/virtual-ips/).",
           },
           {
             cells: ["eBPF thay kube-proxy (ví dụ Cilium)", "CNI chạy chương trình eBPF xử lý Service, không cần kube-proxy.", "Muốn bỏ kube-proxy và dùng thêm tính năng của CNI."],
