@@ -199,8 +199,8 @@ BK.topic({
           why: "Đổi độ sâu bằng `CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH`; giá trị `1` tắt lồng nhau (https://code.claude.com/docs/en/sub-agents). Ở tầng giới hạn, Claude Code rút tool `Agent` khỏi subagent. Subagent con mặc định chạy model của subagent cha.",
         },
         {
-          t: "**Ít nhất 20 subagent cùng lúc** — đây là giới hạn mặc định; đổi bằng biến `CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS`.",
-          why: "Chạm giới hạn thì lệnh tạo subagent mới thất bại với lỗi `Concurrent subagent limit reached`, và Claude được dặn không thử lại (https://code.claude.com/docs/en/sub-agents). Phối hợp nhiều session thay vì nhiều subagent trong một session ở bài Song song: team, workflow, worktree.",
+          t: "**Giới hạn subagent chạy cùng lúc** — mặc định 64 hoặc 32 tuỳ RAM; đổi bằng `CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS`.",
+          why: "Từ v2.1.349, máy có hơn 4 GB RAM được 64 subagent, máy từ 4 GB trở xuống được 32. Chạm giới hạn thì lệnh tạo subagent mới báo lỗi `Concurrent subagent limit reached`; Claude tạo thêm được khi các subagent đang chạy xong việc (https://code.claude.com/docs/en/sub-agents). Phối hợp nhiều session thay vì nhiều subagent trong một session ở bài Song song: team, workflow, worktree.",
         },
         {
           t: "**Hook theo vòng đời subagent** — `SubagentStart` và `SubagentStop` trong settings chạy khi một subagent bắt đầu hoặc kết thúc.",

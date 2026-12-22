@@ -55,7 +55,7 @@ BK.topic({
     },
     {
       title: "Sự kiện hay dùng",
-      intro: "Claude Code có khoảng ba mươi sự kiện và danh sách còn thêm theo phiên bản; bảng chỉ giữ những sự kiện dùng nhiều nhất. Danh sách đầy đủ ở https://code.claude.com/docs/en/hooks.",
+      intro: "Claude Code có hơn ba mươi lăm sự kiện, còn thêm theo phiên bản; bảng chỉ giữ những sự kiện dùng nhiều nhất. Danh sách đầy đủ ở https://code.claude.com/docs/en/hooks.",
       table: {
         head: ["Sự kiện", "Chạy khi", "Chặn được?", "Dùng cho"],
         rows: [
@@ -81,7 +81,7 @@ BK.topic({
           },
           {
             cells: ["`Stop`, `SubagentStop`", "Claude hoặc subagent trả lời xong.", "Có, buộc làm tiếp.", "Kiểm tra test đã xanh trước khi dừng."],
-            why: "Stop chạy mỗi khi Claude trả lời xong, không chỉ khi xong việc, và không chạy khi bạn ngắt; lỗi API thì chạy StopFailure (https://code.claude.com/docs/en/hooks-guide).",
+            why: "Stop chạy mỗi khi Claude trả lời xong, không chỉ khi xong việc, và không chạy khi bạn ngắt; lỗi API thì chạy StopFailure (https://code.claude.com/docs/en/hooks-guide). Turn bị ngắt, như khi nhấn `Esc`, chạy sự kiện `Interrupt` (từ v2.1.335), chỉ để ghi log hoặc dọn dẹp vì output bị bỏ qua (https://code.claude.com/docs/en/hooks).",
           },
           {
             cells: ["`SessionEnd`", "Phiên kết thúc, như `/clear`, logout hay thoát.", "Không.", "Dọn dẹp, ghi log cuối phiên."],

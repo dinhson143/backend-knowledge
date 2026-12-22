@@ -33,7 +33,7 @@ BK.topic({
         },
         {
           t: "**Claude tự quyết có nghĩ** — với adaptive thinking, Claude đánh giá độ khó của từng request; câu dễ có thể không có thinking block nào.",
-          why: "Effort đặt xu hướng: mức cao bật thinking thường hơn và nghĩ sâu hơn, mức thấp bỏ qua thinking với việc đơn giản (https://platform.claude.com/docs/en/build-with-claude/thinking-steering-and-cost). Không mức nào bảo đảm request nào cũng có thinking block, nên code không được giả định assistant turn luôn mở đầu bằng nó.",
+          why: "Effort đặt xu hướng: mức cao bật thinking thường hơn và nghĩ sâu hơn, mức thấp bỏ qua thinking với việc đơn giản (https://platform.claude.com/docs/en/build-with-claude/thinking/adaptive). Không mức nào bảo đảm request nào cũng có thinking block, nên code không được giả định assistant turn luôn mở đầu bằng nó.",
         },
         {
           t: "**Trả thinking block rồi tool_use** — response có `thinking` block mang `signature`, tiếp theo là `tool_use` với `stop_reason: \"tool_use\"`.",
@@ -53,7 +53,7 @@ BK.topic({
         },
         {
           t: "**Trả text và usage** — response cuối có `text` với `stop_reason: \"end_turn\"`; `usage.output_tokens_details.thinking_tokens` cho biết phần output là suy nghĩ.",
-          why: "Phí tính trên toàn bộ thinking token Claude sinh ra, không phải bản tóm tắt bạn thấy, nên số token hiển thị không khớp số tính phí. Khi stream, phần tách này chỉ có ở event `message_delta` cuối (https://platform.claude.com/docs/en/build-with-claude/thinking-steering-and-cost).",
+          why: "Phí tính trên toàn bộ thinking token Claude sinh ra, không phải bản tóm tắt bạn thấy, nên số token hiển thị không khớp số tính phí. Khi stream, phần tách này chỉ có ở event `message_delta` cuối (https://platform.claude.com/docs/en/build-with-claude/thinking/pricing).",
         },
       ],
     },
@@ -73,7 +73,7 @@ BK.topic({
           },
           {
             cells: ["`max_tokens`", "Trường gốc của request.", "Cứng: chạm trần là bị cắt.", "Một request, gồm thinking cộng text."],
-            why: "Chạm trần thì `stop_reason` là `max_tokens`. Trong tool-use loop mỗi request có `max_tokens` riêng, nên nó không chặn tổng chi tiêu của cả turn. Gặp trần thì tăng `max_tokens` nếu câu đó cần suy nghĩ, hoặc hạ effort nếu Claude nghĩ quá mức (https://platform.claude.com/docs/en/build-with-claude/thinking-steering-and-cost).",
+            why: "Chạm trần thì `stop_reason` là `max_tokens`. Trong tool-use loop mỗi request có `max_tokens` riêng, nên nó không chặn tổng chi tiêu của cả turn. Gặp trần thì tăng `max_tokens` nếu câu đó cần suy nghĩ, hoặc hạ effort nếu Claude nghĩ quá mức (https://platform.claude.com/docs/en/build-with-claude/thinking/adaptive).",
           },
           {
             cells: ["`output_config.task_budget`", "Object `output_config`, kèm beta header.", "Mềm: Claude tự căn để kết thúc gọn.", "Cả agentic loop qua nhiều request."],
@@ -135,7 +135,7 @@ BK.topic({
         },
         {
           t: "**Đổi effort giữa hội thoại** — effort và cấu hình thinking nằm trong prompt đã render, nên đổi giữa các request có thể làm trượt prompt cache.",
-          why: "Chọn một cấu hình cho mỗi hội thoại và giữ nguyên; đặt effort đúng bằng mặc định thì tương đương bỏ trống, không làm vỡ cache. Trên model có per-message effort (beta), bạn đổi mức cho từng message mà vẫn giữ cache (https://platform.claude.com/docs/en/build-with-claude/thinking-steering-and-cost). Cơ chế cache theo prefix ở bài Prompt caching, batch & chi phí.",
+          why: "Chọn một cấu hình cho mỗi hội thoại và giữ nguyên; đặt effort đúng bằng mặc định thì tương đương bỏ trống, không làm vỡ cache. Trên model có per-message effort (beta), bạn đổi mức cho từng message mà vẫn giữ cache (https://platform.claude.com/docs/en/build-with-claude/thinking/adaptive). Cơ chế cache theo prefix ở bài Prompt caching, batch & chi phí.",
         },
         {
           t: "**Ép tool bằng `tool_choice`** — `any` hay `tool` không chạy cùng `budget_tokens`, và một số model mới từ chối hẳn.",
@@ -151,7 +151,7 @@ BK.topic({
         },
         {
           t: "**Dặn trong prompt để bớt nghĩ** — câu như \"trả lời ngay\" có hiệu quả tuỳ cách diễn đạt; hãy hạ effort trước.",
-          why: "Trên vài model mới, lời dặn trong prompt không làm giảm thinking một cách tin cậy (https://platform.claude.com/docs/en/build-with-claude/thinking-steering-and-cost). Prompt hợp để chỉnh từng lượt sau khi effort đã đúng; cách viết prompt nói chung ở bài Prompt cho Claude.",
+          why: "Trên vài model mới, lời dặn trong prompt không làm giảm thinking một cách tin cậy (https://platform.claude.com/docs/en/build-with-claude/thinking/adaptive). Prompt hợp để chỉnh từng lượt sau khi effort đã đúng; cách viết prompt nói chung ở bài Prompt cho Claude.",
         },
         {
           t: "**Thinking cũ chiếm context** — trên nhiều model đời mới, thinking của các turn trước được giữ lại và tính như input token.",
