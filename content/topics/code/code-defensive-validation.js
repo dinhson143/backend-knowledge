@@ -53,6 +53,10 @@ BK.topic({
       t: "**Chỉ nhận trường được sửa** — bind request vào DTO riêng, không bind thẳng vào entity.",
       why: "Bind thẳng cho kẻ tấn công đặt cả `is_admin` (mass assignment) (https://cheatsheetseries.owasp.org/cheatsheets/Mass_Assignment_Cheat_Sheet.html).",
     },
+    {
+      t: "**Regex khớp trọn chuỗi** — dùng `re.fullmatch`, chặn độ dài trước khi so khớp.",
+      why: "Với pattern `[a-z]+`, `re.search` hay `re.match` thấy `abc` trong `abc<script>` nên cho qua. Pattern backtrack nhiều cộng input dài gây ReDoS; OWASP khuyên giới hạn độ dài, tránh backtracking và coi timeout là không hợp lệ (https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html).",
+    },
   ],
   sections: [
     {

@@ -108,7 +108,7 @@ BK.topic({
         },
         {
           t: "**Giới hạn cỡ object trong pool** — đặt ngưỡng, buffer vượt ngưỡng thì bỏ cho GC thu hồi.",
-          why: "Comment trong `fmt`: dùng `sync.Pool` đúng cách đòi mỗi phần tử tốn bộ nhớ xấp xỉ nhau, nên `fmt` bỏ buffer lớn hơn 64 KB (https://cs.opensource.google/go/go/+/master:src/fmt/print.go, https://golang.org/issue/23199). Nếu không, một request lớn hiếm hoi để lại buffer khổng lồ trong pool, và lần `Get` sau nhận lại nó, giữ cả vùng nhớ lớn đó dù chỉ cần vài byte.",
+          why: "Comment trong `fmt`: dùng `sync.Pool` đúng cách đòi mỗi phần tử tốn bộ nhớ xấp xỉ nhau, nên `fmt` bỏ buffer lớn hơn 64 KB (https://cs.opensource.google/go/go/+/master:src/fmt/print.go, https://github.com/golang/go/issues/23199). Nếu không, một request lớn hiếm hoi để lại buffer khổng lồ trong pool, và lần `Get` sau nhận lại nó, giữ cả vùng nhớ lớn đó dù chỉ cần vài byte.",
         },
         {
           t: "**Trả về pool là thôi dùng** — .NET `ArrayPool<T>`: `Rent` trả mảng dài **ít nhất** bằng số yêu cầu, `Return` xong không được đọc hay ghi mảng đó nữa.",

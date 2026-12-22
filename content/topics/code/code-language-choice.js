@@ -18,7 +18,7 @@ BK.topic({
     rows: [
       {
         cells: ["Python", "Ngắn; `heapq`, `bisect`, `collections`; int không tràn", "`heapq` là min-heap; `pop(0)` O(n)"],
-        why: "Số nguyên không giới hạn độ lớn (https://docs.python.org/3/library/stdtypes.html). Từ 3.14 có `heappush_max`, bản cũ thì đẩy giá trị âm (https://docs.python.org/3/library/heapq.html).",
+        why: "Số nguyên không giới hạn độ lớn (https://docs.python.org/3/builtins/stdtypes.html). Từ 3.14 có `heappush_max`, bản cũ thì đẩy giá trị âm (https://docs.python.org/3/library/heapq.html).",
       },
       {
         cells: ["Java", "`PriorityQueue`, `TreeMap` có `floorKey`; kiểu tĩnh", "`int` tràn im lặng; iterator sai thứ tự"],
@@ -26,7 +26,7 @@ BK.topic({
       },
       {
         cells: ["C++", "Nhanh; STL đủ, có `lower_bound`", "`priority_queue` mặc định **max-heap**"],
-        why: "Muốn min-heap thì truyền `std::greater` (https://en.cppreference.com/w/cpp/container/priority_queue). Ngược với Python và Java nên rất dễ nhầm.",
+        why: "Muốn min-heap thì truyền `std::greater` (https://en.cppreference.com/cpp/container/priority_queue). Ngược với Python và Java nên rất dễ nhầm.",
       },
       {
         cells: ["JavaScript / TypeScript", "`Map`, `Set`; bắt buộc cho frontend", "Không heap; `sort()` mặc định so **chuỗi**"],

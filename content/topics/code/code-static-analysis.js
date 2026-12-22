@@ -76,7 +76,7 @@ BK.topic({
         rows: [
           {
             cells: ["Chặn merge", "Luật ít false positive và sửa được ngay: sai kiểu, secret, injection rõ ràng.", "Một luật nhiễu bị chặn đủ lâu thì đội tắt cả cổng."],
-            why: "Code scanning của GitHub cho ruleset chọn ngưỡng chặn merge theo từng công cụ: Alerts (None, Errors, Errors and Warnings, All) và Security alerts (None, Critical, High or higher, Medium or higher, All) (https://docs.github.com/en/code-security/code-scanning/managing-your-code-scanning-configuration/set-code-scanning-merge-protection).",
+            why: "Code scanning của GitHub cho ruleset chọn ngưỡng chặn merge theo từng công cụ: Alerts (None, Errors, Errors and Warnings, All) và Security alerts (None, Critical, High or higher, Medium or higher, All) (https://docs.github.com/en/code-security/how-tos/find-and-fix-code-vulnerabilities/manage-your-configuration/set-merge-protection).",
           },
           {
             cells: ["Cảnh báo có trần", "Luật mới đang thử và code smell cần người cân nhắc.", "Warning không ai đọc thì tích lại mãi."],

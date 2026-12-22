@@ -53,7 +53,7 @@ BK.topic({
         },
         {
           t: "**Quyết định có backport không** theo tiêu chí viết sẵn, không theo ai hỏi to nhất.",
-          why: "Kubernetes chỉ backport bản sửa bảo mật, regression, lỗi nghiêm trọng như mất dữ liệu hay crash, và test sửa flaky. Patch release phải an toàn để dùng, với rủi ro regression tối thiểu (https://github.com/kubernetes/community/blob/master/contributors/devel/sig-release/cherry-picks.md).",
+          why: "Kubernetes chỉ backport bản sửa bảo mật, regression, lỗi nghiêm trọng như mất dữ liệu hay crash, và test sửa flaky. Patch release phải an toàn để dùng, với rủi ro regression tối thiểu (https://github.com/kubernetes/community/blob/main/contributors/devel/sig-release/cherry-picks.md).",
         },
         {
           t: "**Cherry-pick với `-x`** sang từng release branch còn hỗ trợ, mỗi nhánh một PR.",
