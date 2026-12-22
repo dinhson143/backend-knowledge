@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 480" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">PostgreSQL làm message queue: app INSERT đơn hàng và job trong cùng một transaction; commit xong NOTIFY đánh thức worker; worker claim job bằng FOR UPDATE SKIP LOCKED và đặt locked_until; xử lý ngoài transaction; xong thì DELETE hoặc archive; worker chết thì locked_until hết hạn và worker khác lấy lại job</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .row { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1; }
+      .lk { fill: #fdecec; stroke: #e5a3a3; stroke-width: 1; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .rl { font-size: 11.5px; fill: #1f2937; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="478" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="26">Job là một dòng trong bảng; row lock và cột locked_until làm việc của broker.</text>
+
+  <!-- Ứng dụng -->
+  <rect class="grp" x="16" y="40" width="180" height="340" rx="12"/>
+  <text class="hl" x="28" y="60">Ứng dụng</text>
+  <rect class="app" x="28" y="76" width="156" height="152" rx="8"/>
+  <text class="hc" x="106" y="98">API server</text>
+  <text class="sc" x="106" y="122">BEGIN</text>
+  <text class="sc" x="106" y="142">INSERT INTO orders …</text>
+  <text class="sc" x="106" y="162">INSERT INTO jobs …</text>
+  <text class="sc" x="106" y="182">NOTIFY jobs</text>
+  <text class="sc" x="106" y="202">COMMIT</text>
+
+  <!-- PostgreSQL -->
+  <rect class="grp" x="216" y="40" width="304" height="340" rx="12"/>
+  <text class="hl" x="228" y="60">PostgreSQL (cùng một database)</text>
+  <rect class="box" x="232" y="76" width="128" height="48" rx="8"/>
+  <text class="hc" x="296" y="98">orders</text>
+  <text class="sc" x="296" y="115">dữ liệu nghiệp vụ</text>
+  <rect class="srv" x="376" y="76" width="128" height="48" rx="8"/>
+  <text class="hc" x="440" y="98">kênh "jobs"</text>
+  <text class="sc" x="440" y="115">chỉ gửi khi commit</text>
+
+  <rect class="srv" x="232" y="140" width="272" height="152" rx="8"/>
+  <text class="hc" x="368" y="160">jobs (bảng queue)</text>
+  <text class="sc" x="368" y="178">id · payload · run_at · locked_until</text>
+  <rect class="lk" x="244" y="188" width="248" height="24" rx="5"/>
+  <text class="rl" x="254" y="204">#41 · A giữ, locked_until = 12:00:30</text>
+  <rect class="lk" x="244" y="218" width="248" height="24" rx="5"/>
+  <text class="rl" x="254" y="234">#42 · đang bị khoá, worker khác bỏ qua</text>
+  <rect class="row" x="244" y="248" width="248" height="24" rx="5"/>
+  <text class="rl" x="254" y="264">#43 · sẵn sàng</text>
+
+  <rect class="box" x="232" y="316" width="272" height="48" rx="8"/>
+  <text class="hc" x="368" y="337">jobs_archive (hoặc DELETE)</text>
+  <text class="sc" x="368" y="354">partition theo ngày, DROP thay cho DELETE</text>
+
+  <!-- commit → kênh NOTIFY -->
+  <path class="ln dash" d="M440,140 L440,126" marker-end="url(#a)"/>
+  <!-- jobs → archive -->
+  <path class="ln dash" d="M300,292 L300,314" marker-end="url(#a)"/>
+
+  <!-- Worker -->
+  <rect class="grp" x="540" y="40" width="204" height="340" rx="12"/>
+  <text class="hl" x="552" y="60">Worker</text>
+  <rect class="app" x="552" y="76" width="180" height="120" rx="8"/>
+  <text class="hc" x="642" y="98">Worker A</text>
+  <text class="sc" x="642" y="118">LISTEN jobs + poll dự phòng</text>
+  <text class="sc" x="642" y="136">claim: transaction ngắn</text>
+  <text class="sc" x="642" y="154">xử lý: ngoài transaction</text>
+  <text class="sc" x="642" y="172">handler idempotent</text>
+  <rect class="ext" x="552" y="220" width="180" height="50" rx="8"/>
+  <text class="hc" x="642" y="242">Dịch vụ ngoài</text>
+  <text class="sc" x="642" y="260">email · PSP · API khác</text>
+  <rect class="app" x="552" y="292" width="180" height="72" rx="8"/>
+  <text class="hc" x="642" y="314">Worker B</text>
+  <text class="sc" x="642" y="334">claim job có locked_until</text>
+  <text class="sc" x="642" y="350">đã qua</text>
+
+  <!-- ① app → orders, jobs (cùng transaction) -->
+  <path class="ln" d="M184,100 L230,100" marker-end="url(#a)"/>
+  <path class="ln" d="M184,180 L230,180" marker-end="url(#a)"/>
+  <circle class="n" cx="207" cy="168" r="9"/><text class="nt" x="207" y="172">1</text>
+  <!-- ② kênh → Worker A -->
+  <path class="ln dash" d="M504,100 L550,100" marker-end="url(#a)"/>
+  <circle class="n" cx="527" cy="88" r="9"/><text class="nt" x="527" y="92">2</text>
+  <!-- ⑤ Worker A → jobs: DELETE / archive -->
+  <path class="ln" d="M552,150 L506,150" marker-end="url(#a)"/>
+  <circle class="n" cx="527" cy="138" r="9"/><text class="nt" x="527" y="142">5</text>
+  <!-- ③ Worker A → jobs: claim SKIP LOCKED -->
+  <path class="ln" d="M552,182 L506,182" marker-end="url(#a)"/>
+  <circle class="n" cx="527" cy="170" r="9"/><text class="nt" x="527" y="174">3</text>
+  <!-- ④ Worker A → dịch vụ ngoài -->
+  <path class="ln" d="M700,196 L700,218" marker-end="url(#a)"/>
+  <circle class="n" cx="716" cy="207" r="9"/><text class="nt" x="716" y="211">4</text>
+  <!-- ⑥ Worker B claim lại job hết hạn -->
+  <path class="ln dash" d="M552,328 L528,328 L528,268 L506,268" marker-end="url(#a)"/>
+  <circle class="n" cx="528" cy="300" r="9"/><text class="nt" x="528" y="304">6</text>
+
+  <!-- Chú giải từng bước -->
+  <line x1="20" y1="396" x2="740" y2="396" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="416" r="8"/><text class="nt" x="28" y="420">1</text>
+  <text class="lg" x="42" y="420">INSERT đơn hàng và job trong cùng một transaction.</text>
+  <circle class="n" cx="28" cy="436" r="8"/><text class="nt" x="28" y="440">2</text>
+  <text class="lg" x="42" y="440">Commit xong, NOTIFY mới tới worker đang LISTEN.</text>
+  <circle class="n" cx="28" cy="456" r="8"/><text class="nt" x="28" y="460">3</text>
+  <text class="lg" x="42" y="460">Claim job bằng SKIP LOCKED, đặt locked_until.</text>
+  <circle class="n" cx="388" cy="416" r="8"/><text class="nt" x="388" y="420">4</text>
+  <text class="lg" x="402" y="420">Xử lý ngoài transaction, gọi dịch vụ ngoài.</text>
+  <circle class="n" cx="388" cy="436" r="8"/><text class="nt" x="388" y="440">5</text>
+  <text class="lg" x="402" y="440">Xong thì DELETE job hoặc chuyển sang archive.</text>
+  <circle class="n" cx="388" cy="456" r="8"/><text class="nt" x="388" y="460">6</text>
+  <text class="lg" x="402" y="460">A chết: hết locked_until thì worker B lấy lại job.</text>
+</svg>

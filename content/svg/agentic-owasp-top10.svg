@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 560" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Bản đồ OWASP Top 10 for Agentic Applications 2026 trên một hệ agent: điểm 1 đến 10 ứng với ASI01 đến ASI10, đặt đúng chỗ rủi ro xảy ra, từ nội dung lạ đi vào, tool, quyền, chuỗi cung ứng, chạy code, memory, agent khác, hệ phía sau, người duyệt tới chính agent</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+      .nt2 { font-size: 9.5px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="558" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="26">Số 1–10 là ASI01–ASI10, đặt ở chỗ rủi ro xảy ra trên một hệ agent điển hình.</text>
+
+  <!-- Bên ngoài: con người và nội dung lạ -->
+  <rect class="grp" x="12" y="40" width="196" height="380" rx="12"/>
+  <text class="hl" x="24" y="60">Con người · nội dung lạ</text>
+  <rect class="ext" x="24" y="76" width="172" height="80" rx="8"/>
+  <text class="hc" x="110" y="102">Người dùng</text>
+  <text class="hc" x="110" y="120">· người duyệt</text>
+  <text class="sc" x="110" y="140">tin lời giải thích của agent</text>
+  <rect class="ext" x="24" y="228" width="172" height="80" rx="8"/>
+  <text class="hc" x="110" y="254">Nội dung lạ</text>
+  <text class="sc" x="110" y="274">web · email · file</text>
+  <text class="sc" x="110" y="292">kết quả RAG · lịch hẹn</text>
+
+  <!-- Hệ agent của bạn -->
+  <rect class="grp" x="228" y="40" width="268" height="380" rx="12"/>
+  <text class="hl" x="240" y="60">Hệ agent của bạn</text>
+  <rect class="app" x="244" y="76" width="236" height="140" rx="8"/>
+  <text class="hc" x="362" y="120">Agent</text>
+  <text class="sc" x="362" y="142">model · planner · vòng lặp</text>
+  <text class="sc" x="362" y="160">chọn tool, viết code, gửi message</text>
+  <text class="sc" x="362" y="178">không tách được lệnh khỏi dữ liệu</text>
+  <rect class="srv" x="244" y="262" width="196" height="62" rx="8"/>
+  <text class="hc" x="342" y="288">Memory &amp; context</text>
+  <text class="sc" x="342" y="308">vector store · ghi chú dài hạn</text>
+  <rect class="srv" x="244" y="346" width="196" height="62" rx="8"/>
+  <text class="hc" x="342" y="372">Danh tính · credential</text>
+  <text class="sc" x="342" y="392">token · key cho agent mượn</text>
+
+  <!-- Hành động & bên ngoài -->
+  <rect class="grp" x="516" y="40" width="232" height="380" rx="12"/>
+  <text class="hl" x="528" y="60">Hành động · hệ khác</text>
+  <rect class="ext" x="532" y="72" width="200" height="52" rx="8"/>
+  <text class="hc" x="632" y="94">Chuỗi cung ứng</text>
+  <text class="sc" x="632" y="112">MCP server · plugin · package</text>
+  <rect class="box" x="532" y="148" width="200" height="52" rx="8"/>
+  <text class="hc" x="632" y="170">Tool &amp; API</text>
+  <text class="sc" x="632" y="188">email · thanh toán · DB</text>
+  <rect class="box" x="532" y="214" width="200" height="52" rx="8"/>
+  <text class="hc" x="632" y="236">Chạy code</text>
+  <text class="sc" x="632" y="254">shell · interpreter · eval</text>
+  <rect class="app" x="532" y="280" width="200" height="52" rx="8"/>
+  <text class="hc" x="632" y="302">Agent khác</text>
+  <text class="sc" x="632" y="320">message qua A2A, MCP</text>
+  <rect class="box" x="532" y="356" width="200" height="52" rx="8"/>
+  <text class="hc" x="632" y="378">Agent, pipeline phía sau</text>
+  <text class="sc" x="632" y="396">nhận kết quả, chạy tiếp</text>
+
+  <!-- 1 Nội dung lạ → Agent -->
+  <path class="ln" d="M196,268 L220,268 L220,196 L242,196" marker-end="url(#a)"/>
+  <circle class="n" cx="220" cy="232" r="9"/><text class="nt" x="220" y="236">1</text>
+  <!-- 9 Agent → người duyệt -->
+  <path class="ln" d="M244,104 L198,104" marker-end="url(#a)"/>
+  <circle class="n" cx="221" cy="90" r="9"/><text class="nt" x="221" y="94">9</text>
+  <!-- 10 Chính agent lệch phạm vi -->
+  <circle class="n" cx="466" cy="90" r="10"/><text class="nt2" x="466" y="93.5">10</text>
+  <!-- 6 Agent ↔ Memory -->
+  <path class="ln" d="M342,218 L342,260" marker-start="url(#a)" marker-end="url(#a)"/>
+  <circle class="n" cx="358" cy="239" r="9"/><text class="nt" x="358" y="243">6</text>
+  <!-- 3 Credential cho agent mượn -->
+  <path class="ln dash" d="M440,377 L462,377 L462,218" marker-end="url(#a)"/>
+  <circle class="n" cx="462" cy="300" r="9"/><text class="nt" x="462" y="304">3</text>
+  <!-- 4 Chuỗi cung ứng → Tool -->
+  <path class="ln" d="M632,124 L632,146" marker-end="url(#a)"/>
+  <circle class="n" cx="648" cy="135" r="9"/><text class="nt" x="648" y="139">4</text>
+  <!-- 2 Agent → Tool -->
+  <path class="ln" d="M480,174 L530,174" marker-end="url(#a)"/>
+  <circle class="n" cx="505" cy="160" r="9"/><text class="nt" x="505" y="164">2</text>
+  <!-- 5 Agent → Chạy code -->
+  <path class="ln" d="M480,204 L500,204 L500,240 L530,240" marker-end="url(#a)"/>
+  <circle class="n" cx="516" cy="226" r="9"/><text class="nt" x="516" y="230">5</text>
+  <!-- 7 Agent ↔ Agent khác -->
+  <path class="ln" d="M480,212 L490,212 L490,306 L530,306" marker-start="url(#a)" marker-end="url(#a)"/>
+  <circle class="n" cx="510" cy="292" r="9"/><text class="nt" x="510" y="296">7</text>
+  <!-- 8 Agent khác → phía sau -->
+  <path class="ln" d="M632,332 L632,354" marker-end="url(#a)"/>
+  <circle class="n" cx="648" cy="343" r="9"/><text class="nt" x="648" y="347">8</text>
+
+  <!-- Chú giải -->
+  <line x1="20" y1="436" x2="740" y2="436" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="456" r="8"/><text class="nt" x="28" y="460">1</text>
+  <text class="lg" x="42" y="460">Goal hijack: nội dung lạ đổi mục tiêu của agent.</text>
+  <circle class="n" cx="28" cy="476" r="8"/><text class="nt" x="28" y="480">2</text>
+  <text class="lg" x="42" y="480">Tool misuse: dùng tool hợp lệ theo cách gây hại.</text>
+  <circle class="n" cx="28" cy="496" r="8"/><text class="nt" x="28" y="500">3</text>
+  <text class="lg" x="42" y="500">Identity &amp; privilege: mượn hoặc leo thang quyền.</text>
+  <circle class="n" cx="28" cy="516" r="8"/><text class="nt" x="28" y="520">4</text>
+  <text class="lg" x="42" y="520">Supply chain: tool, MCP server, package bị cài độc.</text>
+  <circle class="n" cx="28" cy="536" r="8"/><text class="nt" x="28" y="540">5</text>
+  <text class="lg" x="42" y="540">RCE: chữ biến thành code chạy trên máy.</text>
+  <circle class="n" cx="388" cy="456" r="8"/><text class="nt" x="388" y="460">6</text>
+  <text class="lg" x="402" y="460">Memory poisoning: dữ liệu độc ở lại cho phiên sau.</text>
+  <circle class="n" cx="388" cy="476" r="8"/><text class="nt" x="388" y="480">7</text>
+  <text class="lg" x="402" y="480">Inter-agent: message giữa các agent bị giả, bị sửa.</text>
+  <circle class="n" cx="388" cy="496" r="8"/><text class="nt" x="388" y="500">8</text>
+  <text class="lg" x="402" y="500">Cascading: một lỗi lan qua pipeline và khuếch đại.</text>
+  <circle class="n" cx="388" cy="516" r="8"/><text class="nt" x="388" y="520">9</text>
+  <text class="lg" x="402" y="520">Human trust: lời lẽ thuyết phục lừa người duyệt.</text>
+  <circle class="n" cx="388" cy="536" r="9"/><text class="nt2" x="388" y="539.5">10</text>
+  <text class="lg" x="402" y="540">Rogue agent: agent lệch khỏi phạm vi và tự làm tiếp.</text>
+</svg>

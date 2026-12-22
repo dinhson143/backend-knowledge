@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 560" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Async tool trên Messages API: app khai báo wait tool; Claude gọi tool chậm; app bắt đầu job và trả ngay tool_result có status running; Claude làm tiếp hoặc kết thúc lượt; Claude gọi wait và app giữ lời gọi đó; khi job xong app trả lời wait kèm late result cuối cùng; Claude đọc kết quả và trả lời người dùng</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .hc { font-size: 13.5px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .c { font-size: 12px; fill: #1f2937; text-anchor: middle; }
+      .cd { font-size: 11px; fill: #1f2937; font-family: 'JetBrains Mono', Consolas, monospace; }
+      .sc { font-size: 11.5px; fill: #64748b; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .life { stroke: #cbd5e1; stroke-width: 1.2; stroke-dasharray: 4 4; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="558" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="26">Trục dọc là thời gian. API không giữ kết nối: app tự chờ và tự gửi kết quả.</text>
+
+  <!-- Ba làn -->
+  <rect class="ext" x="30" y="40" width="160" height="32" rx="8"/>
+  <text class="hc" x="110" y="61">Tool chậm (job)</text>
+  <rect class="app" x="300" y="40" width="160" height="32" rx="8"/>
+  <text class="hc" x="380" y="61">App của bạn</text>
+  <rect class="srv" x="570" y="40" width="160" height="32" rx="8"/>
+  <text class="hc" x="650" y="61">Claude (Messages API)</text>
+  <line class="life" x1="110" y1="72" x2="110" y2="418"/>
+  <line class="life" x1="380" y1="72" x2="380" y2="418"/>
+  <line class="life" x1="650" y1="72" x2="650" y2="418"/>
+
+  <!-- Thanh job đang chạy -->
+  <rect class="ext" x="102" y="170" width="16" height="180" rx="4"/>
+  <text class="sc" x="126" y="250">job 12 chạy</text>
+  <text class="sc" x="126" y="266">vài phút</text>
+
+  <!-- 1 request đầu -->
+  <path class="ln" d="M380,100 L648,100" marker-end="url(#a)"/>
+  <circle class="n" cx="396" cy="100" r="9"/><text class="nt" x="396" y="104">1</text>
+  <text class="cd" x="412" y="94">tools: run_tests, wait</text>
+
+  <!-- 2 tool_use -->
+  <path class="ln" d="M650,136 L382,136" marker-end="url(#a)"/>
+  <circle class="n" cx="634" cy="136" r="9"/><text class="nt" x="634" y="140">2</text>
+  <text class="cd" x="618" y="130" text-anchor="end">tool_use: run_tests</text>
+
+  <!-- 3 bắt đầu job + running result -->
+  <path class="ln" d="M380,168 L120,168" marker-end="url(#a)"/>
+  <text class="cd" x="364" y="162" text-anchor="end">bắt đầu job 12</text>
+  <path class="ln" d="M380,198 L648,198" marker-end="url(#a)"/>
+  <circle class="n" cx="396" cy="198" r="9"/><text class="nt" x="396" y="202">3</text>
+  <text class="cd" x="412" y="192">tool_result, status: running</text>
+
+  <!-- 4 hội thoại tiếp -->
+  <rect class="box" x="412" y="212" width="318" height="46" rx="8"/>
+  <text class="c" x="571" y="231">Claude làm tiếp: gọi tool nhanh, nhắn người dùng</text>
+  <text class="c" x="571" y="249">hoặc end_turn; job vẫn đang chạy</text>
+  <circle class="n" cx="396" cy="235" r="9"/><text class="nt" x="396" y="239">4</text>
+
+  <!-- 5 wait call, app giữ -->
+  <path class="ln" d="M650,282 L390,282" marker-end="url(#a)"/>
+  <circle class="n" cx="634" cy="282" r="9"/><text class="nt" x="634" y="286">5</text>
+  <text class="cd" x="618" y="276" text-anchor="end">tool_use: wait</text>
+  <rect class="ext" x="372" y="288" width="16" height="70" rx="4"/>
+  <text class="sc" x="362" y="312" text-anchor="end">giữ wait call,</text>
+  <text class="sc" x="362" y="328" text-anchor="end">chưa trả lời</text>
+
+  <!-- 6 job xong, late result -->
+  <path class="ln dash" d="M118,346 L370,346" marker-end="url(#a)"/>
+  <text class="cd" x="134" y="340">output của job</text>
+  <path class="ln" d="M380,374 L648,374" marker-end="url(#a)"/>
+  <circle class="n" cx="396" cy="374" r="9"/><text class="nt" x="396" y="378">6</text>
+  <text class="cd" x="412" y="368">trả lời wait + late result</text>
+
+  <!-- 7 trả lời -->
+  <path class="ln" d="M650,404 L382,404" marker-end="url(#a)"/>
+  <circle class="n" cx="634" cy="404" r="9"/><text class="nt" x="634" y="408">7</text>
+  <text class="cd" x="618" y="398" text-anchor="end">text: test nào fail</text>
+
+  <!-- Chú giải từng bước -->
+  <line x1="20" y1="432" x2="740" y2="432" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="452" r="8"/><text class="nt" x="28" y="456">1</text>
+  <text class="lg" x="42" y="456">App khai báo wait tool ngay ở request đầu.</text>
+  <circle class="n" cx="28" cy="476" r="8"/><text class="nt" x="28" y="480">2</text>
+  <text class="lg" x="42" y="480">Claude gọi tool chậm bằng khối tool_use.</text>
+  <circle class="n" cx="28" cy="500" r="8"/><text class="nt" x="28" y="504">3</text>
+  <text class="lg" x="42" y="504">App bắt đầu job, trả ngay running result.</text>
+  <circle class="n" cx="28" cy="524" r="8"/><text class="nt" x="28" y="528">4</text>
+  <text class="lg" x="42" y="528">Claude làm tiếp hoặc kết thúc lượt.</text>
+  <circle class="n" cx="388" cy="452" r="8"/><text class="nt" x="388" y="456">5</text>
+  <text class="lg" x="402" y="456">Hết việc, Claude gọi wait; app giữ lời gọi này.</text>
+  <circle class="n" cx="388" cy="476" r="8"/><text class="nt" x="388" y="480">6</text>
+  <text class="lg" x="402" y="480">Job xong: trả lời wait kèm late result cuối cùng.</text>
+  <circle class="n" cx="388" cy="500" r="8"/><text class="nt" x="388" y="504">7</text>
+  <text class="lg" x="402" y="504">Claude đọc kết quả và trả lời người dùng.</text>
+</svg>

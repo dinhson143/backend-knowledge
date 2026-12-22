@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 560" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">SSO doanh nghiệp qua ID-JAG: user đăng nhập client qua IdP; client đổi ID token lấy ID-JAG; client trình ID-JAG cho authorization server của MCP; server kiểm chữ ký IdP rồi cấp access token gắn audience; client gọi MCP server bằng access token</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="558" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="26">User đăng nhập một lần; IdP quyết định agent được dùng MCP server nào theo policy của admin.</text>
+
+  <!-- Phía agent -->
+  <rect class="ext" x="28" y="44" width="176" height="44" rx="8"/>
+  <text class="hc" x="116" y="63">User (nhân viên)</text>
+  <text class="sc" x="116" y="80">đăng nhập SSO một lần</text>
+  <path class="ln dash" d="M116,88 L116,100"/>
+  <rect class="app" x="28" y="100" width="176" height="284" rx="8"/>
+  <text class="hc" x="116" y="222">MCP client</text>
+  <text class="sc" x="116" y="240">agent hoặc app AI</text>
+  <text class="sc" x="116" y="320">giữ ID token, ID-JAG</text>
+  <text class="sc" x="116" y="336">và access token</text>
+
+  <!-- Miền công ty -->
+  <rect class="grp" x="440" y="40" width="304" height="160" rx="12"/>
+  <text class="hl" x="452" y="60">Miền công ty</text>
+  <rect class="srv" x="452" y="100" width="280" height="90" rx="8"/>
+  <text class="hc" x="592" y="124">IdP doanh nghiệp</text>
+  <text class="sc" x="592" y="144">SSO qua OpenID Connect hoặc SAML</text>
+  <text class="sc" x="592" y="162">xét policy do admin đặt</text>
+  <text class="sc" x="592" y="180">ký ID-JAG (typ oauth-id-jag+jwt)</text>
+
+  <!-- Miền nhà cung cấp MCP -->
+  <rect class="grp" x="440" y="212" width="304" height="188" rx="12"/>
+  <text class="hl" x="452" y="232">Miền nhà cung cấp MCP</text>
+  <rect class="srv" x="452" y="240" width="280" height="70" rx="8"/>
+  <text class="hc" x="592" y="262">Authorization server của MCP</text>
+  <text class="sc" x="592" y="282">kiểm chữ ký, aud, client_id, exp</text>
+  <text class="sc" x="592" y="300">cấp access token gắn audience</text>
+  <rect class="box" x="452" y="322" width="280" height="62" rx="8"/>
+  <text class="hc" x="592" y="346">MCP server</text>
+  <text class="sc" x="592" y="366">chỉ nhận token cấp cho chính nó</text>
+
+  <!-- ① SSO: client → IdP, ID token trả về -->
+  <path class="ln" d="M204,112 L450,112" marker-end="url(#a)"/>
+  <path class="ln dash" d="M450,130 L206,130" marker-end="url(#a)"/>
+  <circle class="n" cx="300" cy="112" r="9"/><text class="nt" x="300" y="116">1</text>
+  <!-- ② Token exchange: ID token → ID-JAG -->
+  <path class="ln" d="M204,154 L450,154" marker-end="url(#a)"/>
+  <path class="ln dash" d="M450,172 L206,172" marker-end="url(#a)"/>
+  <circle class="n" cx="300" cy="154" r="9"/><text class="nt" x="300" y="158">2</text>
+  <!-- ③ jwt-bearer: ID-JAG → authorization server -->
+  <path class="ln" d="M204,258 L450,258" marker-end="url(#a)"/>
+  <circle class="n" cx="300" cy="258" r="9"/><text class="nt" x="300" y="262">3</text>
+  <!-- ④ access token trả về; kiểm chữ ký bằng khoá của IdP -->
+  <path class="ln dash" d="M450,292 L206,292" marker-end="url(#a)"/>
+  <circle class="n" cx="300" cy="292" r="9"/><text class="nt" x="300" y="296">4</text>
+  <path class="ln dash" d="M712,240 L712,192" marker-end="url(#a)"/>
+  <!-- ⑤ gọi MCP server -->
+  <path class="ln" d="M204,352 L450,352" marker-end="url(#a)"/>
+  <circle class="n" cx="300" cy="352" r="9"/><text class="nt" x="300" y="356">5</text>
+
+  <!-- Chú giải từng bước -->
+  <line x1="20" y1="420" x2="740" y2="420" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="438" r="8"/><text class="nt" x="28" y="442">1</text>
+  <text class="lg" x="42" y="442">User đăng nhập client qua SSO (OpenID Connect hoặc SAML); IdP trả ID token hoặc SAML assertion.</text>
+  <circle class="n" cx="28" cy="458" r="8"/><text class="nt" x="28" y="462">2</text>
+  <text class="lg" x="42" y="462">Client đổi ID token lấy ID-JAG tại IdP theo RFC 8693; IdP xét policy của admin trước khi cấp.</text>
+  <circle class="n" cx="28" cy="478" r="8"/><text class="nt" x="28" y="482">3</text>
+  <text class="lg" x="42" y="482">Client gửi ID-JAG làm grant jwt-bearer (RFC 7523) tới authorization server của MCP.</text>
+  <circle class="n" cx="28" cy="498" r="8"/><text class="nt" x="28" y="502">4</text>
+  <text class="lg" x="42" y="502">Server kiểm chữ ký bằng khoá của IdP (nét đứt dọc), kiểm aud, client_id, rồi trả access token.</text>
+  <circle class="n" cx="28" cy="518" r="8"/><text class="nt" x="28" y="522">5</text>
+  <text class="lg" x="42" y="522">Client gọi MCP server, gửi access token trong header Authorization.</text>
+  <text class="lg" x="20" y="546">Nét liền: request client gửi đi. Nét đứt ngang: phản hồi trả về client.</text>
+</svg>

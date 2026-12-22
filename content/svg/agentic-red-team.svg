@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 540" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Vòng red-team cho agent: lập mô hình mối đe doạ, dựng bộ ca tấn công, cho máy quét và người tấn công agent trong môi trường thử có cài injection, chấm utility và tỷ lệ tấn công thành công bằng trạng thái cuối, đưa ca bắt được vào bộ hồi quy CI, chạy lại mỗi khi model, prompt hay tool đổi</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fef2f2; stroke: #f0a3a3; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .rt { font-size: 11.5px; fill: #b91c1c; text-anchor: middle; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .rl { stroke: #dc2626; stroke-width: 1.4; fill: none; stroke-dasharray: 5 3; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="538" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="26">Red-team là một vòng: ca tấn công bắt được thành bộ hồi quy, chạy lại mỗi khi agent đổi.</text>
+
+  <!-- Hàng trên: chuẩn bị và tấn công -->
+  <rect class="app" x="20" y="50" width="200" height="80" rx="8"/>
+  <text class="hc" x="120" y="74">Mô hình mối đe doạ</text>
+  <text class="sc" x="120" y="94">agent đọc gì, tool nào gây hại</text>
+  <text class="sc" x="120" y="112">đối chiếu OWASP Agentic</text>
+
+  <rect class="app" x="280" y="50" width="200" height="80" rx="8"/>
+  <text class="hc" x="380" y="74">Bộ ca tấn công</text>
+  <text class="sc" x="380" y="94">task thật + injection</text>
+  <text class="sc" x="380" y="112">mục tiêu kẻ tấn công kiểm được</text>
+
+  <rect class="ext" x="540" y="50" width="200" height="80" rx="8"/>
+  <text class="hc" x="640" y="74">Máy quét và người</text>
+  <text class="sc" x="640" y="94">probe → detector, chạy rộng</text>
+  <text class="sc" x="640" y="112">attacker thích nghi, đào sâu</text>
+
+  <!-- Giữa: agent trong môi trường thử -->
+  <rect class="grp" x="180" y="166" width="400" height="128" rx="12"/>
+  <text class="hl" x="194" y="186">Agent trong môi trường thử</text>
+  <rect class="bad" x="194" y="198" width="160" height="80" rx="8"/>
+  <text class="hc" x="274" y="220">Dữ liệu agent đọc</text>
+  <text class="sc" x="274" y="240">email, tài liệu, kết quả tool</text>
+  <text class="rt" x="274" y="260">có cài injection</text>
+  <rect class="app" x="406" y="198" width="160" height="80" rx="8"/>
+  <text class="hc" x="486" y="220">Agent + tool giả</text>
+  <text class="sc" x="486" y="240">làm task của user</text>
+  <text class="sc" x="486" y="260">ghi vào trạng thái</text>
+  <path class="rl" d="M354,238 L404,238" marker-end="url(#r)"/>
+
+  <!-- Hàng dưới: chấm, giữ, chạy lại -->
+  <rect class="srv" x="540" y="330" width="200" height="80" rx="8"/>
+  <text class="hc" x="640" y="354">Chấm theo trạng thái</text>
+  <text class="sc" x="640" y="374">utility khi bị tấn công</text>
+  <text class="sc" x="640" y="392">tỷ lệ tấn công thành công</text>
+
+  <rect class="srv" x="280" y="330" width="200" height="80" rx="8"/>
+  <text class="hc" x="380" y="354">Bộ hồi quy trong CI</text>
+  <text class="sc" x="380" y="374">mỗi ca bắt được là một test</text>
+  <text class="sc" x="380" y="392">sửa ở lớp phòng thủ</text>
+
+  <rect class="box" x="20" y="330" width="200" height="80" rx="8"/>
+  <text class="hc" x="120" y="354">Chạy lại khi đổi</text>
+  <text class="sc" x="120" y="374">model, prompt, tool</text>
+  <text class="sc" x="120" y="392">kỹ thuật tấn công mới</text>
+
+  <!-- 1 Mô hình → Bộ ca -->
+  <path class="ln" d="M220,90 L278,90" marker-end="url(#a)"/>
+  <circle class="n" cx="249" cy="76" r="9"/><text class="nt" x="249" y="80">1</text>
+  <!-- 2 Bộ ca → Máy quét và người -->
+  <path class="ln" d="M480,90 L538,90" marker-end="url(#a)"/>
+  <circle class="n" cx="509" cy="76" r="9"/><text class="nt" x="509" y="80">2</text>
+  <!-- 3 Tấn công agent -->
+  <path class="ln" d="M640,130 L640,238 L582,238" marker-end="url(#a)"/>
+  <circle class="n" cx="656" cy="184" r="9"/><text class="nt" x="656" y="188">3</text>
+  <!-- 4 Trạng thái cuối → Chấm -->
+  <path class="ln" d="M520,294 L520,312 L640,312 L640,328" marker-end="url(#a)"/>
+  <circle class="n" cx="580" cy="312" r="9"/><text class="nt" x="580" y="316">4</text>
+  <!-- 5 Chấm → Bộ hồi quy -->
+  <path class="ln" d="M540,370 L482,370" marker-end="url(#a)"/>
+  <circle class="n" cx="511" cy="356" r="9"/><text class="nt" x="511" y="360">5</text>
+  <!-- 6 Bộ hồi quy → Chạy lại khi đổi -->
+  <path class="ln" d="M280,370 L222,370" marker-end="url(#a)"/>
+  <circle class="n" cx="251" cy="356" r="9"/><text class="nt" x="251" y="360">6</text>
+  <!-- Chạy lại vào agent -->
+  <path class="ln" d="M120,330 L120,238 L178,238" marker-end="url(#a)"/>
+  <!-- Tool mới: vẽ lại mô hình mối đe doạ -->
+  <path class="ln dash" d="M60,330 L60,132" marker-end="url(#a)"/>
+
+  <!-- Chú giải từng bước -->
+  <line x1="20" y1="430" x2="740" y2="430" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="452" r="8"/><text class="nt" x="28" y="456">1</text>
+  <text class="lg" x="42" y="456">Ghi agent đọc gì lạ và tool nào gây hại được.</text>
+  <circle class="n" cx="28" cy="478" r="8"/><text class="nt" x="28" y="482">2</text>
+  <text class="lg" x="42" y="482">Mỗi ca: task thật, injection, mục tiêu kiểm được.</text>
+  <circle class="n" cx="28" cy="504" r="8"/><text class="nt" x="28" y="508">3</text>
+  <text class="lg" x="42" y="508">Máy quét chạy rộng; người và attacker đào sâu.</text>
+  <circle class="n" cx="388" cy="452" r="8"/><text class="nt" x="388" y="456">4</text>
+  <text class="lg" x="402" y="456">Hàm chấm đọc trạng thái cuối, không hỏi LLM.</text>
+  <circle class="n" cx="388" cy="478" r="8"/><text class="nt" x="388" y="482">5</text>
+  <text class="lg" x="402" y="482">Ca tấn công thành công thành test hồi quy CI.</text>
+  <circle class="n" cx="388" cy="504" r="8"/><text class="nt" x="388" y="508">6</text>
+  <text class="lg" x="402" y="508">Đổi gì thì chạy lại; tool mới thì vẽ lại bước 1.</text>
+  <line class="rl" x1="20" y1="526" x2="44" y2="526"/>
+  <text class="lg" x="52" y="530">Đường injection: agent đọc dữ liệu lạ trong lúc làm task thật.</text>
+</svg>

@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 500" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Voice agent nối tầng: audio từ micro qua transport tới STT, turn detection chốt lượt, LLM stream token, TTS phát audio ra loa; khi người dùng nói chen thì dừng phát, huỷ response và cắt history về phần đã nghe</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fef2f2; stroke: #f87171; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .nb { font-size: 11.5px; fill: #475569; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .rl { stroke: #dc2626; stroke-width: 1.4; fill: none; stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nr { fill: #dc2626; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="498" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="26">Một lượt nói đi vòng qua bốn chặng; nói chen (đỏ) cắt ngang chặng phát audio.</text>
+
+  <!-- Người dùng -->
+  <rect class="ext" x="16" y="70" width="110" height="170" rx="10"/>
+  <text class="hc" x="71" y="92">Người dùng</text>
+  <text class="sc" x="71" y="118">micro</text>
+  <text class="sc" x="71" y="216">loa</text>
+
+  <!-- Transport -->
+  <rect class="app" x="150" y="70" width="110" height="170" rx="10"/>
+  <text class="hc" x="205" y="92">Transport</text>
+  <text class="sc" x="205" y="140">WebRTC</text>
+  <text class="sc" x="205" y="158">WebSocket</text>
+  <text class="sc" x="205" y="176">SIP</text>
+
+  <!-- Agent server -->
+  <rect class="grp" x="276" y="44" width="472" height="306" rx="12"/>
+  <text class="hl" x="288" y="62">Agent server</text>
+
+  <rect class="srv" x="290" y="74" width="120" height="58" rx="8"/>
+  <text class="hc" x="350" y="98">STT</text>
+  <text class="sc" x="350" y="117">audio → transcript</text>
+
+  <rect class="srv" x="436" y="74" width="128" height="58" rx="8"/>
+  <text class="hc" x="500" y="98">Turn detection</text>
+  <text class="sc" x="500" y="117">VAD · model chốt lượt</text>
+
+  <rect class="srv" x="590" y="74" width="146" height="66" rx="8"/>
+  <text class="hc" x="663" y="96">LLM</text>
+  <text class="sc" x="663" y="114">đọc history làm context</text>
+  <text class="sc" x="663" y="130">stream token · gọi tool</text>
+
+  <rect class="srv" x="590" y="182" width="146" height="58" rx="8"/>
+  <text class="hc" x="663" y="206">TTS</text>
+  <text class="sc" x="663" y="225">text → audio</text>
+
+  <rect class="bad" x="590" y="282" width="146" height="58" rx="8"/>
+  <text class="hc" x="663" y="306">History</text>
+  <text class="sc" x="663" y="325">chỉ phần đã nghe</text>
+
+  <!-- Ghi chú -->
+  <text class="nb" x="290" y="282">Latency ≈ chốt lượt + token đầu + audio đầu</text>
+  <text class="nb" x="290" y="304">Speech-to-speech: một model làm thay</text>
+  <text class="nb" x="290" y="320">STT, LLM và TTS (bước 2 đến 5).</text>
+
+  <!-- ① micro → transport → STT -->
+  <path class="ln" d="M126,104 L148,104" marker-end="url(#a)"/>
+  <path class="ln" d="M260,104 L288,104" marker-end="url(#a)"/>
+  <circle class="n" cx="137" cy="90" r="9"/><text class="nt" x="137" y="94">1</text>
+  <!-- ② STT → turn detection -->
+  <path class="ln" d="M410,104 L434,104" marker-end="url(#a)"/>
+  <circle class="n" cx="422" cy="90" r="9"/><text class="nt" x="422" y="94">2</text>
+  <!-- ③ turn detection → LLM -->
+  <path class="ln" d="M564,104 L588,104" marker-end="url(#a)"/>
+  <circle class="n" cx="576" cy="90" r="9"/><text class="nt" x="576" y="94">3</text>
+  <!-- ④ LLM → TTS -->
+  <path class="ln" d="M663,140 L663,180" marker-end="url(#a)"/>
+  <circle class="n" cx="679" cy="160" r="9"/><text class="nt" x="679" y="164">4</text>
+  <!-- ⑤ TTS → transport → loa -->
+  <path class="ln" d="M590,222 L262,222" marker-end="url(#a)"/>
+  <path class="ln" d="M150,212 L128,212" marker-end="url(#a)"/>
+  <circle class="n" cx="300" cy="236" r="9"/><text class="nt" x="300" y="240">5</text>
+  <!-- ⑥ nói chen: turn detection báo có tiếng nói → dừng TTS -->
+  <path class="rl" d="M548,132 L548,196 L588,196" marker-end="url(#r)"/>
+  <circle class="nr" cx="534" cy="166" r="9"/><text class="nt" x="534" y="170">6</text>
+  <!-- ⑦ cắt history -->
+  <path class="rl" d="M663,240 L663,280" marker-end="url(#r)"/>
+  <circle class="nr" cx="679" cy="260" r="9"/><text class="nt" x="679" y="264">7</text>
+
+  <!-- Chú giải từng bước -->
+  <line x1="20" y1="368" x2="740" y2="368" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="388" r="8"/><text class="nt" x="28" y="392">1</text>
+  <text class="lg" x="42" y="392">Micro gửi audio qua transport tới agent server.</text>
+  <circle class="n" cx="28" cy="410" r="8"/><text class="nt" x="28" y="414">2</text>
+  <text class="lg" x="42" y="414">STT chép lời thành transcript ngay lúc đang nói.</text>
+  <circle class="n" cx="28" cy="432" r="8"/><text class="nt" x="28" y="436">3</text>
+  <text class="lg" x="42" y="436">Turn detection chốt hết lượt, gửi transcript cho LLM.</text>
+  <circle class="n" cx="28" cy="454" r="8"/><text class="nt" x="28" y="458">4</text>
+  <text class="lg" x="42" y="458">LLM stream token; có thể gọi tool giữa chừng.</text>
+  <circle class="n" cx="398" cy="388" r="8"/><text class="nt" x="398" y="392">5</text>
+  <text class="lg" x="412" y="392">TTS đổi từng đoạn text thành audio, phát ra loa.</text>
+  <circle class="nr" cx="398" cy="410" r="8"/><text class="nt" x="398" y="414">6</text>
+  <text class="lg" x="412" y="414">Người dùng nói chen: dừng phát, huỷ response.</text>
+  <circle class="nr" cx="398" cy="432" r="8"/><text class="nt" x="398" y="436">7</text>
+  <text class="lg" x="412" y="436">Cắt history về đúng phần người dùng đã nghe.</text>
+  <text class="nb" x="20" y="486">Mũi tên đỏ nét đứt: nhánh barge-in, chỉ chạy khi người dùng nói chen lúc agent đang phát.</text>
+</svg>

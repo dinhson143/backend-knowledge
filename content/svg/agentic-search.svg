@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 530" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Một lượt Tree of Thoughts: chia bài thành bước, model sinh ba ứng viên A, B, C; bộ chấm cho điểm từng ứng viên; nhánh C dưới ngưỡng bị cắt; DFS đi sâu nhánh A, gặp ngõ cụt thì quay lui sang B; nhánh B dẫn tới đáp án ứng viên, verifier kiểm rồi mới trả về</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .ok { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .bad { fill: #fdecec; stroke: #d46a6a; stroke-width: 1.2; }
+      .cut { fill: #f1f5f9; stroke: #94a3b8; stroke-width: 1.2; stroke-dasharray: 5 3; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hg { font-size: 14px; font-weight: 650; fill: #64748b; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="528" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="26">Tree of Thoughts: mở nhánh, chấm, cắt nhánh kém, quay lui khi bế tắc, kiểm đáp án cuối.</text>
+
+  <!-- Cây tìm kiếm -->
+  <rect class="grp" x="16" y="40" width="520" height="370" rx="12"/>
+  <text class="hl" x="28" y="60">Cây tìm kiếm (DFS)</text>
+
+  <rect class="app" x="206" y="60" width="140" height="44" rx="8"/>
+  <text class="hc" x="276" y="79">Bài toán</text>
+  <text class="sc" x="276" y="96">ví dụ: Game of 24</text>
+
+  <rect class="app" x="36" y="150" width="130" height="50" rx="8"/>
+  <text class="hc" x="101" y="171">Ứng viên A</text>
+  <text class="sc" x="101" y="189">điểm 0,7</text>
+  <rect class="app" x="211" y="150" width="130" height="50" rx="8"/>
+  <text class="hc" x="276" y="171">Ứng viên B</text>
+  <text class="sc" x="276" y="189">điểm 0,6</text>
+  <rect class="cut" x="386" y="150" width="130" height="50" rx="8"/>
+  <text class="hg" x="451" y="171">Ứng viên C</text>
+  <text class="sc" x="451" y="189">điểm 0,1</text>
+  <text class="sc" x="451" y="244">dưới ngưỡng: bỏ</text>
+
+  <rect class="bad" x="36" y="250" width="130" height="50" rx="8"/>
+  <text class="hc" x="101" y="271">A1: ngõ cụt</text>
+  <text class="sc" x="101" y="289">điểm 0,0</text>
+  <rect class="ok" x="211" y="250" width="130" height="50" rx="8"/>
+  <text class="hc" x="276" y="271">B1</text>
+  <text class="sc" x="276" y="289">điểm 0,9</text>
+
+  <rect class="ok" x="211" y="336" width="130" height="50" rx="8"/>
+  <text class="hc" x="276" y="357">Đáp án ứng viên</text>
+  <text class="sc" x="276" y="375">từ nhánh B</text>
+
+  <!-- Bộ chấm -->
+  <rect class="grp" x="572" y="40" width="172" height="370" rx="12"/>
+  <text class="hl" x="584" y="60">Bộ chấm</text>
+  <rect class="ext" x="588" y="126" width="140" height="98" rx="8"/>
+  <text class="hc" x="658" y="148">Chấm trạng thái</text>
+  <text class="sc" x="658" y="168">LM cho điểm,</text>
+  <text class="sc" x="658" y="184">LM bỏ phiếu,</text>
+  <text class="sc" x="658" y="200">hoặc reward model</text>
+  <text class="sc" x="658" y="262">Bộ chấm sai thì</text>
+  <text class="sc" x="658" y="278">cây cắt mất nhánh đúng</text>
+  <rect class="ok" x="588" y="324" width="140" height="72" rx="8"/>
+  <text class="hc" x="658" y="346">Verifier cuối</text>
+  <text class="sc" x="658" y="366">tính lại, chạy test</text>
+  <text class="sc" x="658" y="382">đạt thì trả về</text>
+
+  <!-- ① chia bài -->
+  <circle class="n" cx="190" cy="82" r="9"/><text class="nt" x="190" y="86">1</text>
+  <!-- ② sinh ứng viên -->
+  <path class="ln" d="M240,104 L118,148" marker-end="url(#a)"/>
+  <path class="ln" d="M276,104 L276,148" marker-end="url(#a)"/>
+  <path class="ln" d="M312,104 L434,148" marker-end="url(#a)"/>
+  <circle class="n" cx="292" cy="126" r="9"/><text class="nt" x="292" y="130">2</text>
+  <!-- ③ chấm -->
+  <path class="ln dash" d="M586,175 L518,175" marker-end="url(#a)"/>
+  <circle class="n" cx="554" cy="160" r="9"/><text class="nt" x="554" y="164">3</text>
+  <!-- ④ cắt nhánh C -->
+  <circle class="n" cx="451" cy="218" r="9"/><text class="nt" x="451" y="222">4</text>
+  <!-- ⑤ đi sâu, quay lui -->
+  <path class="ln" d="M101,200 L101,248" marker-end="url(#a)"/>
+  <path class="ln dash" d="M166,286 L188,286 L188,175 L209,175" marker-end="url(#a)"/>
+  <circle class="n" cx="200" cy="230" r="9"/><text class="nt" x="200" y="234">5</text>
+  <path class="ln" d="M276,200 L276,248" marker-end="url(#a)"/>
+  <path class="ln" d="M276,300 L276,334" marker-end="url(#a)"/>
+  <!-- ⑥ verifier -->
+  <path class="ln" d="M341,360 L586,360" marker-end="url(#a)"/>
+  <circle class="n" cx="554" cy="346" r="9"/><text class="nt" x="554" y="350">6</text>
+
+  <!-- Chú giải từng bước -->
+  <line x1="20" y1="430" x2="740" y2="430" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="452" r="8"/><text class="nt" x="28" y="456">1</text>
+  <text class="lg" x="42" y="456">Chia bài thành bước nhỏ; mỗi bước là một thought.</text>
+  <circle class="n" cx="28" cy="476" r="8"/><text class="nt" x="28" y="480">2</text>
+  <text class="lg" x="42" y="480">Model sinh vài ứng viên cho bước kế tiếp.</text>
+  <circle class="n" cx="28" cy="500" r="8"/><text class="nt" x="28" y="504">3</text>
+  <text class="lg" x="42" y="504">Bộ chấm cho điểm từng trạng thái.</text>
+  <circle class="n" cx="388" cy="452" r="8"/><text class="nt" x="388" y="456">4</text>
+  <text class="lg" x="402" y="456">Giữ nhánh điểm cao, cắt nhánh dưới ngưỡng.</text>
+  <circle class="n" cx="388" cy="476" r="8"/><text class="nt" x="388" y="480">5</text>
+  <text class="lg" x="402" y="480">Đi sâu nhánh tốt nhất; ngõ cụt thì quay lui.</text>
+  <circle class="n" cx="388" cy="500" r="8"/><text class="nt" x="388" y="504">6</text>
+  <text class="lg" x="402" y="504">Verifier kiểm đáp án cuối rồi mới trả về.</text>
+</svg>

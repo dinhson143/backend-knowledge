@@ -22,6 +22,7 @@ BK.track({ id: "cloud", title: "Container trên AWS", subtitle: "Docker · Kuber
 BK.section({ id: "cloud-k8s", track: "cloud", title: "Container & Kubernetes" });
 BK.section({ id: "cloud-containers", track: "cloud", title: "ECS & EKS" });
 BK.section({ id: "cloud-aws", track: "cloud", title: "AWS: IAM & serverless" });
+BK.section({ id: "cloud-gcp", track: "cloud", title: "GCP" });
 
 BK.track({
   id: "arch",
@@ -64,5 +65,7 @@ BK.track({ id: "ai", title: "Claude & Agent", subtitle: "Claude Code · Claude A
 BK.section({ id: "ai-claude-code", track: "ai", title: "Claude Code" });
 BK.section({ id: "ai-claude-api", track: "ai", title: "Claude API" });
 BK.section({ id: "ai-agents", track: "ai", title: "Agent" });
+BK.section({ id: "ai-agentic", track: "ai", title: "Agentic chung" });
+BK.section({ id: "ai-sdlc", track: "ai", title: "AI trong quy trình phát triển" });
 BK.section({ id: "ai-anthropic", track: "ai", title: "Anthropic" });
 BK.section({ id: "ai-exam", track: "ai", title: "Ôn thi Claude Architect" });

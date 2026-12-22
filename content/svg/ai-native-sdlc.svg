@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 540" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Một thay đổi đi qua SDLC có agent: người chốt phạm vi, agent lập plan và viết code trên branch riêng, cổng kiểm tự động, review độc lập rồi người duyệt và merge, release theo lô nhỏ, vận hành và đưa bài học về kho context</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lb { font-size: 11px; fill: #64748b; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="538" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="28">Agent làm phần lớn việc giữa các bước; người chốt phạm vi, duyệt và merge; cổng tự động chặn ở giữa.</text>
+
+  <!-- Hàng trên: 1 → 4 -->
+  <rect class="app" x="20" y="60" width="162" height="64" rx="8"/>
+  <circle class="n" cx="34" cy="74" r="9"/><text class="nt" x="34" y="78">1</text>
+  <text class="hc" x="106" y="86">Yêu cầu, spec</text>
+  <text class="sc" x="101" y="106">người chốt phạm vi</text>
+
+  <rect class="srv" x="206" y="60" width="162" height="64" rx="8"/>
+  <circle class="n" cx="220" cy="74" r="9"/><text class="nt" x="220" y="78">2</text>
+  <text class="hc" x="292" y="86">Plan</text>
+  <text class="sc" x="287" y="106">agent đề xuất, người duyệt</text>
+
+  <rect class="srv" x="392" y="60" width="162" height="64" rx="8"/>
+  <circle class="n" cx="406" cy="74" r="9"/><text class="nt" x="406" y="78">3</text>
+  <text class="hc" x="478" y="86">Code</text>
+  <text class="sc" x="473" y="106">branch riêng, sandbox</text>
+
+  <rect class="ext" x="578" y="60" width="162" height="64" rx="8"/>
+  <circle class="n" cx="592" cy="74" r="9"/><text class="nt" x="592" y="78">4</text>
+  <text class="hc" x="664" y="86">Cổng kiểm</text>
+  <text class="sc" x="659" y="106">test, typecheck, lint</text>
+
+  <path class="ln" d="M182,92 L204,92" marker-end="url(#a)"/>
+  <path class="ln" d="M368,92 L390,92" marker-end="url(#a)"/>
+  <path class="ln" d="M554,92 L576,92" marker-end="url(#a)"/>
+  <path class="ln" d="M659,124 L659,206" marker-end="url(#a)"/>
+
+  <!-- Hàng dưới: 5 → 7 (phải sang trái) -->
+  <rect class="ext" x="578" y="208" width="162" height="64" rx="8"/>
+  <circle class="n" cx="592" cy="222" r="9"/><text class="nt" x="592" y="226">5</text>
+  <text class="hc" x="664" y="234">Review</text>
+  <text class="sc" x="659" y="254">reviewer mới, người duyệt</text>
+
+  <rect class="app" x="392" y="208" width="162" height="64" rx="8"/>
+  <circle class="n" cx="406" cy="222" r="9"/><text class="nt" x="406" y="226">6</text>
+  <text class="hc" x="478" y="234">Merge, release</text>
+  <text class="sc" x="473" y="254">người merge, lô nhỏ</text>
+
+  <rect class="srv" x="206" y="208" width="162" height="64" rx="8"/>
+  <circle class="n" cx="220" cy="222" r="9"/><text class="nt" x="220" y="226">7</text>
+  <text class="hc" x="292" y="234">Vận hành, học</text>
+  <text class="sc" x="287" y="254">log, sự cố, bài học</text>
+
+  <rect class="box" x="20" y="208" width="162" height="64" rx="8"/>
+  <text class="hc" x="101" y="234">Kho context</text>
+  <text class="sc" x="101" y="254">CLAUDE.md, spec, ADR</text>
+
+  <path class="ln" d="M578,240 L556,240" marker-end="url(#a)"/>
+  <path class="ln" d="M392,240 L370,240" marker-end="url(#a)"/>
+  <path class="ln" d="M206,240 L184,240" marker-end="url(#a)"/>
+  <!-- Kho context nuôi bước 1 và 2 -->
+  <path class="ln dash" d="M101,208 L101,126" marker-end="url(#a)"/>
+  <path class="ln dash" d="M150,208 L150,170 L287,170 L287,126" marker-end="url(#a)"/>
+  <text class="lb" x="160" y="164">context cho agent</text>
+
+  <!-- Vòng sửa: cổng hoặc review trượt → về Code -->
+  <path class="ln dash" d="M620,208 L620,184 L500,184 L500,126" marker-end="url(#a)"/>
+  <text class="lb" x="508" y="178">trượt cổng hoặc review: sửa lại</text>
+
+  <!-- Dải trách nhiệm của người -->
+  <rect class="grp" x="20" y="296" width="720" height="78" rx="12"/>
+  <text class="hl" x="34" y="318">Người vẫn giữ</text>
+  <text class="lg" x="34" y="340">Chốt việc gì và xong là gì (1) · duyệt plan (2) · duyệt PR và bấm merge (5, 6)</text>
+  <text class="lg" x="34" y="360">Chịu trách nhiệm khi sự cố xảy ra, rồi biến bài học thành luật cho lần sau (7)</text>
+
+  <!-- Chú giải màu -->
+  <rect class="app" x="20" y="390" width="16" height="12" rx="3"/><text class="lg" x="42" y="400">bước người quyết</text>
+  <rect class="srv" x="170" y="390" width="16" height="12" rx="3"/><text class="lg" x="192" y="400">bước agent làm chính</text>
+  <rect class="ext" x="340" y="390" width="16" height="12" rx="3"/><text class="lg" x="362" y="400">cổng chặn (tự động + người)</text>
+  <line x1="540" y1="396" x2="570" y2="396" class="ln dash"/><text class="lg" x="578" y="400">vòng phản hồi</text>
+
+  <!-- Chú giải từng bước -->
+  <line x1="20" y1="416" x2="740" y2="416" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="436" r="8"/><text class="nt" x="28" y="440">1</text>
+  <text class="lg" x="42" y="440">Người viết yêu cầu và tiêu chí xong.</text>
+  <circle class="n" cx="28" cy="460" r="8"/><text class="nt" x="28" y="464">2</text>
+  <text class="lg" x="42" y="464">Agent đọc code, đề xuất plan; người duyệt.</text>
+  <circle class="n" cx="28" cy="484" r="8"/><text class="nt" x="28" y="488">3</text>
+  <text class="lg" x="42" y="488">Agent sửa code trên branch riêng, tự chạy test.</text>
+  <circle class="n" cx="28" cy="508" r="8"/><text class="nt" x="28" y="512">4</text>
+  <text class="lg" x="42" y="512">Hook và CI chạy cổng; trượt thì sửa tiếp.</text>
+  <circle class="n" cx="392" cy="436" r="8"/><text class="nt" x="392" y="440">5</text>
+  <text class="lg" x="406" y="440">Reviewer mới đối chiếu spec; người duyệt PR.</text>
+  <circle class="n" cx="392" cy="460" r="8"/><text class="nt" x="392" y="464">6</text>
+  <text class="lg" x="406" y="464">Người merge; release theo lô nhỏ để dễ lùi.</text>
+  <circle class="n" cx="392" cy="484" r="8"/><text class="nt" x="392" y="488">7</text>
+  <text class="lg" x="406" y="488">Lỗi lặp lại thành rule, hook, test mới.</text>
+</svg>

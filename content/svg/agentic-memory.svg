@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 540" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Memory của agent: phiên agent ghi sự kiện vào transcript và ghi note ngay trong lượt; job nền đọc transcript, gộp và sửa note, dựng hồ sơ hoặc wiki, cập nhật chỉ mục; phiên mới nạp chỉ mục nhỏ vào context và gọi tool tìm phần còn lại theo điểm</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="538" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="26">Tầng trên nhỏ và luôn nạp; tầng dưới đầy đủ nhưng chỉ đọc khi tìm. Job nền giữ các tầng khớp nhau.</text>
+
+  <!-- Phiên agent -->
+  <rect class="grp" x="16" y="40" width="212" height="360" rx="12"/>
+  <text class="hl" x="28" y="60">Phiên agent đang chạy</text>
+  <rect class="app" x="28" y="76" width="188" height="56" rx="8"/>
+  <text class="hc" x="122" y="98">Context window</text>
+  <text class="sc" x="122" y="118">system prompt + chỉ mục</text>
+  <rect class="app" x="28" y="148" width="188" height="128" rx="8"/>
+  <text class="hc" x="122" y="172">Tool memory</text>
+  <text class="sc" x="122" y="194">ghi note trong lượt</text>
+  <text class="sc" x="122" y="212">tìm theo câu hỏi</text>
+  <text class="sc" x="122" y="230">chỉ trong namespace</text>
+  <text class="sc" x="122" y="248">của user, tenant</text>
+  <rect class="app" x="28" y="292" width="188" height="88" rx="8"/>
+  <text class="hc" x="122" y="318">Sự kiện của phiên</text>
+  <text class="sc" x="122" y="338">tin nhắn, tool call</text>
+  <text class="sc" x="122" y="356">và kết quả tool</text>
+
+  <!-- Memory store -->
+  <rect class="grp" x="256" y="40" width="272" height="360" rx="12"/>
+  <text class="hl" x="268" y="60">Memory store, mỗi user một namespace</text>
+  <rect class="srv" x="268" y="76" width="248" height="56" rx="8"/>
+  <text class="hc" x="392" y="98">Chỉ mục nạp sẵn</text>
+  <text class="sc" x="392" y="118">nhỏ, có link xuống tầng dưới</text>
+  <rect class="srv" x="268" y="148" width="248" height="56" rx="8"/>
+  <text class="hc" x="392" y="170">Ghi chú memory</text>
+  <text class="sc" x="392" y="190">fact, luật đã kiểm, trải nghiệm</text>
+  <rect class="srv" x="268" y="220" width="248" height="56" rx="8"/>
+  <text class="hc" x="392" y="242">Hồ sơ, wiki có liên kết</text>
+  <text class="sc" x="392" y="262">mỗi trang một người ghi</text>
+  <rect class="box" x="268" y="292" width="248" height="88" rx="8"/>
+  <text class="hc" x="392" y="318">Transcript</text>
+  <text class="sc" x="392" y="338">log sự kiện đầy đủ</text>
+  <text class="sc" x="392" y="356">tìm được, không nạp sẵn</text>
+
+  <!-- Chạy nền -->
+  <rect class="grp" x="548" y="40" width="196" height="360" rx="12"/>
+  <text class="hl" x="560" y="60">Chạy nền</text>
+  <rect class="ext" x="560" y="148" width="172" height="128" rx="8"/>
+  <text class="hc" x="646" y="172">Job gộp memory</text>
+  <text class="sc" x="646" y="194">trích fact mới</text>
+  <text class="sc" x="646" y="212">gộp trùng, sửa note sai</text>
+  <text class="sc" x="646" y="230">đẩy chi tiết xuống</text>
+  <text class="sc" x="646" y="248">dựng hồ sơ, wiki</text>
+
+  <!-- 1 Sự kiện → Transcript -->
+  <path class="ln" d="M216,336 L266,336" marker-end="url(#a)"/>
+  <circle class="n" cx="242" cy="322" r="9"/><text class="nt" x="242" y="326">1</text>
+  <!-- 2 Tool → Ghi chú (hot path) -->
+  <path class="ln" d="M216,176 L266,176" marker-end="url(#a)"/>
+  <circle class="n" cx="242" cy="162" r="9"/><text class="nt" x="242" y="166">2</text>
+  <!-- 3 Transcript → Job -->
+  <path class="ln" d="M516,336 L646,336 L646,278" marker-end="url(#a)"/>
+  <circle class="n" cx="582" cy="336" r="9"/><text class="nt" x="582" y="340">3</text>
+  <text class="sc" x="646" y="362">hết phiên hoặc định kỳ</text>
+  <!-- 4 Job → Ghi chú, Hồ sơ, Chỉ mục -->
+  <path class="ln" d="M560,248 L518,248" marker-end="url(#a)"/>
+  <circle class="n" cx="538" cy="234" r="9"/><text class="nt" x="538" y="238">4</text>
+  <path class="ln dash" d="M560,176 L518,176" marker-end="url(#a)"/>
+  <path class="ln dash" d="M646,148 L646,104 L518,104" marker-end="url(#a)"/>
+  <!-- 5 Chỉ mục → Context -->
+  <path class="ln" d="M268,104 L218,104" marker-end="url(#a)"/>
+  <circle class="n" cx="242" cy="90" r="9"/><text class="nt" x="242" y="94">5</text>
+  <!-- 6 Tool tìm ↔ Hồ sơ, ghi chú -->
+  <path class="ln" d="M218,248 L266,248" marker-start="url(#a)" marker-end="url(#a)"/>
+  <circle class="n" cx="242" cy="234" r="9"/><text class="nt" x="242" y="238">6</text>
+
+  <!-- Chú giải từng bước -->
+  <line x1="20" y1="446" x2="740" y2="446" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="466" r="8"/><text class="nt" x="28" y="470">1</text>
+  <text class="lg" x="42" y="470">Mỗi sự kiện của phiên được ghi vào transcript.</text>
+  <circle class="n" cx="28" cy="490" r="8"/><text class="nt" x="28" y="494">2</text>
+  <text class="lg" x="42" y="494">Hot path: agent ghi note ngay trong lượt.</text>
+  <circle class="n" cx="28" cy="514" r="8"/><text class="nt" x="28" y="518">3</text>
+  <text class="lg" x="42" y="518">Hết phiên hoặc định kỳ, job nền đọc transcript.</text>
+  <circle class="n" cx="388" cy="466" r="8"/><text class="nt" x="388" y="470">4</text>
+  <text class="lg" x="402" y="470">Job gộp trùng, sửa note sai, cập nhật chỉ mục.</text>
+  <circle class="n" cx="388" cy="490" r="8"/><text class="nt" x="388" y="494">5</text>
+  <text class="lg" x="402" y="494">Phiên mới chỉ nạp chỉ mục nhỏ vào context.</text>
+  <circle class="n" cx="388" cy="514" r="8"/><text class="nt" x="388" y="518">6</text>
+  <text class="lg" x="402" y="518">Khi cần, agent tìm memory và lấy top-k theo điểm.</text>
+</svg>

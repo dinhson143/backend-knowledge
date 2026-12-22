@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 520" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Streaming SQL đếm click theo người dùng: topic clicks thành dynamic table chỉ có INSERT; continuous query GROUP BY user giữ count trong state; click mới của Mary đổi count từ 1 lên 2 nên operator phát changelog -U (Mary, 1) và +U (Mary, 2); sink upsert ghi đè theo key, sink chỉ append không nhận được; state TTL xoá key nhàn rỗi</title>
+  <!-- Nền sáng cố định: ảnh trong <img> không nhận theme của trang (D11) -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <style>
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.2; }
+      .grp { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .app { fill: #eef4ff; stroke: #93b4f5; stroke-width: 1.2; }
+      .srv { fill: #e4f5ef; stroke: #14a37f; stroke-width: 1.2; }
+      .ext { fill: #fff7e6; stroke: #d9a23a; stroke-width: 1.2; }
+      .bad { fill: #fdecec; stroke: #d46a6a; stroke-width: 1.2; }
+      .hc { font-size: 14px; font-weight: 650; fill: #1f2937; text-anchor: middle; }
+      .hl { font-size: 12.5px; font-weight: 650; fill: #475569; }
+      .c { font-size: 12.5px; fill: #1f2937; text-anchor: middle; }
+      .m { font-size: 12px; fill: #1f2937; font-family: 'JetBrains Mono', Consolas, monospace; }
+      .mc { font-size: 12px; fill: #1f2937; font-family: 'JetBrains Mono', Consolas, monospace; text-anchor: middle; }
+      .t { font-size: 13px; fill: #1f2937; }
+      .sc { font-size: 11.5px; fill: #64748b; text-anchor: middle; }
+      .lg { font-size: 11.5px; fill: #1f2937; }
+      .ln { stroke: #64748b; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 3; }
+      .n { fill: #1d4ed8; }
+      .nt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="518" rx="14" fill="#ffffff" stroke="#d6dde6"/>
+
+  <text class="t" x="20" y="26">Query không bao giờ dừng: mỗi click mới sửa một dòng kết quả, và thay đổi đó đi ra thành changelog.</text>
+
+  <!-- Nguồn -->
+  <rect class="grp" x="16" y="40" width="172" height="300" rx="12"/>
+  <text class="hl" x="28" y="60">Nguồn</text>
+  <rect class="ext" x="28" y="72" width="148" height="128" rx="8"/>
+  <text class="hc" x="102" y="94">Topic clicks</text>
+  <text class="mc" x="102" y="120">(Mary, /home)</text>
+  <text class="mc" x="102" y="142">(Bob, /cart)</text>
+  <text class="mc" x="102" y="164">(Mary, /prod)</text>
+  <text class="sc" x="102" y="188">chỉ có sự kiện mới</text>
+  <rect class="app" x="28" y="236" width="148" height="88" rx="8"/>
+  <text class="hc" x="102" y="260">Dynamic table</text>
+  <text class="mc" x="102" y="282">clicks</text>
+  <text class="sc" x="102" y="306">mỗi record = INSERT</text>
+
+  <!-- Continuous query -->
+  <rect class="grp" x="204" y="40" width="252" height="300" rx="12"/>
+  <text class="hl" x="216" y="60">Continuous query (Flink SQL)</text>
+  <rect class="box" x="216" y="72" width="228" height="64" rx="8"/>
+  <text class="m" x="228" y="98">SELECT user, COUNT(url)</text>
+  <text class="m" x="228" y="120">FROM clicks GROUP BY user</text>
+  <rect class="srv" x="216" y="164" width="228" height="160" rx="8"/>
+  <text class="hc" x="330" y="186">Operator GROUP BY</text>
+  <text class="sc" x="330" y="206">state theo key, lưu chịu lỗi</text>
+  <rect class="box" x="236" y="220" width="188" height="88" rx="6"/>
+  <text class="mc" x="330" y="246">Mary: 1 → 2</text>
+  <text class="mc" x="330" y="270">Bob: 1</text>
+  <text class="sc" x="330" y="294">chỉ sửa key vừa đổi</text>
+
+  <!-- Changelog và sink -->
+  <rect class="grp" x="472" y="40" width="272" height="300" rx="12"/>
+  <text class="hl" x="484" y="60">Changelog ra · sink</text>
+  <rect class="box" x="484" y="72" width="248" height="64" rx="8"/>
+  <text class="c" x="608" y="96">Kiểu upsert: một bản ghi theo key</text>
+  <text class="mc" x="608" y="120">(Mary, 2)</text>
+  <rect class="app" x="484" y="164" width="248" height="96" rx="8"/>
+  <text class="c" x="608" y="186">Kiểu retract (RowKind)</text>
+  <text class="m" x="500" y="210">-U (Mary, 1)  rút dòng cũ</text>
+  <text class="m" x="500" y="230">+U (Mary, 2)  dòng mới</text>
+  <text class="m" x="500" y="250">+I (Bob, 1)   dòng thêm</text>
+  <rect class="srv" x="484" y="276" width="120" height="48" rx="8"/>
+  <text class="c" x="544" y="296">Sink upsert</text>
+  <text class="sc" x="544" y="314">ghi đè theo key</text>
+  <rect class="bad" x="612" y="276" width="120" height="48" rx="8"/>
+  <text class="c" x="672" y="296">Sink chỉ append</text>
+  <text class="sc" x="672" y="314">không nhận cập nhật</text>
+
+  <!-- TTL -->
+  <rect class="ext" x="216" y="360" width="228" height="44" rx="8"/>
+  <text class="c" x="330" y="379">State TTL</text>
+  <text class="sc" x="330" y="396">xoá key nhàn rỗi quá hạn</text>
+
+  <!-- 1 topic → dynamic table -->
+  <path class="ln" d="M102,200 L102,234" marker-end="url(#a)"/>
+  <circle class="n" cx="118" cy="217" r="9"/><text class="nt" x="118" y="221">1</text>
+  <!-- 2 dynamic table → operator -->
+  <path class="ln" d="M176,280 L214,280" marker-end="url(#a)"/>
+  <circle class="n" cx="195" cy="266" r="9"/><text class="nt" x="195" y="270">2</text>
+  <!-- query được dịch thành operator -->
+  <path class="ln dash" d="M330,136 L330,162" marker-end="url(#a)"/>
+  <!-- 3 cập nhật state -->
+  <circle class="n" cx="226" cy="246" r="9"/><text class="nt" x="226" y="250">3</text>
+  <!-- 4 operator → changelog -->
+  <path class="ln" d="M444,212 L482,212" marker-end="url(#a)"/>
+  <circle class="n" cx="463" cy="198" r="9"/><text class="nt" x="463" y="202">4</text>
+  <!-- operator → dạng upsert (cách mã hoá khác) -->
+  <path class="ln dash" d="M444,176 L464,176 L464,104 L482,104" marker-end="url(#a)"/>
+  <!-- 5 changelog → sink -->
+  <path class="ln" d="M544,260 L544,274" marker-end="url(#a)"/>
+  <path class="ln dash" d="M672,260 L672,274" marker-end="url(#a)"/>
+  <circle class="n" cx="608" cy="268" r="9"/><text class="nt" x="608" y="272">5</text>
+  <!-- 6 TTL dọn state -->
+  <path class="ln dash" d="M330,358 L330,326" marker-end="url(#a)"/>
+  <circle class="n" cx="346" cy="342" r="9"/><text class="nt" x="346" y="346">6</text>
+
+  <!-- Chú giải từng bước -->
+  <line x1="20" y1="422" x2="740" y2="422" stroke="#e2e8f0"/>
+  <circle class="n" cx="28" cy="442" r="8"/><text class="nt" x="28" y="446">1</text>
+  <text class="lg" x="42" y="446">Mỗi record của topic thành một dòng INSERT.</text>
+  <circle class="n" cx="28" cy="466" r="8"/><text class="nt" x="28" y="470">2</text>
+  <text class="lg" x="42" y="470">Continuous query đọc dynamic table, không dừng.</text>
+  <circle class="n" cx="28" cy="490" r="8"/><text class="nt" x="28" y="494">3</text>
+  <text class="lg" x="42" y="494">Operator sửa state của đúng key: Mary 1 → 2.</text>
+  <circle class="n" cx="388" cy="442" r="8"/><text class="nt" x="388" y="446">4</text>
+  <text class="lg" x="402" y="446">Phát changelog: -U rút dòng cũ, +U thêm dòng mới.</text>
+  <circle class="n" cx="388" cy="466" r="8"/><text class="nt" x="388" y="470">5</text>
+  <text class="lg" x="402" y="470">Sink upsert ghi đè theo key; sink append không hợp.</text>
+  <circle class="n" cx="388" cy="490" r="8"/><text class="nt" x="388" y="494">6</text>
+  <text class="lg" x="402" y="494">TTL xoá key nhàn rỗi; key quay lại thì đếm từ đầu.</text>
+</svg>
