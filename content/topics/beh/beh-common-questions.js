@@ -115,7 +115,7 @@ BK.topic({
         },
         {
           t: "Câu giả định (“Bạn sẽ làm gì nếu…”) vẫn neo vào chuyện thật: nêu cách làm, rồi “tôi từng gặp chuyện gần như vậy…”.",
-          why: "Câu giả định ai cũng nói hay được; bằng chứng thật nặng hơn hẳn.",
+          why: "Câu giả định ai cũng nói hay được; bằng chứng thật nặng hơn hẳn. Google re:Work phân biệt: câu hành vi cho thấy khuôn mẫu bạn đã làm, câu giả định cho thấy cách bạn xử lý tình huống mới (https://rework.withgoogle.com/intl/en/guides/a-guide-to-structured-interviewing-for-better-hiring-practices).",
         },
       ],
     },
