@@ -56,6 +56,10 @@ BK.topic({
       t: "**Đóng kết nối bằng `close()` rồi `await wait_closed()`** để dữ liệu còn trong buffer được gửi hết.",
       why: "`wait_closed()` chờ tới khi connection bên dưới đóng xong, đảm bảo đã flush trước khi thoát (https://docs.python.org/3/library/asyncio-stream.html).",
     },
+    {
+      t: "**Cần thứ tự khác FIFO** thì dùng `asyncio.PriorityQueue` hoặc `asyncio.LifoQueue`, cùng API `put`, `get`, `join`, `shutdown`.",
+      why: "`PriorityQueue` lấy phần tử nhỏ nhất trước, thường đưa vào dạng tuple `(priority, data)`; `LifoQueue` lấy phần tử vào sau cùng trước (https://docs.python.org/3/library/asyncio-queue.html). Hai `data` có cùng priority sẽ bị so sánh, nên thêm một số thứ tự vào giữa nếu `data` không so được.",
+    },
   ],
   sections: [
     {
