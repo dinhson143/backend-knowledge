@@ -275,8 +275,8 @@ BK.topic({
           why: "Broker mặc định giới hạn khoảng 1MB mỗi message (`message.max.bytes`). Message lớn làm hỏng lợi thế batch, chiếm page cache và làm chậm replication.",
         },
         {
-          t: "**Poison message** — consumer Kafka không có DLQ sẵn; tự làm retry topic cộng DLQ topic.",
-          why: "Message lỗi mà retry tại chỗ thì chặn cả partition phía sau, vì consumer xử lý tuần tự theo offset. Nên đẩy nó sang retry topic có delay rồi DLQ topic, và commit offset để đi tiếp; Kafka Connect thì có sẵn DLQ.",
+          t: "**Poison message** — consumer Kafka thường không có DLQ sẵn; tự làm retry topic cộng DLQ topic.",
+          why: "Message lỗi mà retry tại chỗ thì chặn cả partition phía sau, vì consumer xử lý tuần tự theo offset. Nên đẩy nó sang retry topic có delay rồi DLQ topic, và commit offset để đi tiếp. Kafka Connect có sẵn DLQ; Kafka Streams từ bản 4.2 có config `errors.deadletterqueue.topic.name` để chuyển record lỗi sang DLQ topic (https://kafka.apache.org/42/streams/upgrade-guide/).",
         },
         {
           t: "**Consumer chậm** — thêm partition và consumer, hoặc tách việc nặng sang worker pool.",

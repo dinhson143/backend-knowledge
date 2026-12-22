@@ -49,7 +49,7 @@ BK.topic({
     },
     {
       t: "**GQL** là chuẩn ISO cho truy vấn property graph, ra năm 2024, ngang hàng với SQL; Cypher là nguồn đầu vào chính.",
-      why: "Neo4j nêu GQL giống SQL ở kiểu dữ liệu và nhiều từ khoá, thêm cú pháp mẫu đồ thị, và Cypher bám sát chuẩn này (https://neo4j.com/blog/cypher-and-gql/gql-international-standard/). Học Cypher vì vậy không bị khoá vào một vendor.",
+      why: "Chuẩn mang số ISO/IEC 39075:2024, công bố ngày 12/4/2024 (https://webstore.iec.ch/en/publication/94107). Neo4j nêu GQL giống SQL ở kiểu dữ liệu và nhiều từ khoá, thêm cú pháp mẫu đồ thị, và Cypher bám sát chuẩn này (https://neo4j.com/blog/cypher-and-gql/gql-international-standard/). Học Cypher vì vậy không bị khoá vào một vendor.",
     },
     {
       t: "**`WITH RECURSIVE` trong SQL** đủ cho đồ thị nhỏ hoặc vài bậc.",

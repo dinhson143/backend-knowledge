@@ -27,7 +27,7 @@ BK.topic({
       points: [
         {
           t: "**Routing**: `shard_num = hash(_routing) % num_primary_shards`, `_routing` mặc định là `_id`.",
-          why: "Đổi số primary shard là đổi kết quả phép chia lấy dư, nên không đổi tại chỗ được (https://www.elastic.co/docs/reference/elasticsearch/mapping-reference/mapping-routing-field).",
+          why: "Đổi số primary shard là đổi kết quả phép chia lấy dư, nên không đổi tại chỗ được. Index tạo trước 9.4 dùng công thức cũ có thêm `number_of_routing_shards` (https://www.elastic.co/docs/reference/elasticsearch/mapping-reference/mapping-routing-field).",
         },
         {
           t: "**Ghi** vào primary shard, primary chuyển sang mọi replica trong in-sync set, đủ cả mới ack client.",

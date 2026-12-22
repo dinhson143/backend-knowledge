@@ -7,7 +7,7 @@ BK.topic({
   needs: ["llm-app-architecture", "search-relevance-eval", "distributed-tracing"],
   tldr: {
     t: "Output của LLM không cố định nên không test bằng assert thường. Dựng **eval set** từ lỗi thật, chấm bằng **grader** và chặn trong CI; ở production, ghi **trace** để tìm ca lỗi mới.",
-    why: "Eval set là bộ ca kiểm thử; grader là code, model hoặc người chấm output. Cùng một prompt thường cho kết quả khác nhau, nên Microsoft khuyên đặt một khoảng mục tiêu thay vì một con số duy nhất khi chấm (https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/rag/rag-llm-evaluation-phase). Eval chạy offline nên bắt lỗi trước khi user gặp; trace production cho biết user thật hỏi gì, để eval set không lệch khỏi thực tế (https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents). Trace nên ghi theo chuẩn OpenTelemetry GenAI, chi tiết ở mục bên dưới.",
+    why: "Eval set là bộ ca kiểm thử; grader là code, model hoặc người chấm output. Cùng một prompt thường cho kết quả khác nhau, nên Microsoft khuyên đặt một khoảng mục tiêu thay vì một con số duy nhất khi chấm (https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/rag/rag-llm-evaluation-phase). Eval chạy offline nên bắt lỗi trước khi user gặp; trace production cho biết user thật hỏi gì, để eval set không lệch khỏi thực tế (https://www.anthropic.com/research/demystifying-evals-for-ai-agents). Trace nên ghi theo chuẩn OpenTelemetry GenAI, chi tiết ở mục bên dưới.",
   },
   story: {
     problem: "Team sửa prompt cho bot trả lời ngắn hơn; tuần sau mới biết nửa số câu trả lời mất phần chính sách hoàn tiền.",
@@ -33,11 +33,11 @@ BK.topic({
         },
         {
           t: "**Chọn ca vào eval set** — lấy request bị user chê, request lỗi và các edge case từ trace, ghi input cùng tiêu chí thế nào là đạt.",
-          why: "Anthropic gọi mỗi ca là một task, tức một bài test có input và tiêu chí thành công rõ ràng, và nói 20–50 task đơn giản lấy từ lỗi thật đã là khởi đầu tốt (https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents). Eval set phải giống phân bố câu hỏi thật và có cả edge case (https://platform.claude.com/docs/en/test-and-evaluate/develop-tests); nếu chỉ gồm câu dễ, eval luôn xanh mà không nói được gì.",
+          why: "Anthropic gọi mỗi ca là một task, tức một bài test có input và tiêu chí thành công rõ ràng, và nói 20–50 task đơn giản lấy từ lỗi thật đã là khởi đầu tốt (https://www.anthropic.com/research/demystifying-evals-for-ai-agents). Eval set phải giống phân bố câu hỏi thật và có cả edge case (https://platform.claude.com/docs/en/test-and-evaluate/develop-tests); nếu chỉ gồm câu dễ, eval luôn xanh mà không nói được gì.",
         },
         {
           t: "**Chạy lại khi có thay đổi** — đổi prompt, model, cách chunk hay tool đều chạy lại cả eval set, mỗi ca vài lần.",
-          why: "Mỗi lần chạy một task là một trial; vì output thay đổi giữa các lần chạy nên một trial không đủ để kết luận (https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents). Microsoft khuyên tự động lưu tham số của mỗi lần thử cùng kết quả, để biết thay đổi nào làm điểm tăng hay giảm (https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/rag/rag-llm-evaluation-phase).",
+          why: "Mỗi lần chạy một task là một trial; vì output thay đổi giữa các lần chạy nên một trial không đủ để kết luận (https://www.anthropic.com/research/demystifying-evals-for-ai-agents). Microsoft khuyên tự động lưu tham số của mỗi lần thử cùng kết quả, để biết thay đổi nào làm điểm tăng hay giảm (https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/rag/rag-llm-evaluation-phase).",
         },
         {
           t: "**Chấm bằng grader** — dùng code khi kiểm được bằng luật, LLM judge khi cần phán đoán, và người để kiểm lại judge.",
@@ -45,11 +45,11 @@ BK.topic({
         },
         {
           t: "**Cổng CI so với baseline** — baseline là điểm của bản đang chạy; thay đổi chỉ được merge khi điểm không thấp hơn baseline quá ngưỡng đã đặt.",
-          why: "Regression eval hỏi \"agent còn làm được mọi việc cũ không\" và nên giữ gần 100% đạt. Capability eval đo việc mới, bắt đầu ở điểm thấp để team có chỗ cải thiện (https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents). Vì output dao động, ngưỡng nên là một khoảng chấp nhận được chứ không phải đúng bằng điểm cũ (https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/rag/rag-llm-evaluation-phase).",
+          why: "Regression eval hỏi \"agent còn làm được mọi việc cũ không\" và nên giữ gần 100% đạt. Capability eval đo việc mới, bắt đầu ở điểm thấp để team có chỗ cải thiện (https://www.anthropic.com/research/demystifying-evals-for-ai-agents). Vì output dao động, ngưỡng nên là một khoảng chấp nhận được chứ không phải đúng bằng điểm cũ (https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/rag/rag-llm-evaluation-phase).",
         },
         {
           t: "**Deploy rồi theo dõi** — sau khi deploy, trace mới cho thấy ca lỗi mà eval set chưa có, và vòng quay lại bước 1.",
-          why: "Theo dõi production thấy cách user thật dùng nhưng chỉ phản ứng sau khi user đã gặp lỗi. Eval offline không ảnh hưởng user nhưng tạo cảm giác an toàn giả nếu lệch khỏi cách dùng thật (https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents). Hai thứ bù cho nhau, nên eval set phải được bổ sung liên tục; Microsoft cũng nhắc tài liệu và câu hỏi của khách đổi theo thời gian (https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/rag/rag-llm-evaluation-phase).",
+          why: "Theo dõi production thấy cách user thật dùng nhưng chỉ phản ứng sau khi user đã gặp lỗi. Eval offline không ảnh hưởng user nhưng tạo cảm giác an toàn giả nếu lệch khỏi cách dùng thật (https://www.anthropic.com/research/demystifying-evals-for-ai-agents). Hai thứ bù cho nhau, nên eval set phải được bổ sung liên tục; Microsoft cũng nhắc tài liệu và câu hỏi của khách đổi theo thời gian (https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/rag/rag-llm-evaluation-phase).",
         },
       ],
     },
@@ -69,7 +69,7 @@ BK.topic({
           },
           {
             cells: ["Người", "Chuyên gia nghiệp vụ chấm một mẫu nhỏ.", "Linh hoạt và chất lượng cao nhất.", "Chậm, tốn, không chạy được trong mỗi lần CI."],
-            why: "Vai trò chính của người là hiệu chỉnh: LLM judge cần được đối chiếu sát với chuyên gia (https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents). Tài liệu cũng khuyên ưu tiên số lượng: nhiều ca chấm tự động hơi kém chính xác vẫn tốt hơn ít ca chấm tay (https://platform.claude.com/docs/en/test-and-evaluate/develop-tests).",
+            why: "Vai trò chính của người là hiệu chỉnh: LLM judge cần được đối chiếu sát với chuyên gia (https://www.anthropic.com/research/demystifying-evals-for-ai-agents). Tài liệu cũng khuyên ưu tiên số lượng: nhiều ca chấm tự động hơi kém chính xác vẫn tốt hơn ít ca chấm tay (https://platform.claude.com/docs/en/test-and-evaluate/develop-tests).",
           },
         ],
       },
@@ -159,15 +159,15 @@ BK.topic({
       points: [
         {
           t: "**Chấm kết quả, không chấm bước** — kiểm trạng thái cuối, như đơn đã được hoàn tiền chưa, thay vì bắt agent gọi tool đúng thứ tự.",
-          why: "Anthropic nhận xét thường nên chấm cái agent tạo ra thay vì con đường nó đi, vì kiểm cứng thứ tự bước sẽ phạt cả cách làm khác nhưng hợp lệ (https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents).",
+          why: "Anthropic nhận xét thường nên chấm cái agent tạo ra thay vì con đường nó đi, vì kiểm cứng thứ tự bước sẽ phạt cả cách làm khác nhưng hợp lệ (https://www.anthropic.com/research/demystifying-evals-for-ai-agents).",
         },
         {
           t: "**pass@k khác pass^k** — pass@k là có ít nhất một lần đúng trong k lần thử; pass^k là cả k lần đều đúng.",
-          why: "pass@k tăng khi k tăng, hợp với việc chỉ cần một lần thành công; pass^k giảm khi k tăng, hợp với agent phục vụ khách hàng cần ổn định (https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents). Báo pass@k cho bot phục vụ khách là đang tô đẹp số.",
+          why: "pass@k tăng khi k tăng, hợp với việc chỉ cần một lần thành công; pass^k giảm khi k tăng, hợp với agent phục vụ khách hàng cần ổn định (https://www.anthropic.com/research/demystifying-evals-for-ai-agents). Báo pass@k cho bot phục vụ khách là đang tô đẹp số.",
         },
         {
           t: "**Đọc transcript, không chỉ nhìn điểm** — mở log đầy đủ của vài trial để xem grader chấm có đúng không.",
-          why: "Transcript là bản ghi đầy đủ của một trial: output, các lần gọi tool, kết quả trung gian. Không đọc chúng thì không biết điểm thấp do agent kém hay do grader sai (https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents).",
+          why: "Transcript là bản ghi đầy đủ của một trial: output, các lần gọi tool, kết quả trung gian. Không đọc chúng thì không biết điểm thấp do agent kém hay do grader sai (https://www.anthropic.com/research/demystifying-evals-for-ai-agents).",
         },
         {
           t: "**Dùng model khác làm judge** — model chấm nên khác model sinh câu trả lời được chấm.",
@@ -179,7 +179,7 @@ BK.topic({
   tips: [
     {
       t: "Khi được hỏi \"sao biết đổi prompt không làm hỏng gì\", vẽ vòng: trace, eval set, grader, cổng CI.",
-      why: "Vòng này trả lời cả hai nửa câu hỏi: eval set bắt lỗi trước khi deploy, còn trace tìm ca lỗi mà eval set chưa có (https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents).",
+      why: "Vòng này trả lời cả hai nửa câu hỏi: eval set bắt lỗi trước khi deploy, còn trace tìm ca lỗi mà eval set chưa có (https://www.anthropic.com/research/demystifying-evals-for-ai-agents).",
     },
     {
       t: "Nói rõ chấm retrieval và câu trả lời riêng, và nêu một cặp metric đọc cùng nhau, ví dụ groundedness với correctness.",
