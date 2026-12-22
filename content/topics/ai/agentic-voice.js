@@ -36,7 +36,7 @@ BK.topic({
           why: "Pipecat mô tả processor STT chép lời theo thời gian thực thành text frame, và mọi chặng chạy song song thay vì chờ chặng trước xong hẳn (https://docs.pipecat.ai/guides/learn/overview). Thời gian từ lúc hết tiếng nói tới lúc có transcript cuối gọi là `transcription_delay` (https://docs.livekit.io/deploy/observability/data/).",
         },
         {
-          t: "**Chốt hết lượt** — turn detection đoán người dùng đã nói xong, thường dựa trên VAD (phát hiện có tiếng nói), rồi gửi transcript cuối cho LLM.",
+          t: "**Chốt hết lượt** — turn detection đoán người dùng đã nói xong, rồi gửi transcript cuối cho LLM.",
           why: "Cơ sở là VAD (voice activity detection, phát hiện có tiếng nói hay không): đủ một khoảng im lặng thì coi là hết lượt. Các bộ turn detection tốt hơn còn đoán từ nghĩa của câu (https://docs.livekit.io/agents/build/turns/). Thời gian từ lúc VAD thấy hết tiếng tới lúc chốt lượt là `end_of_utterance_delay`, đã gồm thời gian chờ transcript cuối (https://docs.livekit.io/deploy/observability/data/).",
         },
         {

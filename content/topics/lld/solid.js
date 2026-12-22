@@ -34,7 +34,7 @@ BK.topic({
       },
       {
         cells: ["OCP: Open/Closed", "Mở để mở rộng, đóng để sửa", "Thêm loại mới phải sửa `if/else`"],
-        why: "Thêm `TRUCK` vào chuỗi `if type == CAR` là sửa hàm đã test. Dùng interface `FeeStrategy` thì chỉ thêm class `TruckFee`.",
+        why: "Thêm `TRUCK` vào chuỗi `if type == CAR` là sửa hàm đã test. Dùng interface `FeeStrategy` thì chỉ thêm class `TruckFee`. Ở mức kiến trúc, OCP là plugin: plugin phụ thuộc vào hệ thống, hệ thống không biết plugin (https://blog.cleancoder.com/uncle-bob/2014/05/12/TheOpenClosedPrinciple.html).",
       },
       {
         cells: [

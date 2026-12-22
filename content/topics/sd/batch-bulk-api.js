@@ -53,7 +53,7 @@ BK.topic({
         },
         {
           t: "**Chạy từng phần tử** — gắn kết quả với `id` hoặc chỉ số của phần tử trong request.",
-          why: "Microsoft Graph có thể trả response khác thứ tự request, nên mỗi request phải có `id` để ghép (https://learn.microsoft.com/en-us/graph/json-batching). Elasticsearch `_bulk` trả `items` theo đúng thứ tự gửi và đặt `errors: true` khi có thao tác lỗi (https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-bulk).",
+          why: "Microsoft Graph có thể trả response khác thứ tự request, nên mỗi request phải có `id` để ghép (https://learn.microsoft.com/en-us/graph/json-batching). Elasticsearch `_bulk` trả `items` theo đúng thứ tự gửi và đặt `errors: true` khi có thao tác lỗi (https://www.elastic.co/docs/api/elasticsearch/operation/operation-bulk).",
         },
         {
           t: "**Trả kết quả** — lô hợp lệ thì trả 200 hoặc 207 kèm mảng kết quả, lỗi nằm trong từng phần tử.",

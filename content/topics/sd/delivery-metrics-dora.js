@@ -7,7 +7,7 @@ BK.topic({
   needs: ["deployment-safety"],
   tldr: {
     t: "DORA đo giao phần mềm bằng hai nhóm: **throughput** (lead time, tần suất deploy, thời gian hồi phục) và **instability** (tỉ lệ deploy lỗi, rework). Tốc độ và ổn định thường đi cùng nhau.",
-    why: "Sách Accelerate (Forsgren, Humble, Kim) ban đầu có bốn chỉ số. Năm 2023 DORA đổi time to restore service thành failed deployment recovery time, năm 2024 thêm deployment rework rate thành năm chỉ số (https://dora.dev/guides/dora-metrics/history/).",
+    why: "Sách Accelerate (Forsgren, Humble, Kim) ban đầu có bốn chỉ số. Năm 2023 DORA đổi time to restore service thành failed deployment recovery time, năm 2024 thêm deployment rework rate thành năm chỉ số (https://dora.dev/insights/dora-metrics-history/).",
   },
   story: {
     problem: "Ban lãnh đạo ép \"deploy nhiều hơn\" hoặc so sánh đội, nên đội chia nhỏ deploy vô nghĩa và giấu sự cố để số đẹp.",
@@ -50,6 +50,10 @@ BK.topic({
     {
       t: "**Chỉ số là triệu chứng** — năng lực kỹ thuật mới là nguyên nhân.",
       why: "Nghiên cứu DORA gắn hiệu quả với năng lực như trunk-based development, CI, test tự động, deploy tự động, đội loosely coupled (https://dora.dev/capabilities/).",
+    },
+    {
+      t: "**Reliability không phải chỉ số giao phần mềm thứ năm**, dù nhiều tài liệu cũ ghi vậy.",
+      why: "Năm 2021 DORA mở rộng availability thành reliability và báo cáo năm đó gọi nó là chỉ số thứ năm. Trang lịch sử của DORA sửa lại: reliability đo hiệu quả vận hành, không đo việc giao phần mềm; chỉ số thứ năm hiện nay là deployment rework rate (https://dora.dev/insights/dora-metrics-history/).",
     },
     { t: "Bắt đầu đo thủ công từ dữ liệu có sẵn (Git, CI, công cụ sự cố).", why: "Chờ tích hợp hoàn hảo thì không bao giờ bắt đầu. DORA gợi ý mở đầu bằng trao đổi trong đội và bài Quick Check." },
   ],

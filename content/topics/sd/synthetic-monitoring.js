@@ -106,7 +106,7 @@ BK.topic({
       points: [
         {
           t: "**Probe từ ít nhất ba vị trí** và chỉ page khi nhiều vị trí cùng lỗi.",
-          why: "Grafana khuyên chạy check từ nhiều vị trí, tốt nhất ba trở lên, để lỗi mạng ở một vị trí không gây alert thừa (https://grafana.com/docs/grafana-cloud/testing/synthetic-monitoring/configure-alerts/configure-default-alerts/). AWS cũng nêu alarm chỉ bật khi nhiều vị trí thấy lỗi để giảm báo nhầm (https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Synthetics_Canaries_MultiLocation.html).",
+          why: "Grafana khuyên chạy check từ nhiều vị trí, tốt nhất ba trở lên, để lỗi mạng ở một vị trí không gây alert thừa (https://grafana.com/docs/grafana-cloud/observe-and-act/testing/synthetic-monitoring/configure-alerts/configure-legacy-alerts/). AWS cũng nêu alarm chỉ bật khi nhiều vị trí thấy lỗi để giảm báo nhầm (https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Synthetics_Canaries_MultiLocation.html).",
         },
         {
           t: "**Kiểm nội dung, không chỉ status** — trang lỗi hoặc trang đăng nhập vẫn có thể trả `200`.",

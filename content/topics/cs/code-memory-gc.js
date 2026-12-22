@@ -47,7 +47,7 @@ BK.topic({
     },
     {
       t: "**Java chọn collector theo mục tiêu**: G1 mặc định, cân pause với throughput; ZGC pause dưới 1 ms bất kể heap lớn; Parallel cho throughput.",
-      why: "ZGC chạy phần lớn công việc song song với app để giữ pause ngắn, nên trả bằng một phần throughput và CPU. Parallel làm ngược lại: dừng app lâu hơn nhưng dùng hết core để dọn nhanh (https://docs.oracle.com/en/java/javase/21/gctuning/available-collectors.html).",
+      why: "ZGC chạy phần lớn công việc song song với app để giữ pause ngắn, nên trả bằng một phần throughput và CPU. Parallel làm ngược lại: dừng app lâu hơn nhưng dùng hết core để dọn nhanh (https://docs.oracle.com/en/java/javase/21/gctuning/available-collectors.html). Trước JDK 27, máy chỉ 1 CPU hoặc dưới 1792 MB RAM thì JVM tự chọn Serial, nên pod 1 CPU không chạy G1 nếu không ghi `-XX:+UseG1GC`; JEP 523 bỏ ngoại lệ này (https://openjdk.org/jeps/523).",
     },
     {
       t: "**Go chỉnh bằng `GOGC` và `GOMEMLIMIT`**: `GOGC=100` cho heap mới tăng bằng phần đang sống trước lần GC kế tiếp.",

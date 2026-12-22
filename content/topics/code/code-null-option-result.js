@@ -41,7 +41,7 @@ BK.topic({
       },
       {
         cells: ["C#", "`string?` (nullable reference type)", "Chỉ cảnh báo lúc biên dịch.", "Toán tử `!` (null-forgiving)."],
-        why: "Nullable reference type hoàn toàn ở compile time, hành vi runtime không đổi; `string` và `string?` đều là `System.String` (https://learn.microsoft.com/en-us/dotnet/csharp/nullable-references). Template .NET mới đặt sẵn `<Nullable>enable</Nullable>`.",
+        why: "Nullable reference type hoàn toàn ở compile time, hành vi runtime không đổi; `string` và `string?` đều là `System.String` (https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/null-safety/nullable-reference-types). Template .NET mới đặt sẵn `<Nullable>enable</Nullable>`.",
       },
       {
         cells: ["Java", "`Optional<T>` cho kiểu trả về", "Quy ước, compiler không kiểm.", "`orElseThrow()` ném `NoSuchElementException` khi rỗng."],
@@ -60,7 +60,7 @@ BK.topic({
     },
     {
       t: "**Kiểm một lần rồi thu hẹp** — sau `if x is not None`, type checker coi `x` là chắc chắn có giá trị.",
-      why: "C# theo dõi null-state qua `if`, pattern và vòng lặp nhưng không đi vào thân hàm khác; cần attribute như `[NotNullWhen(true)]` để báo kết quả cho caller (https://learn.microsoft.com/en-us/dotnet/csharp/nullable-references).",
+      why: "C# theo dõi null-state qua `if`, pattern và vòng lặp nhưng không đi vào thân hàm khác; cần attribute như `[NotNullWhen(true)]` để báo kết quả cho caller (https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/null-safety/nullable-reference-types).",
     },
     {
       t: "**Toán tử gộp cho default thật** — Kotlin `b?.length ?: 0`; không có default hợp lý thì báo lỗi.",

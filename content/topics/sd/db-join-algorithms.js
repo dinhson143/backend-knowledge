@@ -43,6 +43,10 @@ BK.topic({
       t: "**Số dòng ước lượng quyết định thuật toán.** Thống kê cũ làm ước lượng thấp, optimizer chọn nested loop cho tập lớn.",
       why: "Nested loop chỉ rẻ khi bảng ngoài thật sự nhỏ, vì bảng trong bị tra một lần cho mỗi dòng ngoài. So `rows` với `actual rows` trong `EXPLAIN ANALYZE`. Cột tương quan và `CREATE STATISTICS`: xem EXPLAIN & Query Tuning.",
     },
+    {
+      t: "**Hash join bị giới hạn bộ nhớ** bởi `work_mem` × `hash_mem_multiplier`; vượt mức đó thì phần dư ghi ra file tạm trên đĩa.",
+      why: "Mặc định `work_mem` là 4MB và `hash_mem_multiplier` là 2.0 (https://www.postgresql.org/docs/current/runtime-config-resource.html). Mỗi phép sort hoặc hash trong một query được dùng chừng đó, nên tăng `work_mem` cho cả server có thể gây thiếu RAM khi nhiều session chạy cùng lúc.",
+    },
   ],
   sections: [
     {
@@ -53,7 +57,7 @@ BK.topic({
         { t: "**Sinh đường đọc từng bảng** — seq scan, cộng index scan cho mỗi index dùng được.", why: "Planner tạo plan quét cho từng relation trước, rồi mới xét join (https://www.postgresql.org/docs/current/planner-optimizer.html)." },
         { t: "**Ước lượng số dòng** mỗi bước bằng thống kê cột.", why: "Thống kê nằm trong `pg_statistic`, do `ANALYZE` cập nhật và luôn gần đúng (https://www.postgresql.org/docs/current/planner-stats.html). Ước lượng sai một bậc thì mọi cost phía sau sai theo." },
         { t: "**Xét thuật toán, thứ tự join** — nested loop, hash, merge cho từng cặp bảng.", why: "Planner ưu tiên ghép hai bảng có điều kiện join trong `WHERE`; cặp không có điều kiện chỉ xét khi không còn cách khác (https://www.postgresql.org/docs/current/planner-optimizer.html)." },
-        { t: "**Giữ plan có cost ước lượng thấp nhất**; nhiều bảng quá thì tìm bằng heuristic.", why: "Từ `geqo_threshold` (mặc định 12) bảng trở lên, planner dùng tìm kiếm di truyền thay vì xét gần đủ các thứ tự. `join_collapse_limit` (mặc định 8) giới hạn số mục được sắp lại; đặt 1 thì giữ đúng thứ tự `JOIN` bạn viết. Plan rẻ trên giấy vẫn đắt thật nếu bước 2 sai." },
+        { t: "**Giữ plan có cost ước lượng thấp nhất**; nhiều bảng quá thì tìm bằng heuristic.", why: "Từ `geqo_threshold` (mặc định 12) bảng trở lên, planner dùng tìm kiếm di truyền thay vì xét gần đủ các thứ tự. `join_collapse_limit` (mặc định 8) giới hạn số mục được sắp lại; đặt 1 thì giữ đúng thứ tự `JOIN` bạn viết (https://www.postgresql.org/docs/current/runtime-config-query.html). Plan rẻ trên giấy vẫn đắt thật nếu bước 2 sai." },
       ],
     },
     {

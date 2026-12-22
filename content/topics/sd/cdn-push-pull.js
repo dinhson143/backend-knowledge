@@ -26,7 +26,7 @@ BK.topic({
     rows: [
       {
         cells: ["Nội dung tới edge khi nào", "Khi có request đầu tiên mà edge miss.", "Khi bạn upload, trước mọi request."],
-        why: "Pull: edge kéo từ origin, trả byte đầu cho user ngay khi nhận và lưu cho lần sau (https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/HowCloudFrontWorks.html). Push: KeyCDN cho upload lên storage cluster qua FTP(S) hoặc rsync qua SSH (https://keycdn.com/support/zones).",
+        why: "Pull: edge kéo từ origin, trả byte đầu cho user ngay khi nhận và lưu cho lần sau (https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/HowCloudFrontWorks.html). Push: KeyCDN cho upload lên storage cluster qua FTP(S) hoặc rsync qua SSH (https://www.keycdn.com/support/zones).",
       },
       {
         cells: ["Cần origin", "Có, origin phải sống để phục vụ miss.", "Không, storage của CDN là nơi gốc."],
@@ -38,7 +38,7 @@ BK.topic({
       },
       {
         cells: ["Hợp với", "Web, ảnh, JS/CSS, nội dung do user tạo.", "Bản cài, video, game asset cỡ lớn."],
-        why: "Vultr khuyên push cho file tĩnh lớn, thường trên 100 MB, ít đổi (https://docs.vultr.com/support/products/network/cdn/when-should-i-use-a-vultr-cdn-push-zone-instead-of-a-pull-zone). KeyCDN khuyên push cho file trên 10 MB và bắt buộc trên 100 MB vì pull zone không cache file lớn hơn 100 MB (https://keycdn.com/support/zones).",
+        why: "Vultr khuyên push cho file tĩnh lớn, thường trên 100 MB, ít đổi (https://docs.vultr.com/support/products/network/cdn/when-should-i-use-a-vultr-cdn-push-zone-instead-of-a-pull-zone). KeyCDN khuyên push cho file trên 10 MB và bắt buộc trên 100 MB vì pull zone không cache file lớn hơn 100 MB (https://www.keycdn.com/support/zones).",
       },
     ],
   },

@@ -28,7 +28,7 @@ BK.topic({
     rows: [
       {
         cells: ["**Mutable default argument**", "`def f(x=[]): x.append(1); return x` rồi `f(); print(f())` → `[1, 1]`; `f.__defaults__` → `([1, 1],)`", "`def f(x=None): x = [] if x is None else x; ...`"],
-        why: "\"The default value is evaluated only once\" (https://docs.python.org/3/tutorial/controlflow.html). List nằm trong `__defaults__` nên sống suốt đời hàm. Thứ tự gán đối số vào tham số: xem Function Signature & Parameter Kinds.",
+        why: "\"The default value is evaluated only once\" (https://docs.python.org/3/tutorial/controlflow.html). List nằm trong `__defaults__` nên sống suốt đời hàm. Khi `None` cũng là giá trị hợp lệ, dùng một sentinel riêng; từ 3.15 có built-in `sentinel(\"MISSING\")` cho việc này (https://docs.python.org/3/library/functions.html). Thứ tự gán đối số vào tham số: xem Function Signature & Parameter Kinds.",
       },
       {
         cells: ["**Sửa list khi đang duyệt**", "`L = [1, 2, 2, 3]`, `for x in L:` gặp `2` thì `L.remove(x)` → `[1, 2, 3]`", "`L = [x for x in L if x != 2]` hoặc duyệt `L[:]`"],

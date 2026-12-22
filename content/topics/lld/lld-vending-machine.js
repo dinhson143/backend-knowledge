@@ -297,7 +297,7 @@ BK.topic({
       points: [
         {
           t: "**Một lock trong `VendingMachine`** quanh mọi sự kiện: đọc state, kiểm luật và chuyển state không xen nhau.",
-          why: "Máy thật có thể nhận xu từ cảm biến và lệnh huỷ từ nút bấm trên hai thread. Không có lock, `select` và `cancel` cùng chạy có thể vừa bán hàng vừa trả lại xu. Cơ chế: xem Concurrency & Deadlock.",
+          why: "Máy thật có thể nhận xu từ cảm biến và lệnh huỷ từ nút bấm trên hai thread. Không có lock, `select` và `cancel` cùng chạy có thể vừa bán hàng vừa trả lại xu. `with self.lock` gọi `acquire` khi vào khối và `release` khi ra khối, nên lock vẫn được nhả khi state ném `VendingError` (https://docs.python.org/3/library/threading.html#using-locks-conditions-and-semaphores-in-the-with-statement). Cơ chế: xem Concurrency & Deadlock.",
         },
       ],
     },

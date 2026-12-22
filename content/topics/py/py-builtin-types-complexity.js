@@ -59,6 +59,10 @@ BK.topic({
       t: "**Key phải hashable** — `{[1]: 2}` ném `TypeError: cannot use 'list' as a dict key (unhashable type: 'list')`.",
       why: "Key đổi thì hash đổi và dict tra sai ô, nên hash của key phải bất biến (https://docs.python.org/3/reference/datamodel.html). Đổi list thành tuple, set thành frozenset.",
     },
+    {
+      t: "**Dict bất biến làm key (3.15)** — `frozendict` built-in không sửa được và hashable khi mọi key, value hashable.",
+      why: "`frozendict` không phải lớp con của `dict` nên `isinstance(x, dict)` trả `False`; nó giữ thứ tự chèn nhưng `==` không xét thứ tự (https://docs.python.org/3/whatsnew/3.15.html). Bản cũ hơn thì dùng `tuple(sorted(d.items()))` làm key.",
+    },
     "**Key bằng nhau là một key** — `d = {1: \"a\"}; d[1.0] = \"b\"; d[True] = \"c\"` → `{1: 'c'}`: key gốc giữ, value bị ghi đè (https://docs.python.org/3/library/stdtypes.html).",
     {
       t: "**Dict giữ thứ tự chèn** — xoá rồi thêm lại thì key xuống cuối. Set không có thứ tự.",

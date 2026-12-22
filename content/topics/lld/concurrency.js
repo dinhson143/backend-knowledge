@@ -100,7 +100,7 @@ BK.topic({
         },
         {
           t: "**Ba cách giải**: lock ordering, timeout, deadlock detection.",
-          why: "Lock ordering: mọi thread lấy lock1 trước lock2 thì không thành vòng chờ. Timeout: `lock.acquire(timeout=5)` bỏ cuộc thay vì chờ mãi. Detection: DB dựng wait-for graph, thấy chu trình thì kill một transaction.",
+          why: "Lock ordering: mọi thread lấy lock1 trước lock2 thì không thành vòng chờ. Timeout: `lock.acquire(timeout=5)` bỏ cuộc thay vì chờ mãi. Detection: DB tự phát hiện vòng chờ và huỷ một transaction để các transaction kia chạy tiếp; app cần retry transaction bị huỷ (https://www.postgresql.org/docs/current/explicit-locking.html#LOCKING-DEADLOCKS).",
         },
         "Sửa deadlock bằng thử lại ngay dễ thành livelock: xem Livelock, Starvation, Fairness.",
       ],

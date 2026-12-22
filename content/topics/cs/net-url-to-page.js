@@ -83,6 +83,10 @@ BK.topic({
           t: "**Phiên bản HTTP** đổi cách gửi request: HTTP/2 ghép nhiều request trên một kết nối TCP, HTTP/3 chạy trên QUIC.",
           why: "HTTP/2 gỡ head-of-line blocking tầng ứng dụng nhưng còn HOL của TCP: một gói mất làm mọi stream chờ (https://www.rfc-editor.org/rfc/rfc9113). Xem HTTP/1.1, HTTP/2, HTTP/3.",
         },
+        {
+          t: "**Lần đầu thường chưa HTTP/3**: trình duyệt chỉ biết server có `h3` qua `Alt-Svc` hoặc bản ghi DNS `HTTPS`.",
+          why: "`Alt-Svc` chỉ tới sau khi đã có một kết nối HTTP, tức đã tốn các vòng TCP và TLS. Bản ghi `HTTPS` (RFC 9460) trả danh sách ALPN ngay lúc tra DNS, nên client chọn được HTTP/3 từ kết nối đầu (https://www.rfc-editor.org/rfc/rfc9460).",
+        },
       ],
     },
   ],

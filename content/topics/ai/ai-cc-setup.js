@@ -85,7 +85,7 @@ BK.topic({
           ["WinGet", "`winget install Anthropic.ClaudeCode`.", "Không; chạy `winget upgrade Anthropic.ClaudeCode`."],
           ["apt, dnf, apk", "Thêm repo có chữ ký của Anthropic rồi cài gói `claude-code`.", "Không; cập nhật bằng lệnh upgrade của hệ thống."],
           {
-            cells: ["npm", "`npm install -g @anthropic-ai/claude-code@latest`, cần Node.js 22 trở lên.", "Có, nếu thư mục global của npm ghi được."],
+            cells: ["npm", "`npm install -g @anthropic-ai/claude-code@latest`, cần Node.js 18 trở lên.", "Có, nếu thư mục global của npm ghi được."],
             why: "Gói npm kéo cùng binary native qua một optional dependency theo nền tảng; binary chạy không cần Node (https://code.claude.com/docs/en/setup). Đừng dùng `sudo npm install -g`: Claude Code tự cập nhật bằng npm không có `sudo`, nên bản cài cần `sudo` sẽ không tự cập nhật được.",
           },
         ],

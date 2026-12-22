@@ -76,7 +76,7 @@ BK.topic({
         },
         {
           t: "**CI/CD dùng credential ngắn hạn** qua OIDC federation, chỉ đủ quyền cho đúng secret và môi trường đích.",
-          why: "Service account CI lâu dài và rộng quyền là mục tiêu lớn nhất trong pipeline. Bật thêm quét secret trước commit.",
+          why: "Service account CI lâu dài và rộng quyền là mục tiêu lớn nhất trong pipeline. Bật thêm quét secret trước commit. Push protection của GitHub chặn ngay lượt push có credential, thay vì báo sau khi secret đã vào repo (https://docs.github.com/en/code-security/secret-scanning/introduction/about-push-protection).",
         },
       ],
     },

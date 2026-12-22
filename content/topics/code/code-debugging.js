@@ -52,7 +52,7 @@ BK.topic({
       points: [
         {
           t: "**Đọc lỗi** — đọc hết thông điệp và stack trace, tới khi nói được \"lỗi X ở dòng Y\".",
-          why: "Traceback Python in khung gần nhất ở cuối; có `__cause__` thì in cả lỗi gốc (https://docs.python.org/3/library/exceptions.html).",
+          why: "Traceback Python in khung gần nhất ở cuối; có `__cause__` thì in cả lỗi gốc (https://docs.python.org/3/builtins/exceptions.html).",
         },
         {
           t: "**Tái hiện** — gói lỗi thành một lệnh chạy được (script, test đỏ, `curl`). Đạt khi chạy 10 lần đỏ cả 10.",

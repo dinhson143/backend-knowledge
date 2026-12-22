@@ -27,11 +27,11 @@ BK.topic({
       },
       {
         cells: ["Count-Min Sketch", "Xuất hiện **khoảng** bao nhiêu lần?", "Chỉ đếm dư; bộ nhớ cố định", "YouTube Top K, heavy hitters"],
-        why: "Mỗi phần tử tăng một ô ở mỗi hàng. Va chạm chỉ cộng thêm, nên min các ô luôn ≥ số thật.",
+        why: "Mỗi phần tử tăng một ô ở mỗi hàng. Va chạm chỉ cộng thêm, nên min các ô luôn ≥ số thật. Sai số được chặn theo tỉ lệ của **tổng** số lần đã thêm, nên số đếm nhỏ dưới ngưỡng đó chỉ là nhiễu; Redis khuyên bỏ qua, coi như 0. CMS hợp để tìm phần tử đếm lớn, không hợp đếm phần tử hiếm (https://redis.io/docs/latest/develop/data-types/probabilistic/count-min-sketch/).",
       },
       {
         cells: ["HyperLogLog", "Có **khoảng** bao nhiêu phần tử khác nhau?", "Sai số ~1%, ~12KB cho hàng tỷ", "Unique visitors, DAU (Redis `PFCOUNT`)"],
-        why: "Số 0 đầu dài nhất của hash ước lượng log số phần tử khác nhau. 16384 register, tổng ~12KB, sai số chuẩn ~0.81% (https://redis.io/docs/latest/develop/data-types/probabilistic/hyperloglogs/).",
+        why: "Số 0 đầu dài nhất của hash ước lượng log số phần tử khác nhau. 16384 register, tổng ~12KB, sai số chuẩn ~0,81% (https://redis.io/docs/latest/develop/data-types/probabilistic/hyperloglogs/).",
       },
     ],
   },

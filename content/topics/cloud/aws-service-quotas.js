@@ -37,7 +37,7 @@ BK.topic({
         },
         {
           t: "**Kiểm quota tài nguyên** — vCPU đang chạy cộng vCPU mới vượt quota thì EC2 trả `VcpuLimitExceeded`.",
-          why: "Quota On-Demand tính bằng tổng vCPU theo nhóm họ instance trong mỗi region; instance đã stop không tính, Capacity Reservation chưa dùng vẫn tính (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-on-demand-instances.html). Đừng nhầm với `InsufficientInstanceCapacity`: lỗi này nghĩa là AWS tạm không đủ capacity cho request, không liên quan quota của bạn; cách xử lý là giảm số instance, chờ, hoặc thử instance type khác (https://docs.aws.amazon.com/AWSEC2/latest/APIReference/errors-overview.html).",
+          why: "Quota On-Demand tính bằng tổng vCPU theo nhóm họ instance trong mỗi region; instance đã stop không tính, Capacity Reservation chưa dùng vẫn tính (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-on-demand-instances.html). Đừng nhầm với `InsufficientInstanceCapacity`: lỗi này nghĩa là AWS tạm không đủ capacity cho request, không liên quan quota của bạn; cách xử lý là giảm số instance, chờ, hoặc thử instance type khác (https://docs.aws.amazon.com/ec2/latest/devguide/errors-overview.html).",
         },
         {
           t: "**SDK phân loại lỗi và retry** — lỗi throttling được chờ backoff có jitter rồi gửi lại, nếu còn lượt và còn retry quota.",

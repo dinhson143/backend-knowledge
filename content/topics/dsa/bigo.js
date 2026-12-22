@@ -36,6 +36,10 @@ BK.topic({
         cells: ["O(n²)", "2 vòng for lồng nhau, Bubble sort", "~10⁴"],
         why: "~n²/2 phép tính; n = 10⁴ là 10⁸, vừa đủ ~1 giây.",
       },
+      {
+        cells: ["O(2ⁿ), O(n!)", "Liệt kê mọi subset, mọi hoán vị (backtracking)", "~20–25; ~10–11"],
+        why: "2²⁰ ≈ 10⁶ và 2²⁵ ≈ 3×10⁷, còn 10! ≈ 3,6×10⁶ nhưng 12! ≈ 4,8×10⁸. Đề cho n ≤ 20 thường là gợi ý duyệt mọi subset.",
+      },
     ],
   },
   points: [

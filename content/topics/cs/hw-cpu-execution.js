@@ -46,6 +46,10 @@ BK.topic({
       t: "**SIMD** (Single Instruction, Multiple Data): một lệnh xử lý cả vector; NumPy dò CPU lúc import để chọn kernel SIMD hợp.",
       why: "NumPy viết kernel bằng universal intrinsics (https://numpy.org/doc/stable/reference/simd/index.html). Một lời gọi NumPy trên cả mảng chạy trong kernel đã biên dịch; vòng `for` Python từng phần tử không dùng được SIMD.",
     },
+    {
+      t: "**Spectre**: lệnh chạy trước theo hướng đoán sai bị bỏ, nhưng dấu vết của nó trong cache vẫn đo được.",
+      why: "Kẻ tấn công huấn luyện bộ đoán để nạn nhân chạy trước đoạn code không bao giờ chạy thật, rồi đọc bí mật qua thời gian truy cập cache. Lỗi nằm ở thiết kế CPU của Intel, AMD, ARM, phá cả cách ly giữa process và sandbox JIT (https://arxiv.org/abs/1801.01203).",
+    },
   ],
   sections: [
     {

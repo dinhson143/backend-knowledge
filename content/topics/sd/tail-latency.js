@@ -67,6 +67,10 @@ BK.topic({
       t: "**Chỉ hedge thao tác không đổi state** hoặc có idempotency key.",
       why: "Hedge cho hai server cùng chạy một request. Với ghi, bài báo đưa việc ra khỏi đường chính sau khi trả lời user, hoặc dùng quorum 3–5 replica vốn đã chịu được một replica chậm (https://research.google/pubs/the-tail-at-scale/).",
     },
+    {
+      t: "**Phân loại mã lỗi khi hedge**: lỗi tạm thời gửi bản kế ngay, lỗi khác huỷ cả chuỗi và trả về app.",
+      why: "Trong gRPC, mã nằm trong `nonFatalStatusCodes` làm bản hedge kế tiếp được gửi ngay, không chờ hết delay; mã ngoài danh sách thì mọi bản đang chờ bị huỷ. Server có thể đẩy lùi qua metadata `grpc-retry-pushback-ms`; giá trị âm hoặc không đọc được nghĩa là ngừng gửi thêm (https://grpc.io/docs/guides/request-hedging/).",
+    },
   ],
   sections: [
     {

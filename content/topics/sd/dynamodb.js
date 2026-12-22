@@ -144,6 +144,10 @@ BK.topic({
           t: "**DynamoDB Streams** ghi mỗi thay đổi item, giữ 24 giờ, đúng thứ tự trong từng item.",
           why: "Dùng làm CDC cho search index, cache, analytics (https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Streams.html). Thứ tự chỉ giữ theo item; record của một transaction có thể xen với transaction khác.",
         },
+        {
+          t: "**Global table chọn mode lúc tạo** — MREC (mặc định) chép bất đồng bộ; MRSC cho đọc strongly consistent ở mọi region.",
+          why: "MREC gộp ghi đồng thời bằng last-writer-wins. MRSC chỉ báo ghi thành công khi đã chép sang ít nhất một region khác, nên RPO bằng 0 nhưng ghi chậm hơn. MRSC cần ba region (ba replica, hoặc hai replica cộng một witness), và mode không đổi tại chỗ được (https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/V2globaltables_HowItWorks.html).",
+        },
       ],
     },
     {

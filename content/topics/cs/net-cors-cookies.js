@@ -51,6 +51,10 @@ BK.topic({
       why: "Phản chiếu nguyên header `Origin` mà không kiểm allowlist thì mọi trang đều đọc được dữ liệu của user đang đăng nhập.",
     },
     {
+      t: "**Trả origin cụ thể thì thêm `Vary: Origin`**, để cache không phát response của origin này cho origin khác.",
+      why: "`Access-Control-Allow-Origin` đổi theo header `Origin` của request; thiếu `Vary: Origin` thì CDN hay cache trình duyệt có thể dùng lại bản đã lưu cho origin khác, và request hợp lệ bị CORS chặn (https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Access-Control-Allow-Origin).",
+    },
+    {
       t: "Chống CSRF: **synchronizer token** (có session), **signed double-submit cookie** (stateless), kiểm `Sec-Fetch-Site`.",
       why: "Trang lạ gửi được request nhưng không đọc được token trong trang hay cookie của origin khác, nên không đoán ra token. `Sec-Fetch-Site` do trình duyệt đặt, script không giả được (https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html).",
     },

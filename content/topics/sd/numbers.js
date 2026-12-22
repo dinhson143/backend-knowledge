@@ -7,7 +7,7 @@ BK.topic({
   needs: ["delivery"],
   tldr: {
     t: "Thuộc con số **bậc độ lớn**: RAM ~100 ns, round trip trong datacenter ~0,5 ms, khác region 50–150 ms, cùng **giới hạn** của một máy và từng dịch vụ.",
-    why: "Con số dùng để so phương án và tìm giới hạn nào đến trước, không để tính chính xác. Hello Interview nhắc dùng số phần cứng hiện đại, vì số trong sách cũ có thể lệch cả bậc (https://www.hellointerview.com/learn/system-design/deep-dives/numbers-to-know).",
+    why: "Con số dùng để so phương án và tìm giới hạn nào đến trước, không để tính chính xác. Hello Interview nhắc dùng số phần cứng hiện đại, vì số trong sách cũ có thể lệch cả bậc (https://www.hellointerview.com/learn/system-design/core-concepts/numbers-to-know).",
   },
   story: {
     problem: "Không có con số trong đầu thì thấy \"1 triệu user\" là vội shard, thêm Kafka, thêm cache.",
@@ -18,7 +18,7 @@ BK.topic({
     {
       src: "content/svg/numbers-latency-ladder.svg",
       caption: "Thang latency theo log: từ đọc RAM ~100 ns tới round trip khác region 50–150 ms, mỗi vạch gấp 10 lần.",
-      source: "https://www.hellointerview.com/learn/system-design/deep-dives/numbers-to-know",
+      source: "https://www.hellointerview.com/learn/system-design/core-concepts/numbers-to-know",
     },
   ],
   sections: [
@@ -38,7 +38,7 @@ BK.topic({
           },
           {
             cells: ["Round trip trong một datacenter", "~0,5 ms"],
-            why: "Jeff Dean ghi 500.000 ns. Hello Interview ghi dưới 1 ms trong một AZ (https://www.hellointerview.com/learn/system-design/deep-dives/numbers-to-know).",
+            why: "Jeff Dean ghi 500.000 ns. Hello Interview ghi dưới 1 ms trong một AZ (https://www.hellointerview.com/learn/system-design/core-concepts/numbers-to-know).",
           },
           {
             cells: ["Round trip khác AZ, cùng region", "1–2 ms"],
@@ -66,7 +66,7 @@ BK.topic({
         rows: [
           {
             cells: ["Một máy lớn trên cloud", "512 GiB RAM, 128 vCPU; dòng lớn nhất tới 24 TB RAM."],
-            why: "Ví dụ M6i.32xlarge và U-24tb1.metal của AWS. Ổ SSD local tới 60 TB trên i3en.24xlarge (https://www.hellointerview.com/learn/system-design/deep-dives/numbers-to-know).",
+            why: "Ví dụ M6i.32xlarge và U-24tb1.metal của AWS. Ổ SSD local tới 60 TB trên i3en.24xlarge (https://www.hellointerview.com/learn/system-design/core-concepts/numbers-to-know).",
           },
           {
             cells: ["Mạng của một máy", "25 Gbps phổ biến; 50–100 Gbps với máy hiệu năng cao."],

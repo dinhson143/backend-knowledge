@@ -87,15 +87,15 @@ BK.topic({
       points: [
         {
           t: "**ANR** (Application Not Responding) xảy ra khi main thread của app Android không phản hồi input trong 5 giây.",
-          why: "Các điều kiện khác: service không gọi `startForeground` trong 5 giây, `BroadcastReceiver` chưa xong sau 10 giây khi app có activity ở foreground. Nguyên nhân hay gặp là I/O hay tính toán nặng trên main thread, binder call đồng bộ chậm và deadlock (https://developer.android.com/topic/performance/vitals/anr).",
+          why: "Các điều kiện khác: service không gọi `startForeground` trong 5 giây, `BroadcastReceiver` chưa xong sau 10 giây khi app có activity ở foreground. Nguyên nhân hay gặp là I/O hay tính toán nặng trên main thread, binder call đồng bộ chậm và deadlock (https://developer.android.com/topic/performance/issues/anr).",
         },
         {
           t: "**Google Play chấm** user-perceived crash rate và ANR rate; ngưỡng xấu toàn app là 1,09% và 0,47%.",
-          why: "Mỗi dòng máy có ngưỡng riêng 8% cho cả hai. Play dùng trung bình 28 ngày, và app vượt ngưỡng có thể bị giảm hiển thị hoặc gắn cảnh báo trên trang store (https://developer.android.com/topic/performance/vitals).",
+          why: "Mỗi dòng máy có ngưỡng riêng 8% cho cả hai. Play dùng trung bình 28 ngày, và app vượt ngưỡng có thể bị giảm hiển thị hoặc gắn cảnh báo trên trang store (https://developer.android.com/google/play/vitals).",
         },
         {
           t: "**Android vitals khác SDK crash**: vitals tính trên user mỗi ngày, Crashlytics tính trên session.",
-          why: "Ví dụ của Google: user mở game ba lần trong ngày và crash một lần thì vitals ghi 100%, Crashlytics ghi 33%. Vitals còn thấy crash xảy ra trước khi SDK khởi tạo (https://developer.android.com/topic/performance/vitals).",
+          why: "Ví dụ của Google: user mở game ba lần trong ngày và crash một lần thì vitals ghi 100%, Crashlytics ghi 33%. Vitals còn thấy crash xảy ra trước khi SDK khởi tạo (https://developer.android.com/google/play/vitals).",
         },
         {
           t: "**Gom crash thành issue và đọc crash-free theo release** dùng cùng cách như error tracking phía server.",

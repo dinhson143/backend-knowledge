@@ -278,7 +278,7 @@ BK.topic({
         },
         {
           t: "**Trừ xong nhưng kẹt tiền**: ATM gọi `reverse` ngay rồi báo lỗi.",
-          why: "Đây là thứ tự giả định đã chốt: trừ trước, nhả sau, lỗi thì hoàn. Đảo lại thì nhả tiền xong mà trừ thất bại sẽ mất tiền của máy. Nếu mất mạng giữa chừng, bank cần idempotency key cho `debit` và `reverse` để thử lại không trừ hai lần.",
+          why: "Đây là thứ tự giả định đã chốt: trừ trước, nhả sau, lỗi thì hoàn. Đảo lại thì nhả tiền xong mà trừ thất bại sẽ mất tiền của máy. Nếu mất mạng giữa chừng, bank cần idempotency key cho `debit` và `reverse` để thử lại không trừ hai lần. IETF đang chuẩn hoá header `Idempotency-Key` đúng cho việc này: biến POST, PATCH thành thao tác chịu lỗi khi gửi lại (https://datatracker.ietf.org/doc/html/draft-ietf-httpapi-idempotency-key-header).",
         },
         {
           t: "**Hai ATM rút cùng tài khoản**: kiểm số dư và trừ phải nguyên tử ở phía bank, lock trong ATM không đủ.",

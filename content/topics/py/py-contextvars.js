@@ -133,8 +133,8 @@ BK.topic({
           why: "Copy context chỉ chép tham chiếu, không chép object (đo trên 3.14.6 trong ví dụ trên). Muốn thêm tag thì `tags.set(tags.get() + [\"x\"])` để chỉ đổi context hiện tại.",
         },
         {
-          t: "**Thread mới, `run_in_executor` và `executor.submit`** không mang context theo; `asyncio.to_thread` thì có.",
-          why: "Docs `to_thread` nói context hiện tại được truyền sang thread (https://docs.python.org/3/library/asyncio-task.html#asyncio.to_thread). Đo từng cách và cách bọc `copy_context().run`: xem Context Propagation qua Async và Thread.",
+          t: "**Thread mới, `run_in_executor` và `executor.submit`** không mang context theo trên bản dựng mặc định; `asyncio.to_thread` thì có.",
+          why: "Docs `to_thread` nói context hiện tại được truyền sang thread (https://docs.python.org/3/library/asyncio-task.html#asyncio.to_thread). Đo từng cách và cách bọc `copy_context().run`: xem Context Propagation qua Async và Thread. Từ 3.14, `Thread(context=...)` nhận context tường minh; không truyền thì cờ `sys.flags.thread_inherit_context` quyết định, cờ này bật sẵn trên bản free-threaded nên ở đó thread mới nhận bản copy (https://docs.python.org/3/library/threading.html).",
         },
         {
           t: "**`ContextVar` không thay cho tham số hàm**; chỉ dùng cho dữ liệu cắt ngang như request id, trace, locale.",

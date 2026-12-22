@@ -58,6 +58,10 @@ BK.topic({
       t: "**Cú pháp 3.12 tự suy variance** — `class Box[T]` không cần khai `covariant=True`.",
       why: "Type checker suy invariant, covariant hay contravariant từ chỗ `T` xuất hiện trong class (https://peps.python.org/pep-0695/). Lúc chạy, `Box.__type_params__[0].__infer_variance__` là `True`. Cú pháp cũ khai bằng `TypeVar(\"T_co\", covariant=True)`.",
     },
+    {
+      t: "**Default cho type parameter (3.13)** — `class Box[T = int]` cho phép viết `Box` trần, checker hiểu là `Box[int]`.",
+      why: "PEP 696 thêm default cho `TypeVar`, `ParamSpec`, `TypeVarTuple`; lúc chạy đọc bằng `__default__` (https://docs.python.org/3/library/typing.html). Giống tham số hàm, type parameter không có default không được đứng sau type parameter có default (https://peps.python.org/pep-0696/).",
+    },
   ],
   sections: [
     {

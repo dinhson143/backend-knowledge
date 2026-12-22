@@ -44,7 +44,7 @@ BK.topic({
   points: [
     {
       t: "**Không nuốt lỗi, không `except:` trần**: xử lý, hoặc log rồi `raise`. Cần bắt rộng thì `except Exception:`.",
-      why: "`except:` trần bắt cả `KeyboardInterrupt`, `SystemExit` (kế thừa `BaseException`), nên Ctrl-C không dừng được (https://docs.python.org/3/library/exceptions.html). Google style cấm `except:` trừ khi ném lại (https://google.github.io/styleguide/pyguide.html).",
+      why: "`except:` trần bắt cả `KeyboardInterrupt`, `SystemExit` (kế thừa `BaseException`), nên Ctrl-C không dừng được (https://docs.python.org/3/builtins/exceptions.html). Google style cấm `except:` trừ khi ném lại (https://google.github.io/styleguide/pyguide.html).",
     },
     {
       t: "**Bắt hẹp, `try` ngắn**: bắt `KeyError`, `TimeoutError`; trong `try` chỉ để dòng có thể ném; code còn lại vào `else`.",

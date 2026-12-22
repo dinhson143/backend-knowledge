@@ -44,6 +44,10 @@ BK.topic({
         cells: ["HyperLogLog", "`PFADD` id người dùng vào một sketch.", "`PFCOUNT` trả số phần tử khác nhau, xấp xỉ.", "Đếm unique visitor, không cần danh sách."],
         why: "Redis HLL dùng tối đa 12 KB mỗi key, sai số chuẩn 0,81%, `PFMERGE` gộp nhiều sketch thành một (https://redis.io/docs/latest/develop/data-types/probabilistic/hyperloglogs/), ví dụ bảy sketch ngày thành một sketch tuần. Cơ chế: xem Probabilistic Data Structures.",
       },
+      {
+        cells: ["Counter CRDT nhiều region", "Mỗi region tăng tại chỗ, không chờ region khác.", "Mỗi region đọc số của mình; khớp nhau sau khi đồng bộ.", "Ghi active-active ở nhiều region."],
+        why: "Ghi đè kiểu last-write-wins sẽ làm mất lượt tăng của region thua. Redis Active-Active xử lý `INCRBY` theo ngữ nghĩa counter: mỗi lần đồng bộ cộng dồn phần tăng, giảm riêng của từng region. Ví dụ region 1 tăng 7, region 2 tăng 3, sau đồng bộ cả hai đọc 10 (https://redis.io/docs/latest/operate/rs/databases/active-active/develop/data-types/strings/).",
+      },
     ],
   },
   sections: [

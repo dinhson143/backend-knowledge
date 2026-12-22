@@ -29,11 +29,11 @@ BK.topic({
       points: [
         {
           t: "**Gắn id task cho lần gọi** — mỗi lần gọi model, gọi tool, subagent và grader đều mang id của task và tên agent.",
-          why: "Không gắn id thì token của lần trượt, của subagent hay của grader nằm rời rạc và không ai cộng vào task. Semantic conventions GenAI của OpenTelemetry có counter token đầu vào và đầu ra, kèm thuộc tính `gen_ai.agent.name` khi có (https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/gen-ai-token-metrics.md). Thuộc tính của metric phải có ít giá trị khác nhau, nên id task đặt trên span của trace, còn metric chỉ chia theo tên agent. Bộ convention này còn ở trạng thái Development nên tên metric có thể đổi.",
+          why: "Không gắn id thì token của lần trượt, của subagent hay của grader nằm rời rạc và không ai cộng vào task. Semantic conventions GenAI của OpenTelemetry có counter token đầu vào và đầu ra, kèm thuộc tính `gen_ai.agent.name` khi có (https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/client-inference.md). Thuộc tính của metric phải có ít giá trị khác nhau, nên id task đặt trên span của trace, còn metric chỉ chia theo tên agent. Bộ convention này còn ở trạng thái Development nên tên metric có thể đổi.",
         },
         {
           t: "**Cộng token của mọi lần thử** — tổng token của task gồm cả lần trượt, retry, subagent và lần chạy grader.",
-          why: "Anthropic đo được agent thường dùng khoảng 4 lần token so với chat, còn hệ nhiều agent khoảng 15 lần; riêng lượng token đã giải thích 80% chênh lệch hiệu năng trong đánh giá của họ (https://www.anthropic.com/engineering/multi-agent-research-system). Token tăng theo mỗi lần thử, nên bỏ sót lần trượt làm agent trông rẻ hơn thật. Theo convention của OpenTelemetry, token đọc từ cache là một phần của token đầu vào chứ không cộng thêm, nên tách riêng để nhân đúng đơn giá mà không đếm hai lần (https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/gen-ai-token-metrics.md).",
+          why: "Anthropic đo được agent thường dùng khoảng 4 lần token so với chat, còn hệ nhiều agent khoảng 15 lần. Riêng lượng token đã giải thích 80% chênh lệch hiệu năng trong đánh giá của họ (https://www.anthropic.com/engineering/multi-agent-research-system). Token tăng theo mỗi lần thử, nên bỏ sót lần trượt làm agent trông rẻ hơn thật. Theo convention của OpenTelemetry, token đọc từ cache là một phần của token đầu vào chứ không cộng thêm, nên tách riêng để nhân đúng đơn giá mà không đếm hai lần (https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/client-inference.md).",
         },
         {
           t: "**Ghi giờ người** — thời gian người giao việc, chờ, review và sửa output của agent cũng là chi phí của task.",
@@ -44,7 +44,7 @@ BK.topic({
           why: "Outcome là trạng thái thật sau khi agent chạy, ví dụ test có pass hay bản ghi có trong DB, chứ không phải câu agent tự báo đã xong. Không có bước này thì mẫu số đếm cả task hỏng, và chi phí mỗi task trông rẻ hơn thật. Cách dựng task và grader nằm ở bài \"Eval & tracing cho app LLM\"; cách chặn agent lách grader nằm ở bài \"Vòng kiểm chứng và reward hacking\".",
         },
         {
-          t: "**Chia cho số task đạt** — chi phí mỗi task thành công bằng tổng chi phí token và giờ người của mọi lần chạy, chia cho số task đạt.",
+          t: "**Chia cho số task đạt** — cộng chi phí token và giờ người của mọi lần chạy, rồi chia cho số task đạt.",
           why: "Agent rẻ mỗi lần chạy nhưng tỷ lệ đạt thấp có thể đắt hơn agent đắt mà gần như luôn đạt, vì mọi lần trượt đều đổ vào mẫu số chung. Bài \"AI Agents That Matter\" chia chi phí làm hai loại: chi phí cố định trả một lần khi tinh chỉnh agent, và chi phí biến đổi trả mỗi lần chạy theo số token (https://arxiv.org/abs/2407.01502). Chi phí cố định như dựng eval hay viết prompt được chia đều cho số lần chạy dự kiến.",
         },
         {
@@ -124,7 +124,7 @@ BK.topic({
         },
         {
           t: "**DORA 2025: AI khuếch đại** — AI giúp team mạnh làm tốt hơn và làm lộ rõ hơn điểm yếu của team đang gặp khó.",
-          why: "Khảo sát thấy AI gắn với throughput giao phần mềm cao hơn nhưng vẫn gắn với độ ổn định giao phần mềm thấp hơn; 90% người trả lời dùng AI và hơn 80% tin nó tăng năng suất (https://cloud.google.com/blog/products/ai-machine-learning/announcing-the-2025-dora-report). Báo cáo kết luận lợi ích lớn nhất đến từ hệ thống của tổ chức chứ không từ bản thân tool (https://dora.dev/dora-report-2025/). Vì vậy đo agent phải đo kèm độ ổn định, theo bốn chỉ số ở bài \"Đo hiệu quả giao phần mềm (DORA)\".",
+          why: "Khảo sát thấy AI gắn với throughput giao phần mềm cao hơn, nhưng cũng gắn với độ ổn định thấp hơn. Có 90% người trả lời dùng AI và hơn 80% tin nó tăng năng suất (https://cloud.google.com/blog/products/ai-machine-learning/announcing-the-2025-dora-report). Báo cáo kết luận lợi ích lớn nhất đến từ hệ thống của tổ chức chứ không từ bản thân tool (https://dora.dev/dora-report-2025/). Vì vậy đo agent phải đo kèm độ ổn định, theo bốn chỉ số ở bài \"Đo hiệu quả giao phần mềm (DORA)\".",
         },
       ],
     },

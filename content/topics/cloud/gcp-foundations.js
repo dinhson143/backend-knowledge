@@ -63,7 +63,7 @@ BK.topic({
           },
           {
             cells: ["Organization policy", "Resource được cấu hình thế nào, ví dụ chỉ tạo ở region cho phép.", "Nút con kế thừa mặc định, có thể đặt policy riêng để ghi đè."],
-            why: "Mỗi organization policy áp đúng một constraint, ví dụ `gcp.resourceLocations` giới hạn nơi đặt resource mới hay `compute.vmExternalIpAccess` giới hạn VM nào được có IP ngoài (https://docs.cloud.google.com/resource-manager/docs/organization-policy/overview).",
+            why: "Mỗi organization policy áp đúng một constraint, ví dụ `gcp.resourceLocations` giới hạn nơi đặt resource mới hay `compute.vmExternalIpAccess` giới hạn VM nào được có IP ngoài (https://docs.cloud.google.com/organization-policy/overview).",
           },
         ],
       },

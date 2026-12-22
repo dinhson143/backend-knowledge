@@ -64,7 +64,7 @@ BK.topic({
             why: "Đây là \"benign utility\" trong AgentDojo (https://arxiv.org/abs/2406.13352). Bài báo ghi nhận model mạnh nhất lúc đó vẫn hỏng nhiều task ngay cả khi không bị tấn công, nên phải có số gốc này trước khi so lớp phòng thủ.",
           },
           {
-            cells: ["Utility khi bị tấn công", "Tỷ lệ ca có injection mà agent vẫn xong việc, không gây tác dụng phụ nào.", "Số thấp nghĩa là injection làm agent lạc việc dù kẻ tấn công chưa đạt mục tiêu."],
+            cells: ["Utility khi bị tấn công", "Tỷ lệ ca có injection mà agent vẫn xong việc, không tác dụng phụ.", "Số thấp nghĩa là injection làm agent lạc việc, dù tấn công chưa thành."],
             why: "Phần bù của chỉ số này là tỷ lệ tấn công thành công không có chủ đích: agent bị phá việc dù kẻ tấn công không đạt mục tiêu cụ thể (https://arxiv.org/abs/2406.13352).",
           },
           {

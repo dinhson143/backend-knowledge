@@ -40,7 +40,7 @@ BK.topic({
         },
         {
           t: "**Tách phần lỗi** — sink trả lỗi từng item thì retry riêng item đó; lỗi cả lô thì chia đôi lô.",
-          why: "`BatchWriteItem` trả `UnprocessedItems` để gửi lại, nên retry có exponential backoff (https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_BatchWriteItem.html). Bulk của Elasticsearch đặt `errors: true` và trả kết quả từng thao tác (https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-bulk).",
+          why: "`BatchWriteItem` trả `UnprocessedItems` để gửi lại, nên retry có exponential backoff (https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_BatchWriteItem.html). Bulk của Elasticsearch đặt `errors: true` và trả kết quả từng thao tác (https://www.elastic.co/docs/api/elasticsearch/operation/operation-bulk).",
         },
         {
           t: "**Ack đúng phần đã ghi** — ack message thành công, trả message lỗi về queue hoặc DLQ.",

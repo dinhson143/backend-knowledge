@@ -142,11 +142,11 @@ BK.topic({
       points: [
         {
           t: "**Mặc định không ghi nội dung** — prompt, input của user và output của model chỉ vào trace khi bạn chủ động bật (opt-in).",
-          why: "Spec nói các nội dung này nhạy cảm và thường lớn; instrumentation không nên ghi mặc định nhưng nên có tuỳ chọn bật. Biến môi trường `OTEL_INSTRUMENTATION_GENAI_CAPTURE_CONTENT` mặc định là `NO_CONTENT`, các giá trị khác là `SPAN_ONLY`, `EVENT_ONLY`, `SPAN_AND_EVENT` (https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/gen-ai-spans.md).",
+          why: "Spec nói các nội dung này nhạy cảm và thường lớn; instrumentation không nên ghi mặc định nhưng nên có tuỳ chọn bật. Biến môi trường `OTEL_INSTRUMENTATION_GENAI_CAPTURE_CONTENT` mặc định là `NO_CONTENT`, các giá trị khác là `SPAN_ONLY`, `EVENT_ONLY`, `SPAN_AND_EVENT` (https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/README.md).",
         },
         {
           t: "**Tách nội dung ra kho riêng** — lưu prompt ở object storage có quyền truy cập riêng, span chỉ giữ đường dẫn tới nó.",
-          why: "Spec cho phép một hook upload nội dung ra kho ngoài rồi ghi tham chiếu vào span qua `gen_ai.input.messages_ref` và `gen_ai.output.messages_ref`. Kho ngoài có quyền truy cập riêng, và hook nên chạy bất kể span có được sample hay không (https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/gen-ai-spans.md). Nhờ vậy team vận hành xem được latency mà không cần quyền đọc hội thoại của khách.",
+          why: "Spec cho phép một hook upload nội dung ra kho ngoài rồi ghi tham chiếu vào span qua `gen_ai.input.messages_ref` và `gen_ai.output.messages_ref`. Kho ngoài có quyền truy cập riêng, và hook nên chạy bất kể span có được sample hay không (https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/README.md). Nhờ vậy team vận hành xem được latency mà không cần quyền đọc hội thoại của khách.",
         },
         {
           t: "**Lọc PII trước khi lưu** — che dữ liệu định danh cá nhân (PII) như email, số thẻ trước khi vào kho trace hay eval set.",

@@ -41,6 +41,10 @@ BK.topic({
       why: "Google: CL nhỏ được review nhanh hơn, ít bug hơn và rollback dễ hơn (https://google.github.io/eng-practices/review/developer/small-cls.html). Tách refactor khỏi đổi hành vi: xem Refactoring & Code Smell.",
     },
     {
+      t: "**Dòng đầu không quá 50 ký tự**, sau đó một dòng trống rồi mới tới thân.",
+      why: "Git coi phần trước dòng trống đầu tiên là tiêu đề commit và dùng nó khắp nơi, như `git log --oneline` hay tiêu đề email của `git format-patch` (https://git-scm.com/docs/git-commit).",
+    },
+    {
       t: "**Conventional Commits** gắn tiền tố `feat:`, `fix:` và `!` hoặc `BREAKING CHANGE:` cho thay đổi phá tương thích.",
       why: "Quy ước này ánh xạ sang SemVer: `fix` là PATCH, `feat` là MINOR, breaking change (ở type bất kỳ) là MAJOR, nên tool sinh changelog và số phiên bản tự động (https://www.conventionalcommits.org/en/v1.0.0/).",
     },

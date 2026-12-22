@@ -10,7 +10,7 @@ BK.topic({
     why: "Agent làm phần lớn việc giữa các bước; người chốt phạm vi, duyệt và merge; cổng tự động chặn ở giữa. Báo cáo DORA 2025 kết luận AI chủ yếu là bộ khuếch đại: nó phóng to cả điểm mạnh lẫn điểm yếu sẵn có của tổ chức. Lợi ích lớn nhất đến từ hệ thống xung quanh chứ không từ bản thân công cụ (https://dora.dev/research/2025/dora-report/). Thêm agent vào một quy trình yếu thì chỉ làm cái yếu lộ ra nhanh hơn.",
   },
   story: {
-    problem: "Cả nhóm bật trợ lý AI, code ra nhiều hơn, nhưng PR to khó review, lỗi production tăng, không ai chứng minh được thay đổi nào đúng.",
+    problem: "Cả nhóm bật trợ lý AI, code ra nhiều hơn, nhưng PR to khó review và lỗi production tăng.",
     idea: "Coi agent là thành viên trong quy trình: đầu vào rõ, cổng kiểm tự động, người duyệt ở điểm chốt, bài học được ghi lại.",
     tradeoff: "Phải đầu tư trước vào spec, test, CI và luật; với việc nhỏ hoặc prototype vứt đi thì bộ máy này nặng hơn lợi ích.",
   },

@@ -77,7 +77,7 @@ BK.topic({
     },
     {
       t: "**Assertion fail là bug**: đừng bắt nó để chạy tiếp; Java `AssertionError` là `Error`, không phải `RuntimeException`.",
-      why: "Hướng dẫn Java chọn lớp cha `Error` để chương trình không cố phục hồi (https://docs.oracle.com/javase/8/docs/technotes/guides/language/assert.html). Python `AssertionError` kế thừa `Exception` (https://docs.python.org/3/library/exceptions.html#exception-hierarchy), nên một `except Exception` rộng cũng nuốt nó và giấu bug.",
+      why: "Hướng dẫn Java chọn lớp cha `Error` để chương trình không cố phục hồi (https://docs.oracle.com/javase/8/docs/technotes/guides/language/assert.html). Python `AssertionError` kế thừa `Exception` (https://docs.python.org/3/builtins/exceptions.html#exception-hierarchy), nên một `except Exception` rộng cũng nuốt nó và giấu bug.",
     },
     {
       t: "**Bật assert khi chạy test**: test Python chạy không có `-O`; Maven Surefire bật `-ea` sẵn.",

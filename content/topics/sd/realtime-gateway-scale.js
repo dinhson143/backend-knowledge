@@ -60,7 +60,7 @@ BK.topic({
           },
           {
             cells: ["Ngắt kết nối, client bắt kịp", "Tin không được mất: chat, lệnh, thông báo", "Client phải reconnect và đọc lại phần thiếu từ kho bền"],
-            why: "Redis làm đúng như vậy với subscriber chậm: mặc định Pub/Sub client bị đóng khi output buffer vượt 32 MB, hoặc vượt 8 MB liên tục 60 giây (https://redis.io/docs/latest/develop/reference/clients/). NATS server cũng đóng cả kết nối khi không ghi kịp trong write deadline (https://docs.nats.io/running-a-nats-service/nats_admin/slow_consumers).",
+            why: "Redis làm đúng như vậy với subscriber chậm: mặc định Pub/Sub client bị đóng khi output buffer vượt 32 MB, hoặc vượt 8 MB liên tục 60 giây (https://redis.io/docs/latest/develop/reference/clients/). NATS server cũng đóng cả kết nối khi không ghi kịp trong write deadline (https://docs.nats.io/learn/resilient-clients/slow-consumers).",
           },
           {
             cells: ["Buffer không trần", "Không bao giờ hợp", "Một client chậm kéo cả gateway tới OOM"],
@@ -80,7 +80,7 @@ BK.topic({
           },
           {
             cells: ["NATS core", "At-most-once, không lưu", "Nhiều subject động, cần trễ thấp", "Subscriber chưa subscribe hoặc đang restart thì mất tin"],
-            why: "Tài liệu NATS ghi rõ core NATS không lưu tin cho subscriber vắng mặt; cần chờ, sống qua restart hoặc phát lại thì thêm JetStream (https://docs.nats.io/nats-concepts/core-nats).",
+            why: "Tài liệu NATS ghi rõ core NATS không lưu tin cho subscriber vắng mặt; cần chờ, sống qua restart hoặc phát lại thì thêm JetStream (https://docs.nats.io/learn/core-nats/).",
           },
           {
             cells: ["Kafka", "Bền, đọc lại theo offset", "Làm kho bền và nguồn bắt kịp", "Không hợp làm kênh theo từng room hay user"],

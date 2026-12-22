@@ -35,7 +35,11 @@ BK.topic({
         },
         {
           t: "**Retention** mặc định 15 ngày; hết hạn thì xoá cả khối.",
-          why: "Bỏ một thư mục khối rẻ hơn nhiều so với DELETE từng dòng trong bảng SQL.",
+          why: "Bỏ một thư mục khối rẻ hơn nhiều so với DELETE từng dòng trong bảng SQL (https://prometheus.io/docs/prometheus/latest/storage/).",
+        },
+        {
+          t: "**Retention theo dung lượng** (`--storage.tsdb.retention.size`) xoá khối cũ nhất trước khi tổng dung lượng vượt ngưỡng.",
+          why: "WAL và chunk đang m-map cũng tính vào tổng nhưng chỉ khối đã lưu mới bị xoá. Docs khuyên đặt ngưỡng tối đa 80–85% đĩa để còn chỗ cho compaction (https://prometheus.io/docs/prometheus/latest/storage/).",
         },
         {
           t: "Trung bình **1–2 byte mỗi mẫu**, nên dung lượng ≈ retention × số mẫu mỗi giây × byte mỗi mẫu.",

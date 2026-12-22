@@ -49,6 +49,10 @@ BK.topic({
       why: "Pool chung thì phụ thuộc chậm nhất giữ hết worker. Kết hợp timeout và circuit breaker ở bài Timeout, Retry & Circuit Breaker.",
     },
     {
+      t: "**Không pool virtual thread** (Java 21+): mỗi task một virtual thread qua `newVirtualThreadPerTaskExecutor()`, còn giới hạn đồng thời thì dùng semaphore.",
+      why: "Pool sinh ra để chia sẻ thứ đắt là platform thread; virtual thread rẻ nên không cần. Dùng pool cỡ 20 để chặn 20 request tới service là thói quen cũ, JEP 444 khuyên thay bằng semaphore (https://openjdk.org/jeps/444).",
+    },
+    {
       t: "**Exception bị nuốt** trong `Future`: không ai gọi `result()` thì không ai thấy lỗi. Đọc kết quả hoặc gắn `add_done_callback` để log.",
     },
     {

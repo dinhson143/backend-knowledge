@@ -41,6 +41,10 @@ BK.topic({
             why: "Key nhận 1M request/s vẫn chỉ có một chủ. Ghi nóng thì tách key thành `hotkey#0..N` nằm ở nhiều vị trí trên ring, đọc phải gộp lại; đọc nóng thì dùng local cache. Xem Hot Key & Data Skew.",
           },
           {
+            cells: ["Bounded loads", "Mỗi server có trần tải; đầy thì key đi tiếp sang server kế."],
+            why: "Trần bằng tải trung bình nhân (1+ε). Ring chia đều số key nhưng tải thật vẫn lệch. Trần này giữ mọi server gần mức trung bình, đổi lại một số key rời chủ quen. ε nhỏ thì đều hơn, ε lớn thì ít dời hơn. HAProxy và Google Cloud Pub/Sub đã dùng cách này (https://research.google/blog/consistent-hashing-with-bounded-loads/).",
+          },
+          {
             cells: [
               "Rendezvous hashing (HRW)",
               "Không cần ring: key thuộc server có `hash(key, server)` cao nhất.",

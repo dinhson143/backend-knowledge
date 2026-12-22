@@ -35,7 +35,7 @@ BK.topic({
   points: [
     {
       t: "**Raft**: follower, candidate, leader; mỗi term nhiều nhất một leader. Hết **election timeout ngẫu nhiên** (ví dụ 150–300ms) thì ứng cử.",
-      why: "Ngẫu nhiên để các node không cùng ứng cử rồi chia phiếu (https://raft.github.io/raft.pdf). etcd mặc định heartbeat `100ms`, election timeout `1000ms`, ít nhất 10 lần RTT (https://etcd.io/docs/v3.5/tuning/).",
+      why: "Ngẫu nhiên để các node không cùng ứng cử rồi chia phiếu (https://raft.github.io/raft.pdf). etcd mặc định heartbeat `100ms`, election timeout `1000ms`, ít nhất 10 lần RTT (https://etcd.io/docs/v3.5/tuning/). Node bị cô lập cứ hết timeout là tăng term, quay lại có thể buộc leader đang khoẻ bước xuống; etcd bật **Pre-Vote** mặc định để node hỏi thử đa số trước khi tăng term (https://etcd.io/docs/v3.6/op-guide/configuration/).",
     },
     {
       t: "**Log replication** — entry **commit** khi đa số đã lưu, rồi mới áp vào state machine.",

@@ -81,7 +81,7 @@ BK.topic({
         rows: [
           {
             cells: ["Planning poker", "Mỗi người chọn bài riêng rồi lật cùng lúc; hai người lệch nhất giải thích.", "Cả đội cần thống nhất kích thước và lộ việc ẩn."],
-            why: "Bộ bài thường gồm 0, 1, 2, 3, 5, 8, 13, 20, 40, 100. Lật cùng lúc tránh anchoring: con số nói ra đầu tiên kéo mọi người về phía nó (https://www.mountaingoatsoftware.com/agile/planning-poker).",
+            why: "Bộ bài thường gồm 0, 1, 2, 3, 5, 8, 13, 20, 40, 100. Lật cùng lúc tránh anchoring: con số nói ra đầu tiên kéo mọi người về phía nó (https://www.mountaingoatsoftware.com/agile/story-points/planning-poker).",
           },
           {
             cells: ["Appetite (Shape Up)", "Chốt trước muốn bỏ bao nhiêu thời gian, rồi cắt scope cho vừa.", "Ngày ra mắt cố định, scope đổi được."],
