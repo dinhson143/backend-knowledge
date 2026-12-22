@@ -7,7 +7,7 @@ BK.topic({
   needs: ["ai-messages-api", "ai-tool-use"],
   tldr: {
     t: "Context càng đầy, model nhớ càng kém (**context rot**). Agent tự viết giữ context gọn: lấy dữ liệu khi cần, xoá tool result cũ, tóm tắt lượt cũ (compaction), ghi điều phải nhớ vào memory.",
-    why: "Context window là mọi thứ model đọc được khi sinh câu trả lời, kể cả câu trả lời đó. Số token tăng thì độ chính xác và khả năng nhớ lại giảm dần (https://platform.claude.com/docs/en/build-with-claude/context-windows). Bài viết về context engineering coi mỗi token là một phần của ngân sách chú ý có hạn, nên chỉ giữ tập token nhỏ nhất mà vẫn nhiều tín hiệu (https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents).",
+    why: "Context window là mọi thứ model đọc được khi sinh câu trả lời, kể cả câu trả lời đó. Số token tăng thì độ chính xác và khả năng nhớ lại giảm dần (https://platform.claude.com/docs/en/build-with-claude/context-windows). Bài viết về context engineering coi mỗi token là một phần của ngân sách chú ý có hạn, nên chỉ giữ tập token nhỏ nhất mà vẫn nhiều tín hiệu (https://www.anthropic.com/research/effective-context-engineering-for-ai-agents).",
   },
   story: {
     problem: "Agent gọi tool hàng trăm lần thì lịch sử phình tới giới hạn, và model quên mã đơn hàng đã nói từ đầu.",
@@ -33,7 +33,7 @@ BK.topic({
         },
         {
           t: "**Lấy dữ liệu khi cần** — agent giữ đường dẫn, id hay query, rồi gọi tool đọc đúng phần cần thay vì nạp sẵn tất cả.",
-          why: "Bài context engineering gọi đây là truy xuất just-in-time: chỉ giữ định danh nhẹ, nạp dữ liệu vào context lúc chạy bằng tool (https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents). Nếu nạp sẵn cả kho tài liệu, phần lớn token không liên quan tới lượt đang làm mà vẫn chiếm chỗ và làm loãng chú ý.",
+          why: "Bài context engineering gọi đây là truy xuất just-in-time: chỉ giữ định danh nhẹ, nạp dữ liệu vào context lúc chạy bằng tool (https://www.anthropic.com/research/effective-context-engineering-for-ai-agents). Nếu nạp sẵn cả kho tài liệu, phần lớn token không liên quan tới lượt đang làm mà vẫn chiếm chỗ và làm loãng chú ý.",
         },
         {
           t: "**Ghi điều phải nhớ ra memory** — Claude gọi memory tool, app của bạn lưu file dưới `/memories` vào kho do bạn chọn.",
@@ -49,7 +49,7 @@ BK.topic({
         },
         {
           t: "**Phiên mới đọc tiến độ trước** — agent đọc progress file, memory và git log trước khi làm tiếp, không phải dò lại từ đầu.",
-          why: "Docs memory tool mô tả pattern nhiều phiên: phiên đầu tạo progress log và danh sách tính năng, mỗi phiên sau mở đầu bằng việc đọc chúng (https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool). Đọc git log để biết việc gần đây đến từ bài về harness cho agent chạy dài (https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents). Cách dựng ở mục Ghi tiến độ cho nhiều phiên.",
+          why: "Docs memory tool mô tả pattern nhiều phiên: phiên đầu tạo progress log và danh sách tính năng, mỗi phiên sau mở đầu bằng việc đọc chúng (https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool). Đọc git log để biết việc gần đây đến từ bài về harness cho agent chạy dài (https://www.anthropic.com/research/effective-harnesses-for-long-running-agents). Cách dựng ở mục Ghi tiến độ cho nhiều phiên.",
         },
       ],
     },
@@ -61,7 +61,7 @@ BK.topic({
         rows: [
           {
             cells: ["Lấy dữ liệu khi cần", "Không nạp sẵn; chỉ giữ đường dẫn, id, query.", "Claude, khi gọi tool đọc.", "Dữ liệu lớn mà mỗi lượt chỉ cần một phần."],
-            why: "Bài context engineering khuyên chiến lược lai: nạp sẵn một ít thứ giá trị cao để nhanh, phần còn lại để agent tự tìm. Claude Code là ví dụ: CLAUDE.md nạp sẵn, còn file thì tìm bằng glob và grep khi cần (https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents).",
+            why: "Bài context engineering khuyên chiến lược lai: nạp sẵn một ít thứ giá trị cao để nhanh, phần còn lại để agent tự tìm. Claude Code là ví dụ: CLAUDE.md nạp sẵn, còn file thì tìm bằng glob và grep khi cần (https://www.anthropic.com/research/effective-context-engineering-for-ai-agents).",
           },
           {
             cells: ["Xoá tool result (`clear_tool_uses_20250919`)", "Kết quả tool cũ, thay bằng placeholder.", "API, khi input vượt `trigger`.", "Agent gọi nhiều tool mà kết quả cũ hết giá trị."],
@@ -189,11 +189,11 @@ BK.topic({
       points: [
         {
           t: "**Phiên khởi tạo** — phiên đầu chỉ dựng khung: progress log, danh sách tính năng, script chạy dự án và commit đầu tiên.",
-          why: "Bài về harness cho agent chạy dài dùng `claude-progress.txt`, danh sách tính năng dạng JSON với mọi mục ban đầu là chưa đạt, và `init.sh` để khỏi mất thời gian tìm cách chạy app. JSON được chọn vì model ít ghi đè nhầm hơn Markdown (https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents).",
+          why: "Bài về harness cho agent chạy dài dùng `claude-progress.txt`, danh sách tính năng dạng JSON với mọi mục ban đầu là chưa đạt, và `init.sh` để khỏi mất thời gian tìm cách chạy app. JSON được chọn vì model ít ghi đè nhầm hơn Markdown (https://www.anthropic.com/research/effective-harnesses-for-long-running-agents).",
         },
         {
           t: "**Mở phiên bằng việc đọc** — agent đọc git log, progress file, chọn tính năng chưa xong ưu tiên cao nhất, rồi chạy test cơ bản.",
-          why: "Test lúc mở phiên bắt lỗi do phiên trước để lại trước khi làm thêm (https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents). Không có bước này, mỗi phiên tốn context để dò lại code và các quyết định cũ.",
+          why: "Test lúc mở phiên bắt lỗi do phiên trước để lại trước khi làm thêm (https://www.anthropic.com/research/effective-harnesses-for-long-running-agents). Không có bước này, mỗi phiên tốn context để dò lại code và các quyết định cũ.",
         },
         {
           t: "**Cuối phiên cập nhật** — ghi đã xong gì, còn gì, rồi commit; tính năng chỉ đánh dấu xong khi đã kiểm tra end-to-end.",
@@ -230,7 +230,7 @@ BK.topic({
         },
         {
           t: "Việc dò tìm sinh nhiều output thừa nên giao cho subagent có context riêng, chỉ trả bản tóm tắt về agent chính.",
-          why: "Bài context engineering xếp kiến trúc subagent cạnh compaction và ghi chú có cấu trúc như ba cách cho việc dài (https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents). Cách chia việc và truyền context ở bài Multi-agent: coordinator & subagent.",
+          why: "Bài context engineering xếp kiến trúc subagent cạnh compaction và ghi chú có cấu trúc như ba cách cho việc dài (https://www.anthropic.com/research/effective-context-engineering-for-ai-agents). Cách chia việc và truyền context ở bài Multi-agent: coordinator & subagent.",
         },
       ],
     },

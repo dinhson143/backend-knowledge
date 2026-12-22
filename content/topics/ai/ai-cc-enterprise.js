@@ -354,7 +354,7 @@ BK.topic({
     },
     {
       t: "Cho user mới bắt đầu bằng hỏi đáp về codebase và sửa bug nhỏ; champion kit giúp việc dùng lan ra cả team.",
-      why: "Tài liệu khuyên để người mới yêu cầu Claude lập plan, xem đề xuất và góp ý trước khi cho chạy tự động nhiều hơn (https://code.claude.com/docs/en/third-party-integrations#start-with-guided-usage). Champion kit có kế hoạch 30 ngày cho người dẫn dắt: https://code.claude.com/docs/en/champion-kit.",
+      why: "Tài liệu khuyên để người mới yêu cầu Claude lập plan, xem đề xuất và góp ý trước khi cho chạy tự động nhiều hơn (https://code.claude.com/docs/en/third-party-integrations#start-with-guided-usage). Champion Kit cho người dẫn dắt đội chia lộ trình thành 4 bước, từ dùng có hỗ trợ đến AI-native, kèm playbook: https://claude.dev/champion-kit/.",
     },
   ],
   cards: [

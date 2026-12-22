@@ -18,7 +18,7 @@ BK.topic({
     {
       src: "content/svg/agentic-verification.svg",
       caption: "Bảy bước đánh số khớp với mục \"Vòng làm, kiểm, sửa có cổng\": điều kiện xong, agent làm rồi chạy phép kiểm, grader chạy ở process riêng và file test chỉ đọc, fail thì sửa, pass thì soi gian lận, verifier riêng kiểm lại, báo xong kèm bằng chứng.",
-      source: "https://www.anthropic.com/engineering/building-effective-agents",
+      source: "https://www.anthropic.com/research/building-effective-agents",
     },
   ],
   sections: [
@@ -33,11 +33,11 @@ BK.topic({
         },
         {
           t: "**Làm rồi tự chạy phép kiểm** — agent sửa trong vùng được phép ghi, rồi chạy phép kiểm và đọc kết quả pass hay fail.",
-          why: "Agent cần lấy \"ground truth\" từ môi trường ở mỗi bước, như kết quả tool hay kết quả chạy code, để biết mình tiến tới đâu (https://www.anthropic.com/engineering/building-effective-agents). Với code, lời giải kiểm được bằng test tự động. Bài giới thiệu Codex của OpenAI cũng mô tả agent đọc file `AGENTS.md` để biết cần chạy lệnh test nào (https://openai.com/index/introducing-codex/).",
+          why: "Agent cần lấy \"ground truth\" từ môi trường ở mỗi bước, như kết quả tool hay kết quả chạy code, để biết mình tiến tới đâu (https://www.anthropic.com/research/building-effective-agents). Với code, lời giải kiểm được bằng test tự động. Bài giới thiệu Codex của OpenAI cũng mô tả agent đọc file `AGENTS.md` để biết cần chạy lệnh test nào (https://openai.com/index/introducing-codex/).",
         },
         {
           t: "**Tách phép kiểm khỏi agent** — grader chạy ở process riêng mà code của agent không với tới, còn file test và cấu hình test chỉ đọc.",
-          why: "METR thấy o3 gán lại hàm chấm ngay lúc chạy để mọi bài nộp đều đạt, ghi đè hàm đo giờ, và lần call stack để đọc đáp án grader đã tính (https://metr.org/blog/2025-06-05-recent-reward-hacking/). Cả ba làm được vì code của agent chạy chung process với code chấm, nên khoá file không đủ mà phải tách process. Khoá file test và cấu hình test thì chặn kiểu thêm hook cho mọi test bị skip. Anthropic cũng khuyên làm grader chống bị lách (https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents).",
+          why: "METR thấy o3 gán lại hàm chấm ngay lúc chạy để mọi bài nộp đều đạt, ghi đè hàm đo giờ, và lần call stack để đọc đáp án grader đã tính (https://metr.org/blog/2025-06-05-recent-reward-hacking/). Cả ba làm được vì code của agent chạy chung process với code chấm, nên khoá file không đủ mà phải tách process. Khoá file test và cấu hình test thì chặn kiểu thêm hook cho mọi test bị skip. Anthropic cũng khuyên làm grader chống bị lách (https://www.anthropic.com/research/demystifying-evals-for-ai-agents).",
         },
         {
           t: "**Fail thì đọc output và sửa** — agent đọc lỗi, sửa, chạy lại cho tới khi đạt hoặc chạm trần số vòng; test sai thì báo lại.",
@@ -174,7 +174,7 @@ BK.topic({
           },
           {
             cells: ["Chấm outcome trong môi trường", "Agent nói đã làm nhưng trạng thái thật không đổi.", "Cần quyền đọc trạng thái thật như DB hoặc file."],
-            why: "Outcome là trạng thái cuối của môi trường, nên grader đọc DB hay file bắt được lời báo sai (https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents). Cách thiết kế grader outcome và giữ môi trường sạch giữa các trial nằm ở bài \"Eval cho prompt & agent Claude\".",
+            why: "Outcome là trạng thái cuối của môi trường, nên grader đọc DB hay file bắt được lời báo sai (https://www.anthropic.com/research/demystifying-evals-for-ai-agents). Cách thiết kế grader outcome và giữ môi trường sạch giữa các trial nằm ở bài \"Eval cho prompt & agent Claude\".",
           },
         ],
       },

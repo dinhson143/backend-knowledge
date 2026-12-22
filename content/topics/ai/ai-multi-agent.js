@@ -7,7 +7,7 @@ BK.topic({
   needs: ["ai-agent-patterns", "ai-cc-subagents"],
   tldr: {
     t: "**Coordinator** chia việc cho các **subagent** chạy song song trong context riêng, rồi gộp kết quả. Subagent không thấy lịch sử của coordinator, nên mọi thứ nó cần phải nằm trong lời giao việc.",
-    why: "Trong Agent SDK, thứ duy nhất đi từ agent cha sang subagent là chuỗi prompt của tool `Agent`; subagent không nhận lịch sử hội thoại hay tool result của cha (https://code.claude.com/docs/en/agent-sdk/subagents). Đổi lại, tool call trung gian nằm lại trong subagent và chỉ báo cáo cuối quay về, nên context của coordinator giữ được gọn. Hệ nghiên cứu nhiều agent của Anthropic dùng đúng hình này: lead agent chia hướng, subagent tìm song song rồi trả phát hiện về (https://www.anthropic.com/engineering/multi-agent-research-system).",
+    why: "Trong Agent SDK, thứ duy nhất đi từ agent cha sang subagent là chuỗi prompt của tool `Agent`; subagent không nhận lịch sử hội thoại hay tool result của cha (https://code.claude.com/docs/en/agent-sdk/subagents). Đổi lại, tool call trung gian nằm lại trong subagent và chỉ báo cáo cuối quay về, nên context của coordinator giữ được gọn. Hệ nghiên cứu nhiều agent của Anthropic dùng đúng hình này: lead agent chia hướng, subagent tìm song song rồi trả phát hiện về (https://www.anthropic.com/research/multi-agent-research-system).",
   },
   story: {
     problem: "Một agent nghiên cứu câu hỏi rộng: context đầy kết quả của hướng đầu, hướng sau bị làm qua loa, câu trả lời mất nguồn.",
@@ -18,7 +18,7 @@ BK.topic({
     {
       src: "content/svg/ai-multi-agent.svg",
       caption: "Sáu bước đánh số khớp với mục \"Một vòng coordinator–subagent\": lập kế hoạch và ghi ra kho chung, giao việc tường minh, subagent làm song song và ghi kết quả kèm nguồn, subagent lỗi báo lỗi có cấu trúc, coordinator đọc tóm tắt và tham chiếu, rồi gộp, kiểm và quyết vòng sau.",
-      source: "https://www.anthropic.com/engineering/multi-agent-research-system",
+      source: "https://www.anthropic.com/research/multi-agent-research-system",
     },
   ],
   sections: [
@@ -29,27 +29,27 @@ BK.topic({
       points: [
         {
           t: "**Lập kế hoạch** — coordinator tách câu hỏi thành các hướng độc lập, chọn số subagent theo độ khó và ghi kế hoạch ra file.",
-          why: "Hệ nghiên cứu của Anthropic ghi luật quy mô vào prompt (https://www.anthropic.com/engineering/multi-agent-research-system). Tra một thông tin đơn lẻ cần một agent với vài lượt gọi tool; so sánh cần vài subagent; việc phức tạp mới cần hơn mười. Thiếu luật này, bản đầu tiên từng tạo tới 50 subagent cho câu hỏi đơn giản. Kế hoạch được lưu ra memory vì context quá dài sẽ bị cắt; mất kế hoạch thì coordinator quên mình đang làm gì.",
+          why: "Hệ nghiên cứu của Anthropic ghi luật quy mô vào prompt (https://www.anthropic.com/research/multi-agent-research-system). Tra một thông tin đơn lẻ cần một agent với vài lượt gọi tool; so sánh cần vài subagent; việc phức tạp mới cần hơn mười. Thiếu luật này, bản đầu tiên từng tạo tới 50 subagent cho câu hỏi đơn giản. Kế hoạch được lưu ra memory vì context quá dài sẽ bị cắt; mất kế hoạch thì coordinator quên mình đang làm gì.",
         },
         {
           t: "**Giao việc tường minh** — mỗi lời giao việc ghi mục tiêu, định dạng đầu ra, tool và nguồn nên dùng, và ranh giới không được vượt.",
-          why: "Subagent không thấy hội thoại của coordinator, nên đường dẫn file, thông báo lỗi hay quyết định đã chốt phải được chép vào chính lời giao việc (https://code.claude.com/docs/en/agent-sdk/subagents). Lời giao việc mơ hồ làm subagent hiểu sai hoặc làm trùng nhau (https://www.anthropic.com/engineering/multi-agent-research-system). Ví dụ trong bài: với yêu cầu \"tìm hiểu tình trạng thiếu chip\", một subagent lạc sang khủng hoảng chip ô tô năm 2021. Hai subagent khác cùng làm một phần về chuỗi cung ứng.",
+          why: "Subagent không thấy hội thoại của coordinator, nên đường dẫn file, thông báo lỗi hay quyết định đã chốt phải được chép vào chính lời giao việc (https://code.claude.com/docs/en/agent-sdk/subagents). Lời giao việc mơ hồ làm subagent hiểu sai hoặc làm trùng nhau (https://www.anthropic.com/research/multi-agent-research-system). Ví dụ trong bài: với yêu cầu \"tìm hiểu tình trạng thiếu chip\", một subagent lạc sang khủng hoảng chip ô tô năm 2021. Hai subagent khác cùng làm một phần về chuỗi cung ứng.",
         },
         {
           t: "**Làm song song, ghi ra kho** — mỗi subagent tự tìm và đọc trong context riêng, ghi kết quả kèm nguồn ra file.",
-          why: "Các việc con độc lập chạy cùng lúc nên xong trong thời gian của việc chậm nhất chứ không phải tổng các việc (https://code.claude.com/docs/en/agent-sdk/subagents). Ghi kết quả ra hệ lưu trữ ngoài rồi chỉ gửi tham chiếu về giúp tránh hiệu ứng \"tam sao thất bản\": thông tin méo dần qua mỗi lần chuyển tay, và đỡ tốn token (https://www.anthropic.com/engineering/multi-agent-research-system).",
+          why: "Các việc con độc lập chạy cùng lúc nên xong trong thời gian của việc chậm nhất chứ không phải tổng các việc (https://code.claude.com/docs/en/agent-sdk/subagents). Ghi kết quả ra hệ lưu trữ ngoài rồi chỉ gửi tham chiếu về giúp tránh hiệu ứng \"tam sao thất bản\": thông tin méo dần qua mỗi lần chuyển tay, và đỡ tốn token (https://www.anthropic.com/research/multi-agent-research-system).",
         },
         {
           t: "**Báo lỗi có cấu trúc** — subagent gặp lỗi báo lỗi gì, đã thử gì và phần nào chưa phủ, không im lặng.",
-          why: "Lỗi trong agent có trạng thái cộng dồn: một bước hỏng không ai biết có thể đẩy cả hệ đi sai hướng (https://www.anthropic.com/engineering/multi-agent-research-system). Kết quả rỗng mà không kèm lý do thì coordinator không phân biệt được \"không có dữ liệu\" với \"tool hỏng\", nên tổng hợp sai. Mục \"Lan lỗi giữa các agent\" bên dưới nói chi tiết.",
+          why: "Lỗi trong agent có trạng thái cộng dồn: một bước hỏng không ai biết có thể đẩy cả hệ đi sai hướng (https://www.anthropic.com/research/multi-agent-research-system). Kết quả rỗng mà không kèm lý do thì coordinator không phân biệt được \"không có dữ liệu\" với \"tool hỏng\", nên tổng hợp sai. Mục \"Lan lỗi giữa các agent\" bên dưới nói chi tiết.",
         },
         {
           t: "**Đọc tóm tắt và tham chiếu** — coordinator nhận bản tóm tắt ngắn của từng subagent, chỉ mở file chi tiết khi cần.",
-          why: "Anthropic mô tả subagent có thể tốn hàng chục nghìn token để khám phá nhưng chỉ trả về bản tóm tắt cô đọng, thường 1.000–2.000 token (https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents). Docs Claude Code cũng cảnh báo nhiều subagent cùng trả kết quả chi tiết sẽ tốn nhiều context của hội thoại chính (https://code.claude.com/docs/en/sub-agents). Vì vậy lời giao việc nên quy định độ dài và định dạng của báo cáo.",
+          why: "Anthropic mô tả subagent có thể tốn hàng chục nghìn token để khám phá nhưng chỉ trả về bản tóm tắt cô đọng, thường 1.000–2.000 token (https://www.anthropic.com/research/effective-context-engineering-for-ai-agents). Docs Claude Code cũng cảnh báo nhiều subagent cùng trả kết quả chi tiết sẽ tốn nhiều context của hội thoại chính (https://code.claude.com/docs/en/sub-agents). Vì vậy lời giao việc nên quy định độ dài và định dạng của báo cáo.",
         },
         {
           t: "**Gộp, kiểm, quyết vòng sau** — coordinator đối chiếu từng nhận định với nguồn, ghi mâu thuẫn và chỗ hở, rồi giao thêm vòng hoặc dừng.",
-          why: "Lead agent trong hệ nghiên cứu tổng hợp kết quả rồi tự quyết có cần nghiên cứu thêm không; cuối cùng một agent riêng gắn trích dẫn vào đúng chỗ trong báo cáo (https://www.anthropic.com/engineering/multi-agent-research-system). Chỗ hở do subagent báo ở bước 4 chính là đầu vào để giao vòng sau. Không có bước kiểm này thì coordinator dễ ghép các mẩu rời thành một câu chuyện nghe hợp lý nhưng sai.",
+          why: "Lead agent trong hệ nghiên cứu tổng hợp kết quả rồi tự quyết có cần nghiên cứu thêm không; cuối cùng một agent riêng gắn trích dẫn vào đúng chỗ trong báo cáo (https://www.anthropic.com/research/multi-agent-research-system). Chỗ hở do subagent báo ở bước 4 chính là đầu vào để giao vòng sau. Không có bước kiểm này thì coordinator dễ ghép các mẩu rời thành một câu chuyện nghe hợp lý nhưng sai.",
         },
       ],
     },
@@ -108,7 +108,7 @@ BK.topic({
         },
         {
           t: "**Làm tiếp từ chỗ hỏng** — resume subagent hoặc giao lại đúng phần chưa phủ, không chạy lại cả hệ từ đầu.",
-          why: "Hệ nghiên cứu của Anthropic chạy lại từ chỗ lỗi xảy ra vì khởi động lại từ đầu vừa tốn vừa làm người dùng nản; nó kết hợp với retry và checkpoint định kỳ (https://www.anthropic.com/engineering/multi-agent-research-system). Danh sách `tried` và `gaps` trong báo cáo cho coordinator biết chính xác phần nào cần giao lại.",
+          why: "Hệ nghiên cứu của Anthropic chạy lại từ chỗ lỗi xảy ra vì khởi động lại từ đầu vừa tốn vừa làm người dùng nản; nó kết hợp với retry và checkpoint định kỳ (https://www.anthropic.com/research/multi-agent-research-system). Danh sách `tried` và `gaps` trong báo cáo cho coordinator biết chính xác phần nào cần giao lại.",
         },
         {
           t: "**Báo người dùng phần chưa phủ** — báo cáo cuối ghi rõ hướng nào thiếu dữ liệu và vì sao.",
@@ -121,7 +121,7 @@ BK.topic({
       points: [
         {
           t: "**Giữ cặp nhận định–nguồn** — mỗi phát hiện đi kèm URL hoặc vị trí tài liệu qua mọi lần tóm tắt.",
-          why: "Mỗi lần tóm tắt là một lần nén; nguồn tách khỏi nhận định ở tầng subagent thì tầng coordinator không khôi phục lại được. Hệ nghiên cứu của Anthropic có một agent riêng gắn trích dẫn, và bộ chấm của họ chấm riêng độ chính xác trích dẫn (https://www.anthropic.com/engineering/multi-agent-research-system). Khi trích dẫn lấy từ tài liệu đưa vào prompt, xem bài \"File, PDF, ảnh & citations\".",
+          why: "Mỗi lần tóm tắt là một lần nén; nguồn tách khỏi nhận định ở tầng subagent thì tầng coordinator không khôi phục lại được. Hệ nghiên cứu của Anthropic có một agent riêng gắn trích dẫn, và bộ chấm của họ chấm riêng độ chính xác trích dẫn (https://www.anthropic.com/research/multi-agent-research-system). Khi trích dẫn lấy từ tài liệu đưa vào prompt, xem bài \"File, PDF, ảnh & citations\".",
         },
         {
           t: "**Ghi cả hai nguồn mâu thuẫn** — kèm ngày của từng nguồn, đừng để coordinator lặng lẽ chọn một con số.",
@@ -129,7 +129,7 @@ BK.topic({
         },
         {
           t: "**Ưu tiên nguồn gốc** — dặn subagent cách chọn nguồn, vì agent có thể nghiêng về trang tối ưu SEO.",
-          why: "Người chấm của Anthropic thấy agent đời đầu chọn trang tối ưu SEO thay cho nguồn uy tín như bài báo khoa học dạng PDF (https://www.anthropic.com/engineering/multi-agent-research-system). Họ sửa bằng cách thêm hướng dẫn chọn nguồn vào prompt. Nội dung lấy từ web cũng có thể chứa lệnh giả; cách phòng ở bài \"Bảo mật agent: prompt injection\".",
+          why: "Người chấm của Anthropic thấy agent đời đầu chọn trang tối ưu SEO thay cho nguồn uy tín như bài báo khoa học dạng PDF (https://www.anthropic.com/research/multi-agent-research-system). Họ sửa bằng cách thêm hướng dẫn chọn nguồn vào prompt. Nội dung lấy từ web cũng có thể chứa lệnh giả; cách phòng ở bài \"Bảo mật agent: prompt injection\".",
         },
       ],
     },
@@ -140,19 +140,19 @@ BK.topic({
         rows: [
           {
             cells: ["Hệ nhiều agent tốn token gấp nhiều lần.", "Chỉ dùng khi giá trị của việc đủ lớn để trả phần token đó."],
-            why: "Theo đo đạc của Anthropic, agent tốn khoảng 4 lần token so với chat, hệ nhiều agent khoảng 15 lần (https://www.anthropic.com/engineering/multi-agent-research-system). Một bài khác ước 3–10 lần so với một agent cho cùng việc, do context bị lặp, tin nhắn giữa agent và tóm tắt ở mỗi lần chuyển tay (https://claude.com/blog/building-multi-agent-systems-when-and-how-to-use-them).",
+            why: "Theo đo đạc của Anthropic, agent tốn khoảng 4 lần token so với chat, hệ nhiều agent khoảng 15 lần (https://www.anthropic.com/research/multi-agent-research-system). Một bài khác ước 3–10 lần so với một agent cho cùng việc, do context bị lặp, tin nhắn giữa agent và tóm tắt ở mỗi lần chuyển tay (https://claude.com/blog/building-multi-agent-systems-when-and-how-to-use-them).",
           },
           {
             cells: ["Hợp với việc rộng, nhiều hướng độc lập.", "Tìm kiếm theo bề rộng, dữ liệu vượt một context window, nhiều tool phức tạp."],
-            why: "Hệ nhiều agent vượt agent đơn 90,2% trên bộ đánh giá nghiên cứu nội bộ của Anthropic, và lượng token dùng một mình giải thích 80% chênh lệch kết quả trên bộ BrowseComp (https://www.anthropic.com/engineering/multi-agent-research-system). Nói cách khác, phần lớn lợi ích đến từ việc có thêm context để suy nghĩ song song.",
+            why: "Hệ nhiều agent vượt agent đơn 90,2% trên bộ đánh giá nghiên cứu nội bộ của Anthropic, và lượng token dùng một mình giải thích 80% chênh lệch kết quả trên bộ BrowseComp (https://www.anthropic.com/research/multi-agent-research-system). Nói cách khác, phần lớn lợi ích đến từ việc có thêm context để suy nghĩ song song.",
           },
           {
             cells: ["Kém với việc cần chung context hoặc phụ thuộc nhau.", "Phần lớn việc viết code thuộc nhóm này."],
-            why: "Bài viết nêu việc code có ít phần song song thật hơn nghiên cứu, và agent LLM chưa giỏi phối hợp, giao việc theo thời gian thực (https://www.anthropic.com/engineering/multi-agent-research-system). Nhiều nhóm thấy cải thiện prompt cho một agent đạt kết quả tương đương (https://claude.com/blog/building-multi-agent-systems-when-and-how-to-use-them).",
+            why: "Bài viết nêu việc code có ít phần song song thật hơn nghiên cứu, và agent LLM chưa giỏi phối hợp, giao việc theo thời gian thực (https://www.anthropic.com/research/multi-agent-research-system). Nhiều nhóm thấy cải thiện prompt cho một agent đạt kết quả tương đương (https://claude.com/blog/building-multi-agent-systems-when-and-how-to-use-them).",
           },
           {
             cells: ["Chạy đồng bộ thì coordinator chờ cả lượt subagent xong.", "Một subagent chậm chặn cả hệ; coordinator không lái được subagent giữa chừng."],
-            why: "Hệ nghiên cứu của Anthropic chạy đồng bộ để phối hợp đơn giản; chạy bất đồng bộ tăng song song nhưng khó gộp kết quả, giữ state nhất quán và lan lỗi (https://www.anthropic.com/engineering/multi-agent-research-system). Trong Claude Code và Agent SDK, subagent mặc định chạy nền và báo cáo đến ở lượt sau (https://code.claude.com/docs/en/agent-sdk/subagents).",
+            why: "Hệ nghiên cứu của Anthropic chạy đồng bộ để phối hợp đơn giản; chạy bất đồng bộ tăng song song nhưng khó gộp kết quả, giữ state nhất quán và lan lỗi (https://www.anthropic.com/research/multi-agent-research-system). Trong Claude Code và Agent SDK, subagent mặc định chạy nền và báo cáo đến ở lượt sau (https://code.claude.com/docs/en/agent-sdk/subagents).",
           },
           {
             cells: ["Số subagent phải có trần.", "Runtime ép trần độ sâu, số chạy cùng lúc và ngân sách."],

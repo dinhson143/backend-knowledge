@@ -45,7 +45,7 @@ BK.topic({
         },
         {
           t: "**Agent sửa theo từng bước** — mỗi bước nhỏ, build và test được riêng, đúng thứ tự đã xếp.",
-          why: "Agent khám phá codebase dần bằng glob, grep và đọc file khi cần, với CLAUDE.md nạp sẵn từ đầu (https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents). Bước nhỏ giữ context gọn và cho bước 6 chạy sau mỗi thay đổi, thay vì một lần ở cuối.",
+          why: "Agent khám phá codebase dần bằng glob, grep và đọc file khi cần, với CLAUDE.md nạp sẵn từ đầu (https://www.anthropic.com/research/effective-context-engineering-for-ai-agents). Bước nhỏ giữ context gọn và cho bước 6 chạy sau mỗi thay đổi, thay vì một lần ở cuối.",
         },
         {
           t: "**Rule kiến trúc chặn trong CI** — import sai tầng, vòng phụ thuộc hay gọi xuyên module làm build đỏ; lỗi quay lại agent.",
@@ -77,7 +77,7 @@ BK.topic({
           },
           {
             cells: ["Graph phụ thuộc, code index", "Trả lời ai phụ thuộc vào thứ sắp sửa, trước khi sửa.", "Sinh lại từ code mỗi lần chạy."],
-            why: "Đây là vai architecture navigator: agent hỏi graph thay vì đoán. Anthropic lưu ý index dựng sẵn có thể cũ so với code, còn tìm trực tiếp bằng grep thì chậm hơn nhưng luôn mới (https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents). Graph sinh lại từ code mỗi lần, như `--affected` của dependency-cruiser, tránh được chuyện cũ.",
+            why: "Đây là vai architecture navigator: agent hỏi graph thay vì đoán. Anthropic lưu ý index dựng sẵn có thể cũ so với code, còn tìm trực tiếp bằng grep thì chậm hơn nhưng luôn mới (https://www.anthropic.com/research/effective-context-engineering-for-ai-agents). Graph sinh lại từ code mỗi lần, như `--affected` của dependency-cruiser, tránh được chuyện cũ.",
           },
         ],
       },

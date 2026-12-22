@@ -215,19 +215,19 @@ BK.topic({
         },
         {
           t: "**Gộp theo việc, không theo endpoint** — một tool làm trọn một việc thay vì bọc từng API riêng lẻ.",
-          why: "Tài liệu gợi ý gộp `create_pr`, `review_pr`, `merge_pr` thành một tool có tham số `action`, vì ít tool hơn thì bớt nhầm lẫn khi chọn (https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools). Anthropic cũng gợi ý `schedule_event` tự tìm giờ trống rồi đặt lịch, thay cho hai tool liệt kê và tạo (https://www.anthropic.com/engineering/writing-tools-for-agents).",
+          why: "Tài liệu gợi ý gộp `create_pr`, `review_pr`, `merge_pr` thành một tool có tham số `action`, vì ít tool hơn thì bớt nhầm lẫn khi chọn (https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools). Anthropic cũng gợi ý `schedule_event` tự tìm giờ trống rồi đặt lịch, thay cho hai tool liệt kê và tạo (https://www.anthropic.com/research/writing-tools-for-agents).",
         },
         {
           t: "**Tên có tiền tố rõ nghĩa** — đặt `github_list_prs`, `slack_send_message`; dùng `user_id` thay vì `user`.",
-          why: "Tiền tố theo dịch vụ giúp chọn đúng khi thư viện tool lớn dần, nhất là khi dùng tool search (https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools). Ví dụ `user_id` lấy từ https://www.anthropic.com/engineering/writing-tools-for-agents.",
+          why: "Tiền tố theo dịch vụ giúp chọn đúng khi thư viện tool lớn dần, nhất là khi dùng tool search (https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools). Ví dụ `user_id` lấy từ https://www.anthropic.com/research/writing-tools-for-agents.",
         },
         {
           t: "**Trả ít mà đủ** — chỉ trả trường cần cho bước sau; ưu tiên tên dễ đọc, kèm id ổn định khi cần gọi tiếp.",
-          why: "Tài liệu khuyên dùng định danh có nghĩa và ổn định thay vì tham chiếu nội bộ mờ (https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools). Anthropic thấy tên dễ đọc làm Claude ít bịa (hallucination) hơn so với UUID, và gợi ý tham số `response_format` để chọn `concise` hoặc `detailed` (https://www.anthropic.com/engineering/writing-tools-for-agents).",
+          why: "Tài liệu khuyên dùng định danh có nghĩa và ổn định thay vì tham chiếu nội bộ mờ (https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools). Anthropic thấy tên dễ đọc làm Claude ít bịa (hallucination) hơn so với UUID, và gợi ý tham số `response_format` để chọn `concise` hoặc `detailed` (https://www.anthropic.com/research/writing-tools-for-agents).",
         },
         {
           t: "**Pagination và cắt bớt** — mặc định trả ít; khi cắt thì nói cách thu hẹp truy vấn.",
-          why: "Anthropic khuyên dùng pagination, lọc, chọn khoảng hoặc cắt bớt, và cho biết Claude Code mặc định giới hạn mỗi tool response ở 25.000 token (https://www.anthropic.com/engineering/writing-tools-for-agents). Kết quả thừa đẩy phần quan trọng ra khỏi context; quản lý context dài xem bài Quản lý context cho agent tự viết.",
+          why: "Anthropic khuyên dùng pagination, lọc, chọn khoảng hoặc cắt bớt, và cho biết Claude Code mặc định giới hạn mỗi tool response ở 25.000 token (https://www.anthropic.com/research/writing-tools-for-agents). Kết quả thừa đẩy phần quan trọng ra khỏi context; quản lý context dài xem bài Quản lý context cho agent tự viết.",
         },
         {
           t: "**Không xin chuỗi suy luận** — tham số kiểu \"vì sao gọi\" chỉ nên xin một câu giải thích ngắn hoặc bằng chứng.",
@@ -235,7 +235,7 @@ BK.topic({
         },
         {
           t: "**Đo bằng eval** — chạy bộ task thật, đọc transcript, sửa mô tả rồi đo lại trên một tập test giữ riêng.",
-          why: "Anthropic dùng eval dựa trên task thực tế để đo tool, và cho Claude phân tích transcript để đề xuất sửa tool, giữ một tập test riêng để tránh overfit (https://www.anthropic.com/engineering/writing-tools-for-agents). Cách dựng eval xem bài Eval cho prompt & agent Claude.",
+          why: "Anthropic dùng eval dựa trên task thực tế để đo tool, và cho Claude phân tích transcript để đề xuất sửa tool, giữ một tập test riêng để tránh overfit (https://www.anthropic.com/research/writing-tools-for-agents). Cách dựng eval xem bài Eval cho prompt & agent Claude.",
         },
       ],
     },

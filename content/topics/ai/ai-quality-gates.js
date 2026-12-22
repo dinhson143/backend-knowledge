@@ -41,7 +41,7 @@ BK.topic({
         },
         {
           t: "**Review độc lập** — một phiên khác, model khác hoặc bot review trong CI đọc diff, không dùng lại context của agent đã viết.",
-          why: "Anthropic ghi nhận agent chấm việc của chính mình thường chấm cao; chỉnh một evaluator riêng cho khắt khe dễ hơn bắt agent tự phê bình. Evaluator vẫn là LLM nên có thể dễ dãi, cần chỉnh nhiều lần theo đánh giá của người (https://www.anthropic.com/engineering/harness-design-long-running-apps). Dựng bot review trên PR ở bài Claude Code trong CI & review PR.",
+          why: "Anthropic ghi nhận agent chấm việc của chính mình thường chấm cao; chỉnh một evaluator riêng cho khắt khe dễ hơn bắt agent tự phê bình. Evaluator vẫn là LLM nên có thể dễ dãi, cần chỉnh nhiều lần theo đánh giá của người (https://www.anthropic.com/research/harness-design-long-running-apps). Dựng bot review trên PR ở bài Claude Code trong CI & review PR.",
         },
         {
           t: "**Required status check** — CI chạy lại toàn bộ check trên máy sạch; check bắt buộc chưa xanh thì nút merge bị khoá.",

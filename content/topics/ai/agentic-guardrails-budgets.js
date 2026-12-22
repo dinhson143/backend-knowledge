@@ -7,7 +7,7 @@ BK.topic({
   needs: ["agentic-harness-anatomy"],
   tldr: {
     t: "Harness đặt **điểm kiểm tra** quanh vòng lặp agent: guardrail, **trần ngân sách**, phát hiện lặp và thử lại theo loại lỗi. Chạm điểm nào thì **dừng có trật tự**, kèm lý do.",
-    why: "Anthropic nhắc rằng agent chạy nhiều bước thì lỗi cộng dồn, nên thường cần điều kiện dừng như số vòng tối đa để giữ quyền kiểm soát (https://www.anthropic.com/engineering/building-effective-agents). Các điểm kiểm tra chạy bằng code của app, nên không phụ thuộc vào việc model có làm theo lời dặn hay không. Guardrail nằm ở đầu vào, quanh tool và ở đầu ra. Mỗi SDK đặt tên khác nhau, nhưng điểm đặt giống nhau: trước khi tốn token, trước khi tool gây tác dụng phụ và trước khi trả lời.",
+    why: "Anthropic nhắc rằng agent chạy nhiều bước thì lỗi cộng dồn, nên thường cần điều kiện dừng như số vòng tối đa để giữ quyền kiểm soát (https://www.anthropic.com/research/building-effective-agents). Các điểm kiểm tra chạy bằng code của app, nên không phụ thuộc vào việc model có làm theo lời dặn hay không. Guardrail nằm ở đầu vào, quanh tool và ở đầu ra. Mỗi SDK đặt tên khác nhau, nhưng điểm đặt giống nhau: trước khi tốn token, trước khi tool gây tác dụng phụ và trước khi trả lời.",
   },
   story: {
     problem: "Agent gọi đi gọi lại một tool hỏng suốt đêm, đốt hết token, sáng ra chỉ còn lại một exception.",
@@ -69,7 +69,7 @@ BK.topic({
           },
           {
             cells: ["Song song (parallel)", "Thấp nhất, vì guardrail và agent chạy cùng lúc.", "Agent có thể đã tốn token và đã chạy tool trước khi bị huỷ.", "Agent chỉ đọc, hoặc độ trễ quan trọng hơn phần tốn thêm."],
-            why: "Đây là mặc định cho guardrail đầu vào của OpenAI Agents SDK (`run_in_parallel=True`) (https://openai.github.io/openai-agents-python/guardrails/). Anthropic mô tả cùng ý dưới dạng parallelization: một model xử lý yêu cầu trong khi một model khác sàng lọc nó (https://www.anthropic.com/engineering/building-effective-agents).",
+            why: "Đây là mặc định cho guardrail đầu vào của OpenAI Agents SDK (`run_in_parallel=True`) (https://openai.github.io/openai-agents-python/guardrails/). Anthropic mô tả cùng ý dưới dạng parallelization: một model xử lý yêu cầu trong khi một model khác sàng lọc nó (https://www.anthropic.com/research/building-effective-agents).",
           },
         ],
       },
@@ -162,7 +162,7 @@ BK.topic({
     },
     {
       t: "Thử guardrail và trần trong sandbox trước khi bật cho người dùng thật.",
-      why: "Anthropic khuyên agent tự chủ cần thử nghiệm kỹ trong môi trường sandbox cùng guardrail phù hợp, vì chi phí cao và lỗi cộng dồn (https://www.anthropic.com/engineering/building-effective-agents).",
+      why: "Anthropic khuyên agent tự chủ cần thử nghiệm kỹ trong môi trường sandbox cùng guardrail phù hợp, vì chi phí cao và lỗi cộng dồn (https://www.anthropic.com/research/building-effective-agents).",
     },
   ],
   cards: [

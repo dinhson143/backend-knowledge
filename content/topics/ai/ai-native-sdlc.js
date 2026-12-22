@@ -66,11 +66,11 @@ BK.topic({
         },
         {
           t: "**Cổng kiểm tự động** — test, typecheck, lint chạy bằng hook hoặc CI; trượt thì agent phải sửa tiếp, không được tự tuyên bố xong.",
-          why: "Anthropic cho rằng code hợp với agent vì kết quả kiểm được bằng test tự động, và agent dùng kết quả test làm phản hồi để sửa (https://www.anthropic.com/engineering/building-effective-agents). Lời nhắc trong `CLAUDE.md` là thứ model có thể bỏ qua; `Stop` hook thì harness luôn chạy và đẩy agent quay lại làm khi lệnh kiểm thất bại (https://code.claude.com/docs/en/best-practices). Thiết kế các cổng ở bài Quality gate & ruleset cho code AI.",
+          why: "Anthropic cho rằng code hợp với agent vì kết quả kiểm được bằng test tự động, và agent dùng kết quả test làm phản hồi để sửa (https://www.anthropic.com/research/building-effective-agents). Lời nhắc trong `CLAUDE.md` là thứ model có thể bỏ qua; `Stop` hook thì harness luôn chạy và đẩy agent quay lại làm khi lệnh kiểm thất bại (https://code.claude.com/docs/en/best-practices). Thiết kế các cổng ở bài Quality gate & ruleset cho code AI.",
         },
         {
           t: "**Review** — một reviewer chưa thấy quá trình viết đối chiếu diff với spec, rồi người duyệt PR.",
-          why: "Hướng dẫn Claude Code gợi ý review bằng subagent mới chưa thấy hội thoại, chỉ được đọc không được sửa, và yêu cầu nó so diff với spec thay vì soi style (https://code.claude.com/docs/en/best-practices). Anthropic vẫn nhấn mạnh người review cần thiết để chắc giải pháp hợp với yêu cầu rộng hơn của hệ thống, vì test đạt chưa đủ (https://www.anthropic.com/engineering/building-effective-agents).",
+          why: "Hướng dẫn Claude Code gợi ý review bằng subagent mới chưa thấy hội thoại, chỉ được đọc không được sửa, và yêu cầu nó so diff với spec thay vì soi style (https://code.claude.com/docs/en/best-practices). Anthropic vẫn nhấn mạnh người review cần thiết để chắc giải pháp hợp với yêu cầu rộng hơn của hệ thống, vì test đạt chưa đủ (https://www.anthropic.com/research/building-effective-agents).",
         },
         {
           t: "**Merge và release** — người bấm merge; CI trên code của agent chạy khi người cho phép; release theo lô nhỏ để dễ lùi.",

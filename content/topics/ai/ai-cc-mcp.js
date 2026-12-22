@@ -7,7 +7,7 @@ BK.topic({
   needs: ["ai-cc-agent-loop"],
   tldr: {
     t: "**MCP** (Model Context Protocol) là giao thức mở cho Claude dùng tool và dữ liệu ngoài. Bạn khai báo server theo scope; Claude Code tự kết nối và nạp schema tool khi cần.",
-    why: "Claude Code đóng vai MCP host: nó tạo một MCP client cho mỗi server và đưa tool của server vào vòng lặp agent như tool có sẵn (https://modelcontextprotocol.io/docs/learn/architecture). Tool search bật mặc định nên lúc khởi động chỉ tên tool và server instructions vào context (https://code.claude.com/docs/en/mcp).",
+    why: "Claude Code đóng vai MCP host: nó tạo một MCP client cho mỗi server và đưa tool của server vào vòng lặp agent như tool có sẵn (https://modelcontextprotocol.io/docs/2026-07-28/learn/architecture). Tool search bật mặc định nên lúc khởi động chỉ tên tool và server instructions vào context (https://code.claude.com/docs/en/mcp).",
   },
   story: {
     problem: "Bạn liên tục copy log từ Sentry và ticket từ Jira dán vào chat, vì Claude không nhìn thấy các hệ thống đó.",
@@ -30,13 +30,13 @@ BK.topic({
         rows: [
           {
             cells: ["Host", "App AI điều phối các kết nối MCP.", "Chính Claude Code, hoặc Claude Desktop, VS Code."],
-            why: "Host tạo một MCP client cho mỗi server; mỗi client giữ một kết nối riêng tới đúng một server (https://modelcontextprotocol.io/docs/learn/architecture). Vì vậy một server lỗi không kéo các server khác xuống theo.",
+            why: "Host tạo một MCP client cho mỗi server; mỗi client giữ một kết nối riêng tới đúng một server (https://modelcontextprotocol.io/docs/2026-07-28/learn/architecture). Vì vậy một server lỗi không kéo các server khác xuống theo.",
           },
           ["Client", "Thành phần trong host giữ kết nối tới một server.", "Bạn không cấu hình client; Claude Code tự tạo."],
           ["Server", "Chương trình cung cấp tool, dữ liệu, prompt.", "Process trên máy bạn (stdio) hoặc dịch vụ từ xa (HTTP)."],
           {
             cells: ["Tool", "Hàm thực thi có input schema, model quyết định gọi.", "Claude gọi khi việc khớp mô tả tool."],
-            why: "Client lấy danh sách bằng `tools/list` và gọi bằng `tools/call` theo JSON-RPC 2.0 (https://modelcontextprotocol.io/docs/learn/architecture). Claude Code đặt tên tool dạng `mcp__<server>__<tool>`, nên luật quyền nhắm được từng server (https://code.claude.com/docs/en/permissions).",
+            why: "Client lấy danh sách bằng `tools/list` và gọi bằng `tools/call` theo JSON-RPC 2.0 (https://modelcontextprotocol.io/docs/2026-07-28/learn/architecture). Claude Code đặt tên tool dạng `mcp__<server>__<tool>`, nên luật quyền nhắm được từng server (https://code.claude.com/docs/en/permissions).",
           },
           {
             cells: ["Resource", "Dữ liệu đọc được qua URI, như file hay bản ghi.", "Gõ `@server:protocol://path` để đính resource vào prompt."],
@@ -57,11 +57,11 @@ BK.topic({
         rows: [
           {
             cells: ["stdio", "Process con trên máy bạn, nói qua stdin và stdout.", "Biến môi trường truyền bằng `--env`.", "Tool cần đọc file, chạy CLI hoặc vào mạng nội bộ từ máy bạn."],
-            why: "Claude Code khởi động process bằng lệnh sau dấu `--`; thiếu `--` thì Claude Code hiểu nhầm flag của server là flag của chính nó (https://code.claude.com/docs/en/mcp). Server stdio thường chỉ phục vụ một client (https://modelcontextprotocol.io/docs/learn/architecture).",
+            why: "Claude Code khởi động process bằng lệnh sau dấu `--`; thiếu `--` thì Claude Code hiểu nhầm flag của server là flag của chính nó (https://code.claude.com/docs/en/mcp). Server stdio thường chỉ phục vụ một client (https://modelcontextprotocol.io/docs/2026-07-28/learn/architecture).",
           },
           {
             cells: ["HTTP (Streamable HTTP)", "Dịch vụ từ xa, một server phục vụ nhiều client.", "OAuth, hoặc header như `Authorization`.", "Dịch vụ SaaS hay server dùng chung cho cả nhóm."],
-            why: "Streamable HTTP dùng POST cho message từ client và SSE khi cần stream; MCP khuyên lấy token bằng OAuth (https://modelcontextprotocol.io/docs/learn/architecture). Trang MCP của Claude Code gọi đây là lựa chọn nên dùng cho server từ xa (https://code.claude.com/docs/en/mcp).",
+            why: "Streamable HTTP dùng POST cho message từ client và SSE khi cần stream; MCP khuyên lấy token bằng OAuth (https://modelcontextprotocol.io/docs/2026-07-28/learn/architecture). Trang MCP của Claude Code gọi đây là lựa chọn nên dùng cho server từ xa (https://code.claude.com/docs/en/mcp).",
           },
           {
             cells: ["SSE", "Dịch vụ từ xa theo kiểu cũ.", "Như HTTP.", "Chỉ khi server chưa hỗ trợ HTTP."],

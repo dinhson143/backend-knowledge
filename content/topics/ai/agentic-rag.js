@@ -37,7 +37,7 @@ BK.topic({
         },
         {
           t: "**Chọn nguồn cho từng subquery** — mỗi subquery đi tới nguồn phù hợp nhất: index keyword, vector hay hybrid, web, hoặc grep trên file.",
-          why: "Azure cho LLM chọn knowledge source: nguồn có index trên dịch vụ, hoặc nguồn remote được lấy lúc truy vấn (https://learn.microsoft.com/en-us/azure/search/agentic-retrieval-overview). Claude Code là ví dụ không dùng index: agent gọi glob và grep để tìm file đúng lúc cần, nên không bao giờ đọc phải index cũ (https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents). Bài đó cũng nói tên file, cây thư mục và timestamp là tín hiệu giúp agent đoán file nào liên quan.",
+          why: "Azure cho LLM chọn knowledge source: nguồn có index trên dịch vụ, hoặc nguồn remote được lấy lúc truy vấn (https://learn.microsoft.com/en-us/azure/search/agentic-retrieval-overview). Claude Code là ví dụ không dùng index: agent gọi glob và grep để tìm file đúng lúc cần, nên không bao giờ đọc phải index cũ (https://www.anthropic.com/research/effective-context-engineering-for-ai-agents). Bài đó cũng nói tên file, cây thư mục và timestamp là tín hiệu giúp agent đoán file nào liên quan.",
         },
         {
           t: "**Chạy song song rồi rerank** — các subquery chạy cùng lúc; kết quả của mỗi subquery được rerank và giữ reference nguồn.",
@@ -81,7 +81,7 @@ BK.topic({
         rows: [
           {
             cells: ["Grep, glob lúc chạy", "Không cần index, luôn thấy dữ liệu mới nhất.", "Chậm hơn và tốn lượt gọi tool cho mỗi lần tìm.", "Kho là file có tên và cấu trúc rõ, như codebase."],
-            why: "Bài context engineering của Anthropic nói khám phá lúc chạy chậm hơn đọc dữ liệu đã tính sẵn, và agent thiếu tool hay heuristic tốt sẽ phí context vào ngõ cụt (https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents). Đổi lại, agent không phải lo index cũ hay phải dựng cây cú pháp phức tạp cho code.",
+            why: "Bài context engineering của Anthropic nói khám phá lúc chạy chậm hơn đọc dữ liệu đã tính sẵn, và agent thiếu tool hay heuristic tốt sẽ phí context vào ngõ cụt (https://www.anthropic.com/research/effective-context-engineering-for-ai-agents). Đổi lại, agent không phải lo index cũ hay phải dựng cây cú pháp phức tạp cho code.",
           },
           {
             cells: ["Vector index", "Nhanh, tìm theo nghĩa dù câu hỏi dùng chữ khác tài liệu.", "Phải đồng bộ index; chunk tách rời dễ mất ngữ cảnh.", "Kho lớn, văn bản tự do, câu hỏi diễn đạt nhiều kiểu."],

@@ -57,7 +57,7 @@
 
   <rect class="srv" x="48" y="352" width="256" height="42" rx="8"/>
   <text class="hc" x="176" y="369">Badge qua Credly</text>
-  <text class="sc" x="176" y="385">có thời hạn, phải gia hạn</text>
+  <text class="sc" x="176" y="385">hạn 12 tháng, phải gia hạn</text>
   <circle class="n" cx="32" cy="373" r="9"/><text class="nt" x="32" y="377">6</text>
 
   <path class="ln" d="M176,114 L176,126" marker-end="url(#a)"/>
