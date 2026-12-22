@@ -1,5 +1,5 @@
 // Khối code (D13) chỉ compile bằng `python -I -m py_compile` trên CPython 3.14.6: máy viết bài không cài SQLAlchemy và
-// luật đợt 3 cấm cài gói (D211, D391). API theo SQLAlchemy 2.0 (Mapped, select(), sessionmaker.begin()).
+// luật đợt 3 cấm cài gói (D211, D391). API kiểu SQLAlchemy 2.0 (Mapped, select(), sessionmaker.begin()), vẫn đúng ở 2.1; link docs trỏ bản 2.1.
 BK.topic({
   id: "py-sqlalchemy",
   track: "py",
@@ -9,7 +9,7 @@ BK.topic({
   needs: ["core-db", "py-context-managers", "io-connection-pool"],
   tldr: {
     t: "**Session** là unit of work: gom thay đổi, flush thành SQL, commit trong một transaction. Mỗi request một Session. Engine giữ connection pool, mỗi process một cái.",
-    why: "Session là một transaction đang mở và có trạng thái, nên không dùng chung giữa thread hay asyncio task (https://docs.sqlalchemy.org/en/20/orm/session_basics.html).",
+    why: "Session là một transaction đang mở và có trạng thái, nên không dùng chung giữa thread hay asyncio task (https://docs.sqlalchemy.org/en/21/orm/session_basics.html).",
   },
   story: {
     problem: "Nhánh lỗi quên đóng Session; vài giờ sau mọi request treo 30 giây rồi báo `QueuePool limit ... reached`.",
@@ -21,23 +21,23 @@ BK.topic({
     rows: [
       {
         cells: ["`Engine`", "Giữ connection pool", "Tạo một lần lúc khởi động"],
-        why: "`create_engine()` mặc định dùng `QueuePool` (https://docs.sqlalchemy.org/en/20/core/pooling.html). Tạo engine mỗi request là mỗi request một pool.",
+        why: "`create_engine()` mặc định dùng `QueuePool` (https://docs.sqlalchemy.org/en/21/core/pooling.html). Tạo engine mỗi request là mỗi request một pool.",
       },
       {
         cells: ["`Session`", "Unit of work và identity map", "Một request, một thread hoặc task"],
-        why: "Identity map: mỗi primary key một object trong Session, nên hai lần `get` cùng id trả cùng object (https://docs.sqlalchemy.org/en/20/orm/session_basics.html).",
+        why: "Identity map: mỗi primary key một object trong Session, nên hai lần `get` cùng id trả cùng object (https://docs.sqlalchemy.org/en/21/orm/session_basics.html).",
       },
       {
         cells: ["Flush", "Gửi SQL, chưa commit", "Tự chạy trước query và commit"],
-        why: "Thay đổi được flush trước khi query để query thấy dữ liệu vừa sửa (https://docs.sqlalchemy.org/en/20/orm/session_basics.html).",
+        why: "Thay đổi được flush trước khi query để query thấy dữ liệu vừa sửa (https://docs.sqlalchemy.org/en/21/orm/session_basics.html).",
       },
       {
         cells: ["Autobegin", "Transaction mở ở lần dùng đầu", "Giữ connection tới commit hoặc close"],
-        why: "Session giữ connection suốt transaction; transaction dài là connection bị chiếm lâu (https://docs.sqlalchemy.org/en/20/orm/session_basics.html).",
+        why: "Session giữ connection suốt transaction; transaction dài là connection bị chiếm lâu (https://docs.sqlalchemy.org/en/21/orm/session_basics.html).",
       },
       {
         cells: ["`expire_on_commit`", "Commit xong đánh dấu object cũ", "Đọc lại thì query thêm"],
-        why: "Đặt `False` khi cần đọc object sau commit, như ở tầng view (https://docs.sqlalchemy.org/en/20/orm/session_basics.html).",
+        why: "Đặt `False` khi cần đọc object sau commit, như ở tầng view (https://docs.sqlalchemy.org/en/21/orm/session_basics.html).",
       },
     ],
   },
@@ -49,15 +49,15 @@ BK.topic({
       ["`max_overflow`", "10", "Mở thêm khi đông, đóng khi trả"],
       {
         cells: ["`pool_timeout`", "30 giây", "Chờ connection rồi ném lỗi"],
-        why: "Số giây chờ trước khi bỏ cuộc (https://docs.sqlalchemy.org/en/20/core/pooling.html). Lỗi là `QueuePool limit of size 5 overflow 10 reached` (https://docs.sqlalchemy.org/en/20/errors.html).",
+        why: "Số giây chờ trước khi bỏ cuộc (https://docs.sqlalchemy.org/en/21/core/pooling.html). Lỗi là `QueuePool limit of size 5 overflow 10 reached` (https://docs.sqlalchemy.org/en/21/errors.html).",
       },
       {
         cells: ["`pool_pre_ping`", "Tắt", "Kiểm connection còn sống khi lấy"],
-        why: "Mặc định `False` (https://docs.sqlalchemy.org/en/20/core/engines.html). Bật thì connection chết sau khi DB restart bị thay trước khi tới tay code (https://docs.sqlalchemy.org/en/20/core/pooling.html).",
+        why: "Chỉ bật khi đặt `True` (https://docs.sqlalchemy.org/en/21/core/engines.html). Bật thì connection chết sau khi DB restart bị thay trước khi tới tay code (https://docs.sqlalchemy.org/en/21/core/pooling.html).",
       },
       {
         cells: ["`pool_recycle`", "Tắt", "Thay connection quá số giây"],
-        why: "Mặc định `-1`, không giới hạn tuổi (https://docs.sqlalchemy.org/en/20/core/engines.html). Hợp với DB tự đóng connection rảnh lâu như MySQL (https://docs.sqlalchemy.org/en/20/core/pooling.html).",
+        why: "Mặc định `-1`, không giới hạn tuổi (https://docs.sqlalchemy.org/en/21/core/engines.html). Hợp với DB tự đóng connection rảnh lâu như MySQL (https://docs.sqlalchemy.org/en/21/core/pooling.html).",
       },
     ],
   },
@@ -68,21 +68,21 @@ BK.topic({
     },
     {
       t: "**Pool cạn** do: quá nhiều request đồng thời, Session không đóng, transaction dài, deadlock.",
-      why: "Danh sách nguyên nhân trong trang lỗi của SQLAlchemy (https://docs.sqlalchemy.org/en/20/errors.html). Hay gặp nhất là Session mở ở nhánh lỗi mà không đóng.",
+      why: "Danh sách nguyên nhân trong trang lỗi của SQLAlchemy (https://docs.sqlalchemy.org/en/21/errors.html). Hay gặp nhất là Session mở ở nhánh lỗi mà không đóng.",
     },
     {
       t: "Sau `fork` (Gunicorn `--preload`, `multiprocessing`) gọi `engine.dispose(close=False)` trong process con.",
-      why: "Process con có pool mới mà không đụng connection của process cha (https://docs.sqlalchemy.org/en/20/core/pooling.html).",
+      why: "Process con có pool mới mà không đụng connection của process cha (https://docs.sqlalchemy.org/en/21/core/pooling.html).",
     },
-    "Connection trả về pool bị `rollback()` để nhả lock và trạng thái transaction (https://docs.sqlalchemy.org/en/20/core/pooling.html).",
+    "Connection trả về pool bị `rollback()` để nhả lock và trạng thái transaction (https://docs.sqlalchemy.org/en/21/core/pooling.html).",
     {
       t: "**Lazy load trong async ném `MissingGreenlet`**: nạp trước bằng `selectinload`, chặn bằng `lazy=\"raise\"`, hoặc `await obj.awaitable_attrs.x`.",
-      why: "Truy cập attribute chưa nạp kích hoạt một câu SQL ngầm, mà trong async I/O phải đi qua `await`. Truy cập thường không `await` được nên SQLAlchemy ném `MissingGreenlet`; nạp trước hoặc `lazy=\"raise\"` đưa lỗi lên sớm (https://docs.sqlalchemy.org/en/20/orm/extensions/asyncio.html).",
+      why: "Truy cập attribute chưa nạp kích hoạt một câu SQL ngầm, mà trong async I/O phải đi qua `await`. Truy cập thường không `await` được nên SQLAlchemy ném `MissingGreenlet`; nạp trước hoặc `lazy=\"raise\"` đưa lỗi lên sớm (https://docs.sqlalchemy.org/en/21/orm/extensions/asyncio.html, https://docs.sqlalchemy.org/en/21/errors.html).",
     },
-    "Một `AsyncSession` cho một task; không dùng chung một session trong `gather` hay `TaskGroup` (https://docs.sqlalchemy.org/en/20/orm/extensions/asyncio.html).",
+    "Một `AsyncSession` cho một task; không dùng chung một session trong `gather` hay `TaskGroup` (https://docs.sqlalchemy.org/en/21/orm/extensions/asyncio.html).",
     {
       t: "Đọc quan hệ sau khi Session đóng: `Parent instance ... is not bound to a Session`. Nạp trước những gì cần dùng.",
-      why: "Object detached không còn Session để lazy load (https://docs.sqlalchemy.org/en/20/errors.html).",
+      why: "Object detached không còn Session để lazy load (https://docs.sqlalchemy.org/en/21/errors.html).",
     },
   ],
   sections: [
@@ -156,7 +156,7 @@ BK.topic({
     {
       src: "content/svg/py-sqlalchemy.svg",
       caption: "Mặc định `QueuePool` cho 5 connection trong pool và 10 connection tràn; request thứ 16 chờ `pool_timeout` 30 giây rồi bị lỗi.",
-      source: "https://docs.sqlalchemy.org/en/20/core/pooling.html",
+      source: "https://docs.sqlalchemy.org/en/21/core/pooling.html",
     },
   ],
   tips: [
